@@ -2,6 +2,8 @@
  * Helpers for tests that play the quiz.
  */
 import { expect, type Page } from '@playwright/test';
+import { REGION_STRUCTURE } from '../../../src/data/regions/structure.ts';
+import { waitForStillScene } from './scene.ts';
 import { functionQuestions, type FunctionQuestion } from '../../../src/data/quiz/index.ts';
 
 /**
@@ -50,3 +52,44 @@ export async function answerWritten(page: Page, correct: boolean): Promise<Funct
 /** Returns the button that leaves an answered question. */
 export const nextButton = (page: Page) =>
   page.getByRole('button', { name: /^(Next question|See your result|Câu tiếp|Xem kết quả)$/ });
+
+/** Opens the mode "Find the region" with a chosen region, by saving a round that asks for it. */
+export async function openFindRegion(page: Page, id: string) {
+  const others = REGION_STRUCTURE.map((region): string => region.id).filter((other) => other !== id);
+  await page.addInitScript(
+    (question) => {
+      if (sessionStorage.length > 0) return;
+      const round = { question, chosen: null, results: [], finished: false };
+      sessionStorage.setItem('oba-quiz-round-find-region', JSON.stringify(round));
+    },
+    { cardId: id, regionId: id, options: [id, ...others], answer: id },
+  );
+  await page.goto('./#/quiz/find-region');
+}
+
+/** Returns the button that confirms the marked region, in either state and language. */
+export const confirmButton = (page: Page) =>
+  page.getByRole('button', { name: /^(Mark a region on the brain|Choose this region|Đánh dấu một vùng trên não|Chọn vùng này)$/ });
+
+/** Places on the opening view of the brain, as shares of the canvas, with the slider level that uncovers them. */
+export const PLACES = {
+  temporal: { x: 0.54, y: 0.68, level: 0 },
+  cerebellum: { x: 0.74, y: 0.74, level: 0 },
+  insula: { x: 0.52, y: 0.61, level: 1 },
+  basalGanglia: { x: 0.5, y: 0.525, level: 2 },
+} as const;
+
+/** Peels to a place in the mode "Find the region" and marks what is there. */
+export async function markPlace(page: Page, { x, y, level }: { x: number; y: number; level: number }) {
+  await page.getByRole('slider').fill(String(level));
+  await waitForStillScene(page);
+  await pointAtBrain(page, x, y);
+  await expect(confirmButton(page)).toBeEnabled();
+}
+
+/** Clicks or taps the canvas at a place given as shares of its width and height. */
+export async function pointAtBrain(page: Page, x: number, y: number) {
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('The brain is not on the page');
+  await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
+}

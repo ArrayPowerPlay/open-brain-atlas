@@ -1,8 +1,17 @@
 /**
- * Captures the quiz for review by eye: the list of modes, both modes open and answered, and the result.
+ * Captures the quiz for review by eye: the list of modes, the modes open and answered, and the result.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { answerWritten, fixQuizDraws, nextButton, option } from '../e2e/support/quiz.ts';
+import {
+  answerWritten,
+  confirmButton,
+  fixQuizDraws,
+  markPlace,
+  nextButton,
+  openFindRegion,
+  option,
+  PLACES,
+} from '../e2e/support/quiz.ts';
 import { waitForStillScene } from '../e2e/support/scene.ts';
 
 /** One outer region, a lobe with parts, a hidden sheet of cortex and two deep ones. */
@@ -60,6 +69,33 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.getByRole('button', { name: /Delete my progress|Xoá tiến độ của tôi/ }).click();
         await shot('menu-progress');
       });
+
+      // Asked region, place marked: right outside, right inside twice, wrong for an outer and for a deep region.
+      for (const [region, place] of [
+        ['cerebellum', PLACES.cerebellum],
+        ['insula', PLACES.insula],
+        ['basal-ganglia', PLACES.basalGanglia],
+        ['somatosensory-cortex', PLACES.temporal],
+        ['hippocampus', PLACES.temporal],
+      ] as const) {
+        test(`find ${region}`, async ({ page }, testInfo) => {
+          const shot = async (name: string) => {
+            await settle(page);
+            await waitForStillScene(page);
+            await page.screenshot({ path: `screenshots/quiz-find-${region}-${name}-${suffix(testInfo.project.name)}` });
+          };
+          await openFindRegion(page, region);
+          await waitForStillScene(page);
+          if (region === 'hippocampus') {
+            await page.getByRole('button', { name: /^(Answer without|Trả lời không cần)/ }).click();
+            await shot('described');
+          }
+          await markPlace(page, place);
+          await shot('marked');
+          await confirmButton(page).click();
+          await shot('answered');
+        });
+      }
 
       for (const region of colorScheme === 'light' || locale === 'en-US' ? REGIONS : ['hippocampus']) {
         test(`name ${region}`, async ({ page }, testInfo) => {

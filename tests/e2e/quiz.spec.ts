@@ -2,7 +2,19 @@
  * End-to-end tests for the quiz, with the real questions, the real 3D brain and the browser's own storage.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { answerWritten, fixQuizDraws, nextButton, option, prompt, verdict, writtenQuestion } from './support/quiz.ts';
+import {
+  answerWritten,
+  confirmButton,
+  fixQuizDraws,
+  markPlace,
+  nextButton,
+  openFindRegion,
+  option,
+  PLACES,
+  prompt,
+  verdict,
+  writtenQuestion,
+} from './support/quiz.ts';
 import { waitForStillScene } from './support/scene.ts';
 
 test.describe.configure({ timeout: 90_000 });
@@ -154,6 +166,68 @@ test('the brain and all four answers fit on one screen, with room for a finger',
     expect(box?.height).toBeGreaterThanOrEqual(44);
     await expect(option(page, index)).toBeInViewport({ ratio: 1 });
   }
+});
+
+test('find the region: mark, change the mark, confirm, and go on with a closed brain', async ({ page }) => {
+  await openFindRegion(page, 'cerebellum');
+  await waitForStillScene(page);
+  await expect(prompt(page)).toHaveText('Find this region: Cerebellum');
+  await expect(confirmButton(page)).toBeDisabled();
+  await expect(confirmButton(page)).toBeInViewport({ ratio: 1 });
+  await markPlace(page, PLACES.temporal);
+  await expect(page.getByTestId('hover-label')).toBeEmpty();
+  await expect(verdict(page)).toBeEmpty();
+  await markPlace(page, PLACES.cerebellum);
+  await confirmButton(page).click();
+  await expect(verdict(page)).toContainText('That’s right');
+  await expect(verdict(page)).toContainText('Cerebellum.');
+  await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+  await nextButton(page).click();
+  await expect(page.getByText('Question 2 of 10')).toBeVisible();
+  await expect(confirmButton(page)).toBeDisabled();
+  await expect(page.getByRole('slider')).toHaveValue('0');
+});
+
+test('find the region: a wrong choice is named, and the right region opens', async ({ page }) => {
+  await openFindRegion(page, 'hippocampus');
+  await markPlace(page, PLACES.temporal);
+  await confirmButton(page).click();
+  await expect(verdict(page)).toContainText('Not quite');
+  await expect(verdict(page)).toContainText('You chose: Temporal lobe.');
+  await expect(verdict(page)).toContainText('Asked for: Hippocampus.');
+  await page.getByRole('link', { name: 'Explore: Hippocampus' }).click();
+  await expect(page).toHaveURL(/#\/region\/hippocampus$/);
+});
+
+for (const [region, place] of [['insula', PLACES.insula], ['basal-ganglia', PLACES.basalGanglia]] as const) {
+  test(`find the region: ${region} is reached by peeling`, async ({ page }) => {
+    await openFindRegion(page, region);
+    await markPlace(page, place);
+    await confirmButton(page).click();
+    await expect(verdict(page)).toContainText('That’s right');
+  });
+}
+
+test('find the region: turning the brain marks nothing', async ({ page }) => {
+  await openFindRegion(page, 'cerebellum');
+  await waitForStillScene(page);
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('The brain is not on the page');
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.5, { steps: 5 });
+  await page.mouse.up();
+  await waitForStillScene(page);
+  await expect(confirmButton(page)).toBeDisabled();
+});
+
+test('find the region: answered from the descriptions with the keyboard alone', async ({ page }) => {
+  await openFindRegion(page, 'pons');
+  await page.getByRole('button', { name: 'Answer without the 3D brain' }).press('Enter');
+  await expect(option(page, 3)).toBeVisible();
+  await page.keyboard.press('1');
+  await expect(verdict(page)).toContainText('That’s right');
+  await expect(nextButton(page)).toBeFocused();
 });
 
 test('without WebGL the 3D mode points to the one that works', async ({ page }) => {

@@ -72,6 +72,12 @@ describe('getMeshLook', () => {
     expect(getMeshLook('temporal-lobe', peeled).visible).toBe(false);
   });
 
+  it('keeps chosen regions when their layer is peeled off, without lighting them up', () => {
+    const peeled = view({ visibleLayers: LAYERS.slice(1), kept: ['insula'] });
+    expect(getMeshLook('insula', peeled)).toMatchObject({ visible: true, solid: true, lit: 'none', doubleSided: true });
+    expect(getMeshLook('temporal-lobe', peeled).visible).toBe(false);
+  });
+
   it('lights up the hovered region with its parts, but less than a selected one', () => {
     const hovered = view({ hovered: 'parietal-lobe' });
     expect(getMeshLook('somatosensory-cortex', hovered).lit).toBe('hovered');

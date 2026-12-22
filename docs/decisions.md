@@ -138,3 +138,10 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Bộ lọc tài liệu dùng ô chọn gốc của trình duyệt** cho gọn và dễ dùng trên điện thoại. Bộ lọc không lưu vào địa chỉ trang.
 - **Ngôn ngữ của nguồn chỉ hiện khi khác ngôn ngữ giao diện.**
 - **Link ra ngoài mở tab mới**, có icon và lời báo cho trình đọc màn hình.
+
+## Quiz chế độ "Tìm vùng" (2026-12-23)
+
+- **Bấm để đánh dấu rồi mới xác nhận**, vì ngón tay che vùng nhỏ và chạm nhầm khi xoay không nên làm mất câu.
+- **Thuỳ đảo và vỏ não hồi đai được giữ lại ở nấc "Chất trắng"** trong riêng chế độ này. Nếu không, bóc vỏ não là mất cả hai và không bấm được.
+- **Hỏi cả thuỳ mà bấm vùng con thì đúng.** Hỏi vùng con mà bấm phần khác của thuỳ thì sai, có giải thích.
+- **Có cách trả lời không cần não 3D:** chọn theo mô tả vị trí, dùng được bằng bàn phím và trình đọc màn hình.

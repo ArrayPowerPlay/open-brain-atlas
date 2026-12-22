@@ -232,6 +232,16 @@ export function SpottedBrainIcon() {
   );
 }
 
+/** The brain of BrainIcon with a pointer on it. */
+export function PointedBrainIcon() {
+  return (
+    <Icon>
+      <path d="M8.5 16.8a3.4 3.4 0 0 1-3.3-3.1A4.1 4.1 0 0 1 3.8 7.7 5 5 0 0 1 9 4a7 7 0 0 1 6.5.3 6 6 0 0 1 5 4.9c.2 1 .1 1.9-.2 2.8" />
+      <path d="m11 9.5 3.3 10.7 2.2-4.1 4.4-1.4Z" fill="currentColor" />
+    </Icon>
+  );
+}
+
 /** Three answers, one of them chosen. */
 export function ChoicesIcon() {
   return (

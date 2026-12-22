@@ -154,6 +154,26 @@
 }
 
 @media (width < 56rem) {
+  /* The question goes above the stage that answers it, and the stage takes the height it needs. */
+  .staged[data-answers-on-stage] > .panel {
+    display: contents;
+  }
+
+  .staged[data-answers-on-stage] {
+    gap: var(--space-2);
+  }
+
+  .staged[data-answers-on-stage] .stage {
+    display: block;
+    order: 1;
+    height: auto;
+    mask-image: none;
+  }
+
+  .staged[data-answers-on-stage] .prompt ~ * {
+    order: 2;
+  }
+
   /* The explanation should appear without pushing the brain off the screen. So the brain gets smaller, and only the
      answers that still matter stay. */
   .staged[data-answered='true'] .stage {

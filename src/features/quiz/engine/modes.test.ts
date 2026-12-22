@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { functionQuestions } from '../../../data/quiz/index.ts';
 import { getRegion, REGIONS, type RegionId } from '../../../data/regions/index.ts';
 import { byFunction } from './byFunction.ts';
+import { answerForPick, describedRegions, findRegion } from './findRegion.ts';
 import { nameRegion } from './nameRegion.ts';
 import { seeded } from './testing.ts';
 
@@ -45,6 +46,37 @@ describe('nameRegion', () => {
     expect(nameRegion.isValid({ ...question, options: ['pons', 'left-brain', 'insula', 'thalamus'] })).toBe(false);
     expect(nameRegion.isValid({ ...question, options: ['insula', 'thalamus', 'amygdala', 'medulla'] })).toBe(false);
     expect(nameRegion.isValid({ ...question, cardId: 'left-brain' })).toBe(false);
+  });
+});
+
+describe('findRegion', () => {
+  it.each(REGIONS.map((region) => region.id))('accepts a click on any region for %s and describes four fair ones', (id) => {
+    const question = findRegion.build(id, seeded(3));
+    expect(question).toMatchObject({ cardId: id, regionId: id, answer: id });
+    expect([...question.options].sort()).toEqual(REGIONS.map((region) => region.id).sort());
+    const described = describedRegions(question);
+    expect(described).toHaveLength(4);
+    expect(described).toContain(id);
+    expect(described.filter((other) => isFamily(other, id))).toEqual([]);
+    expect(findRegion.isValid(question)).toBe(true);
+  });
+
+  it('counts a part as its lobe, but not a lobe as its part', () => {
+    const lobe = findRegion.build('frontal-lobe', seeded(1));
+    expect(answerForPick(lobe, 'motor-cortex')).toBe('frontal-lobe');
+    expect(answerForPick(lobe, 'frontal-lobe')).toBe('frontal-lobe');
+    expect(answerForPick(lobe, 'somatosensory-cortex')).toBe('somatosensory-cortex');
+    const part = findRegion.build('motor-cortex', seeded(1));
+    expect(answerForPick(part, 'frontal-lobe')).toBe('frontal-lobe');
+    expect(answerForPick(part, 'prefrontal-cortex')).toBe('prefrontal-cortex');
+  });
+
+  it('recognises questions that no longer fit the data', () => {
+    const question = findRegion.build('pons', seeded(1));
+    expect(findRegion.isValid({ ...question, options: question.options.slice(1) })).toBe(false);
+    expect(findRegion.isValid({ ...question, options: [...question.options].reverse() })).toBe(false);
+    expect(findRegion.isValid({ ...question, answer: 'insula' })).toBe(false);
+    expect(findRegion.isValid({ ...question, cardId: 'left-brain' })).toBe(false);
   });
 });
 

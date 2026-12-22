@@ -2,13 +2,14 @@
  * Component tests for the quiz: choosing a mode, answering with mouse and keyboard, results, saved progress and
  * languages. The 3D scene is replaced by a stand-in that shows what it was asked to draw.
  */
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { functionQuestions } from '../../data/quiz/index.ts';
-import { displayName, getRegion, isRegionId } from '../../data/regions/index.ts';
+import { displayName, getRegion, isRegionId, LAYERS, REGIONS, type RegionId } from '../../data/regions/index.ts';
 import type { BrainCanvasProps } from '../brain/scene/BrainCanvas.tsx';
 import { supportsWebGL } from '../brain/scene/webgl.ts';
+import { findRegion } from './engine/findRegion.ts';
 import { ROUND_LENGTH } from './engine/round.ts';
 import QuizPage from './QuizPage.tsx';
 import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
@@ -16,15 +17,20 @@ import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
 vi.mock('../brain/scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
 
 vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
-  default: ({ highlighted, focus, palette, label, getHoverLabel, onRegionClick }: BrainCanvasProps) => (
+  default: ({ highlighted, focus, palette, label, visibleLayers, keptRegions, getHoverLabel, onRegionClick }: BrainCanvasProps) => (
     <div
       data-testid="scene"
       aria-label={label}
       data-highlighted={highlighted?.join()}
       data-focus={focus ?? ''}
       data-palette={palette}
-      data-tells-names={getHoverLabel !== undefined || onRegionClick !== undefined}
-    />
+      data-tells-names={getHoverLabel !== undefined}
+      data-layers={visibleLayers.join()}
+      data-kept={keptRegions?.join()}
+    >
+      {onRegionClick &&
+        REGIONS.map(({ id }) => <button key={id} data-testid={`click-${id}`} onClick={() => onRegionClick(id)} />)}
+    </div>
   ),
 }));
 
@@ -77,9 +83,9 @@ describe('list of modes', () => {
   it('shows only the finished modes, each with a link', () => {
     open();
     const links = screen.getAllByRole('link');
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['#/quiz/name-region', '#/quiz/by-function']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['#/quiz/name-region', '#/quiz/find-region', '#/quiz/by-function']);
     expect(links[0]).toHaveTextContent('20 regions');
-    expect(links[1]).toHaveTextContent('100 questions');
+    expect(links[2]).toHaveTextContent('100 questions');
     expect(screen.queryByRole('button', { name: 'Delete my progress' })).not.toBeInTheDocument();
   });
 
@@ -204,6 +210,76 @@ describe('guess by function', () => {
     goTo('#/quiz');
     await userEvent.click(screen.getByRole('button', { name: 'Delete my progress' }));
     await userEvent.click(screen.getByRole('button', { name: 'Delete progress' }));
+  });
+});
+
+describe('find the region', () => {
+  /** Opens the mode with a chosen region, by saving a round that asks for it. */
+  async function ask(id: RegionId) {
+    const question = findRegion.build(id, () => 0.5);
+    sessionStorage.setItem(
+      `${ROUND_KEY}find-region`,
+      JSON.stringify({ question, chosen: null, results: [], finished: false }),
+    );
+    open('#/quiz/find-region');
+    return screen.findByTestId('scene');
+  }
+  const confirm = () => screen.getByRole('button', { name: 'Choose this region' });
+  const verdict = () => screen.getAllByRole('status').at(-1);
+
+  it('gives nothing away, and answers only after the mark is confirmed', async () => {
+    const scene = await ask('frontal-lobe');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Find this region: Frontal lobe');
+    expect(scene).toHaveAttribute('data-palette', 'neutral');
+    expect(scene).toHaveAttribute('data-tells-names', 'false');
+    expect(scene).toHaveAttribute('data-highlighted', '');
+    expect(scene).toHaveAttribute('data-focus', '');
+    expect(screen.getByRole('button', { name: 'Mark a region on the brain' })).toBeDisabled();
+    await userEvent.click(screen.getByTestId('click-insula'));
+    await userEvent.click(screen.getByTestId('click-motor-cortex'));
+    expect(scene).toHaveAttribute('data-highlighted', 'motor-cortex');
+    expect(verdict()).toBeEmptyDOMElement();
+    // A part of the lobe is right.
+    await userEvent.click(confirm());
+    expect(verdict()).toHaveTextContent('That’s right');
+    expect(scene).toHaveAttribute('data-highlighted', 'frontal-lobe');
+    expect(scene).toHaveAttribute('data-focus', 'frontal-lobe');
+    expect(scene).toHaveAttribute('data-palette', 'regions');
+    expect(screen.queryByTestId('click-insula')).not.toBeInTheDocument();
+  });
+
+  it('names the region chosen by mistake, and starts the next question with a closed brain', async () => {
+    const scene = await ask('motor-cortex');
+    await userEvent.click(screen.getByTestId('click-frontal-lobe'));
+    await userEvent.click(confirm());
+    expect(verdict()).toHaveTextContent('Not quite');
+    expect(verdict()).toHaveTextContent('You chose: Frontal lobe. The region asked for is only one part of it.');
+    expect(verdict()).toHaveTextContent('Asked for: Motor cortex.');
+    await userEvent.click(nextButton());
+    expect(scene).toHaveAttribute('data-highlighted', '');
+    expect(scene).toHaveAttribute('data-layers', LAYERS.join());
+    expect(screen.getByRole('slider')).toHaveValue('0');
+  });
+
+  it('peels layers, keeps the hidden cortex one step longer, and drops a mark that was peeled off', async () => {
+    const scene = await ask('insula');
+    await userEvent.click(screen.getByTestId('click-temporal-lobe'));
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '1' } });
+    expect(scene).toHaveAttribute('data-kept', 'insula,cingulate-cortex');
+    expect(scene).toHaveAttribute('data-highlighted', '');
+    await userEvent.click(screen.getByTestId('click-insula'));
+    expect(scene).toHaveAttribute('data-highlighted', 'insula');
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2' } });
+    expect(scene).toHaveAttribute('data-kept', '');
+    expect(scene).toHaveAttribute('data-highlighted', '');
+  });
+
+  it('can be answered with four descriptions instead of the brain', async () => {
+    await ask('pons');
+    await userEvent.click(screen.getByRole('button', { name: 'Answer without the 3D brain' }));
+    expect(options()).toHaveLength(4);
+    await userEvent.click(screen.getByRole('button', { name: /bulging middle part of the brainstem/ }));
+    expect(verdict()).toHaveTextContent('That’s right');
   });
 });
 

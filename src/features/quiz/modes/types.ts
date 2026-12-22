@@ -6,7 +6,7 @@ import type { QuestionSource } from '../engine/mode.ts';
 import type { Question } from '../engine/round.ts';
 
 /** Ids of the finished modes, used in the address. */
-export type QuizModeId = 'name-region' | 'by-function';
+export type QuizModeId = 'name-region' | 'find-region' | 'by-function';
 
 /** What a mode's parts are given while a question is on screen. */
 export interface QuestionProps {
@@ -24,12 +24,14 @@ export interface QuizMode {
   Icon: ComponentType;
   /** A picture that fills the stage beside (or above) the question. A mode with a stage needs 3D graphics. */
   Stage?: ComponentType<QuestionProps>;
+  /** True when the stage also holds the controls to answer with, and so needs more room on phones. */
+  answersOnStage?: boolean;
   /** The question itself, as plain text inside a heading. */
   Prompt: ComponentType<{ question: Question }>;
   /** The controls to answer with, unless the answer is given on the stage. */
   Answers?: ComponentType<QuestionProps>;
-  /** Shown after answering. */
-  Explanation: ComponentType<{ question: Question }>;
+  /** Shown after answering, with the chosen option. */
+  Explanation: ComponentType<{ question: Question; chosen: string }>;
   /** Further links below the explanation, such as sources. */
   Sources?: ComponentType<{ question: Question }>;
 }

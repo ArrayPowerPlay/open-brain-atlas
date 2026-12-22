@@ -13,8 +13,8 @@ function overlap(a: RegionId, b: RegionId): boolean {
   return getRegion(a).parent === b || getRegion(b).parent === a;
 }
 
-/** Returns three wrong but believable names for a region. */
-function pickWrongNames(id: RegionId, random: Random): RegionId[] {
+/** Returns three wrong but believable regions to set beside the right one. */
+export function pickWrongRegions(id: RegionId, random: Random): RegionId[] {
   const others = shuffle(REGIONS.filter((region) => region.id !== id && !overlap(region.id, id)), random);
   const near = others.filter(({ layer }) => layer === getRegion(id).layer).slice(0, NEARBY);
   const rest = others.filter((region) => !near.includes(region));
@@ -25,7 +25,7 @@ export const nameRegion: QuestionSource = {
   cards: REGIONS.map(({ id }) => ({ id, regionId: id, level: 1 })),
   build: (cardId, random) => {
     if (!isRegionId(cardId)) throw new Error(`Unknown region id: ${cardId}`);
-    const options = shuffle([cardId, ...pickWrongNames(cardId, random)], random);
+    const options = shuffle([cardId, ...pickWrongRegions(cardId, random)], random);
     return { cardId, regionId: cardId, options, answer: cardId };
   },
   isValid: ({ cardId, regionId, options, answer }) =>

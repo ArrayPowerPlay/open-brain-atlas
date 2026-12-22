@@ -127,7 +127,12 @@ export class BrainModel {
 
   /** Sets the state to show. The change happens gradually, in `tick`. */
   setView(view: SceneView) {
-    for (const part of this.parts) part.look = getMeshLook(part.id, view);
+    for (const part of this.parts) {
+      const { doubleSided } = part.look;
+      part.look = getMeshLook(part.id, view);
+      // Not a gradual change, so `tick` would not notice it.
+      if (part.look.doubleSided !== doubleSided) this.draw(part);
+    }
   }
 
   /** Moves every fade forward by `delta` seconds. Returns true while something is still changing. */

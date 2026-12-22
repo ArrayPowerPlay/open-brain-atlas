@@ -20,6 +20,8 @@ export type Palette = 'regions' | 'neutral';
 /** What the visitor sees, as far as the model is concerned. */
 export interface SceneView {
   visibleLayers: readonly Layer[];
+  /** Regions that stay although their layer was peeled off. Unlike highlighted ones they look like the rest. */
+  kept?: readonly RegionId[];
   /** Regions to emphasise. Their child regions are included. */
   highlighted: readonly RegionId[];
   hovered: RegionId | null;
@@ -68,20 +70,21 @@ const UNCOVER: Readonly<Record<Cover, { glass: readonly Layer[]; hidden: readonl
 /** Returns the look of one mesh. A highlighted region is always visible, even on a layer that was peeled off. */
 export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   const { layer } = MESHES.get(mesh) ?? { layer: 'cortex' as const };
-  const { visibleLayers, highlighted, hovered, dimOthers, palette } = view;
+  const { visibleLayers, kept = [], highlighted, hovered, dimOthers, palette } = view;
   const isNeutral = palette === 'neutral';
   const isHighlighted = highlighted.some((id) => getRegionMeshes(id).includes(mesh));
+  const isKept = kept.some((id) => getRegionMeshes(id).includes(mesh));
   const isHovered = hovered !== null && getRegionMeshes(hovered).includes(mesh);
   const uncover = dimOthers ? highlighted.map((id) => UNCOVER[REGION_VIEWS[id].cover]) : [];
   const cortexOpened = !visibleLayers.includes('cortex') || uncover.some(({ glass }) => glass.includes('cortex'));
 
   return {
-    visible: isHighlighted || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
+    visible: isHighlighted || isKept || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
     solid: isHighlighted || !uncover.some(({ glass }) => glass.includes(layer)),
     muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
     accented: isNeutral,
     lit: isHighlighted ? 'selected' : isHovered ? 'hovered' : 'none',
     tier: layer === 'deep' ? 1 : 0,
-    doubleSided: layer === 'cortex' && isHighlighted && cortexOpened,
+    doubleSided: layer === 'cortex' && (isHighlighted || isKept) && cortexOpened,
   };
 }

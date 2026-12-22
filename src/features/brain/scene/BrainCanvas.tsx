@@ -55,6 +55,8 @@ export interface BrainCanvasProps {
   label: string;
   /** Layers to draw. Highlighted regions are drawn even when their layer is not listed. */
   visibleLayers: readonly Layer[];
+  /** Regions that stay although their layer is not listed, without being emphasised. Pass a stable list. */
+  keptRegions?: readonly RegionId[];
   /** Regions to emphasise, together with their child regions. */
   highlighted?: readonly RegionId[];
   /** Mute the other regions and turn whatever covers a highlighted region to glass. Default true. */
@@ -257,6 +259,7 @@ const NO_REGIONS: readonly RegionId[] = [];
 export default function BrainCanvas({
   label,
   visibleLayers,
+  keptRegions = NO_REGIONS,
   highlighted = NO_REGIONS,
   dimOthers = true,
   palette = 'regions',
@@ -278,8 +281,8 @@ export default function BrainCanvas({
   const { top = 0, right = 0, bottom = 0, left = 0 } = inset ?? {};
   const fullInset = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
   const view = useMemo(
-    () => ({ visibleLayers, highlighted, hovered, dimOthers, palette }),
-    [visibleLayers, highlighted, hovered, dimOthers, palette],
+    () => ({ visibleLayers, kept: keptRegions, highlighted, hovered, dimOthers, palette }),
+    [visibleLayers, keptRegions, highlighted, hovered, dimOthers, palette],
   );
 
   // Keeps the camera controls alive when the page passes a new function.

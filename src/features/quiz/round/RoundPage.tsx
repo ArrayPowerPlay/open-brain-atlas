@@ -85,7 +85,7 @@ function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNex
               <ResultMark correct={correct} />
               {t(correct ? 'quiz.right' : 'quiz.wrong')}
             </p>
-            <Explanation question={question} />
+            <Explanation question={question} chosen={chosen} />
           </>
         )}
       </div>
@@ -137,7 +137,7 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   }, [number]);
 
   return (
-    <div className={Stage ? styles.staged : styles.page} data-answered={chosen !== null}>
+    <div className={Stage ? styles.staged : styles.page} data-answered={chosen !== null} data-answers-on-stage={mode.answersOnStage}>
       <Heading mode={mode} />
       {Stage && (
         <div className={styles.stage}>

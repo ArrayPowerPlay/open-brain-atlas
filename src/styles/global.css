@@ -1,0 +1,35 @@
+/* Global page styles. Placeholder values: design tokens will replace them with the real layout. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #22263a;
+  background: #f5f6fb;
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.app h1 {
+  margin: 0;
+  padding: 1.5rem 1rem 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* The canvas fills this box; min-height: 0 lets it shrink inside the flex column. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}

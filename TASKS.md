@@ -4,11 +4,11 @@ Quy ước: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong **và đã kiểm ch�
 Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao diện, commit, push.
 
 ## 0. Khởi tạo
-- [ ] `git init`, `.gitignore`, `LICENSE` (MIT), README song ngữ ngắn
-- [ ] Tạo repo public `open-brain-atlas` trên GitHub, push lần đầu
-- [ ] Dựng Vite + React + TypeScript, lint, Vitest, Playwright
-- [ ] Xác nhận Playwright chụp được cảnh WebGL trên máy này (ảnh không bị đen)
-- [ ] GitHub Actions: lint, test, build, đăng lên GitHub Pages
+- [x] `git init`, `.gitignore`, `LICENSE` (MIT), README song ngữ ngắn
+- [x] Tạo repo public `open-brain-atlas` trên GitHub, push lần đầu
+- [x] Dựng Vite + React + TypeScript, lint, Vitest, Playwright
+- [x] Xác nhận Playwright chụp được cảnh WebGL trên máy này (ảnh không bị đen)
+- [~] GitHub Actions: lint, test, build, đăng lên GitHub Pages
 
 ## 1. Mô hình não 3D (rủi ro lớn nhất, làm sớm)
 - [ ] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
@@ -88,3 +88,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
+- 23/12 00:55: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.

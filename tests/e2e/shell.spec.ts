@@ -2,9 +2,19 @@
  * End-to-end tests for the site frame: tabs, history, language, theme and small screens.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { waitForStillScene } from './support/scene.ts';
 
-/** Hash of every tab, in navigation order. */
-const TAB_HASHES = ['#/', '#/neuron', '#/quiz', '#/facts', '#/resources'];
+/** Every tab in navigation order: its hash, and something that is only there once its content has loaded. */
+const TAB_CONTENTS = {
+  '#/': 'canvas',
+  '#/neuron': 'main nav a',
+  '#/quiz': 'main a[href^="#/quiz/"]',
+  '#/facts': 'main article a[href*="mcgovern.mit.edu"]',
+  '#/resources': 'main article a[href*="deepmind.google"]',
+};
+
+/** The main navigation in either language. The neuron page has a second one for its scenes. */
+const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ });
 
 /** Returns the navigation link of a tab by its accessible name. */
 const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true });
@@ -109,9 +119,12 @@ for (const width of [390, 320]) {
     test.describe(`${width}px wide in ${locale}`, () => {
       test.use({ locale, viewport: { width, height: 700 } });
       test('fits without sideways scrolling and has finger-sized tabs', async ({ page }) => {
-        for (const hash of TAB_HASHES) {
+        test.setTimeout(90_000);
+        for (const [hash, content] of Object.entries(TAB_CONTENTS)) {
           await page.goto(`./${hash}`);
-          const links = page.getByRole('navigation').getByRole('link');
+          await expect(page.locator(content).first()).toBeAttached();
+          if (hash === '#/') await waitForStillScene(page);
+          const links = mainNavigation(page).getByRole('link');
           await expect(links).toHaveCount(5);
           await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
           const overflow = await page.evaluate(

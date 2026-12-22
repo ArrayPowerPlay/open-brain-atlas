@@ -1,0 +1,16 @@
+/* Styles for ExternalLink. */
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+.end {
+  white-space: nowrap;
+}
+
+.end svg {
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.3em;
+  vertical-align: -0.08em;
+}

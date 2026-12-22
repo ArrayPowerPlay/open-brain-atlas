@@ -1,0 +1,148 @@
+/* Styles for FactEntry. On wide screens the labels form a column of their own, so the page can be scanned. */
+
+.entry {
+  --label-width: 9.5rem;
+
+  padding: var(--space-5) 0 var(--space-3);
+}
+
+.fact,
+.claim,
+.reality {
+  display: grid;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.claim {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.reality {
+  margin-top: var(--space-3);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
+.label svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.fact .label {
+  color: var(--color-accent);
+}
+
+.claim .label {
+  color: var(--color-wrong);
+}
+
+.reality .label {
+  color: var(--color-correct);
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.details summary svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: rotate var(--duration-base) var(--ease);
+}
+
+.details[open] summary svg {
+  rotate: 180deg;
+}
+
+.details[open] {
+  padding-bottom: var(--space-4);
+}
+
+.details p {
+  max-width: var(--measure);
+}
+
+.details h3 {
+  margin-top: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.details ul {
+  max-width: var(--measure);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.details li + li {
+  margin-top: var(--space-3);
+}
+
+.publisher {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+@media (width >= 44rem) {
+  .entry {
+    padding-top: var(--space-6);
+  }
+
+  .fact,
+  .claim,
+  .reality {
+    grid-template-columns: var(--label-width) 1fr;
+    align-items: baseline;
+    gap: 0;
+    font-size: 1.25rem;
+  }
+
+  .label {
+    /* Lines the words up with the sentence; the icon is centred on them. */
+    align-items: baseline;
+  }
+
+  .label svg {
+    align-self: center;
+  }
+
+  .details {
+    margin: var(--space-1) 0 0 var(--label-width);
+  }
+}

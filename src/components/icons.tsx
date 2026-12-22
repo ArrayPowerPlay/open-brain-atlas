@@ -243,3 +243,23 @@ export function ChoicesIcon() {
     </Icon>
   );
 }
+
+/** An arrow leaving a box: the link opens another site. */
+export function ExternalIcon() {
+  return (
+    <Icon>
+      <path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V14M14 4.5h5.5V10M19.5 4.5 11 13" />
+    </Icon>
+  );
+}
+
+/** Three rising bars, filled up to the given level (1–3). */
+export function LevelIcon({ level }: { level: number }) {
+  return (
+    <Icon>
+      {[1, 2, 3].map((bar) => (
+        <path key={bar} d={`M${bar * 6} 19v-${bar * 4.5}`} strokeWidth="3.6" opacity={bar <= level ? 1 : 0.28} />
+      ))}
+    </Icon>
+  );
+}

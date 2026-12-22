@@ -71,10 +71,11 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Một agent khác với agent viết soát lại từng câu: có hai đáp án cùng đúng không, nguồn có nói đúng ý đó không
 
 ## 7. Hai tab còn lại
-- [ ] Sự thật & hiểu nhầm
-- [ ] Tài liệu: lọc theo chủ đề, loại và độ khó; sắp từ dễ tới sâu
+- [x] Sự thật & hiểu nhầm
+- [x] Tài liệu: lọc theo chủ đề, loại và độ khó; sắp từ dễ tới sâu
 
 ## 8. Soát và hoàn thiện
+- [ ] **Ưu tiên:** CI đỏ từ commit "Add five more neuron scenes" (03:00) nên web chưa cập nhật. Test E2E chập chờn khi máy GitHub vẽ chậm: `brain.spec` (nút về góc ban đầu, trượt cả ở máy, nghi lỗi thật; kéo bảng trên điện thoại), `neuron.spec` (máy chậm, đổi tốc độ), `quiz.spec` (mở trang vùng). Tìm nguyên nhân thật, không nới lỏng test
 - [ ] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
 - [ ] Sửa lỗi, soát lại
 - [ ] Kiểm tra tốc độ tải và độ mượt
@@ -97,3 +98,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 02:32: Xong 100 câu quiz, agent khác đã soát: 90 đạt, 10 sửa (docs/content-review.md). Đang làm: giao diện quiz, 5 cảnh neuron còn lại.
 - 23/12 02:59: Xong đủ 9 cảnh neuron, đã gỡ nguồn OpenStax. Đang làm: khung quiz, chế độ 1 và 4. Tiếp theo: chế độ 2 và 3, tab Sự thật, tab Tài liệu, rồi soát thiết kế. Lỗi nhỏ cần sửa khi soát: nhãn "Phân tử glutamate" sát mép trái ở cảnh LTP/LTD; cảnh mạng neuron chưa ghi rằng kết nối kích thích chỉ vẽ một chiều.
 - 23/12 03:05: Xong khung quiz, chế độ 1 và 4. Đang làm: giao diện tab Sự thật và Tài liệu, sửa bộ chọn link chập chờn trong shell.spec. Tiếp theo: chế độ quiz 2 và 3, rồi soát thiết kế.
+- 23/12 03:17: Xong giao diện tab Sự thật và Tài liệu, 1042 unit qua, E2E còn 1 test chập chờn. CI đang đỏ, xem mục ưu tiên ở giai đoạn 8. Đang làm: quiz chế độ 2 "Tìm vùng" (có thể đang dở trong thư mục, chưa commit). Tiếp theo: sửa CI, quiz chế độ 3, soát thiết kế.

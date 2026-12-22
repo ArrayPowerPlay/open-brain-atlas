@@ -131,3 +131,10 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Tiến độ lưu ở `localStorage`, lượt đang chơi ở `sessionStorage`**, nên mở trang vùng rồi bấm back vẫn về đúng câu.
 - **Trong chế độ nhìn não, mọi vùng cùng màu trung tính** cho tới khi trả lời, để màu không làm lộ đáp án.
 - **Đáp án nhiễu không bao giờ là vùng cha hay vùng con của đáp án đúng.**
+
+## Giai đoạn 7: Tab Sự thật và Tài liệu (2026-12-23)
+
+- **Giải thích ở tab Sự thật đóng sẵn** để quét nhanh 16 mục, bấm vào mới mở.
+- **Bộ lọc tài liệu dùng ô chọn gốc của trình duyệt** cho gọn và dễ dùng trên điện thoại. Bộ lọc không lưu vào địa chỉ trang.
+- **Ngôn ngữ của nguồn chỉ hiện khi khác ngôn ngữ giao diện.**
+- **Link ra ngoài mở tab mới**, có icon và lời báo cho trình đọc màn hình.

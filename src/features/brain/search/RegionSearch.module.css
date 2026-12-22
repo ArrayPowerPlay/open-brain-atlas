@@ -1,0 +1,72 @@
+/* Styles for RegionSearch. */
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.search > svg {
+  position: absolute;
+  top: calc((var(--tap-target) - 20px) / 2);
+  left: var(--space-3);
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: var(--tap-target);
+  padding: 0 var(--space-3) 0 2.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.search input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.results,
+.none {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  /* Lines up with the bar around the box, which also holds the list button. */
+  left: calc(-1 * var(--space-1));
+  width: calc(100% + var(--tap-target) + 2 * var(--space-1));
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+}
+
+.results {
+  list-style: none;
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.results li[aria-selected='true'] {
+  background: var(--color-surface-muted);
+}
+
+.none {
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}

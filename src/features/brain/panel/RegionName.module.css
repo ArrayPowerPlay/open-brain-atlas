@@ -1,0 +1,19 @@
+/* Styles for RegionName. */
+
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.dot {
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+}
+
+.english {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}

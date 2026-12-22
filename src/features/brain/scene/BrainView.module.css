@@ -1,0 +1,15 @@
+/* Styles for the message BrainView shows when 3D is not available. */
+
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 26rem;
+  margin: auto;
+  padding: var(--space-6) var(--page-gutter);
+  text-align: center;
+}
+
+.notice p {
+  color: var(--color-text-muted);
+}

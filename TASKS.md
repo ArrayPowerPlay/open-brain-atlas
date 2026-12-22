@@ -33,21 +33,21 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Thanh điều hướng 5 tab, dùng được trên điện thoại
 
 ## 3. Nội dung
-- [~] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
+- [x] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
 - [x] Kiểm tra toàn bộ link trong `docs/source-links.md`, sửa hoặc thay link hỏng
 - [x] Đọc từng nguồn, viết tóm tắt tổng quan 2–4 câu, song ngữ
-- [ ] Viết nội dung từng vùng: vị trí, chức năng, kiến thức cơ bản, link liên quan (bổ sung link nếu thiếu)
+- [x] Viết nội dung từng vùng: vị trí, chức năng, kiến thức cơ bản, link liên quan (bổ sung link nếu thiếu)
 - [x] Sự thật thú vị và hiểu nhầm, khoảng 12–16 mục có nguồn. Gợi ý: chỉ dùng 10% não, người não trái/não phải,
       app luyện não, glia chỉ là "keo dán", mỗi vùng chỉ làm một việc, ảnh fMRI là ảnh chụp suy nghĩ
 
 ## 4. Trang não 3D
-- [ ] Xoay, thu/phóng, nút về góc nhìn ban đầu
-- [ ] Hover, bấm, camera bay tới vùng, vùng khác mờ đi
-- [ ] Bảng thông tin và phần "Tìm hiểu thêm"
-- [ ] Thanh trượt bóc lớp
-- [ ] Tìm kiếm theo tên Anh, Việt (có dấu và không dấu)
-- [ ] URL riêng cho từng vùng, nút back hoạt động đúng
-- [ ] Danh sách vùng dạng chữ để dùng bằng bàn phím; thông báo dễ hiểu khi máy không có WebGL
+- [x] Xoay, thu/phóng, nút về góc nhìn ban đầu
+- [x] Hover, bấm, camera bay tới vùng, vùng khác mờ đi
+- [x] Bảng thông tin và phần "Tìm hiểu thêm"
+- [x] Thanh trượt bóc lớp
+- [x] Tìm kiếm theo tên Anh, Việt (có dấu và không dấu)
+- [x] URL riêng cho từng vùng, nút back hoạt động đúng
+- [x] Danh sách vùng dạng chữ để dùng bằng bàn phím; thông báo dễ hiểu khi máy không có WebGL
 
 ## 5. Animation neuron
 - [x] Đồng hồ animation dùng chung: phát, dừng, phát lại, tốc độ 0.1×–1×. Test: đổi tốc độ không làm nhảy tiến trình
@@ -93,3 +93,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 01:25: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).
 - 23/12 01:40: Xong mô hình 3D: 20 vùng, 3,5 MB, vỏ não từ Midnight Scan Club (CC0), nếp tiểu não từ ds002179 (CC0), vùng dưới đồi từ Allen (CC BY 4.0). Đang làm: trang não 3D, animation neuron đợt 1.
 - 23/12 02:15: Xong khung tab Neuron và 4 cảnh đầu. Đang làm: trang não 3D, nội dung 20 vùng. Tiếp theo: 5 cảnh neuron còn lại (điện thoại: đưa thanh điều khiển lên ngay dưới hình).
+- 23/12 02:35: Xong trang não 3D và nội dung 20 vùng, 398 unit và 71 E2E qua. Đang làm: bộ 100 câu quiz, 5 cảnh neuron còn lại (kèm thay nguồn OpenStax ở 4 cảnh đầu). Tiếp theo: giao diện quiz, tab Sự thật và Tài liệu.

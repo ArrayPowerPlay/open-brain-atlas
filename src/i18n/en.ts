@@ -29,7 +29,7 @@ export const en = {
 
   'brain.loading': 'Loading the 3D brain…',
   'brain.canvasLabel': '3D model of the human brain. Every region is also in the list of regions.',
-  'brain.hint': 'Drag to rotate · Select a region to learn about it',
+  'brain.hint': 'Drag to rotate · Pick a region to explore',
   'brain.noWebGL.title': 'The 3D brain can’t be shown here',
   'brain.noWebGL.text': 'This browser has no 3D graphics (WebGL), or it is turned off. You can still read about every region: search for one or open the list.',
   'brain.unknownRegion': 'That region isn’t in this atlas. Here is the whole brain instead.',

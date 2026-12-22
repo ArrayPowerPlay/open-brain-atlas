@@ -91,3 +91,57 @@ Kiểm tra lại tự động: `npm run check:links`. Lệnh này chỉ cho bi�
 | Schultz 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4826767/> | Tóm tắt, mở đầu, phần đáp ứng dopamine, kết luận |
 | MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Gần trọn bài |
 | BrainFacts 2021, nociceptors | <https://www.brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321> | Trọn bài |
+
+## Nguồn thêm cho nội dung 20 vùng não
+
+Đọc ngày 2026-12-23. Trang web đọc bằng script với tên khách chung chung (không giả làm trình duyệt). Bài trên PMC đọc qua NCBI E-utilities, không mở trang PMC.
+Trang nào từ chối (StatPearls hiện reCAPTCHA; NINDS và MSU trả 403 cho script) thì không dùng làm nguồn cho nội dung vùng. Các mục NINDS, MSU đã được đọc trước đó (xem trên) chỉ xuất hiện ở phần đọc thêm.
+OpenStax ghi điều khoản không cho đưa sách vào công cụ AI tạo sinh khi chưa xin phép, nên không dùng làm nguồn và không dẫn link.
+
+Mục có dấu ★ cũng nằm trong tab Tài liệu.
+
+| Nguồn | Link | Đã đọc |
+|---|---|---|
+| ★ BrainFacts 2012, Different Facets of Memory | <https://www.brainfacts.org/thinking-sensing-and-behaving/learning-and-memory/2012/different-facets-of-memory> | Phần lớn bài, trừ đoạn mở đầu |
+| ★ BrainFacts 2018, The Anatomy of Emotions | <https://www.brainfacts.org/thinking-sensing-and-behaving/emotions-stress-and-anxiety/2018/the-anatomy-of-emotions-090618> | Trọn bài |
+| ★ QBI, Corpus callosum | <https://qbi.uq.edu.au/brain/brain-anatomy/corpus-callosum> | Gần trọn trang |
+| ★ UTHealth, Overview of the Nervous System | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Các đoạn về thuỳ não, thể chai, gian não, thân não; chưa đọc hết phần tuỷ sống và lát cắt |
+| ★ UTHealth, Motor Cortex | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html> | Trọn chương |
+| ★ UTHealth, Basal Ganglia | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter04.html> | Trọn chương, trừ phần câu hỏi |
+| ★ UTHealth, Cerebellum | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Từ đầu tới mục 5.6, chưa đọc hết phần hệ thống điều khiển |
+| ★ Khasawneh et al. 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6057699/> | Gần trọn bài |
+| ★ Uddin et al. 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6032992/> | Gần trọn bài |
+| ★ de Haan et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7305066/> | Tóm tắt, mở đầu, các đoạn bằng chứng chính, phần cuối |
+| UTHealth, Somatosensory Processes | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter05.html> | Các mục về vỏ não, cảm giác đau, hội chứng Wallenberg |
+| UTHealth, Olfaction and Gustation | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter09.html> | **Chỉ các đoạn về đồi thị** |
+| UTHealth, Visual Processing: Cortical Pathways | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html> | Mục 15.1, 15.2 và vài ca minh hoạ |
+| UTHealth, Descending Motor Pathways | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter02.html> | **Chỉ các đoạn về đường đi xuống tuỷ sống** |
+| UTHealth, Hypothalamus: Structural Organization | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter01.html> | Mở đầu, giải phẫu, các đoạn về nhịp ngày đêm |
+| UTHealth, Hypothalamic Control of Pituitary Hormone | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter02.html> | **Chỉ phần tuyến yên sau** |
+| UTHealth, Central Control of the Autonomic Nervous System | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter03.html> | Gần trọn chương |
+| UTHealth, Limbic System: Hippocampus | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter05.html> | Phần lớn chương |
+| UTHealth, Limbic System: Amygdala | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html> | Phần lớn chương |
+| UTHealth, Higher Cortical Functions | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter09.html> | Trọn chương |
+| BrainFacts 2012, Mapping the Brain | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2012/mapping-the-brain> | Gần trọn bài |
+| BrainFacts, Glossary | <https://www.brainfacts.org/Glossary> | **Chỉ các mục từ liên quan** |
+| QBI, Lobes of the brain | <https://qbi.uq.edu.au/brain/brain-anatomy/lobes-brain> | Gần trọn trang |
+| QBI, The limbic system | <https://qbi.uq.edu.au/brain/brain-anatomy/limbic-system> | Phần hồi hải mã và hạch hạnh nhân |
+| QBI, Where are memories stored | <https://qbi.uq.edu.au/memory/where-are-memories-stored> | Gần trọn trang |
+| Van Horn et al. 2012 (Phineas Gage) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3353935/> | Tóm tắt, mở đầu, vài đoạn thảo luận |
+| Fedorenko & Blank 2020 (vùng Broca) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7211504/> | Tóm tắt, phần đầu, hộp về phát âm |
+| Gordon et al. 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10172144/> | **Chỉ tóm tắt** |
+| Karnath & Rorden 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3348466/> | Tóm tắt và phần đầu |
+| Rolls 2019 (hồi đai) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6875144/> | Tóm tắt, mở đầu, đoạn về tổn thương, kết luận |
+| Wolff & Vann 2019 (đồi thị) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6325267/> | Tóm tắt, mở đầu, phần cuối |
+| Squire 2009 (bệnh nhân H.M.) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2649674/> | Nửa đầu bài |
+| Sorrells et al. 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6179355/> | **Chỉ tóm tắt** |
+| Ihunwo et al. 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5270414/> | Tóm tắt và mở đầu |
+| Adolphs et al. 1995 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6577662/> | **Chỉ tóm tắt** (NCBI không có toàn văn dạng chữ) |
+| Adolphs 2008 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2580742/> | Tóm tắt và phần đầu |
+| Brinker et al. 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4016637/> | Tóm tắt, phần đầu, vài đoạn sau |
+| Yamada et al. 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8056523/> | Tóm tắt và mở đầu |
+| Van Overwalle et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7588399/> | **Chỉ mở đầu và kết luận** |
+| Zhang et al. 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11034386/> | Tóm tắt và mở đầu |
+| Schnetzer et al. 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10064471/> | Tóm tắt, mở đầu, đoạn về giải phẫu |
+| Ikeda et al. 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5368202/> | Tóm tắt, mở đầu, phần cầu não |
+| Brown et al. 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3621793/> | Bài rất dài: tóm tắt và các đoạn về thân não, giấc ngủ REM |

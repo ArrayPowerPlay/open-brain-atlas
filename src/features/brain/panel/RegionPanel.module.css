@@ -1,0 +1,223 @@
+/* Styles for RegionPanel and LearnMore. Phones first: a sheet at the bottom of its slot. */
+
+.panel {
+  /* Set while a finger drags the sheet. */
+  --drag: 0px;
+  /* Pulled up, it ends just below the search box. */
+  --full-height: calc(100cqh - 4.25rem);
+
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - var(--drag));
+  max-height: var(--full-height);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  transition: height var(--duration-base) var(--ease);
+}
+
+.panel[data-expanded='true'] {
+  height: calc(var(--full-height) - var(--drag));
+}
+
+.handle {
+  position: relative;
+  flex: none;
+  height: var(--space-6);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* The visible bar; the pseudo-element below makes the area to press larger. */
+.handle::before {
+  position: absolute;
+  top: var(--space-2);
+  left: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  content: '';
+}
+
+.handle::after {
+  position: absolute;
+  inset: 0 25% calc(-1 * var(--space-5));
+  content: '';
+}
+
+.header {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-3) var(--space-5);
+}
+
+.swatch {
+  width: 6px;
+  border-radius: var(--radius-full);
+}
+
+.header h2 {
+  font-size: var(--text-xl);
+}
+
+.header h2:focus {
+  outline: none;
+}
+
+.english {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-5);
+  min-height: 0;
+  padding: var(--space-1) var(--space-5) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.body h3 {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.body section > p + p {
+  margin-top: var(--space-3);
+}
+
+.summary {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.unwritten {
+  color: var(--color-text-muted);
+}
+
+.functions {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.functions li::marker {
+  color: var(--color-accent);
+}
+
+.partOf {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.partOf .regionLink {
+  margin-left: var(--space-1);
+}
+
+.regionLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.regionLink:hover {
+  background: var(--color-surface-muted);
+}
+
+.children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more svg {
+  transition: rotate var(--duration-base) var(--ease);
+}
+
+.more[data-open='true'] svg {
+  rotate: 180deg;
+}
+
+.note {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+}
+
+.readings,
+.sources {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.sources {
+  gap: var(--space-2);
+}
+
+.readings a {
+  font-weight: var(--weight-medium);
+}
+
+.readings p + p {
+  margin-top: var(--space-1);
+}
+
+@media (width >= 56rem) {
+  .panel {
+    position: static;
+    height: auto;
+    max-height: 100%;
+    border-radius: var(--radius-md);
+    pointer-events: auto;
+  }
+
+  .panel[data-expanded='true'] {
+    height: auto;
+  }
+
+  .handle {
+    display: none;
+  }
+
+  .header {
+    padding-top: var(--space-5);
+  }
+}

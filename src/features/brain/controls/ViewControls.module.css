@@ -1,0 +1,10 @@
+/* Styles for ViewControls. */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  pointer-events: auto;
+}

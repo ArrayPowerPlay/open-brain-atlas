@@ -1,0 +1,71 @@
+/**
+ * The part of the information panel behind "Learn more": basics, model note, further reading and sources.
+ */
+import type { RegionContent } from '../../../data/regions/index.ts';
+import { getResource, RESOURCE_LEVELS, RESOURCE_TYPES } from '../../../data/resources/index.ts';
+import { resolveSource } from '../../../data/sources.ts';
+import { useI18n } from '../../../i18n/index.ts';
+import styles from './RegionPanel.module.css';
+
+/** Renders one entry of the reading list with its summary. */
+function Reading({ id }: { id: string }) {
+  const { pick } = useI18n();
+  const { url, title, publisher, type, level, summary } = getResource(id);
+  const typeLabel = RESOURCE_TYPES.find((option) => option.id === type)?.label;
+  const levelLabel = RESOURCE_LEVELS.find((option) => option.id === level)?.label;
+  return (
+    <li>
+      <a href={url} lang="en">
+        {title}
+      </a>
+      <p className={styles.meta}>
+        {[publisher, typeLabel && pick(typeLabel), levelLabel && pick(levelLabel)].filter(Boolean).join(' · ')}
+      </p>
+      <p>{pick(summary)}</p>
+    </li>
+  );
+}
+
+/** Renders the extra content of one region. */
+export function LearnMore({ content }: { content: RegionContent }) {
+  const { t, pick } = useI18n();
+  return (
+    <>
+      <section>
+        <h3>{t('brain.panel.basics')}</h3>
+        {pick(content.basics).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
+      {content.note && (
+        <section className={styles.note}>
+          <h3>{t('brain.panel.note')}</h3>
+          <p>{pick(content.note)}</p>
+        </section>
+      )}
+      {content.furtherReading.length > 0 && (
+        <section>
+          <h3>{t('brain.panel.furtherReading')}</h3>
+          <ul className={styles.readings}>
+            {content.furtherReading.map((id) => (
+              <Reading key={id} id={id} />
+            ))}
+          </ul>
+        </section>
+      )}
+      <section>
+        <h3>{t('brain.panel.sources')}</h3>
+        <ul className={styles.sources}>
+          {content.sources.map(resolveSource).map(({ title, publisher, url }) => (
+            <li key={url}>
+              <a href={url} lang="en">
+                {title}
+              </a>{' '}
+              <span className={styles.meta}>{publisher}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

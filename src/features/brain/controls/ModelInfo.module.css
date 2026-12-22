@@ -1,0 +1,94 @@
+/* Styles for ModelInfo. */
+
+.info {
+  pointer-events: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-text);
+}
+
+.label {
+  display: none;
+}
+
+.card {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  /* Above the slider thumb. */
+  z-index: calc(var(--layer-raised) + 2);
+  display: grid;
+  gap: var(--space-4);
+  max-width: 26rem;
+  max-height: calc(100% - 2 * var(--space-3));
+  padding: var(--space-3) var(--space-5) var(--space-5);
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-sm);
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: calc(-1 * var(--space-3));
+}
+
+.card h2 {
+  font-size: var(--text-lg);
+}
+
+.card ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li {
+  display: grid;
+  justify-items: start;
+}
+
+.card strong {
+  font-weight: var(--weight-semibold);
+}
+
+@media (width >= 56rem) {
+  .card {
+    right: auto;
+    left: var(--page-gutter);
+  }
+}
+
+@media (width >= 75rem) {
+  .button {
+    padding-inline: var(--space-2) var(--space-3);
+  }
+
+  .label {
+    display: inline;
+  }
+}

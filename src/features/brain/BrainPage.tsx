@@ -1,28 +1,188 @@
 /**
- * 3D brain tab, the home page. This small shell ships with the first download, so that the page has
- * its title and layout at once, while Three.js and the scene load on demand.
+ * 3D brain tab, the home page. The address decides which region is open, so links, search, list, model and
+ * the back button all work the same way. Three.js and the panel load on demand.
  */
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from '../../components/ErrorBoundary.tsx';
-import { Loading } from '../../components/Loading.tsx';
+import { IconButton } from '../../components/IconButton.tsx';
+import { CloseIcon, ListIcon } from '../../components/icons.tsx';
 import { usePageTitle } from '../../components/usePageTitle.ts';
+import { displayName, getRegion, isRegionId, LAYERS, type RegionId } from '../../data/regions/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { createPreference } from '../../lib/preference.ts';
+import { navigate, useRoute } from '../../router/useRoute.ts';
 import styles from './BrainPage.module.css';
+import { LayerSlider } from './controls/LayerSlider.tsx';
+import { ModelInfo } from './controls/ModelInfo.tsx';
+import { ViewControls } from './controls/ViewControls.tsx';
+import { RegionList } from './list/RegionList.tsx';
+import { BrainView, type BrainCanvasHandle } from './scene/BrainView.tsx';
+import { supportsWebGL } from './scene/webgl.ts';
+import { RegionSearch } from './search/RegionSearch.tsx';
+import { useStageInset } from './useStageInset.ts';
 
-const BrainScene = lazy(() => import('./BrainScene.tsx'));
+/** Downloads the panel with its texts and reading list. */
+const loadPanel = () => import('./panel/RegionPanel.tsx');
+const RegionPanel = lazy(loadPanel);
 
-/** Renders the 3D scene over the whole area between the navigation bars. */
+/** How long the "unknown region" notice stays, in milliseconds. */
+const NOTICE_TIME = 7000;
+
+/** Remembers that the visitor has already moved the model, so the hint does not come back. */
+const hintPreference = createPreference<'show' | 'done'>({
+  key: 'oba-brain-hint',
+  values: ['show', 'done'],
+  detect: () => 'show',
+});
+
+/** Renders the brain over the whole area between the navigation bars, with controls and panel on top. */
 export function BrainPage() {
-  const { t } = useI18n();
-  usePageTitle(t('nav.brain'));
+  const { t, language } = useI18n();
+  const route = useRoute();
+  const requested = route.tab === 'brain' ? route.region : undefined;
+  const selected = isRegionId(requested) ? requested : null;
+  const isUnknown = requested !== undefined && selected === null;
+  usePageTitle(selected ? displayName(selected, language) : t('nav.brain'));
+
+  const stage = useRef<HTMLDivElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
+  const canvas = useRef<BrainCanvasHandle>(null);
+  const inset = useStageInset(stage, slot, selected !== null);
+  const hint = hintPreference.use();
+  const [has3D] = useState(supportsWebGL);
+  const [listOpen, setListOpen] = useState(false);
+  const [notice, setNotice] = useState(false);
+
+  // The chosen level stays as it is; a selected region only shows its layer for as long as it is open.
+  const [level, setLevel] = useState(0);
+  const shownLevel = selected ? Math.min(level, LAYERS.indexOf(getRegion(selected).layer)) : level;
+  const visibleLayers = useMemo(() => LAYERS.slice(shownLevel), [shownLevel]);
+  const highlighted = useMemo(() => (selected ? [selected] : []), [selected]);
+
+  // Keyboard focus moves to the panel only when a control on this page opened it, and comes back on closing.
+  const [takeFocus, setTakeFocus] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+
+  if (isUnknown && !notice) setNotice(true);
+  useEffect(() => {
+    if (isUnknown) navigate({ tab: 'brain' }, { replace: true });
+  }, [isUnknown]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(false), NOTICE_TIME);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  useEffect(() => {
+    // Fetch the panel early, so that the first click opens it at once. A failure shows up when it is needed.
+    loadPanel().catch(() => undefined);
+  }, []);
+
+  /** Prepares for a region opened with a link, the list or the search box. */
+  const followRegion = useCallback(() => {
+    // A link inside the panel disappears with it, so keep the control that opened the panel first.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && !slot.current?.contains(active)) opener.current = active;
+    setTakeFocus(true);
+  }, []);
+
+  /** Closes the panel and returns the focus to where the visitor was, if it was inside the panel. */
+  const close = useCallback(() => {
+    if (slot.current?.contains(document.activeElement)) opener.current?.focus();
+    navigate({ tab: 'brain' });
+  }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    /** Escape closes the panel from anywhere on the page. */
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) close();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selected, close]);
+
+  const openFromSearch = (id: RegionId) => {
+    followRegion();
+    navigate({ tab: 'brain', region: id });
+  };
+
+  /** Selects a region on the model. The pointer is already where the visitor looks, so focus stays put. */
+  const openFromModel = (id: RegionId) => {
+    setTakeFocus(false);
+    navigate({ tab: 'brain', region: id });
+  };
+
+  /** Peels to a level. Peeling past the open region closes it. */
+  const changeLevel = (next: number) => {
+    setLevel(next);
+    if (selected && next > LAYERS.indexOf(getRegion(selected).layer)) navigate({ tab: 'brain' });
+  };
+
   return (
-    <div className={styles.stage}>
+    <div ref={stage} className={styles.stage} data-region-open={selected !== null}>
       <h1 className="visually-hidden">Open Brain Atlas</h1>
-      <ErrorBoundary>
-        <Suspense fallback={<Loading message={t('brain.loading')} />}>
-          <BrainScene />
-        </Suspense>
-      </ErrorBoundary>
+
+      <div className={styles.finder}>
+        <div className={styles.finderBar}>
+          <RegionSearch onSelect={openFromSearch} />
+          <IconButton
+            label={t(listOpen ? 'brain.list.close' : 'brain.list.open')}
+            aria-expanded={listOpen}
+            onClick={() => setListOpen(!listOpen)}
+          >
+            {listOpen ? <CloseIcon /> : <ListIcon />}
+          </IconButton>
+        </div>
+        {listOpen && <RegionList selected={selected} onFollow={followRegion} />}
+      </div>
+
+      <div className={styles.scene}>
+        <BrainView
+          ref={canvas}
+          label={t('brain.canvasLabel')}
+          visibleLayers={visibleLayers}
+          highlighted={highlighted}
+          focus={selected}
+          inset={inset}
+          getHoverLabel={(id) => displayName(id, language)}
+          onRegionClick={openFromModel}
+          onInteract={() => {
+            if (hint === 'show') hintPreference.set('done');
+          }}
+        />
+      </div>
+
+      {notice && (
+        <p role="status" className={styles.notice}>
+          {t('brain.unknownRegion')}
+        </p>
+      )}
+
+      {has3D && (
+        <div className={styles.controls}>
+          {hint === 'show' && !selected && !notice && <p className={styles.hint}>{t('brain.hint')}</p>}
+          <LayerSlider level={shownLevel} onChange={changeLevel} />
+          <ModelInfo />
+          <ViewControls canvas={canvas} />
+        </div>
+      )}
+
+      <div ref={slot} className={styles.slot}>
+        {selected && (
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <RegionPanel
+                key={selected}
+                id={selected}
+                takeFocus={takeFocus}
+                onClose={close}
+                onFollowRegion={followRegion}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        )}
+      </div>
     </div>
   );
 }

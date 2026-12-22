@@ -1,0 +1,52 @@
+/**
+ * Tests for finding regions by name.
+ */
+import { describe, expect, it } from 'vitest';
+import { normalizeText, searchRegions } from './searchRegions.ts';
+
+describe('normalizeText', () => {
+  it.each([
+    ['Hồi hải mã', 'hoi hai ma'],
+    ['ĐỒI thị', 'doi thi'],
+    ['thuỳ', 'thuy'],
+    ['thùy', 'thuy'],
+    ['  corpus-callosum  ', 'corpus callosum'],
+    // The same letters typed as separate combining marks.
+    ['Thuỳ đảo'.normalize('NFD'), 'thuy dao'],
+  ])('turns %j into %j', (input, expected) => {
+    expect(normalizeText(input)).toBe(expected);
+  });
+});
+
+describe('searchRegions', () => {
+  it.each([
+    ['hippo', 'hippocampus'],
+    ['hồi hải mã', 'hippocampus'],
+    ['hoi hai ma', 'hippocampus'],
+    ['chan hai ma', 'hippocampus'],
+    ['thùy trán', 'frontal-lobe'],
+    ['THUỲ TRÁN', 'frontal-lobe'],
+    ['doi thi', 'thalamus'],
+    ['đồi thị', 'thalamus'],
+    ['thalamus', 'thalamus'],
+    ['tieu nao', 'cerebellum'],
+    ['callosum corpus', 'corpus-callosum'],
+    ['the hanh nhan', 'amygdala'],
+  ])('%j finds %s first', (query, expected) => {
+    expect(searchRegions(query)[0]).toBe(expected);
+  });
+
+  it('puts matches at the start of a name before matches inside it and matches in aliases', () => {
+    expect(searchRegions('thuy')).toEqual(
+      expect.arrayContaining(['frontal-lobe', 'parietal-lobe', 'temporal-lobe', 'occipital-lobe', 'insula']),
+    );
+    expect(searchRegions('thalamus')).toEqual(['thalamus', 'hypothalamus']);
+    expect(searchRegions('brainstem')).toEqual(['midbrain', 'pons', 'medulla']);
+  });
+
+  it('finds nothing for an empty query or an unknown word', () => {
+    expect(searchRegions('  ')).toEqual([]);
+    expect(searchRegions('xyz')).toEqual([]);
+    expect(searchRegions('hippo xyz')).toEqual([]);
+  });
+});

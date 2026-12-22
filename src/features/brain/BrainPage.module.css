@@ -1,9 +1,187 @@
-/* Styles for BrainPage. */
+/* Styles for BrainPage. Phones first; the panel moves from the bottom to the right on wide screens. */
 
 /* Fills exactly the space between the bars; the soft light behind the model gives it depth. */
 .stage {
   position: relative;
-  display: flex;
   height: calc(100dvh - var(--header-height) - var(--tabbar-height));
+  overflow: hidden;
   background: radial-gradient(ellipse 60% 55% at 50% 48%, var(--color-stage-glow), transparent);
+  /* Lets the panel measure its height against the stage. */
+  container-type: size;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.finder {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-3);
+  left: var(--space-3);
+  z-index: calc(var(--layer-raised) + 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: calc(100% - var(--space-1) - var(--space-3));
+  pointer-events: none;
+}
+
+.finder > * {
+  pointer-events: auto;
+}
+
+.finderBar {
+  display: flex;
+  flex: none;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-raised);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto;
+  align-items: end;
+  justify-items: end;
+  padding: 0 var(--space-3) var(--space-1) var(--page-gutter);
+  pointer-events: none;
+}
+
+/* Zoom buttons above, information button in the corner, slider beside it. */
+.controls > [role='group'] {
+  grid-area: 2 / 2;
+  margin-bottom: var(--space-2);
+}
+
+.controls > label {
+  grid-area: 3 / 1;
+  justify-self: start;
+  width: calc(100% - var(--space-4));
+}
+
+.controls > :not([role='group'], label, p) {
+  grid-area: 3 / 2;
+}
+
+.hint {
+  grid-area: 2 / 1;
+  justify-self: center;
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.notice {
+  position: absolute;
+  top: 4.5rem;
+  right: var(--page-gutter);
+  left: var(--page-gutter);
+  z-index: var(--layer-raised);
+  width: fit-content;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--text-sm);
+}
+
+.slot {
+  position: absolute;
+  inset: 52% 0 0;
+  z-index: calc(var(--layer-raised) + 2);
+  pointer-events: none;
+}
+
+.slot > * {
+  pointer-events: auto;
+}
+
+.stage[data-region-open='true'] .slot {
+  animation: rise var(--duration-base) var(--ease);
+}
+
+@keyframes rise {
+  from {
+    translate: 0 2rem;
+    opacity: 0;
+  }
+}
+
+@media (width < 56rem) {
+  /* The sheet covers this area; hidden controls must not be reachable either. */
+  .stage[data-region-open='true'] .controls {
+    visibility: hidden;
+  }
+
+  .stage[data-region-open='true'] .finder > section {
+    display: none;
+  }
+}
+
+@media (width >= 56rem) {
+  .stage {
+    --panel-width: clamp(20rem, 28vw, 25rem);
+  }
+
+  .finder {
+    top: var(--space-4);
+    right: auto;
+    left: var(--page-gutter);
+    width: clamp(15rem, 22vw, 20rem);
+    /* Ends above the layer slider and the information button. */
+    max-height: calc(100% - var(--space-4) - 6.5rem);
+  }
+
+  .controls {
+    grid-template-columns: 1fr minmax(0, 21rem) 1fr;
+    grid-template-rows: 1fr auto auto;
+    padding: 0 var(--page-gutter) var(--space-3);
+    transition: right var(--duration-slow) var(--ease);
+  }
+
+  .controls > [role='group'] {
+    grid-area: 3 / 3;
+    margin-bottom: var(--space-2);
+  }
+
+  .controls > label {
+    grid-area: 3 / 2;
+    width: 100%;
+  }
+
+  .controls > :not([role='group'], label, p) {
+    grid-area: 3 / 1;
+    justify-self: start;
+  }
+
+  .hint {
+    grid-area: 2 / 1 / auto / span 3;
+  }
+
+  .slot {
+    inset: var(--space-4) var(--page-gutter) var(--space-4) auto;
+    width: var(--panel-width);
+  }
+
+  .stage[data-region-open='true'] .controls {
+    right: calc(var(--panel-width) + var(--space-4));
+  }
+
+  @keyframes rise {
+    from {
+      translate: 2rem 0;
+      opacity: 0;
+    }
+  }
 }

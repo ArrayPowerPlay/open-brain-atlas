@@ -103,3 +103,14 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Tài liệu** chia 7 chủ đề, mỗi chủ đề xếp từ cơ bản tới chuyên sâu.
 - **Số neuron** ghi "khoảng 86 tỉ" và nói rõ các nghiên cứu cho kết quả từ khoảng 67 tới 86 tỉ.
 - **`npm run check:links`** chỉ báo trang còn trả lời, không chứng minh nội dung còn đúng. Không chạy trong CI vì phụ thuộc mạng ngoài.
+
+- **Không dùng OpenStax làm nguồn.** Sách ghi không cho đưa nội dung vào công cụ AI khi chưa xin phép.
+
+## Giai đoạn 4: Trang não 3D (2026-12-23)
+
+- **Vùng che khuất vẽ như kính trong** để thấy vùng sâu mà vẫn biết nó nằm đâu trong não. Riêng thuỳ đảo thì ẩn cả chất trắng vì bị che gần hết.
+- **Bấm vào vỏ vận động thì chọn vỏ vận động, không chọn cả thuỳ trán.** Muốn xem cả thuỳ thì bấm link "Thuộc" trong bảng, chọn từ danh sách hoặc tìm kiếm. Khi chọn cả thuỳ, vùng con giữ màu riêng.
+- **Chọn vùng thuộc lớp đã bóc** thì lớp đó tạm hiện lại, đóng bảng thì về mức cũ.
+- **Bấm ra nền trống không đóng bảng**, để tránh đóng nhầm khi xoay.
+- **Thêm thư viện `three-mesh-bvh`** vì dò con trỏ trên khoảng 463.000 tam giác quá chậm nếu không có nó.
+- **Chỉ vẽ lại khi có thay đổi** để đỡ tốn pin.

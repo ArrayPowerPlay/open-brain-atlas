@@ -1,0 +1,65 @@
+/* Styles for BrainCanvas. */
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.frame:active {
+  cursor: grabbing;
+}
+
+.frame[data-pointing='true'] {
+  cursor: pointer;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease);
+}
+
+.canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+/* A point at the mouse pointer; the name hangs beside it. */
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.tooltip span {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.tooltip[data-side='left'] span {
+  right: var(--space-4);
+  left: auto;
+}

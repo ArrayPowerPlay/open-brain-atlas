@@ -1,0 +1,267 @@
+/**
+ * Component tests for the 3D brain page: search, list, panel, layers and address, without drawing 3D.
+ * The scene is replaced by a stand-in that shows what it was asked to draw.
+ */
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { RegionContent } from '../../data/regions/index.ts';
+import { BrainPage } from './BrainPage.tsx';
+import type { BrainCanvasProps } from './scene/BrainCanvas.tsx';
+import { supportsWebGL } from './scene/webgl.ts';
+
+const written = vi.hoisted((): { content: unknown } => ({ content: undefined }));
+
+vi.mock('./scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
+
+vi.mock('./scene/BrainCanvas.tsx', () => ({
+  default: ({ highlighted, focus, visibleLayers, onRegionClick }: BrainCanvasProps) => (
+    <button
+      data-testid="scene"
+      data-highlighted={highlighted?.join()}
+      data-focus={focus ?? ''}
+      data-layers={visibleLayers.join()}
+      onClick={() => onRegionClick?.('motor-cortex')}
+    />
+  ),
+}));
+
+vi.mock('../../data/regions/index.ts', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getRegionContent: (id: string) => {
+    const content = written.content as RegionContent | undefined;
+    return content?.id === id ? content : undefined;
+  },
+}));
+
+/** Made-up content, for tests only. */
+const CONTENT: RegionContent = {
+  id: 'hippocampus',
+  location: { en: 'Test location', vi: 'Vị trí thử' },
+  summary: { en: 'Test summary', vi: 'Tóm tắt thử' },
+  functions: { en: ['First point', 'Second point'], vi: ['Ý một', 'Ý hai'] },
+  basics: { en: ['First paragraph', 'Second paragraph'], vi: ['Đoạn một', 'Đoạn hai'] },
+  note: { en: 'Test note', vi: 'Lưu ý thử' },
+  sources: [{ title: 'Test source', publisher: 'Test publisher', url: 'https://example.org/source' }],
+  furtherReading: ['test-resource'],
+};
+
+vi.mock('../../data/resources/index.ts', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getResource: () => ({
+    id: 'test-resource',
+    url: 'https://example.org/reading',
+    title: 'Test reading',
+    publisher: 'Test site',
+    type: 'article',
+    level: 1,
+    access: 'free',
+    summary: { en: 'Reading summary', vi: 'Tóm tắt bài đọc' },
+  }),
+}));
+
+/** Opens an address the way a link or the back button would. */
+function goTo(hash: string) {
+  act(() => {
+    window.location.hash = hash;
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+}
+
+/** Renders the page at an address and waits for the scene. */
+async function open(hash = '#/') {
+  window.location.hash = hash;
+  render(<BrainPage />);
+  return screen.findByTestId('scene');
+}
+
+const searchBox = () => screen.getByRole('combobox', { name: 'Search regions' });
+const panel = (name: string) => screen.findByRole('complementary', { name });
+
+beforeEach(() => {
+  localStorage.clear();
+  localStorage.setItem('oba-language', 'en');
+  written.content = undefined;
+  vi.mocked(supportsWebGL).mockReturnValue(true);
+});
+
+describe('choosing a region', () => {
+  it('opens the panel from the model, updates the address and title, and tells the scene', async () => {
+    const scene = await open();
+    await userEvent.click(scene);
+
+    expect(await panel('Motor cortex')).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/region/motor-cortex');
+    expect(document.title).toBe('Motor cortex · Open Brain Atlas');
+    expect(scene).toHaveAttribute('data-highlighted', 'motor-cortex');
+    expect(scene).toHaveAttribute('data-focus', 'motor-cortex');
+  });
+
+  it('opens straight from an address without taking focus, and closes when the visitor goes back', async () => {
+    const scene = await open('#/region/insula');
+    expect(await panel('Insula')).toBeInTheDocument();
+    expect(document.body).toHaveFocus();
+    goTo('#/');
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+    expect(scene).toHaveAttribute('data-focus', '');
+  });
+
+  it('says so when the address names an unknown region, and shows the whole brain', async () => {
+    await open('#/region/left-brain');
+    expect(await screen.findByText(/isn’t in this atlas/)).toBeInTheDocument();
+    await waitFor(() => expect(window.location.hash).toBe('#/'));
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+  });
+});
+
+describe('information panel', () => {
+  it('still names a region nobody has written about, and links a part to its lobe', async () => {
+    await open('#/region/motor-cortex');
+    const aside = await panel('Motor cortex');
+    expect(within(aside).getByText(/still writing/)).toBeInTheDocument();
+    expect(within(aside).queryByRole('button', { name: 'Learn more' })).not.toBeInTheDocument();
+
+    await userEvent.click(within(aside).getByRole('link', { name: 'Frontal lobe' }));
+    goTo(window.location.hash);
+    const lobe = await panel('Frontal lobe');
+    expect(within(lobe).getByRole('link', { name: 'Prefrontal cortex' })).toBeInTheDocument();
+    expect(within(lobe).getByRole('link', { name: 'Motor cortex' })).toBeInTheDocument();
+    expect(within(lobe).getByRole('heading', { level: 2 })).toHaveFocus();
+  });
+
+  it('shows the written content, and opens the basics, sources and reading on request', async () => {
+    written.content = CONTENT;
+    await open('#/region/hippocampus');
+    const aside = await panel('Hippocampus');
+    expect(within(aside).getByText('Test location')).toBeInTheDocument();
+    expect(within(aside).getByText('Second point')).toBeInTheDocument();
+    expect(within(aside).queryByText('First paragraph')).not.toBeInTheDocument();
+
+    const more = within(aside).getByRole('button', { name: 'Learn more' });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(more);
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    expect(within(aside).getByText('First paragraph')).toBeInTheDocument();
+    expect(within(aside).getByText('Test note')).toBeInTheDocument();
+    expect(within(aside).getByRole('link', { name: 'Test source' })).toHaveAttribute('href', 'https://example.org/source');
+    expect(within(aside).getByRole('link', { name: 'Test reading' })).toBeInTheDocument();
+    expect(within(aside).getByText('Reading summary')).toBeInTheDocument();
+  });
+
+  it('uses both names in Vietnamese', async () => {
+    localStorage.setItem('oba-language', 'vi');
+    await open('#/region/hippocampus');
+    expect(await panel('Hồi hải mã (Hippocampus)')).toBeInTheDocument();
+    expect(document.title).toBe('Hồi hải mã (Hippocampus) · Open Brain Atlas');
+  });
+});
+
+describe('search', () => {
+  it('finds a Vietnamese name without accents, and is fully usable with the keyboard', async () => {
+    await open();
+    await userEvent.type(searchBox(), 'thuy');
+    const options = within(screen.getByRole('listbox')).getAllByRole('option');
+    expect(options.length).toBeGreaterThan(3);
+    expect(searchBox()).toHaveAttribute('aria-expanded', 'true');
+    expect(options[0]).toHaveAttribute('aria-selected', 'true');
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(options[1]).toHaveAttribute('aria-selected', 'true');
+    expect(searchBox()).toHaveAttribute('aria-activedescendant', options[1]?.id);
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+    expect(options.at(-1)).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    goTo(window.location.hash);
+    const aside = await panel('Frontal lobe');
+    expect(within(aside).getByRole('heading', { level: 2 })).toHaveFocus();
+    expect(searchBox()).toHaveValue('');
+  });
+
+  it('says when nothing matches, and Escape clears the box without closing the panel', async () => {
+    await open('#/region/insula');
+    await panel('Insula');
+    await userEvent.type(searchBox(), 'zzz');
+    expect(screen.getByText('No region matches “zzz”')).toBeInTheDocument();
+    expect(screen.queryByRole('option')).not.toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(searchBox()).toHaveValue('');
+    expect(await panel('Insula')).toBeInTheDocument();
+  });
+});
+
+describe('list of regions', () => {
+  it('opens on request, nests areas under their lobe, and returns focus after the panel closes', async () => {
+    await open();
+    expect(screen.queryByRole('region', { name: 'All regions' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Show all regions' }));
+
+    const list = screen.getByRole('region', { name: 'All regions' });
+    expect(within(list).getAllByRole('link')).toHaveLength(20);
+    const lobe = within(list).getByRole('link', { name: 'Frontal lobe' }).closest('li') as HTMLElement;
+    expect(within(lobe).getAllByRole('link')).toHaveLength(3);
+
+    const link = within(list).getByRole('link', { name: 'Thalamus' });
+    await userEvent.click(link);
+    goTo(window.location.hash);
+    const aside = await panel('Thalamus');
+    expect(link).toHaveAttribute('aria-current', 'true');
+    expect(within(aside).getByRole('heading', { level: 2 })).toHaveFocus();
+
+    await userEvent.keyboard('{Escape}');
+    goTo(window.location.hash);
+    expect(window.location.hash).toBe('#/');
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+    expect(link).toHaveFocus();
+  });
+});
+
+describe('layers', () => {
+  it('names the level, and opens a peeled region by showing its layer again', async () => {
+    const scene = await open();
+    const slider = screen.getByRole('slider', { name: 'Peel layers' });
+    expect(slider).toHaveAttribute('aria-valuetext', 'Cortex');
+    // jsdom does not move sliders with the arrow keys, so set the value directly.
+    fireEvent.change(slider, { target: { value: '3' } });
+    expect(slider).toHaveAttribute('aria-valuetext', 'Brainstem & cerebellum');
+    expect(scene).toHaveAttribute('data-layers', 'brainstem-cerebellum');
+
+    goTo('#/region/thalamus');
+    expect(slider).toHaveAttribute('aria-valuetext', 'Deep structures');
+    expect(scene).toHaveAttribute('data-layers', 'deep,brainstem-cerebellum');
+
+    fireEvent.change(slider, { target: { value: '3' } });
+    goTo(window.location.hash);
+    expect(window.location.hash).toBe('#/');
+    expect(slider).toHaveAttribute('aria-valuetext', 'Brainstem & cerebellum');
+  });
+});
+
+describe('without WebGL', () => {
+  it('explains the problem and keeps search, list and panel working', async () => {
+    vi.mocked(supportsWebGL).mockReturnValue(false);
+    window.location.hash = '#/';
+    render(<BrainPage />);
+    expect(screen.getByRole('note')).toHaveTextContent(/can’t be shown/);
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+    await userEvent.type(searchBox(), 'pons{Enter}');
+    goTo(window.location.hash);
+    expect(await panel('Pons')).toBeInTheDocument();
+  });
+});
+
+describe('about the model', () => {
+  it('credits the three datasets and says it is not for medical use', async () => {
+    await open();
+    await userEvent.click(screen.getByRole('button', { name: 'About the model' }));
+    const about = screen.getByRole('region', { name: 'Where this model comes from' });
+    expect(about).toHaveTextContent('Allen Institute');
+    expect(about).toHaveTextContent('Midnight Scan Club');
+    expect(about).toHaveTextContent('ds002179');
+    expect(about).toHaveTextContent(/not for medical use/);
+    expect(within(about).getAllByRole('link', { name: 'CC BY 4.0' })[0]).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/',
+    );
+  });
+});

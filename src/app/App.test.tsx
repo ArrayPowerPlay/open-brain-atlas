@@ -7,7 +7,9 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { App } from './App.tsx';
 
-vi.mock('../features/brain/BrainScene.tsx', () => ({
+vi.mock('../features/brain/scene/webgl.ts', () => ({ supportsWebGL: () => true }));
+
+vi.mock('../features/brain/scene/BrainCanvas.tsx', () => ({
   default: () => <div data-testid="scene" />,
 }));
 

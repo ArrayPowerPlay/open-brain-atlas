@@ -1,0 +1,15 @@
+/* Styles for Loading. */
+
+.loading {
+  margin: auto;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+  animation: appear var(--duration-base) var(--ease) var(--duration-base) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

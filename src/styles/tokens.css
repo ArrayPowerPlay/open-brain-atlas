@@ -1,0 +1,143 @@
+/* Design tokens: every colour, size, space and duration used by the site.
+   The two theme blocks must define the same names. */
+
+:root {
+  /* Type. Both families have full Vietnamese diacritics. */
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Be Vietnam Pro', system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+
+  /* Space, on a 4px grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 3rem;
+  --space-9: 4.5rem;
+
+  /* Layout. */
+  --page-width: 68rem;
+  --page-gutter: 1.25rem;
+  --measure: 42rem;
+  --tap-target: 2.75rem;
+  --header-height: 3.5rem;
+  --tabbar-height: calc(3.75rem + env(safe-area-inset-bottom));
+
+  /* Shape. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-full: 999px;
+
+  /* Motion. */
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 600ms;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  /* Stacking order. */
+  --layer-raised: 1;
+  --layer-header: 10;
+  --layer-overlay: 20;
+
+  /* Brain regions: the same muted colours in both themes, at least 1.75:1 on light and 3.5:1 on dark.
+     Neighbours in this list look clearly different. Always pair a colour with a name or outline. */
+  --region-1: #738e78;
+  --region-2: #e9a2e2;
+  --region-3: #ad546a;
+  --region-4: #efa566;
+  --region-5: #6bc1fb;
+  --region-6: #6a6ab7;
+  --region-7: #a5c56f;
+  --region-8: #9e6706;
+  --region-9: #34c3b6;
+  --region-10: #a3a1c0;
+  --region-11: #2f85a6;
+  --region-12: #af72b5;
+  --region-13: #e48491;
+  --region-14: #6c7e21;
+  --region-15: #826c84;
+  --region-16: #ae9836;
+  --region-17: #bcb091;
+  --region-18: #13895f;
+  --region-19: #b17e6b;
+  --region-20: #b4abff;
+}
+
+/* Wide enough for the five full tab labels in the header; Header.module.css uses the same limit. */
+@media (width >= 56rem) {
+  :root {
+    --page-gutter: 2rem;
+    --header-height: 4rem;
+    --tabbar-height: 0px;
+  }
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f2f5f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e4ebea;
+  --color-stage-glow: #ffffff;
+  --color-text: #16262b;
+  --color-text-muted: #4e6066;
+  --color-border: #d3dcdb;
+  /* For edges of controls: 3:1 against the background. */
+  --color-border-strong: #7a8a8e;
+
+  --color-accent: #0b6470;
+  --color-accent-hover: #084d57;
+  --color-accent-soft: #d9eaea;
+  --color-on-accent: #ffffff;
+  --color-focus: #0b6470;
+
+  /* Quiz results. Always add an icon or text; colour is not the only signal. */
+  --color-correct: #1b7341;
+  --color-correct-soft: #ddf0e3;
+  --color-wrong: #b3372f;
+  --color-wrong-soft: #f9e2df;
+
+  --shadow-raised: 0 1px 2px rgb(22 38 43 / 8%), 0 4px 12px rgb(22 38 43 / 6%);
+  --shadow-overlay: 0 2px 6px rgb(22 38 43 / 8%), 0 16px 40px rgb(22 38 43 / 14%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #10191d;
+  --color-surface: #18242a;
+  --color-surface-muted: #22313a;
+  --color-stage-glow: #1d2c33;
+  --color-text: #e8efee;
+  --color-text-muted: #a3b4b8;
+  --color-border: #2c3c43;
+  --color-border-strong: #6e838a;
+
+  --color-accent: #6cc7ce;
+  --color-accent-hover: #8fd8dd;
+  --color-accent-soft: #1b3a41;
+  --color-on-accent: #07272c;
+  --color-focus: #6cc7ce;
+
+  --color-correct: #77cc94;
+  --color-correct-soft: #1b3a2a;
+  --color-wrong: #f0948a;
+  --color-wrong-soft: #472522;
+
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 24%);
+  --shadow-overlay: 0 2px 6px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 45%);
+}

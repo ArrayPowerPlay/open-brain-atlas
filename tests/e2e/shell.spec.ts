@@ -1,0 +1,147 @@
+/**
+ * End-to-end tests for the site frame: tabs, history, language, theme and small screens.
+ */
+import { expect, test, type Page } from '@playwright/test';
+
+/** Hash of every tab, in navigation order. */
+const TAB_HASHES = ['#/', '#/neuron', '#/quiz', '#/facts', '#/resources'];
+
+/** Returns the navigation link of a tab by its accessible name. */
+const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true });
+
+test('tabs open pages and the back button returns to the previous one', async ({ page }) => {
+  await page.goto('./#/resources');
+  await expect(tab(page, 'Resources')).toHaveAttribute('aria-current', 'page');
+
+  await tab(page, 'Neuron').click();
+  await expect(page).toHaveURL(/#\/neuron$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/neuron/i);
+  await tab(page, 'Quiz').click();
+  await expect(page).toHaveTitle(/quiz/i);
+
+  await page.goBack();
+  await expect(tab(page, 'Neuron')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/neuron/i);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/resources$/);
+});
+
+test('an unknown address opens the 3D brain and does not trap the back button', async ({ page }) => {
+  await page.goto('./#/facts');
+  await expect(tab(page, 'Facts & myths')).toHaveAttribute('aria-current', 'page');
+  await page.evaluate(() => (window.location.hash = '#/nope'));
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(tab(page, '3D brain')).toHaveAttribute('aria-current', 'page');
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/facts$/);
+});
+
+test('the skip link is the first stop and jumps to the content without changing the address', async ({ page }) => {
+  await page.goto('./#/facts');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page).toHaveURL(/#\/facts$/);
+});
+
+test('the chosen language is remembered after a reload', async ({ page }) => {
+  await page.goto('./#/facts');
+  await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
+  await expect(tab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
+  await page.reload();
+  await expect(tab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
+  await expect(tab(page, 'Facts & myths')).toBeVisible();
+});
+
+for (const [locale, lang] of [['vi-VN', 'vi'], ['en-GB', 'en'], ['fr-FR', 'en']] as const) {
+  test.describe(`browser language ${locale}`, () => {
+    test.use({ locale });
+    test(`starts in ${lang}`, async ({ page }) => {
+      await page.goto('./#/facts');
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(tab(page, lang === 'vi' ? 'Tài liệu' : 'Resources')).toBeVisible();
+    });
+  });
+}
+
+test('the theme follows the system until one is chosen, then the choice is remembered', async ({ page }) => {
+  const html = page.locator('html');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('./#/facts');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'light');
+
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+});
+
+test('the page is already dark before the application code runs', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('./');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 25, 29)');
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#10191d');
+});
+
+test('a tab whose code cannot be downloaded offers a reload', async ({ page }) => {
+  await page.goto('./#/facts');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.route('**/*.js', (route) => route.abort());
+  await tab(page, 'Quiz').click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.unroute('**/*.js');
+  await page.getByRole('button', { name: 'Reload page' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/quiz/i);
+});
+
+for (const width of [390, 320]) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`${width}px wide in ${locale}`, () => {
+      test.use({ locale, viewport: { width, height: 700 } });
+      test('fits without sideways scrolling and has finger-sized tabs', async ({ page }) => {
+        for (const hash of TAB_HASHES) {
+          await page.goto(`./${hash}`);
+          const links = page.getByRole('navigation').getByRole('link');
+          await expect(links).toHaveCount(5);
+          await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          );
+          expect(overflow, hash).toBeLessThanOrEqual(0);
+
+          for (const control of [...(await links.all()), ...(await page.getByRole('banner').getByRole('button').all())]) {
+            const box = await control.boundingBox();
+            expect(box?.height).toBeGreaterThanOrEqual(44);
+            expect(box?.width).toBeGreaterThanOrEqual(44);
+          }
+          const clipped = await links.evaluateAll((all) => all.some((link) => link.scrollWidth > link.clientWidth));
+          expect(clipped, `${hash} has clipped labels`).toBe(false);
+        }
+      });
+    });
+  }
+}
+
+test('the 3D canvas fills the space left by the bars, without page scrolling', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('canvas')).toBeVisible();
+  await expect(async () => {
+    const canvas = await page.locator('canvas').boundingBox();
+    const main = await page.getByRole('main').boundingBox();
+    const viewport = page.viewportSize();
+    expect(canvas?.width).toBe(viewport?.width);
+    expect(canvas?.height).toBeCloseTo(main?.height ?? 0, 0);
+    expect(canvas?.height).toBeGreaterThan((viewport?.height ?? 0) * 0.8);
+  }).toPass();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+});

@@ -11,7 +11,7 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] GitHub Actions: lint, test, build, đăng lên GitHub Pages
 
 ## 1. Mô hình não 3D (rủi ro lớn nhất, làm sớm)
-- [ ] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
+- [~] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
   - Allen Human Reference Atlas 3D 2020: 141 cấu trúc, CC BY 4.0, dữ liệu voxel nên phải tạo mesh và làm mịn.
     Ảnh nền ICBM 2009b có điều khoản riêng.
   - OrganUI Brain Viewer: khoảng 19 cấu trúc, mô hình ghi CC BY 4.0, cần xác minh nguồn gốc.
@@ -28,9 +28,9 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [ ] `CREDITS.md`
 
 ## 2. Khung web
-- [ ] Token thiết kế, chế độ sáng/tối
-- [ ] Song ngữ Anh/Việt. Test: không thiếu khoá ở ngôn ngữ nào
-- [ ] Thanh điều hướng 5 tab, dùng được trên điện thoại
+- [x] Token thiết kế, chế độ sáng/tối
+- [x] Song ngữ Anh/Việt. Test: không thiếu khoá ở ngôn ngữ nào
+- [x] Thanh điều hướng 5 tab, dùng được trên điện thoại
 
 ## 3. Nội dung
 - [ ] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
@@ -89,3 +89,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
 - 23/12 00:55: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.
+- 23/12 01:10: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.

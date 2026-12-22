@@ -18,5 +18,7 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/unit/setup.ts'],
     restoreMocks: true,
+    // Vitest empties CSS files by default; tokens.test.ts needs to read this one.
+    css: { include: [/tokens\.css/] },
   },
 });

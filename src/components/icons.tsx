@@ -1,0 +1,93 @@
+/**
+ * The site's own icon set: 24×24 line drawings with one stroke width, coloured by the surrounding text.
+ * Icons are decorative; the control around them must provide the accessible name.
+ */
+import type { ReactNode } from 'react';
+
+/** Shared SVG frame, so that every icon has the same size, stroke and line ends. */
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** A brain seen from the side, facing left, with the cerebellum and brainstem below. */
+export function BrainIcon() {
+  return (
+    <Icon>
+      <path d="M12.5 16.8H8.5a3.4 3.4 0 0 1-3.3-3.1A4.1 4.1 0 0 1 3.8 7.7 5 5 0 0 1 9 4a7 7 0 0 1 6.5.3 6 6 0 0 1 5 4.9 5 5 0 0 1-.6 4.8" />
+      <path d="M12.5 16.8c.4-3 4.8-4.6 7.4-2.8 1.2 2.6-1.6 4.7-4.4 4.3M12.5 16.8c1.3.6 1.8 2.2 1.8 4.2" />
+      <path d="M8 12.7c3.3.2 5.3-1.1 6.2-4.2" />
+    </Icon>
+  );
+}
+
+/** A neuron: cell body with dendrites, an axon and its terminals. */
+export function NeuronIcon() {
+  return (
+    <Icon>
+      <circle cx="8.5" cy="8.5" r="3.2" />
+      <path d="M6.2 6.2 3.5 3.5M8.5 5.3V2.5M5.3 8.5H2.5M10.8 10.8l5.7 5.7M16.5 16.5h4.5M16.5 16.5V21" />
+    </Icon>
+  );
+}
+
+/** A question mark in a speech bubble. */
+export function QuizIcon() {
+  return (
+    <Icon>
+      <path d="M12 3.5c5 0 8.5 3.2 8.5 7.5s-3.5 7.5-8.5 7.5c-.9 0-1.7-.1-2.5-.3L5 20.5l.6-4.3C4.2 14.9 3.5 13.1 3.5 11c0-4.3 3.5-7.5 8.5-7.5Z" />
+      <path d="M9.8 9.2a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.5M12 15.2v.01" />
+    </Icon>
+  );
+}
+
+/** A light bulb. */
+export function FactsIcon() {
+  return (
+    <Icon>
+      <path d="M9 17c0-2-3-3.4-3-7.3a6 6 0 0 1 12 0C18 13.6 15 15 15 17ZM9.5 20.5h5" />
+    </Icon>
+  );
+}
+
+/** An open book. */
+export function ResourcesIcon() {
+  return (
+    <Icon>
+      <path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5ZM12 6.5v13.4" />
+    </Icon>
+  );
+}
+
+/** A moon: switch to the dark theme. */
+export function MoonIcon() {
+  return (
+    <Icon>
+      <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z" />
+    </Icon>
+  );
+}
+
+/** A sun: switch to the light theme. */
+export function SunIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M18.5 5.5l-1.2 1.2M6.7 17.3l-1.2 1.2" />
+    </Icon>
+  );
+}

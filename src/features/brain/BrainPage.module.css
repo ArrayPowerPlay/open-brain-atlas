@@ -1,0 +1,9 @@
+/* Styles for BrainPage. */
+
+/* Fills exactly the space between the bars; the soft light behind the model gives it depth. */
+.stage {
+  position: relative;
+  display: flex;
+  height: calc(100dvh - var(--header-height) - var(--tabbar-height));
+  background: radial-gradient(ellipse 60% 55% at 50% 48%, var(--color-stage-glow), transparent);
+}

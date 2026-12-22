@@ -5,5 +5,5 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["*.config.ts", "tests/e2e"]
+  "include": ["*.config.ts", "tests/e2e", "tests/visual"]
 }

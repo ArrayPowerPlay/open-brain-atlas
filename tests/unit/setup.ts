@@ -1,9 +1,13 @@
 /**
- * Shared unit-test setup: adds DOM matchers and unmounts rendered components after each test.
+ * Shared unit-test setup: adds DOM matchers, fills in browser features that jsdom lacks,
+ * and unmounts rendered components after each test.
  */
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+/** jsdom has no matchMedia. This stand-in never matches, which means a light system theme. */
+window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as unknown as MediaQueryList;
 
 afterEach(() => {
   cleanup();

@@ -1,0 +1,19 @@
+/* Styles for ContentPage. */
+
+.page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(var(--space-6), 5vw, var(--space-8)) var(--page-gutter) var(--space-9);
+}
+
+.page h1 {
+  max-width: var(--measure);
+}
+
+.intro {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}

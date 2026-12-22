@@ -1,0 +1,154 @@
+/* Styles for Header. Phones first; the wide layout starts where all five full labels fit. */
+
+/* No transform, filter or backdrop-filter here: the fixed tab bar inside must stay relative to the screen. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: var(--page-gutter) calc(var(--page-gutter) - var(--space-2));
+  background: var(--color-bg);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.settings {
+  display: flex;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: var(--tabbar-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-current] {
+  color: var(--color-accent);
+}
+
+/* The current tab carries a line ending in a dot, like an axon and its terminal. */
+.tab[aria-current]::before,
+.tab[aria-current]::after {
+  position: absolute;
+  top: -1px;
+  background: currentcolor;
+  content: '';
+}
+
+.tab[aria-current]::before {
+  left: calc(50% - 14px);
+  width: 24px;
+  height: 2px;
+}
+
+.tab[aria-current]::after {
+  left: calc(50% + 8px);
+  width: 6px;
+  height: 6px;
+  margin-top: -2px;
+  border-radius: 50%;
+}
+
+.tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.fullLabel {
+  display: none;
+}
+
+@media (width >= 56rem) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .settings {
+    justify-self: end;
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
+  .nav {
+    position: static;
+    display: flex;
+    gap: var(--space-1);
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .tab {
+    padding-inline: var(--space-3);
+    font-size: var(--text-md);
+  }
+
+  .tab svg,
+  .shortLabel {
+    display: none;
+  }
+
+  .fullLabel {
+    display: inline;
+  }
+
+  .tab[aria-current]::before,
+  .tab[aria-current]::after {
+    top: auto;
+    bottom: 12px;
+  }
+
+  .tab[aria-current]::before {
+    left: var(--space-3);
+    width: calc(100% - 2 * var(--space-3) - 4px);
+  }
+
+  .tab[aria-current]::after {
+    right: var(--space-3);
+    bottom: 10px;
+    left: auto;
+    margin: 0;
+  }
+}

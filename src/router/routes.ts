@@ -1,0 +1,53 @@
+/**
+ * The addresses of the site. They live in the URL hash, so shared links work on GitHub Pages without a server.
+ */
+
+/** A place in the site. Optional parts open something specific inside a tab. */
+export type Route =
+  | { tab: 'brain'; region?: string }
+  | { tab: 'neuron'; scene?: string }
+  | { tab: 'quiz'; mode?: string }
+  | { tab: 'facts' }
+  | { tab: 'resources' };
+
+export type TabId = Route['tab'];
+
+/** Allowed shape of region, scene and mode ids: lowercase words joined by hyphens. */
+const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
+const ROUTE_PATTERN = new RegExp(`^#/([a-z]+)(?:/(${ID}))?/?$`);
+
+/**
+ * Reads a URL hash. Returns null when no page has that address.
+ * It does not know which ids exist, so a page must handle an unknown region, scene or mode itself.
+ */
+export function parseRoute(hash: string): Route | null {
+  if (hash === '' || hash === '#' || hash === '#/') return { tab: 'brain' };
+  const [, section, id] = ROUTE_PATTERN.exec(hash) ?? [];
+  switch (section) {
+    case 'region':
+      return id ? { tab: 'brain', region: id } : null;
+    case 'neuron':
+      return id ? { tab: 'neuron', scene: id } : { tab: 'neuron' };
+    case 'quiz':
+      return id ? { tab: 'quiz', mode: id } : { tab: 'quiz' };
+    case 'facts':
+    case 'resources':
+      return id ? null : { tab: section };
+    default:
+      return null;
+  }
+}
+
+/** Returns the hash of a route, ready to use as a link's `href`. */
+export function formatRoute(route: Route): string {
+  switch (route.tab) {
+    case 'brain':
+      return route.region ? `#/region/${route.region}` : '#/';
+    case 'neuron':
+      return route.scene ? `#/neuron/${route.scene}` : '#/neuron';
+    case 'quiz':
+      return route.mode ? `#/quiz/${route.mode}` : '#/quiz';
+    default:
+      return `#/${route.tab}`;
+  }
+}

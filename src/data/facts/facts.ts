@@ -283,8 +283,8 @@ export const facts: readonly Fact[] = [
       vi: 'Nửa não trái chủ yếu điều khiển nửa người bên phải, và ngược lại.',
     },
     explanation: {
-      en: 'Nearly all signals between brain and body cross over on the way. That is why a stroke in the right half of the brain can weaken or paralyse the left arm and leg. Why the wiring crosses at all is still not known.',
-      vi: 'Gần như mọi tín hiệu giữa não và cơ thể đều bắt chéo trên đường đi. Vì vậy, đột quỵ ở nửa não phải có thể làm yếu hoặc liệt tay chân bên trái. Còn vì sao đường dây lại bắt chéo thì đến nay vẫn chưa rõ.',
+      en: 'Most signals between the cerebral cortex and the body cross over on the way. That is why a stroke in the right half of the brain can weaken or paralyse the left arm and leg. Why the wiring crosses at all is still not known.',
+      vi: 'Phần lớn tín hiệu giữa vỏ đại não và cơ thể bắt chéo trên đường đi. Vì vậy, đột quỵ ở nửa não phải có thể làm yếu hoặc liệt tay chân bên trái. Còn vì sao đường dây lại bắt chéo thì đến nay vẫn chưa rõ.',
     },
     sources: ['ninds-know-your-brain'],
   },

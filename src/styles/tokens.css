@@ -111,6 +111,29 @@
   --color-wrong: #b3372f;
   --color-wrong-soft: #f9e2df;
 
+  /* 3D brain: regions that are not in focus, white matter, and the soft shadow below. */
+  --brain-muted: #d8cfc9;
+  --brain-white-matter: #efe8dd;
+  --brain-shadow: #40555b;
+
+  /* Neuron scenes: cool cells, warm signals. Ions always carry their symbol as well. */
+  --scene-cell: #c6cfe6;
+  --scene-cell-light: #e6ebf7;
+  --scene-cell-edge: #6a78a8;
+  --scene-target: #cfe0d8;
+  --scene-target-light: #e9f3ee;
+  --scene-target-edge: #5f8c78;
+  --scene-glia: #ebdcc3;
+  --scene-glia-edge: #a78951;
+  --scene-signal: #ef8a1d;
+  --scene-signal-core: #fff3d6;
+  --scene-inhibit: #3f63bd;
+  --scene-sodium: #b84f12;
+  --scene-potassium: #0f7a72;
+  --scene-calcium: #7a4fb0;
+  --scene-transmitter: #c23b7e;
+  --scene-on-ion: #ffffff;
+
   --shadow-raised: 0 1px 2px rgb(22 38 43 / 8%), 0 4px 12px rgb(22 38 43 / 6%);
   --shadow-overlay: 0 2px 6px rgb(22 38 43 / 8%), 0 16px 40px rgb(22 38 43 / 14%);
 }
@@ -137,6 +160,27 @@
   --color-correct-soft: #1b3a2a;
   --color-wrong: #f0948a;
   --color-wrong-soft: #472522;
+
+  --brain-muted: #8d8a8b;
+  --brain-white-matter: #d9d2c8;
+  --brain-shadow: #04090b;
+
+  --scene-cell: #3f4a73;
+  --scene-cell-light: #5a679a;
+  --scene-cell-edge: #93a2dc;
+  --scene-target: #2f5248;
+  --scene-target-light: #41705f;
+  --scene-target-edge: #7fc0a5;
+  --scene-glia: #55482f;
+  --scene-glia-edge: #cfae71;
+  --scene-signal: #ffa53d;
+  --scene-signal-core: #fff6e0;
+  --scene-inhibit: #86a8ff;
+  --scene-sodium: #ff9f63;
+  --scene-potassium: #58cfc3;
+  --scene-calcium: #c9a4f7;
+  --scene-transmitter: #ff86bd;
+  --scene-on-ion: #10191d;
 
   --shadow-raised: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 24%);
   --shadow-overlay: 0 2px 6px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 45%);

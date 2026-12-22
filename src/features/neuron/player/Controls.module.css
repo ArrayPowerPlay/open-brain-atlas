@@ -1,0 +1,119 @@
+/* Styles for Controls. */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.timeline {
+  position: relative;
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.speed {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.speed .slider {
+  flex: 1;
+  min-width: 5rem;
+}
+
+.limit {
+  font-size: var(--text-xs);
+}
+
+.value {
+  min-width: 2.25rem;
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+/* One look for both sliders: a thin track filled up to the thumb, in a finger-sized box. */
+.slider {
+  --thumb: 1.125rem;
+  --track: 0.375rem;
+
+  display: block;
+  width: 100%;
+  height: var(--tap-target);
+  margin: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: var(--radius-full);
+  background: linear-gradient(to right, var(--color-accent) var(--filled, 0%), var(--color-border) var(--filled, 0%));
+}
+
+.slider::-moz-range-track {
+  height: var(--track);
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.slider::-moz-range-progress {
+  height: var(--track);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1.5px var(--color-accent);
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1.5px var(--color-accent);
+}
+
+/* Small ticks below the track where a new phase starts. They sit between half a thumb from each end, like its centre. */
+.marks {
+  position: absolute;
+  inset: 0 0.5625rem;
+  pointer-events: none;
+}
+
+.marks span {
+  position: absolute;
+  top: calc(50% + 0.6875rem);
+  width: 2px;
+  height: 0.25rem;
+  border-radius: 1px;
+  background: var(--color-border-strong);
+  transform: translateX(-50%);
+}
+
+@media (width >= 56rem) {
+  .speed {
+    flex: 0 0 19rem;
+  }
+}

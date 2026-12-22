@@ -91,3 +91,123 @@ export function SunIcon() {
     </Icon>
   );
 }
+
+/** A triangle: play. */
+export function PlayIcon() {
+  return (
+    <Icon>
+      <path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5Z" fill="currentColor" />
+    </Icon>
+  );
+}
+
+/** Two bars: pause. */
+export function PauseIcon() {
+  return (
+    <Icon>
+      <path d="M8 5.5v13M16 5.5v13" strokeWidth="3.6" />
+    </Icon>
+  );
+}
+
+/** An arrow going round: play from the start. */
+export function RestartIcon() {
+  return (
+    <Icon>
+      <path d="M5 4.5v5h5M5.4 9.3a7.6 7.6 0 1 1-.9 4.6" />
+    </Icon>
+  );
+}
+
+/** An arrow pointing left: previous. */
+export function PreviousIcon() {
+  return (
+    <Icon>
+      <path d="M19 12H5M10.5 6.5 5 12l5.5 5.5" />
+    </Icon>
+  );
+}
+
+/** An arrow pointing right: next. */
+export function NextIcon() {
+  return (
+    <Icon>
+      <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />
+    </Icon>
+  );
+}
+
+/** A plus: zoom in. */
+export function PlusIcon() {
+  return (
+    <Icon>
+      <path d="M12 5.5v13M5.5 12h13" />
+    </Icon>
+  );
+}
+
+/** A minus: zoom out. */
+export function MinusIcon() {
+  return (
+    <Icon>
+      <path d="M5.5 12h13" />
+    </Icon>
+  );
+}
+
+/** Four corners around a dot: show the whole picture again. */
+export function ResetViewIcon() {
+  return (
+    <Icon>
+      <path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3" />
+      <circle cx="12" cy="12" r="2.6" />
+    </Icon>
+  );
+}
+
+/** A cross: close. */
+export function CloseIcon() {
+  return (
+    <Icon>
+      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+    </Icon>
+  );
+}
+
+/** A magnifying glass: search. */
+export function SearchIcon() {
+  return (
+    <Icon>
+      <circle cx="10.8" cy="10.8" r="6.3" />
+      <path d="m15.6 15.6 4.4 4.4" />
+    </Icon>
+  );
+}
+
+/** An indented list: all regions. */
+export function ListIcon() {
+  return (
+    <Icon>
+      <path d="M4.5 6h.01M8.5 6h11M8.5 12h.01M12.5 12h7M4.5 18h.01M8.5 18h11" />
+    </Icon>
+  );
+}
+
+/** A letter i in a circle: more information. */
+export function InfoIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="8.3" />
+      <path d="M12 11.2v5M12 7.8v.01" />
+    </Icon>
+  );
+}
+
+/** A small arrow pointing down; rotate it with CSS for other directions. */
+export function ChevronIcon() {
+  return (
+    <Icon>
+      <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+    </Icon>
+  );
+}

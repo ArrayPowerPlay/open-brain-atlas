@@ -50,11 +50,11 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [ ] Danh sách vùng dạng chữ để dùng bằng bàn phím; thông báo dễ hiểu khi máy không có WebGL
 
 ## 5. Animation neuron
-- [ ] Đồng hồ animation dùng chung: phát, dừng, phát lại, tốc độ 0.1×–1×. Test: đổi tốc độ không làm nhảy tiến trình
-- [ ] Cấu tạo neuron
-- [ ] Điện thế hoạt động
-- [ ] Truyền tin qua synapse
-- [ ] Kích thích và ức chế
+- [x] Đồng hồ animation dùng chung: phát, dừng, phát lại, tốc độ 0.1×–1×. Test: đổi tốc độ không làm nhảy tiến trình
+- [x] Cấu tạo neuron
+- [x] Điện thế hoạt động
+- [x] Truyền tin qua synapse
+- [x] Kích thích và ức chế
 - [ ] Myelin và dẫn truyền nhảy cóc
 - [ ] LTP và LTD
 - [ ] Hebbian và STDP
@@ -92,3 +92,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 01:10: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.
 - 23/12 01:25: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).
 - 23/12 01:40: Xong mô hình 3D: 20 vùng, 3,5 MB, vỏ não từ Midnight Scan Club (CC0), nếp tiểu não từ ds002179 (CC0), vùng dưới đồi từ Allen (CC BY 4.0). Đang làm: trang não 3D, animation neuron đợt 1.
+- 23/12 02:15: Xong khung tab Neuron và 4 cảnh đầu. Đang làm: trang não 3D, nội dung 20 vùng. Tiếp theo: 5 cảnh neuron còn lại (điện thoại: đưa thanh điều khiển lên ngay dưới hình).

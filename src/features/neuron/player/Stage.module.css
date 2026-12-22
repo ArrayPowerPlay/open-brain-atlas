@@ -1,0 +1,26 @@
+/* Styles for Stage. */
+
+.stage {
+  display: block;
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  color: inherit;
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+  /* Keeps vertical scrolling but drops the double-tap delay. */
+  touch-action: manipulation;
+}
+
+.stage:focus-visible {
+  outline-offset: -3px;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  max-height: max(24rem, 64dvh);
+  user-select: none;
+}

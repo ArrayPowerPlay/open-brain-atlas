@@ -1,0 +1,68 @@
+/**
+ * The picture of a scene. It is the only part of the page that is drawn again on every frame.
+ */
+import { useId, useSyncExternalStore } from 'react';
+import type { NeuronScene } from '../../../data/neuron/index.ts';
+import { useI18n } from '../../../i18n/index.ts';
+import type { Clock } from '../clock/clock.ts';
+import { useClockValue } from '../clock/useClockValue.ts';
+import type { SceneDrawing } from '../scenes/types.ts';
+import styles from './Stage.module.css';
+
+/** Below this width the picture uses its layout for narrow screens. */
+const COMPACT_QUERY = '(width < 44rem)';
+
+/** Subscribes to changes of the screen width around the limit. */
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(COMPACT_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+/** Returns whether the screen is narrow. */
+const isCompact = () => window.matchMedia(COMPACT_QUERY).matches;
+
+/** Draws the scene at the clock's current time. */
+function Picture({ clock, drawing }: { clock: Clock; drawing: SceneDrawing }) {
+  const compact = useSyncExternalStore(subscribe, isCompact);
+  const time = useClockValue(clock, (current) => current.getTime());
+  const { width, height } = compact ? drawing.compactSize : drawing.wideSize;
+  return (
+    <svg className={styles.picture} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <drawing.Scene time={time} compact={compact} />
+    </svg>
+  );
+}
+
+interface StageProps {
+  clock: Clock;
+  scene: NeuronScene;
+  drawing: SceneDrawing;
+}
+
+/**
+ * Renders the picture as one large button that plays or pauses, like most video players. Being a real
+ * button, it reacts to a click, a tap, Space and Enter by itself.
+ */
+export function Stage({ clock, scene, drawing }: StageProps) {
+  const { t, pick } = useI18n();
+  const playing = useClockValue(clock, (current) => current.isPlaying());
+  const description = useId();
+  const name = { scene: pick(scene.title) };
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.stage}
+        aria-label={playing ? t('neuron.stage.pause', name) : t('neuron.stage.play', name)}
+        aria-describedby={description}
+        onClick={() => (playing ? clock.pause() : clock.play())}
+      >
+        <Picture clock={clock} drawing={drawing} />
+      </button>
+      <p id={description} className="visually-hidden">
+        {pick(scene.description)}
+      </p>
+    </>
+  );
+}

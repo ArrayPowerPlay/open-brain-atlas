@@ -1,0 +1,325 @@
+/* Colours, lines and lettering shared by all scene drawings. Sizes are in drawing units, about 1px each. */
+
+.label {
+  fill: var(--color-text);
+  stroke: var(--color-surface);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+}
+
+.leader {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.25;
+}
+
+.leaderEnd {
+  fill: var(--color-text-muted);
+}
+
+/* The edge is a thick stroke behind the fills, so overlapping parts melt into one outline. */
+.cellEdge {
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.cell .cellEdge {
+  fill: var(--scene-cell-edge);
+  stroke: var(--scene-cell-edge);
+}
+
+.target .cellEdge {
+  fill: var(--scene-target-edge);
+  stroke: var(--scene-target-edge);
+}
+
+.glia .cellEdge {
+  fill: var(--scene-glia-edge);
+  stroke: var(--scene-glia-edge);
+}
+
+.cell {
+  --shade: var(--scene-cell);
+  --shade-light: var(--scene-cell-light);
+}
+
+.target {
+  --shade: var(--scene-target);
+  --shade-light: var(--scene-target-light);
+}
+
+.glia {
+  --shade: var(--scene-glia);
+  --shade-light: color-mix(in oklab, var(--scene-glia) 60%, var(--color-surface));
+}
+
+.shade {
+  stop-color: var(--shade);
+}
+
+.shadeLight {
+  stop-color: var(--shade-light);
+}
+
+.nucleus {
+  fill: var(--scene-cell-edge);
+  opacity: 0.55;
+}
+
+.gliaNucleus {
+  fill: var(--scene-glia-edge);
+  opacity: 0.55;
+}
+
+.nucleolus {
+  fill: var(--scene-cell-light);
+  opacity: 0.8;
+}
+
+/* A myelin segment is a thick line with round ends: an edge, a filling and two inner layers. */
+.myelinEdge,
+.myelin,
+.myelinLit {
+  fill: none;
+  stroke: var(--scene-glia-edge);
+  stroke-linecap: round;
+}
+
+.myelin {
+  stroke: var(--scene-glia);
+}
+
+.myelinLit {
+  stroke: var(--scene-signal);
+}
+
+.signal {
+  fill: none;
+  stroke: var(--scene-signal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signalCore {
+  fill: none;
+  stroke: var(--scene-signal-core);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inhibiting .signal {
+  stroke: var(--scene-inhibit);
+}
+
+.glowStop {
+  stop-color: var(--glow, var(--scene-signal));
+}
+
+.ionText,
+.sign {
+  fill: var(--scene-on-ion);
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  text-anchor: middle;
+}
+
+.ionCharge {
+  font-size: 9px;
+}
+
+.sodium {
+  --ion: var(--scene-sodium);
+}
+
+.potassium {
+  --ion: var(--scene-potassium);
+}
+
+.calcium {
+  --ion: var(--scene-calcium);
+}
+
+/* The longest symbol needs slightly smaller letters to fit the ball. */
+.calcium .ionText {
+  font-size: 10.5px;
+}
+
+.calcium .ionCharge {
+  font-size: 7.5px;
+}
+
+.ionBall {
+  fill: var(--ion);
+}
+
+.membraneBand {
+  fill: var(--scene-cell);
+  opacity: 0.35;
+}
+
+.lipid {
+  fill: var(--scene-cell);
+  stroke: var(--scene-cell-edge);
+  stroke-width: 1.25;
+}
+
+.lipidTail {
+  fill: none;
+  stroke: var(--scene-cell-edge);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.protein {
+  fill: color-mix(in oklab, var(--ion) 32%, var(--color-surface));
+  stroke: var(--ion);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.plug {
+  fill: var(--ion);
+}
+
+.plugChain {
+  fill: none;
+  stroke: var(--ion);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.charge {
+  fill: var(--color-text-muted);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  text-anchor: middle;
+}
+
+.place {
+  fill: var(--color-text-muted);
+  font-size: 13.5px;
+}
+
+.axis {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.25;
+}
+
+.gridLine {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.thresholdLine {
+  stroke: var(--color-text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.axisText {
+  fill: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.tracePreview {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 2;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--scene-signal);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.traceDot {
+  fill: var(--scene-signal);
+  stroke: var(--color-surface);
+  stroke-width: 3;
+}
+
+.reading {
+  fill: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict {
+  fill: var(--color-text);
+  stroke: var(--color-surface);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+}
+
+.vesicle {
+  fill: var(--scene-cell-light);
+  stroke: var(--scene-cell-edge);
+  stroke-width: 2;
+}
+
+.vesicleMouth {
+  fill: var(--color-surface);
+  stroke: var(--scene-cell-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.transmitter {
+  fill: var(--scene-transmitter);
+}
+
+.receptor {
+  --ion: var(--scene-target-edge);
+}
+
+.transporter {
+  --ion: var(--scene-cell-edge);
+}
+
+.bouton {
+  stroke-width: 2.5;
+}
+
+.excitatory {
+  --glow: var(--scene-signal);
+}
+
+.inhibitory {
+  --glow: var(--scene-inhibit);
+}
+
+.inputFibre {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.excitatory .inputFibre {
+  stroke: var(--scene-sodium);
+}
+
+.inhibitory .inputFibre {
+  stroke: var(--scene-inhibit);
+}
+
+.excitatory .bouton {
+  fill: var(--scene-sodium);
+}
+
+.inhibitory .bouton {
+  fill: var(--scene-inhibit);
+}
+
+.sign {
+  font-size: 18px;
+}

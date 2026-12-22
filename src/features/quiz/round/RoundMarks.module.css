@@ -1,0 +1,43 @@
+/* Styles for RoundMarks. */
+
+.marks {
+  display: flex;
+  gap: 0.3125rem;
+}
+
+.marks span {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-full);
+  color: var(--color-surface);
+  background: var(--color-border);
+}
+
+.marks svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke-width: 3.4;
+}
+
+.marks [data-state='right'] {
+  background: var(--color-correct);
+  animation: pop var(--duration-base) var(--ease);
+}
+
+.marks [data-state='wrong'] {
+  background: var(--color-wrong);
+  animation: pop var(--duration-base) var(--ease);
+}
+
+.marks [data-current='true'][data-state='open'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+  }
+}

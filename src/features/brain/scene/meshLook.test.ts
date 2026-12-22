@@ -11,6 +11,7 @@ const view = (changes: Partial<SceneView> = {}): SceneView => ({
   highlighted: [],
   hovered: null,
   dimOthers: true,
+  palette: 'regions',
   ...changes,
 });
 
@@ -77,6 +78,17 @@ describe('getMeshLook', () => {
     expect(getMeshLook('occipital-lobe', hovered).lit).toBe('none');
     const both = view({ highlighted: ['parietal-lobe'], hovered: 'parietal-lobe' });
     expect(getMeshLook('parietal-lobe', both).lit).toBe('selected');
+  });
+
+  it('gives no region away by its colour in the neutral palette', () => {
+    for (const mesh of MESH_IDS) {
+      expect(getMeshLook(mesh, view({ palette: 'neutral' }))).toMatchObject({ visible: true, solid: true, muted: true, accented: true });
+    }
+    const asked = view({ palette: 'neutral', highlighted: ['parietal-lobe'] });
+    for (const mesh of getRegionMeshes('parietal-lobe')) {
+      expect(getMeshLook(mesh, asked)).toMatchObject({ muted: false, accented: true, lit: 'selected' });
+    }
+    expect(getMeshLook('parietal-lobe', view({ highlighted: ['parietal-lobe'] })).accented).toBe(false);
   });
 
   it('keeps the other regions as they are when dimming is off', () => {

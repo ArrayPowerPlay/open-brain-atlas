@@ -1,0 +1,64 @@
+/* Styles for ResultMark. */
+
+.mark {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  /* The rays may use the free space around the disc without pushing the text away. */
+  margin: -0.5rem;
+  color: var(--color-wrong);
+}
+
+.mark[data-correct='true'] {
+  color: var(--color-correct);
+}
+
+.disc {
+  fill: currentColor;
+  animation: grow var(--duration-base) var(--ease);
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 280ms var(--ease) 120ms both;
+}
+
+.rays {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: burst var(--duration-slow) var(--ease) 160ms both;
+}
+
+@keyframes grow {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes burst {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    scale: 1.1;
+    opacity: 0;
+  }
+}

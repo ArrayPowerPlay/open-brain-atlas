@@ -1,0 +1,185 @@
+/**
+ * One quiz mode in play: the round's progress, the open question, what comes after an answer, and the result.
+ */
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Button } from '../../../components/Button.tsx';
+import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
+import { usePageTitle } from '../../../components/usePageTitle.ts';
+import { REGION_NAMES } from '../../../data/regions/index.ts';
+import { useI18n } from '../../../i18n/index.ts';
+import { formatRoute } from '../../../router/routes.ts';
+import { supportsWebGL } from '../../brain/scene/webgl.ts';
+import { isLastQuestion, ROUND_LENGTH, score, type Round } from '../engine/round.ts';
+import type { QuizMode } from '../modes/types.ts';
+import { answerQuestion, ensureRound, goOn, useRound } from '../state/quizState.ts';
+import { ResultMark } from './ResultMark.tsx';
+import { RoundMarks } from './RoundMarks.tsx';
+import styles from './RoundPage.module.css';
+import { Summary } from './Summary.tsx';
+
+/** Link back to the list of modes, followed by the name of this one. */
+function Heading({ mode }: { mode: QuizMode }) {
+  const { t } = useI18n();
+  return (
+    <header className={styles.heading}>
+      <a href={formatRoute({ tab: 'quiz' })} aria-label={t('quiz.back')} title={t('quiz.back')}>
+        <PreviousIcon />
+      </a>
+      <h1>{t(`quiz.mode.${mode.id}.title`)}</h1>
+    </header>
+  );
+}
+
+/** Explains that a mode needs 3D graphics and offers the one that does not. */
+function No3D({ mode }: { mode: QuizMode }) {
+  const { t } = useI18n();
+  return (
+    <div className={styles.page}>
+      <Heading mode={mode} />
+      <div role="note" className={styles.no3D}>
+        <h2>{t('quiz.no3D.title')}</h2>
+        <p>{t('quiz.no3D.text')}</p>
+        <a href={formatRoute({ tab: 'quiz', mode: 'by-function' })}>
+          {t('quiz.no3D.link', { mode: t('quiz.mode.by-function.title') })}
+          <NextIcon />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** The verdict with its explanation, the way on, and links to learn more. */
+function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNext: () => void }) {
+  const { t, language } = useI18n();
+  const { question, chosen } = round;
+  const { Explanation, Sources } = mode;
+  const box = useRef<HTMLDivElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+  const correct = chosen === question.answer;
+
+  useEffect(() => {
+    if (chosen === null) return;
+    // Enter then goes on, without a search for the button.
+    next.current?.focus({ preventScroll: true });
+    box.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [chosen]);
+
+  useEffect(() => {
+    if (chosen === null) return;
+    /** Lets Enter go on even when the focus is nowhere in particular, for example after a click on the brain. */
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const onControl = event.target instanceof Element && event.target.closest('a, button, input, select, textarea');
+      if (event.key === 'Enter' && !event.repeat && !onControl) onNext();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [chosen, onNext]);
+
+  return (
+    <div ref={box} className={styles.feedback}>
+      {/* Always on the page, so that screen readers announce what appears inside. */}
+      <div role="status" className={styles.verdict}>
+        {chosen !== null && (
+          <>
+            <p className={styles.result} data-correct={correct}>
+              <ResultMark correct={correct} />
+              {t(correct ? 'quiz.right' : 'quiz.wrong')}
+            </p>
+            <Explanation question={question} />
+          </>
+        )}
+      </div>
+      {chosen !== null && (
+        <>
+          <a href={formatRoute({ tab: 'brain', region: question.regionId })} className={styles.regionLink}>
+            {t('quiz.openRegion', { region: REGION_NAMES[question.regionId].name[language] })}
+            <NextIcon />
+          </a>
+          {Sources && <Sources question={question} />}
+          <div className={styles.actions}>
+            <Button
+              ref={next}
+              variant="primary"
+              onClick={onNext}
+              onKeyDown={(event) => {
+                // Holding Enter down must not skip questions.
+                if (event.repeat) event.preventDefault();
+              }}
+            >
+              {t(isLastQuestion(round) ? 'quiz.showResult' : 'quiz.next')}
+              <NextIcon />
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A round with a question on screen. */
+function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
+  const { t } = useI18n();
+  const { question, chosen, results } = round;
+  const { Stage, Prompt, Answers } = mode;
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const onAnswer = useCallback((option: string) => answerQuestion(mode, option), [mode]);
+
+  const next = useCallback(() => goOn(mode), [mode]);
+  const number = results.length + (chosen === null ? 1 : 0);
+  const shownNumber = useRef(number);
+
+  // Shows the next question from its beginning and tells screen readers about it.
+  useEffect(() => {
+    if (shownNumber.current === number) return;
+    shownNumber.current = number;
+    window.scrollTo(0, 0);
+    prompt.current?.focus({ preventScroll: true });
+  }, [number]);
+
+  return (
+    <div className={Stage ? styles.staged : styles.page} data-answered={chosen !== null}>
+      <Heading mode={mode} />
+      {Stage && (
+        <div className={styles.stage}>
+          <Stage question={question} chosen={chosen} onAnswer={onAnswer} />
+        </div>
+      )}
+      <div className={styles.panel}>
+        <div className={styles.progress}>
+          <p>
+            {t('quiz.progress', { number, total: ROUND_LENGTH })}
+            <span className="visually-hidden"> {t('quiz.score', { score: score(round) })}</span>
+          </p>
+          <RoundMarks round={round} />
+        </div>
+        <h2 ref={prompt} tabIndex={-1} className={styles.prompt}>
+          <Prompt question={question} />
+        </h2>
+        {Answers && <Answers question={question} chosen={chosen} onAnswer={onAnswer} />}
+        <Feedback mode={mode} round={round} onNext={next} />
+      </div>
+    </div>
+  );
+}
+
+/** Renders a mode, continuing the round in progress or starting a new one. Give it `key={mode.id}`. */
+export function RoundPage({ mode }: { mode: QuizMode }) {
+  const { t } = useI18n();
+  const round = useRound(mode);
+  const [canPlay] = useState(() => !mode.Stage || supportsWebGL());
+  usePageTitle(t(`quiz.mode.${mode.id}.title`));
+
+  useLayoutEffect(() => {
+    if (canPlay && !round) ensureRound(mode);
+  }, [canPlay, mode, round]);
+
+  if (!canPlay) return <No3D mode={mode} />;
+  if (!round) return null;
+  if (!round.finished) return <Playing mode={mode} round={round} />;
+  return (
+    <div className={styles.page}>
+      <Heading mode={mode} />
+      <Summary mode={mode} round={round} />
+    </div>
+  );
+}

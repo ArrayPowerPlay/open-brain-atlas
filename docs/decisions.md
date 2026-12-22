@@ -123,3 +123,11 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Nguồn:** BrainFacts, Neuroscience Online (UTHealth) và các bài tổng quan trên PMC. Điện thế trong cảnh kích thích/ức chế là mô hình minh hoạ, có ghi trong mục "Đã đơn giản hoá".
 - **Máy chậm:** mỗi khung hình được tính tối đa 0,5 giây, nên cảnh vẫn chạy đúng tốc độ thật khi máy vẽ chậm, mà không nhảy vọt khi quay lại tab.
 - **Cảnh dopamine và cảnh mạng neuron** dùng thời điểm xung do mình sắp đặt để minh hoạ, không phải số liệu đo.
+
+## Giai đoạn 6: Quiz (2026-12-23)
+
+- **Lặp lại câu theo số câu đã qua, không theo ngày**, vì người xem thường chơi vài lượt liền. Câu sai quay lại sau 3 câu khác, câu đúng giãn dần 4, 12, 40, 120, 360 câu.
+- **Khi còn câu mới, câu sai chiếm tối đa một nửa số câu**, để người sai nhiều không bị kẹt ở vài câu.
+- **Tiến độ lưu ở `localStorage`, lượt đang chơi ở `sessionStorage`**, nên mở trang vùng rồi bấm back vẫn về đúng câu.
+- **Trong chế độ nhìn não, mọi vùng cùng màu trung tính** cho tới khi trả lời, để màu không làm lộ đáp án.
+- **Đáp án nhiễu không bao giờ là vùng cha hay vùng con của đáp án đúng.**

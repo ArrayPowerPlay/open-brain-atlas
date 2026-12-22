@@ -11,6 +11,12 @@ import {
 } from '../../../data/regions/index.ts';
 import { REGION_VIEWS, type Cover } from './regionViews.ts';
 
+/**
+ * How regions are coloured. `regions` gives each its own colour. `neutral` gives nothing away: every region has the
+ * same tissue colour, and hovered and highlighted ones the same accent colour.
+ */
+export type Palette = 'regions' | 'neutral';
+
 /** What the visitor sees, as far as the model is concerned. */
 export interface SceneView {
   visibleLayers: readonly Layer[];
@@ -19,6 +25,7 @@ export interface SceneView {
   hovered: RegionId | null;
   /** Mute everything that is not highlighted, and turn what covers a highlighted region to glass. */
   dimOthers: boolean;
+  palette: Palette;
 }
 
 /** The look of one mesh. */
@@ -28,6 +35,8 @@ export interface MeshLook {
   solid: boolean;
   /** True replaces the region colour with a neutral tissue colour. */
   muted: boolean;
+  /** True replaces the region colour with the accent colour that all regions share. */
+  accented: boolean;
   lit: 'none' | 'hovered' | 'selected';
   /** Glass meshes of tier 1 lie inside those of tier 0, so they are drawn first. */
   tier: 0 | 1;
@@ -59,7 +68,8 @@ const UNCOVER: Readonly<Record<Cover, { glass: readonly Layer[]; hidden: readonl
 /** Returns the look of one mesh. A highlighted region is always visible, even on a layer that was peeled off. */
 export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   const { layer } = MESHES.get(mesh) ?? { layer: 'cortex' as const };
-  const { visibleLayers, highlighted, hovered, dimOthers } = view;
+  const { visibleLayers, highlighted, hovered, dimOthers, palette } = view;
+  const isNeutral = palette === 'neutral';
   const isHighlighted = highlighted.some((id) => getRegionMeshes(id).includes(mesh));
   const isHovered = hovered !== null && getRegionMeshes(hovered).includes(mesh);
   const uncover = dimOthers ? highlighted.map((id) => UNCOVER[REGION_VIEWS[id].cover]) : [];
@@ -68,7 +78,8 @@ export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   return {
     visible: isHighlighted || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
     solid: isHighlighted || !uncover.some(({ glass }) => glass.includes(layer)),
-    muted: dimOthers && highlighted.length > 0 && !isHighlighted,
+    muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
+    accented: isNeutral,
     lit: isHighlighted ? 'selected' : isHovered ? 'hovered' : 'none',
     tier: layer === 'deep' ? 1 : 0,
     doubleSided: layer === 'cortex' && isHighlighted && cortexOpened,

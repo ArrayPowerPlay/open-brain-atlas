@@ -25,6 +25,8 @@ import { getMeshLook, MESH_IDS, regionOfMesh, type MeshLook, type SceneView } fr
 const FADE_SPEED = 9;
 /** Differences below this are finished at once. */
 const CLOSE_ENOUGH = 0.004;
+/** Colour of hovered and highlighted regions in the neutral palette. */
+const ACCENT_TOKEN = '--color-accent';
 /** Extra light on hovered and selected regions, as a share of their own colour. */
 const GLOW = { none: 0, hovered: 0.2, selected: 0.08 } as const;
 
@@ -33,6 +35,7 @@ interface Levels {
   opacity: number;
   solidity: number;
   mute: number;
+  accent: number;
   glow: number;
 }
 
@@ -46,6 +49,7 @@ interface Part {
   look: MeshLook;
   current: Levels;
   color: Color;
+  accentColor: Color;
   mutedColor: Color;
 }
 
@@ -56,6 +60,7 @@ function levelsOf(look: MeshLook): Levels {
     solidity: look.solid ? 1 : look.lit === 'hovered' ? 0.35 : 0,
     // A hovered region gets part of its colour back.
     mute: !look.muted ? 0 : look.lit === 'hovered' ? 0.35 : 1,
+    accent: look.accented ? 1 : 0,
     glow: GLOW[look.lit],
   };
 }
@@ -103,16 +108,18 @@ export class BrainModel {
     }
     mesh.name = id;
     mesh.raycast = acceleratedRaycast;
-    return { id, mesh, depthMesh, solid, glass, look, current: levelsOf(look), color: new Color(), mutedColor: new Color() };
+    return { id, mesh, depthMesh, solid, glass, look, current: levelsOf(look), color: new Color(), accentColor: new Color(), mutedColor: new Color() };
   }
 
   /** Reads the colours of the current theme again. */
   updateColors() {
     const muted = readToken('--brain-muted');
     const whiteMatter = readToken('--brain-white-matter');
+    const accent = readToken(ACCENT_TOKEN);
     for (const part of this.parts) {
       const region = regionOfMesh(part.id);
       part.color.set(region ? readToken(REGION_NAMES[region].color) : whiteMatter);
+      part.accentColor.set(region ? accent : whiteMatter);
       part.mutedColor.set(region ? muted : whiteMatter);
       this.draw(part);
     }
@@ -130,6 +137,8 @@ export class BrainModel {
     for (const part of this.parts) {
       const goal = levelsOf(part.look);
       let changed = false;
+      // A muted part shows neither colour, so it can switch at once and never flashes the wrong one.
+      if (part.current.mute === 1) part.current.accent = goal.accent;
       for (const key of Object.keys(goal) as (keyof Levels)[]) {
         const gap = goal[key] - part.current[key];
         if (gap === 0) continue;
@@ -143,13 +152,13 @@ export class BrainModel {
   }
 
   /** Copies the current levels of a part to its meshes and materials. */
-  private draw({ mesh, depthMesh, solid, glass, look, current, color, mutedColor }: Part) {
+  private draw({ mesh, depthMesh, solid, glass, look, current, color, accentColor, mutedColor }: Part) {
     const isSolid = current.opacity === 1 && current.solidity === 1;
     mesh.visible = current.opacity > 0;
     depthMesh.visible = mesh.visible && !isSolid;
     mesh.material = isSolid ? solid : glass.material;
     mesh.renderOrder = isSolid ? 0 : depthMesh.renderOrder + 1;
-    mesh.material.color.lerpColors(color, mutedColor, current.mute);
+    mesh.material.color.lerpColors(color, accentColor, current.accent).lerp(mutedColor, current.mute);
     mesh.material.emissive.copy(mesh.material.color);
     mesh.material.emissiveIntensity = current.glow;
     mesh.material.opacity = current.opacity;

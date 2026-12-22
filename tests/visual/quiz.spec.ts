@@ -1,0 +1,78 @@
+/**
+ * Captures the quiz for review by eye: the list of modes, both modes open and answered, and the result.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { answerWritten, fixQuizDraws, nextButton, option } from '../e2e/support/quiz.ts';
+import { waitForStillScene } from '../e2e/support/scene.ts';
+
+/** One outer region, a lobe with parts, a hidden sheet of cortex and two deep ones. */
+const REGIONS = ['motor-cortex', 'parietal-lobe', 'insula', 'hippocampus', 'midbrain'];
+/** Wrong names that fit none of the regions above and have long Vietnamese names among them. */
+const WRONG = ['prefrontal-cortex', 'amygdala', 'cerebellum'];
+
+/** Opens the 3D mode with a chosen region, by saving a round that asks for it. */
+async function openRegion(page: Page, region: string) {
+  await page.addInitScript(
+    ({ id, others }) => {
+      const question = { cardId: id, regionId: id, options: [others[0], id, others[1], others[2]], answer: id };
+      const results = [{ regionId: 'pons', correct: true }, { regionId: 'thalamus', correct: false }];
+      if (sessionStorage.length === 0) {
+        sessionStorage.setItem('oba-quiz-round-name-region', JSON.stringify({ question, chosen: null, results, finished: false }));
+      }
+    },
+    { id: region, others: WRONG },
+  );
+  await page.goto('./#/quiz/name-region');
+  await waitForStillScene(page);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/** Waits for the short transitions of the page, which the scene does not know about. */
+const settle = (page: Page) => page.waitForTimeout(900);
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`${colorScheme} ${locale}`, () => {
+      test.use({ colorScheme, locale });
+      const suffix = (project: string) => `${project}-${colorScheme}-${locale.slice(0, 2)}.png`;
+
+      test('list, written questions and result', async ({ page }, testInfo) => {
+        const shot = async (name: string) => {
+          await settle(page);
+          await page.screenshot({ path: `screenshots/quiz-${name}-${suffix(testInfo.project.name)}` });
+        };
+        await fixQuizDraws(page);
+        await page.goto('./#/quiz');
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await shot('menu');
+        await page.goto('./#/quiz/by-function');
+        await shot('function-open');
+        await answerWritten(page, false);
+        await shot('function-wrong');
+        for (let turn = 1; turn < 10; turn += 1) {
+          await nextButton(page).click();
+          await answerWritten(page, turn !== 6);
+          if (turn === 1) await shot('function-right');
+        }
+        await nextButton(page).click();
+        await shot('result');
+        await page.goto('./#/quiz');
+        await page.getByRole('button', { name: /Delete my progress|Xoá tiến độ của tôi/ }).click();
+        await shot('menu-progress');
+      });
+
+      for (const region of colorScheme === 'light' || locale === 'en-US' ? REGIONS : ['hippocampus']) {
+        test(`name ${region}`, async ({ page }, testInfo) => {
+          const shot = (name: string) =>
+            page.screenshot({ path: `screenshots/quiz-name-${region}-${name}-${suffix(testInfo.project.name)}` });
+          await openRegion(page, region);
+          await shot('open');
+          await option(page, region === 'insula' || region === 'hippocampus' ? 0 : 1).click();
+          await settle(page);
+          await waitForStillScene(page);
+          await shot('answered');
+        });
+      }
+    });
+  }
+}

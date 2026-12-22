@@ -211,3 +211,35 @@ export function ChevronIcon() {
     </Icon>
   );
 }
+
+/** A tick: right. */
+export function CheckIcon() {
+  return (
+    <Icon>
+      <path d="m5.5 12.6 4.3 4.4 8.7-9.6" />
+    </Icon>
+  );
+}
+
+/** The brain of BrainIcon with one region filled in. */
+export function SpottedBrainIcon() {
+  return (
+    <Icon>
+      <path d="M12.5 16.8H8.5a3.4 3.4 0 0 1-3.3-3.1A4.1 4.1 0 0 1 3.8 7.7 5 5 0 0 1 9 4a7 7 0 0 1 6.5.3 6 6 0 0 1 5 4.9 5 5 0 0 1-.6 4.8" />
+      <path d="M12.5 16.8c.4-3 4.8-4.6 7.4-2.8 1.2 2.6-1.6 4.7-4.4 4.3M12.5 16.8c1.3.6 1.8 2.2 1.8 4.2" />
+      <path d="M8.2 7.6c1.6-1.5 4.6-1.4 5.4.1.7 1.5-.6 3.2-2.7 3.6-2 .4-3.7-.3-3.7-1.7 0-.7.4-1.4 1-2Z" fill="currentColor" />
+    </Icon>
+  );
+}
+
+/** Three answers, one of them chosen. */
+export function ChoicesIcon() {
+  return (
+    <Icon>
+      <circle cx="5.8" cy="5.8" r="2" />
+      <circle cx="5.8" cy="12" r="2" fill="currentColor" />
+      <circle cx="5.8" cy="18.2" r="2" />
+      <path d="M11 5.8h9M11 12h9M11 18.2h9" />
+    </Icon>
+  );
+}

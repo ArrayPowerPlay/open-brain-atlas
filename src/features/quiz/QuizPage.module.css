@@ -1,0 +1,11 @@
+/* Styles for QuizPage. */
+
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.view:focus {
+  outline: none;
+}

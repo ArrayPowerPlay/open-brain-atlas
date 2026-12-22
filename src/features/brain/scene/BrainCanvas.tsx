@@ -26,7 +26,7 @@ import styles from './BrainCanvas.module.css';
 import { BrainModel } from './brainModel.ts';
 import type { Inset } from './cameraMath.ts';
 import { CameraRig } from './cameraRig.ts';
-import type { SceneView } from './meshLook.ts';
+import type { Palette, SceneView } from './meshLook.ts';
 import { HOME_DIRECTION, REGION_VIEWS } from './regionViews.ts';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
@@ -59,6 +59,8 @@ export interface BrainCanvasProps {
   highlighted?: readonly RegionId[];
   /** Mute the other regions and turn whatever covers a highlighted region to glass. Default true. */
   dimOthers?: boolean;
+  /** `neutral` hides the region colours, so that they cannot hint at an answer. Default `regions`. */
+  palette?: Palette;
   /** The camera flies to this region. With null it moves back to show the whole brain. */
   focus?: RegionId | null;
   /** Edges of the canvas covered by panels, in pixels; the brain stays centred in the rest. */
@@ -257,6 +259,7 @@ export default function BrainCanvas({
   visibleLayers,
   highlighted = NO_REGIONS,
   dimOthers = true,
+  palette = 'regions',
   focus = null,
   inset,
   getHoverLabel,
@@ -275,8 +278,8 @@ export default function BrainCanvas({
   const { top = 0, right = 0, bottom = 0, left = 0 } = inset ?? {};
   const fullInset = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
   const view = useMemo(
-    () => ({ visibleLayers, highlighted, hovered, dimOthers }),
-    [visibleLayers, highlighted, hovered, dimOthers],
+    () => ({ visibleLayers, highlighted, hovered, dimOthers, palette }),
+    [visibleLayers, highlighted, hovered, dimOthers, palette],
   );
 
   // Keeps the camera controls alive when the page passes a new function.

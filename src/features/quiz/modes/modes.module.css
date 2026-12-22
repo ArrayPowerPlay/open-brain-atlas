@@ -1,0 +1,39 @@
+/* Styles for the parts that single quiz modes add to a round. */
+
+.english {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+/* Pinching does the same on phones, where the stage has no room to spare. */
+.viewControls {
+  display: none;
+}
+
+.sources {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sources h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+}
+
+.sources ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 56rem) {
+  .viewControls {
+    position: absolute;
+    bottom: var(--space-5);
+    left: var(--page-gutter);
+    display: block;
+  }
+}

@@ -1,0 +1,86 @@
+/* Styles for ChoiceList. */
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background-color var(--duration-base) var(--ease),
+    opacity var(--duration-base) var(--ease);
+}
+
+.list button:hover:enabled {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.list button:disabled {
+  cursor: default;
+}
+
+/* The number key that chooses the option, later the tick or cross. */
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mark svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 2.4;
+}
+
+.list [data-outcome='other'] button {
+  border-color: transparent;
+  color: var(--color-text-muted);
+  background: transparent;
+}
+
+.list [data-outcome='right'] button {
+  border-color: var(--color-correct);
+  background: var(--color-correct-soft);
+}
+
+.list [data-outcome='wrong'] button {
+  border-color: var(--color-wrong);
+  background: var(--color-wrong-soft);
+}
+
+.list [data-outcome='right'] .mark {
+  color: var(--color-surface);
+  background: var(--color-correct);
+}
+
+.list [data-outcome='wrong'] .mark {
+  color: var(--color-surface);
+  background: var(--color-wrong);
+}

@@ -1,0 +1,226 @@
+/* Styles for RoundPage. Phones first: stage above, question below; side by side on wide screens. */
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(42rem + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding: var(--space-2) var(--page-gutter) var(--space-6);
+}
+
+.staged {
+  display: grid;
+  align-content: start;
+  padding: var(--space-1) var(--page-gutter) var(--space-5);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: calc(-1 * var(--space-3));
+}
+
+.heading a {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.heading a:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.heading h1 {
+  font-size: var(--text-lg);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  height: clamp(13rem, 38dvh, 24rem);
+  /* From edge to edge. */
+  margin-inline: calc(-1 * var(--page-gutter));
+  background: radial-gradient(ellipse 60% 55% at 50% 48%, var(--color-stage-glow), transparent);
+  /* The shadow under the brain fades out instead of ending at a line. */
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.prompt:focus {
+  outline: none;
+}
+
+.feedback {
+  display: grid;
+  gap: var(--space-3);
+  /* Clear of the bars and of the button that sticks to the bottom. */
+  scroll-margin: calc(var(--header-height) + var(--space-3)) 0 calc(var(--tabbar-height) + var(--space-3));
+}
+
+/* Still empty: out of the grid, so that it adds no gap, but there for screen readers. */
+[data-answered='false'] > .panel > .feedback {
+  position: absolute;
+}
+
+.verdict {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.result[data-correct='true'] {
+  color: var(--color-correct);
+}
+
+.result[data-correct='false'] {
+  color: var(--color-wrong);
+}
+
+.regionLink,
+.no3D a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-weight: var(--weight-medium);
+}
+
+.regionLink svg,
+.no3D a svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* The way on is always in reach, also below a long explanation. */
+.actions {
+  position: sticky;
+  bottom: var(--tabbar-height);
+  display: grid;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: var(--space-2) var(--page-gutter) var(--space-3);
+  background: linear-gradient(transparent, var(--color-bg) var(--space-3));
+}
+
+.no3D {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 28rem;
+  margin: var(--space-8) auto;
+  text-align: center;
+}
+
+.no3D a {
+  justify-self: center;
+}
+
+@media (width < 56rem) {
+  /* The explanation should appear without pushing the brain off the screen. So the brain gets smaller, and only the
+     answers that still matter stay. */
+  .staged[data-answered='true'] .stage {
+    height: clamp(11rem, 26dvh, 24rem);
+  }
+
+  .staged[data-answered='true'] [data-outcome='other'],
+  .staged[data-answered='true'] .prompt {
+    display: none;
+  }
+}
+
+@media (width >= 56rem) {
+  .page {
+    gap: var(--space-5);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .page .prompt {
+    font-size: var(--text-xl);
+    line-height: 1.3;
+  }
+
+  .page .panel {
+    gap: var(--space-5);
+  }
+
+  .actions {
+    position: static;
+    justify-content: start;
+    margin: 0;
+    padding: var(--space-2) 0 0;
+    background: none;
+  }
+
+  .staged {
+    position: relative;
+    height: calc(100dvh - var(--header-height));
+    padding: var(--space-4) var(--page-gutter);
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(21rem, 30vw, 26rem);
+    gap: 0 var(--space-5);
+    overflow: hidden;
+  }
+
+  .staged .heading {
+    z-index: var(--layer-raised);
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .staged .stage {
+    grid-area: 1 / 1 / span 2;
+    height: auto;
+    margin: calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-4)) calc(-1 * var(--page-gutter));
+    mask-image: linear-gradient(to right, #000 90%, transparent);
+  }
+
+  .staged .panel {
+    grid-area: 1 / 2 / span 2;
+    /* Not centred: the answers must stay in place when the explanation appears. */
+    align-self: start;
+    max-height: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+    overflow-y: auto;
+  }
+}

@@ -62,8 +62,8 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Mạng neuron cùng phát tín hiệu
 
 ## 6. Quiz (tab riêng)
-- [ ] Khung quiz: điểm, giải thích, lặp lại câu sai, lưu tiến độ
-- [ ] Chế độ 1: Vùng này là gì?
+- [x] Khung quiz: điểm, giải thích, lặp lại câu sai, lưu tiến độ
+- [x] Chế độ 1: Vùng này là gì?
 - [ ] Chế độ 2: Tìm vùng
 - [ ] Chế độ 3: Vùng bị che
 - [x] Chế độ 4: khoảng 100 câu theo chức năng, song ngữ. Mỗi câu có 4 đáp án, đúng 1 đáp án đúng, giải thích, nguồn, độ khó
@@ -96,3 +96,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 02:23: Xong trang não 3D và nội dung 20 vùng, 398 unit và 71 E2E qua. Đang làm: bộ 100 câu quiz, 5 cảnh neuron còn lại (kèm thay nguồn OpenStax ở 4 cảnh đầu). Tiếp theo: giao diện quiz, tab Sự thật và Tài liệu.
 - 23/12 02:32: Xong 100 câu quiz, agent khác đã soát: 90 đạt, 10 sửa (docs/content-review.md). Đang làm: giao diện quiz, 5 cảnh neuron còn lại.
 - 23/12 02:59: Xong đủ 9 cảnh neuron, đã gỡ nguồn OpenStax. Đang làm: khung quiz, chế độ 1 và 4. Tiếp theo: chế độ 2 và 3, tab Sự thật, tab Tài liệu, rồi soát thiết kế. Lỗi nhỏ cần sửa khi soát: nhãn "Phân tử glutamate" sát mép trái ở cảnh LTP/LTD; cảnh mạng neuron chưa ghi rằng kết nối kích thích chỉ vẽ một chiều.
+- 23/12 03:05: Xong khung quiz, chế độ 1 và 4. Đang làm: giao diện tab Sự thật và Tài liệu, sửa bộ chọn link chập chờn trong shell.spec. Tiếp theo: chế độ quiz 2 và 3, rồi soát thiết kế.

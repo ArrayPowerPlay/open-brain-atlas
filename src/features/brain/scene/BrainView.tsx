@@ -10,7 +10,7 @@ import type { BrainCanvasProps } from './BrainCanvas.tsx';
 import styles from './BrainView.module.css';
 import { supportsWebGL } from './webgl.ts';
 
-export type { BrainCanvasHandle } from './BrainCanvas.tsx';
+export type { BrainCanvasHandle, BrainMarker } from './BrainCanvas.tsx';
 
 const BrainCanvas = lazy(() => import('./BrainCanvas.tsx'));
 

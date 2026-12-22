@@ -14,7 +14,10 @@ import { RoundMarks } from './RoundMarks.tsx';
 import styles from './Summary.module.css';
 
 /** Returns a friendly sentence that fits the score. */
-function commentOn(points: number) {
+function commentOn(points: number, selfGraded: boolean) {
+  if (selfGraded) {
+    return points === ROUND_LENGTH ? ('quiz.self.summary.perfect' satisfies MessageKey) : ('quiz.self.summary.good' satisfies MessageKey);
+  }
   if (points === ROUND_LENGTH) return 'quiz.summary.perfect' satisfies MessageKey;
   return points >= ROUND_LENGTH * 0.6 ? ('quiz.summary.good' satisfies MessageKey) : ('quiz.summary.start' satisfies MessageKey);
 }
@@ -35,10 +38,12 @@ export function Summary({ mode, round }: { mode: QuizMode; round: Round }) {
           {points}
           <small>/{ROUND_LENGTH}</small>
         </span>
-        <span className="visually-hidden">{t('quiz.summary.score', { score: points, total: ROUND_LENGTH })}</span>
+        <span className="visually-hidden">
+          {t(mode.selfGraded ? 'quiz.self.summary.score' : 'quiz.summary.score', { score: points, total: ROUND_LENGTH })}
+        </span>
       </h2>
       <RoundMarks round={round} />
-      <p className={styles.comment}>{t(commentOn(points))}</p>
+      <p className={styles.comment}>{t(commentOn(points, mode.selfGraded ?? false))}</p>
       {missed.length > 0 && (
         <div className={styles.missed}>
           <h3>{t('quiz.summary.missed')}</h3>

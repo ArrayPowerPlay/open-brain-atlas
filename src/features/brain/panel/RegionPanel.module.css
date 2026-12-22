@@ -24,6 +24,8 @@
 
 .handle {
   position: relative;
+  /* Above the header, which would otherwise cover the lower part of the area to press. */
+  z-index: 1;
   flex: none;
   height: var(--space-6);
   padding: 0;

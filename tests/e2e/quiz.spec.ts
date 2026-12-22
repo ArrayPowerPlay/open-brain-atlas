@@ -6,9 +6,11 @@ import {
   answerWritten,
   confirmButton,
   fixQuizDraws,
+  flipButton,
   markPlace,
   nextButton,
   openFindRegion,
+  openHiddenLabels,
   option,
   PLACES,
   prompt,
@@ -16,6 +18,8 @@ import {
   writtenQuestion,
 } from './support/quiz.ts';
 import { waitForStillScene } from './support/scene.ts';
+import { REGION_NAMES } from '../../src/data/regions/names.ts';
+import { FIGURES, figureOf } from '../../src/features/quiz/engine/hiddenLabels.ts';
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -228,6 +232,109 @@ test('find the region: answered from the descriptions with the keyboard alone', 
   await page.keyboard.press('1');
   await expect(verdict(page)).toContainText('That’s right');
   await expect(nextButton(page)).toBeFocused();
+});
+
+/** Returns the label of a region on the brain in the mode "Hidden labels". */
+const label = (page: Page, id: string) => page.locator(`[data-label="${id}"]`);
+
+for (const figure of FIGURES) {
+  test(`hidden labels: the picture "${figure.id}" shows every label apart from the others and tells no name`, async ({ page }) => {
+    const asked = figure.regions.find((id) => figureOf(id) === figure);
+    if (!asked) throw new Error('This picture asks for nothing');
+    await openHiddenLabels(page, asked);
+    const canvas = await page.locator('canvas').boundingBox();
+    /** Checks that all labels point to a visible region, lie inside the picture and do not touch. */
+    const checkPlaces = async () => {
+      if (!canvas) throw new Error('The brain is not on the page');
+      const boxes = [];
+      for (const id of figure.regions) {
+        await expect(label(page, id)).toHaveAttribute('data-placed', 'true');
+        await expect(label(page, id)).toHaveAttribute('data-covered', 'false');
+        const box = await label(page, id).boundingBox();
+        if (!box) throw new Error(`No label for ${id}`);
+        expect(box.x).toBeGreaterThanOrEqual(canvas.x);
+        expect(box.y).toBeGreaterThanOrEqual(canvas.y);
+        expect(box.x + box.width).toBeLessThanOrEqual(canvas.x + canvas.width);
+        expect(box.y + box.height).toBeLessThanOrEqual(canvas.y + canvas.height);
+        for (const other of boxes) {
+          const apart =
+            box.x >= other.x + other.width || other.x >= box.x + box.width || box.y >= other.y + other.height || other.y >= box.y + box.height;
+          expect(apart).toBe(true);
+        }
+        boxes.push(box);
+      }
+    };
+    await checkPlaces();
+    const text = await page.getByRole('main').innerText();
+    for (const id of figure.regions) expect(text).not.toContain(REGION_NAMES[id].name.en);
+    const button = await label(page, asked).getByRole('button').boundingBox();
+    expect(Math.min(button?.width ?? 0, button?.height ?? 0)).toBeGreaterThanOrEqual(44);
+
+    await flipButton(page).click();
+    await page.getByRole('button', { name: 'Show all names' }).click();
+    for (const id of figure.regions) await expect(label(page, id)).toHaveText(REGION_NAMES[id].name.en);
+    await waitForStillScene(page);
+    await checkPlaces();
+  });
+}
+
+test('hidden labels: uncover on the brain, judge, go on, and keep the progress after a reload', async ({ page }) => {
+  await openHiddenLabels(page, 'hippocampus');
+  await label(page, 'hippocampus').getByRole('button').click();
+  await expect(label(page, 'hippocampus')).toHaveText('Hippocampus');
+  await expect(label(page, 'thalamus')).toHaveText('');
+  await expect(nextButton(page)).toBeHidden();
+  await expect(page.getByRole('button', { name: 'I knew it' })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'I knew it' }).click();
+  await expect(verdict(page)).toContainText('You remembered it');
+  await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+  await nextButton(page).click();
+  await expect(page.getByText('Question 2 of 10')).toBeVisible();
+  await waitForStillScene(page);
+  await expect(page.getByTestId('markers')).toHaveText('?');
+  await flipButton(page).click();
+  await page.getByRole('button', { name: 'Not yet' }).click();
+  await page.reload();
+  await expect(verdict(page)).toContainText('Not yet');
+  await page.goto('./#/quiz');
+  const mode = page.getByRole('link', { name: /Hidden labels/ });
+  await expect(mode).toContainText('1 of 20 regions learned');
+  await expect(mode).toContainText('2 of 10 answered');
+});
+
+test('hidden labels: played with the keyboard alone', async ({ page }) => {
+  await openHiddenLabels(page, 'pons');
+  await page.getByRole('button', { name: 'Where is it, in words?' }).press('Enter');
+  await expect(page.getByText(/bulging middle part of the brainstem/)).toBeVisible();
+  await page.getByRole('button', { name: 'Hide the description' }).blur();
+  await page.keyboard.press('Space');
+  await expect(label(page, 'pons')).toHaveText('Pons');
+  await expect(page.getByRole('group', { name: 'Did you know the name?' })).toBeFocused();
+  await page.keyboard.press('2');
+  await expect(verdict(page)).toContainText('Not yet');
+  await expect(nextButton(page)).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Question 2 of 10')).toBeVisible();
+  await expect(flipButton(page)).toBeVisible();
+});
+
+test('hidden labels: labels follow the brain, fade when their region is hidden, and come back', async ({ page }) => {
+  await openHiddenLabels(page, 'frontal-lobe');
+  const point = page.locator('[data-line="occipital-lobe"] [data-point]');
+  const before = await point.getAttribute('transform');
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) throw new Error('The brain is not on the page');
+  // About a quarter turn, to the front of the brain: the back of the head is then out of sight.
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5, { steps: 6 });
+  await page.mouse.up();
+  await waitForStillScene(page);
+  await expect(label(page, 'occipital-lobe')).toHaveAttribute('data-covered', 'true');
+  await expect(label(page, 'frontal-lobe')).toHaveAttribute('data-covered', 'false');
+  expect(await point.getAttribute('transform')).not.toBe(before);
+  await page.getByRole('button', { name: 'Back to the first view' }).click();
+  await expect(label(page, 'occipital-lobe')).toHaveAttribute('data-covered', 'false');
 });
 
 test('without WebGL the 3D mode points to the one that works', async ({ page }) => {

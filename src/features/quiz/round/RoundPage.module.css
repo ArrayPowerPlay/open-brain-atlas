@@ -184,6 +184,17 @@
   .staged[data-answered='true'] .prompt {
     display: none;
   }
+
+  /* Labels need the room, also while the explanation is read. */
+  .staged[data-large-stage] .stage {
+    display: block;
+    height: auto;
+    mask-image: none;
+  }
+
+  .staged[data-revealed='true'] .prompt {
+    display: none;
+  }
 }
 
 @media (width >= 56rem) {
@@ -230,6 +241,11 @@
     height: auto;
     margin: calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-4)) calc(-1 * var(--page-gutter));
     mask-image: linear-gradient(to right, #000 90%, transparent);
+  }
+
+  /* Labels reach almost to the edge and must not fade; the mode fades its picture itself. */
+  .staged[data-large-stage] .stage {
+    mask-image: none;
   }
 
   .staged .panel {

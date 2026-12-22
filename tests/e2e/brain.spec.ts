@@ -2,6 +2,7 @@
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { largestDifference } from './support/pixels.ts';
 import { waitForStillScene } from './support/scene.ts';
 
 test.describe.configure({ timeout: 90_000 });
@@ -41,7 +42,7 @@ test('pressing the brain opens the region under the pointer, and dragging only t
   await waitForStillScene(page);
   await expect(page).toHaveURL(/#\/$/);
   await expect(panel(page)).toHaveCount(0);
-  expect((await page.locator('canvas').screenshot()).equals(before)).toBe(false);
+  expect(await largestDifference(page, await page.locator('canvas').screenshot(), before)).toBeGreaterThan(50);
 
   await press(page, point, isMobile);
   await expect(page).toHaveURL(/#\/region\/[a-z-]+$/);
@@ -157,10 +158,11 @@ test('the open panel leaves the brain in view, and the sheet on phones can be pu
   const handle = page.getByRole('button', { name: 'Show more of this panel' });
   const grip = await handle.boundingBox();
   if (!grip) throw new Error('The sheet has no handle');
-  /** Drags the handle up or down. */
-  const drag = async (distance: number) => {
+  /** Drags the handle up or down once the sheet stands still, starting some way below the top of the sheet. */
+  const drag = async (distance: number, below = 10) => {
+    await panel(page).evaluate((sheet) => Promise.all(sheet.getAnimations().map((animation) => animation.finished)));
     const current = await panel(page).boundingBox();
-    const y = (current?.y ?? 0) + 10;
+    const y = (current?.y ?? 0) + below;
     await page.mouse.move(grip.x + grip.width / 2, y);
     await page.mouse.down();
     await page.mouse.move(grip.x + grip.width / 2, y + distance, { steps: 4 });
@@ -169,7 +171,8 @@ test('the open panel leaves the brain in view, and the sheet on phones can be pu
   await drag(-150);
   await expect(panel(page)).toHaveAttribute('data-expanded', 'true');
   await expect(async () => expect((await panel(page).boundingBox())?.height).toBeGreaterThan(stage.height * 0.85)).toPass();
-  await drag(150);
+  // A finger rarely hits the thin bar itself: the area just below it must work as well.
+  await drag(150, 36);
   await expect(panel(page)).toHaveAttribute('data-expanded', 'false');
   // Back at exactly its first height, so the handle no longer moves when the next drag starts.
   await expect(async () => expect((await panel(page).boundingBox())?.height).toBeCloseTo(box.height, 0)).toPass();
@@ -198,12 +201,15 @@ test('the zoom buttons change the picture, and the camera returns to the first v
   const first = await canvas.screenshot();
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await waitForStillScene(page);
-  expect((await canvas.screenshot()).equals(first)).toBe(false);
+  expect(await largestDifference(page, await canvas.screenshot(), first)).toBeGreaterThan(50);
   await page.getByRole('button', { name: 'Back to the first view' }).click();
   // Away from the buttons, so that no hover colour differs from the first picture.
   await page.mouse.move(5, 5);
   await waitForStillScene(page);
-  await expect(async () => expect((await canvas.screenshot()).equals(first)).toBe(true)).toPass();
+  // Up to 2 of 255 is the browser's own noise in the background gradient, not a different view.
+  await expect(async () => {
+    expect(await largestDifference(page, await canvas.screenshot(), first)).toBeLessThanOrEqual(2);
+  }).toPass({ timeout: 20_000 });
 });
 
 test('nothing is requested from another site', async ({ page }) => {

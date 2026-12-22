@@ -10,6 +10,8 @@ import type { Direction } from './regionViews.ts';
 const FLIGHT_SECONDS = 1.1;
 const ZOOM_SECONDS = 0.3;
 const ZOOM_STEP = 0.75;
+/** Share of the speed that the glide after a drag loses in one sixtieth of a second. */
+const DAMPING = 0.09;
 
 /** What the camera should show: a sphere, seen from a direction (or from where the camera already is). */
 export interface Shot {
@@ -52,7 +54,6 @@ export class CameraRig {
   ) {
     this.controls = new OrbitControls(camera, element);
     this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.09;
     this.controls.rotateSpeed = 0.85;
     this.controls.zoomSpeed = 0.8;
     this.controls.minDistance = MIN_DISTANCE;
@@ -114,7 +115,7 @@ export class CameraRig {
     this.flight = { from: this.pose(), to, fromInset: this.shownInset, seconds, elapsed: 0 };
   }
 
-  /** Moves the camera forward by `delta` seconds. Returns true while a flight is under way. */
+  /** Moves the camera forward by `delta` seconds. Returns true while it flies, or turns and glides by hand. */
   tick(delta: number): boolean {
     const { flight, controls, camera } = this;
     if (flight) {
@@ -135,9 +136,12 @@ export class CameraRig {
     clampTarget(controls.target);
     // Without damping during a flight, or the last drag would push the camera off its path.
     controls.enableDamping = !flight;
-    controls.update();
+    // The controls slow down once per call. Counted in time instead, a glide of one second does not become a minute
+    // on a device that draws only one frame per second.
+    controls.dampingFactor = 1 - (1 - DAMPING) ** (delta * 60);
+    const moved = controls.update();
     this.applyInset();
-    return this.flight !== null;
+    return this.flight !== null || moved;
   }
 
   /** Shifts the picture so that its centre lies in the middle of the free part of the canvas. */

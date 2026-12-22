@@ -6,7 +6,7 @@ import type { QuestionSource } from '../engine/mode.ts';
 import type { Question } from '../engine/round.ts';
 
 /** Ids of the finished modes, used in the address. */
-export type QuizModeId = 'name-region' | 'find-region' | 'by-function';
+export type QuizModeId = 'name-region' | 'find-region' | 'hidden-labels' | 'by-function';
 
 /** What a mode's parts are given while a question is on screen. */
 export interface QuestionProps {
@@ -15,6 +15,10 @@ export interface QuestionProps {
   chosen: string | null;
   /** Answers with one of the question's options. Only the first answer counts. */
   onAnswer: (option: string) => void;
+  /** True once the visitor asked to see the solution. An answered question is always revealed. */
+  revealed: boolean;
+  /** Shows the solution before the answer, for modes in which the visitors judge themselves. */
+  onReveal: () => void;
 }
 
 /** One quiz mode. Its texts are `quiz.mode.<id>.title`, `.text`, `.total` and `.known`. */
@@ -26,12 +30,16 @@ export interface QuizMode {
   Stage?: ComponentType<QuestionProps>;
   /** True when the stage also holds the controls to answer with, and so needs more room on phones. */
   answersOnStage?: boolean;
+  /** True when a large picture must stay in view on phones, also below the explanation. */
+  largeStage?: boolean;
+  /** True when the visitors judge their own answers, so the texts speak of remembering instead of being right. */
+  selfGraded?: boolean;
   /** The question itself, as plain text inside a heading. */
   Prompt: ComponentType<{ question: Question }>;
   /** The controls to answer with, unless the answer is given on the stage. */
   Answers?: ComponentType<QuestionProps>;
-  /** Shown after answering, with the chosen option. */
-  Explanation: ComponentType<{ question: Question; chosen: string }>;
+  /** Shown after answering, with the chosen option. Left out when `Answers` explains the solution itself. */
+  Explanation?: ComponentType<{ question: Question; chosen: string }>;
   /** Further links below the explanation, such as sources. */
   Sources?: ComponentType<{ question: Question }>;
 }

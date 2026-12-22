@@ -16,7 +16,7 @@ import {
   type Raycaster,
 } from 'three';
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
-import { getRegionMeshes, REGION_NAMES, type RegionId } from '../../../data/regions/index.ts';
+import { getRegion, getRegionMeshes, REGION_NAMES, type RegionId } from '../../../data/regions/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
 import { createDepthMaterial, createGlassMaterial, createSolidMaterial, type GlassMaterial } from './glassMaterial.ts';
 import { getMeshLook, MESH_IDS, regionOfMesh, type MeshLook, type SceneView } from './meshLook.ts';
@@ -65,6 +65,15 @@ function levelsOf(look: MeshLook): Levels {
   };
 }
 
+/** What a ray met first: the region, or null for tissue shown only for context, and the place. */
+export interface Hit {
+  region: RegionId | null;
+  point: Vector3;
+}
+
+/** How many points of the surface are enough to know its outline. */
+const OUTLINE_POINTS = 1500;
+
 /** Runs a task when the browser has nothing better to do. Returns a function that cancels it. */
 function whenIdle(task: () => void): () => void {
   // Safari has no requestIdleCallback.
@@ -111,14 +120,16 @@ export class BrainModel {
     return { id, mesh, depthMesh, solid, glass, look, current: levelsOf(look), color: new Color(), accentColor: new Color(), mutedColor: new Color() };
   }
 
-  /** Reads the colours of the current theme again. */
-  updateColors() {
+  /** Reads the colours of the current theme again. The parts of a region in `whole` get the colour of that region. */
+  updateColors(whole: readonly RegionId[] = []) {
     const muted = readToken('--brain-muted');
     const whiteMatter = readToken('--brain-white-matter');
     const accent = readToken(ACCENT_TOKEN);
     for (const part of this.parts) {
       const region = regionOfMesh(part.id);
-      part.color.set(region ? readToken(REGION_NAMES[region].color) : whiteMatter);
+      const parent = region && getRegion(region).parent;
+      const painted = parent && whole.includes(parent) ? parent : region;
+      part.color.set(painted ? readToken(REGION_NAMES[painted].color) : whiteMatter);
       part.accentColor.set(region ? accent : whiteMatter);
       part.mutedColor.set(region ? muted : whiteMatter);
       this.draw(part);
@@ -176,6 +187,11 @@ export class BrainModel {
    * the outer shell. White matter blocks the ray, so nothing hidden behind it can be picked.
    */
   pick(raycaster: Raycaster): RegionId | null {
+    return this.hit(raycaster)?.region ?? null;
+  }
+
+  /** Like `pick`, but also tells where the ray met the surface. Returns null when it met nothing. */
+  hit(raycaster: Raycaster): Hit | null {
     raycaster.firstHitOnly = true;
     const visible = this.parts.filter((part) => part.look.visible);
     const groups = [
@@ -185,33 +201,57 @@ export class BrainModel {
     ];
     for (const group of groups) {
       const [hit] = raycaster.intersectObjects(group.map((part) => part.mesh), false);
-      if (hit) return regionOfMesh(hit.object.name);
+      if (hit) return { region: regionOfMesh(hit.object.name), point: hit.point };
     }
     return null;
   }
 
-  /** Returns the box around a region and its children, or around the whole brain. */
-  getBounds(region: RegionId | null): { center: Vector3; radius: number; bottom: number } {
-    const wanted = region ? getRegionMeshes(region) : MESH_IDS;
+  /** Returns points spread over everything visible but glass, to measure how much room it takes up on screen. */
+  getOutline(): Vector3[] {
+    const visible = this.parts.filter(({ look }) => look.visible && look.solid);
+    const total = visible.reduce((sum, { mesh }) => sum + (mesh.geometry.getAttribute('position')?.count ?? 0), 0);
+    const step = Math.max(Math.floor(total / OUTLINE_POINTS), 1);
+    return visible.flatMap(({ mesh }) => {
+      const position = mesh.geometry.getAttribute('position');
+      const points: Vector3[] = [];
+      for (let index = 0; index < (position?.count ?? 0); index += step) {
+        points.push(new Vector3().fromBufferAttribute(position, index).applyMatrix4(mesh.matrix));
+      }
+      return points;
+    });
+  }
+
+  /** Returns the box around regions and their children, or around the whole brain. */
+  getBox(regions: readonly RegionId[] | null): Box3 {
+    const wanted = regions ? regions.flatMap(getRegionMeshes) : MESH_IDS;
     const box = new Box3();
     for (const { id, mesh } of this.parts) {
       if (!wanted.includes(id)) continue;
       if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
       if (mesh.geometry.boundingBox) box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix));
     }
+    return box;
+  }
+
+  /** Returns the middle, half the diagonal and the lowest height of the box around regions or the whole brain. */
+  getBounds(regions: readonly RegionId[] | null): { center: Vector3; radius: number; bottom: number } {
+    const box = this.getBox(regions);
     return { center: box.getCenter(new Vector3()), radius: box.getSize(new Vector3()).length() / 2, bottom: box.min.y };
   }
 
   /**
    * Prepares fast picking, one mesh at a time while the browser is idle, so the page never freezes.
-   * Until a mesh is ready, picking it works but is slower.
+   * Until a mesh is ready, picking it works but is slower. `onReady` is called once all are ready.
    */
-  preparePicking() {
+  preparePicking(onReady?: () => void) {
     const next = this.parts.find(({ mesh }) => !mesh.geometry.boundsTree);
-    if (!next) return;
+    if (!next) {
+      onReady?.();
+      return;
+    }
     this.cancelIdle = whenIdle(() => {
       next.mesh.geometry.boundsTree = new MeshBVH(next.mesh.geometry);
-      this.preparePicking();
+      this.preparePicking(onReady);
     });
   }
 

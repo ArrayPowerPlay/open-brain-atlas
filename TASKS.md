@@ -65,7 +65,7 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Khung quiz: điểm, giải thích, lặp lại câu sai, lưu tiến độ
 - [x] Chế độ 1: Vùng này là gì?
 - [x] Chế độ 2: Tìm vùng
-- [ ] Chế độ 3: Vùng bị che
+- [x] Chế độ 3: Vùng bị che
 - [x] Chế độ 4: khoảng 100 câu theo chức năng, song ngữ. Mỗi câu có 4 đáp án, đúng 1 đáp án đúng, giải thích, nguồn, độ khó
 - [x] Test bộ câu hỏi: đủ số lượng, không trùng, ID vùng hợp lệ, đủ hai ngôn ngữ, câu chia đều các vùng
 - [x] Một agent khác với agent viết soát lại từng câu: có hai đáp án cùng đúng không, nguồn có nói đúng ý đó không
@@ -75,7 +75,7 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Tài liệu: lọc theo chủ đề, loại và độ khó; sắp từ dễ tới sâu
 
 ## 8. Soát và hoàn thiện
-- [ ] **Ưu tiên:** E2E chập chờn trên GitHub Actions (đỏ 3 lượt lúc 03:00–03:05, xanh lại lúc 03:15 mà chưa sửa gì). `brain.spec` (nút về góc ban đầu, từng trượt cả ở máy, nghi lỗi thật; kéo bảng trên điện thoại), `neuron.spec` (máy chậm, đổi tốc độ), `quiz.spec` (mở trang vùng). Tìm nguyên nhân thật, không nới lỏng test
+- [x] Sửa E2E chập chờn trên GitHub Actions: tìm nguyên nhân từng test (xem `docs/decisions.md`), chia E2E ra 4 máy
 - [ ] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
 - [ ] Sửa lỗi, soát lại
 - [ ] Kiểm tra tốc độ tải và độ mượt
@@ -104,3 +104,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
   2. Quiz chế độ 3 "Vùng bị che": cần cách gắn nhãn vào vùng trong `BrainCanvas`; tâm hộp bao của vùng có đôi rơi vào giữa não nên phải lấy điểm trên bề mặt. `answer()` chỉ nhận giá trị có trong `question.options`.
   3. Soát thiết kế (agent mới, high), kèm các lỗi nhỏ đã biết: hai mục ghi ở dòng 02:59; link trong bảng thông tin não (`LearnMore.tsx`) chưa mở tab mới như các tab khác.
   4. Kiểm tra tốc độ tải, README có ảnh thật, xem bản đã đăng, chạy lại toàn bộ kiểm tra.
+- 23/12 06:36: Xong quiz chế độ 3 và sửa E2E chập chờn. 1158 unit qua; E2E 136 qua, 1 trượt: hình "areas" của "Vùng bị che" trên điện thoại đo vị trí khi nhãn còn đang dời (lặp lại 2/8 lần), đang sửa. Soát thiết kế vòng 1: 0 nặng, 8 vừa, 14 nhẹ. Đang làm (chưa commit): một agent sửa tab Neuron, một agent sửa não 3D, quiz và hai tab đọc. Tiếp theo: soát vòng 2, README, xem bản trên web.

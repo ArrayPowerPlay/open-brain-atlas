@@ -6,9 +6,11 @@ import {
   answerWritten,
   confirmButton,
   fixQuizDraws,
+  flipButton,
   markPlace,
   nextButton,
   openFindRegion,
+  openHiddenLabels,
   option,
   PLACES,
 } from '../e2e/support/quiz.ts';
@@ -94,6 +96,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
           await shot('marked');
           await confirmButton(page).click();
           await shot('answered');
+        });
+      }
+
+      // One question from each picture.
+      for (const region of ['frontal-lobe', 'somatosensory-cortex', 'hippocampus', 'cingulate-cortex', 'hypothalamus']) {
+        test(`hidden ${region}`, async ({ page }, testInfo) => {
+          const shot = async (name: string) => {
+            await settle(page);
+            await waitForStillScene(page);
+            await page.screenshot({ path: `screenshots/quiz-hidden-${region}-${name}-${suffix(testInfo.project.name)}` });
+          };
+          await openHiddenLabels(page, region);
+          await shot('covered');
+          await flipButton(page).click();
+          await shot('flipped');
+          await page.getByRole('button', { name: /^(Show all names|Xem hết nhãn)$/ }).click();
+          await shot('all');
+          await page.keyboard.press('1');
+          await shot('graded');
         });
       }
 

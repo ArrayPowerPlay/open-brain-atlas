@@ -13,9 +13,11 @@ const isCI = Boolean(process.env.CI);
 
 /**
  * Forces software WebGL (SwiftShader), so rendering is the same with or without a GPU,
- * on a developer machine and on GitHub Actions.
+ * on a developer machine and on GitHub Actions. The last flag keeps that emulated GPU for the 3D brain alone.
+ * Without it Chromium also paints text and SVG on it, which stopped the neuron scenes for up to 5 seconds and
+ * held up closing pages and opening new ones. Real devices without a GPU paint on the CPU too.
  */
-const WEBGL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+const WEBGL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-rasterization'];
 
 /** Optional folder filled by scripts/setup-browser-libs.sh on machines that lack a system library. */
 const LOCAL_LIBS = fileURLToPath(new URL('.work/browser-libs', import.meta.url));
@@ -36,8 +38,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
-  // Software WebGL is CPU-heavy: too many parallel pages starve each other and cause timeouts.
-  workers: 2,
+  // Drawing one brain in software already keeps all four cores of a CI machine busy, so a second page would only slow
+  // down both. CI spreads the tests over several machines instead.
+  workers: isCI ? 1 : 2,
+  // Leaving a page while brain frames are still being drawn holds up the next page until they are done: 3 seconds on
+  // four free cores, 7 on two. A real graphics card needs milliseconds. Passing checks do not wait any longer.
+  expect: { timeout: 15_000 },
   reporter: isCI ? [['github'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: BASE_URL,
@@ -56,8 +62,9 @@ export default defineConfig({
         ...devices['Pixel 7'],
         viewport: { width: 390, height: 844 },
         screen: { width: 390, height: 844 },
-        // Pixel 7 uses 2.625; a ratio of 2 keeps software rendering reasonably fast.
-        deviceScaleFactor: 2,
+        // Pixel 7 uses 2.625. The tests check behaviour and layout in CSS pixels, so 1 is enough and draws a quarter
+        // of the pixels. Pictures for review by eye use 2, see playwright.screenshots.config.ts.
+        deviceScaleFactor: 1,
         isMobile: true,
         hasTouch: true,
       },

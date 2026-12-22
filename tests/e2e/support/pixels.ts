@@ -14,6 +14,31 @@ export interface PixelStats {
 }
 
 /**
+ * Returns the largest difference (0–255) of any colour channel between two screenshots of the same size. Chromium
+ * dithers CSS gradients a little differently each time it paints them, so two shots of one picture can differ by 1
+ * or 2. Anything that moved differs far more, because of the edges in the picture.
+ */
+export async function largestDifference(page: Page, first: Buffer, second: Buffer): Promise<number> {
+  return page.evaluate(
+    async (images) => {
+      /** Decodes one PNG into its colour values. */
+      const decode = async (base64: string) => {
+        const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+        const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+        if (!context) throw new Error('2D canvas is not available');
+        context.drawImage(bitmap, 0, 0);
+        return context.getImageData(0, 0, bitmap.width, bitmap.height);
+      };
+      const [a, b] = await Promise.all(images.map(decode));
+      if (!a || !b || a.width !== b.width || a.height !== b.height) throw new Error('The screenshots differ in size');
+      return a.data.reduce((largest, value, index) => Math.max(largest, Math.abs(value - b.data[index]!)), 0);
+    },
+    [first.toString('base64'), second.toString('base64')],
+  );
+}
+
+/**
  * Decodes a PNG inside the browser (so no image library is needed) and summarises its colours.
  * It reads the screenshot, not the WebGL buffer, so it measures what a user would actually see.
  */

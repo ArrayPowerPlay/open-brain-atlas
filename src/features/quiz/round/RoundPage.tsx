@@ -52,10 +52,13 @@ function No3D({ mode }: { mode: QuizMode }) {
 function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNext: () => void }) {
   const { t, language } = useI18n();
   const { question, chosen } = round;
-  const { Explanation, Sources } = mode;
+  const { Explanation, Sources, selfGraded } = mode;
   const box = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const correct = chosen === question.answer;
+  const verdict = selfGraded
+    ? t(correct ? 'quiz.self.right' : 'quiz.self.wrong')
+    : t(correct ? 'quiz.right' : 'quiz.wrong');
 
   useEffect(() => {
     if (chosen === null) return;
@@ -83,9 +86,9 @@ function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNex
           <>
             <p className={styles.result} data-correct={correct}>
               <ResultMark correct={correct} />
-              {t(correct ? 'quiz.right' : 'quiz.wrong')}
+              {verdict}
             </p>
-            <Explanation question={question} chosen={chosen} />
+            {Explanation && <Explanation question={question} chosen={chosen} />}
           </>
         )}
       </div>
@@ -127,6 +130,10 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   const next = useCallback(() => goOn(mode), [mode]);
   const number = results.length + (chosen === null ? 1 : 0);
   const shownNumber = useRef(number);
+  // Tied to the number, so the next question starts covered. Not saved: after a reload the visitor may try again.
+  const [revealedNumber, setRevealedNumber] = useState<number | null>(null);
+  const onReveal = useCallback(() => setRevealedNumber(number), [number]);
+  const questionProps = { question, chosen, onAnswer, revealed: chosen !== null || revealedNumber === number, onReveal };
 
   // Shows the next question from its beginning and tells screen readers about it.
   useEffect(() => {
@@ -137,25 +144,31 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   }, [number]);
 
   return (
-    <div className={Stage ? styles.staged : styles.page} data-answered={chosen !== null} data-answers-on-stage={mode.answersOnStage}>
+    <div
+      className={Stage ? styles.staged : styles.page}
+      data-answered={chosen !== null}
+      data-answers-on-stage={mode.answersOnStage}
+      data-large-stage={mode.largeStage}
+      data-revealed={questionProps.revealed}
+    >
       <Heading mode={mode} />
       {Stage && (
         <div className={styles.stage}>
-          <Stage question={question} chosen={chosen} onAnswer={onAnswer} />
+          <Stage {...questionProps} />
         </div>
       )}
       <div className={styles.panel}>
         <div className={styles.progress}>
           <p>
             {t('quiz.progress', { number, total: ROUND_LENGTH })}
-            <span className="visually-hidden"> {t('quiz.score', { score: score(round) })}</span>
+            <span className="visually-hidden"> {t(mode.selfGraded ? 'quiz.self.score' : 'quiz.score', { score: score(round) })}</span>
           </p>
           <RoundMarks round={round} />
         </div>
         <h2 ref={prompt} tabIndex={-1} className={styles.prompt}>
           <Prompt question={question} />
         </h2>
-        {Answers && <Answers question={question} chosen={chosen} onAnswer={onAnswer} />}
+        {Answers && <Answers {...questionProps} />}
         <Feedback mode={mode} round={round} onNext={next} />
       </div>
     </div>

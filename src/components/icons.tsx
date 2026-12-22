@@ -242,6 +242,18 @@ export function PointedBrainIcon() {
   );
 }
 
+/** The brain of BrainIcon with a covered label tied to it. */
+export function LabelledBrainIcon() {
+  return (
+    <Icon>
+      <path d="M12.5 16.8H8.5a3.4 3.4 0 0 1-3.3-3.1A4.1 4.1 0 0 1 3.8 7.7 5 5 0 0 1 9 4a7 7 0 0 1 6.5.3 6 6 0 0 1 4.6 3.4" />
+      <path d="M9.5 10.2 14 13.5M12.5 16.8c1.3.6 1.8 2.2 1.8 4.2" />
+      <circle cx="9" cy="9.8" r="1" fill="currentColor" />
+      <rect x="14" y="11.3" width="8" height="5" rx="1.6" fill="currentColor" />
+    </Icon>
+  );
+}
+
 /** Three answers, one of them chosen. */
 export function ChoicesIcon() {
   return (

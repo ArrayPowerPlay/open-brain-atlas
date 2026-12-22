@@ -10,6 +10,7 @@ import { displayName, getRegion, isRegionId, LAYERS, REGIONS, type RegionId } fr
 import type { BrainCanvasProps } from '../brain/scene/BrainCanvas.tsx';
 import { supportsWebGL } from '../brain/scene/webgl.ts';
 import { findRegion } from './engine/findRegion.ts';
+import { figureOf, hiddenLabels } from './engine/hiddenLabels.ts';
 import { ROUND_LENGTH } from './engine/round.ts';
 import QuizPage from './QuizPage.tsx';
 import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
@@ -17,7 +18,17 @@ import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
 vi.mock('../brain/scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
 
 vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
-  default: ({ highlighted, focus, palette, label, visibleLayers, keptRegions, getHoverLabel, onRegionClick }: BrainCanvasProps) => (
+  default: ({
+    highlighted,
+    focus,
+    palette,
+    label,
+    visibleLayers,
+    keptRegions,
+    getHoverLabel,
+    onRegionClick,
+    markers,
+  }: BrainCanvasProps) => (
     <div
       data-testid="scene"
       aria-label={label}
@@ -30,6 +41,11 @@ vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
     >
       {onRegionClick &&
         REGIONS.map(({ id }) => <button key={id} data-testid={`click-${id}`} onClick={() => onRegionClick(id)} />)}
+      {markers?.map(({ regionId, content, active }) => (
+        <div key={regionId} data-testid={`marker-${regionId}`} data-active={active}>
+          {content}
+        </div>
+      ))}
     </div>
   ),
 }));
@@ -80,12 +96,18 @@ beforeEach(() => {
 });
 
 describe('list of modes', () => {
-  it('shows only the finished modes, each with a link', () => {
+  it('shows the four modes, each with a link', () => {
     open();
     const links = screen.getAllByRole('link');
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['#/quiz/name-region', '#/quiz/find-region', '#/quiz/by-function']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '#/quiz/name-region',
+      '#/quiz/find-region',
+      '#/quiz/hidden-labels',
+      '#/quiz/by-function',
+    ]);
     expect(links[0]).toHaveTextContent('20 regions');
-    expect(links[2]).toHaveTextContent('100 questions');
+    expect(links[2]).toHaveTextContent('20 regions');
+    expect(links[3]).toHaveTextContent('100 questions');
     expect(screen.queryByRole('button', { name: 'Delete my progress' })).not.toBeInTheDocument();
   });
 
@@ -280,6 +302,109 @@ describe('find the region', () => {
     expect(options()).toHaveLength(4);
     await userEvent.click(screen.getByRole('button', { name: /bulging middle part of the brainstem/ }));
     expect(verdict()).toHaveTextContent('That’s right');
+  });
+});
+
+describe('hidden labels', () => {
+  /** Opens the mode with a chosen region, by saving a round that asks for it. */
+  async function ask(id: RegionId) {
+    const question = hiddenLabels.build(id, () => 0.5);
+    sessionStorage.setItem(
+      `${ROUND_KEY}hidden-labels`,
+      JSON.stringify({ question, chosen: null, results: [], finished: false }),
+    );
+    open('#/quiz/hidden-labels');
+    return screen.findByTestId('scene');
+  }
+  const flip = () => screen.getByRole('button', { name: 'Uncover the name' });
+  const knew = () => screen.queryByRole('button', { name: /I knew it/ });
+  const missed = () => screen.queryByRole('button', { name: /Not yet/ });
+  const names = () => REGIONS.map(({ id }) => displayName(id, 'en')).filter((name) => document.body.textContent.includes(name));
+
+  it('covers every name, then uncovers only the one in question', async () => {
+    const scene = await ask('hippocampus');
+    const { regions } = figureOf('hippocampus');
+    expect(scene).toHaveAttribute('data-highlighted', regions.join());
+    expect(scene).toHaveAttribute('data-tells-names', 'false');
+    expect(within(scene).getAllByTestId(/^marker-/)).toHaveLength(regions.length);
+    expect(screen.getByTestId('marker-hippocampus')).toHaveAttribute('data-active', 'true');
+    expect(names()).toEqual([]);
+    expect(knew()).not.toBeInTheDocument();
+
+    await userEvent.click(flip());
+    expect(screen.getByTestId('marker-hippocampus')).toHaveTextContent('Hippocampus');
+    expect(screen.getByTestId('marker-thalamus')).toHaveTextContent('');
+    const spoken = screen.getAllByRole('status').find((status) => status.textContent.includes('Hippocampus'));
+    expect(spoken).toHaveTextContent('Tucked into the inner side of the temporal lobe');
+    expect(knew()).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Next question' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Show all names' }));
+    expect(screen.getByTestId('marker-thalamus')).toHaveTextContent('Thalamus');
+    await userEvent.click(screen.getByRole('button', { name: 'Cover the other names' }));
+    expect(screen.getByTestId('marker-thalamus')).toHaveTextContent('');
+  });
+
+  it('uncovers the name with a click on the label itself', async () => {
+    await ask('pons');
+    await userEvent.click(within(screen.getByTestId('marker-pons')).getByRole('button'));
+    expect(screen.getByTestId('marker-pons')).toHaveTextContent('Pons');
+    expect(knew()).toBeInTheDocument();
+  });
+
+  it('is played with the keyboard alone, and covers the labels of the next question', async () => {
+    await ask('insula');
+    await userEvent.keyboard('1');
+    expect(screen.getByText(/Question 1 of 10/)).toBeInTheDocument();
+    expect(knew()).not.toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    expect(knew()).toBeInTheDocument();
+    // A second press must not grade the answer.
+    await userEvent.keyboard('{Enter}');
+    expect(knew()).toBeInTheDocument();
+    await userEvent.keyboard('1');
+    expect(screen.getByText('You remembered it')).toBeInTheDocument();
+    expect(knew()).not.toBeInTheDocument();
+    expect(nextButton()).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByText(/Question 2 of 10/)).toBeInTheDocument();
+    expect(names()).toEqual([]);
+    await userEvent.keyboard(' ');
+    expect(names()).not.toEqual([]);
+    await userEvent.keyboard('2');
+    expect(screen.getByText('Not yet. You will see it again soon')).toBeInTheDocument();
+  });
+
+  it('describes the place in words on request', async () => {
+    await ask('amygdala');
+    const hint = screen.getByRole('button', { name: 'Where is it, in words?' });
+    expect(hint).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(hint);
+    expect(screen.getByText(/shaped roughly like an almond/)).toBeInTheDocument();
+    expect(names()).not.toContain('Amygdala');
+  });
+
+  it('keeps an uncovered and graded question after a visit elsewhere', async () => {
+    const id = 'medulla';
+    await ask(id);
+    await userEvent.keyboard(' 2');
+    goTo('#/quiz');
+    expect(screen.getByRole('link', { name: /Hidden labels/ })).toHaveTextContent('1 of 10 answered');
+    goTo('#/quiz/hidden-labels');
+    expect(await screen.findByTestId(`marker-${id}`)).toHaveTextContent('Medulla');
+    expect(missed()).not.toBeInTheDocument();
+    expect(nextButton()).toBeInTheDocument();
+  });
+
+  it('ends with the number of names remembered', async () => {
+    await ask('thalamus');
+    for (let turn = 0; turn < ROUND_LENGTH; turn += 1) {
+      await userEvent.keyboard(turn === 0 ? ' 2' : ' 1');
+      await userEvent.click(nextButton());
+    }
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('9 of 10 remembered');
+    const review = within(screen.getByRole('list')).getAllByRole('link');
+    expect(review.map((link) => link.getAttribute('href'))).toEqual(['#/region/thalamus']);
   });
 });
 

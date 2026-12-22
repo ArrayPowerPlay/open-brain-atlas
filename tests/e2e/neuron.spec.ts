@@ -3,6 +3,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { neuronScenes } from '../../src/data/neuron/index.ts';
+import { MAX_FRAME_SECONDS } from '../../src/features/neuron/clock/clock.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
 const speed = (page: Page) => page.getByRole('slider', { name: 'Speed' });
@@ -62,24 +63,30 @@ test('changing the speed while playing neither jumps nor restarts', async ({ pag
 test('a slow device shows fewer frames, but the scene still takes its normal time', async ({ page }) => {
   await page.goto('./#/neuron');
   await expect(timeline(page)).toBeVisible();
-  const { played, passed } = await page.evaluate(async () => {
+  const { played, frames } = await page.evaluate(async () => {
     const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
     /** Keeps the page busy, so that it reaches only about three frames per second. */
     const stall = () => {
       const end = performance.now() + 300;
       while (performance.now() < end);
     };
-    const nextFrame = () => new Promise(requestAnimationFrame);
-    await nextFrame();
-    const from = { scene: Number(slider.value), clock: performance.now() };
+    /** Waits for the next frame and returns its time, the same one that the animation gets. */
+    const nextFrame = () => new Promise<number>(requestAnimationFrame);
+    let previous = await nextFrame();
+    const start = Number(slider.value);
+    const lengths: number[] = [];
     for (let frame = 0; frame < 10; frame += 1) {
       stall();
-      await nextFrame();
+      const time = await nextFrame();
+      lengths.push((time - previous) / 1000);
+      previous = time;
     }
-    return { played: Number(slider.value) - from.scene, passed: (performance.now() - from.clock) / 1000 };
+    return { played: Number(slider.value) - start, frames: lengths };
   });
+  // A busy test machine can add a pause of its own. Beyond the clock's limit such a frame counts as a hidden tab.
+  const passed = frames.reduce((sum, length) => sum + Math.min(length, MAX_FRAME_SECONDS), 0);
   expect(passed).toBeGreaterThan(2.9);
-  expect(played / passed).toBeGreaterThan(0.8);
+  expect(played / passed).toBeGreaterThan(0.95);
 });
 
 test('the space bar pauses the picture and does not scroll the page', async ({ page }) => {

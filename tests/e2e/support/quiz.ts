@@ -67,6 +67,23 @@ export async function openFindRegion(page: Page, id: string) {
   await page.goto('./#/quiz/find-region');
 }
 
+/** Opens the mode "Hidden labels" with a chosen region, by saving a round that asks for it. */
+export async function openHiddenLabels(page: Page, id: string) {
+  await page.addInitScript(
+    (question) => {
+      if (sessionStorage.length > 0) return;
+      const round = { question, chosen: null, results: [], finished: false };
+      sessionStorage.setItem('oba-quiz-round-hidden-labels', JSON.stringify(round));
+    },
+    { cardId: id, regionId: id, options: ['knew', 'missed'], answer: 'knew' },
+  );
+  await page.goto('./#/quiz/hidden-labels');
+  await waitForStillScene(page);
+}
+
+/** Returns the button beside the brain that uncovers the name in question. */
+export const flipButton = (page: Page) => page.getByRole('button', { name: /^(Uncover the name|Lật nhãn)$/ });
+
 /** Returns the button that confirms the marked region, in either state and language. */
 export const confirmButton = (page: Page) =>
   page.getByRole('button', { name: /^(Mark a region on the brain|Choose this region|Đánh dấu một vùng trên não|Chọn vùng này)$/ });

@@ -1,4 +1,5 @@
 # Checks every pull request and every push to main. Pushes to main are then published to GitHub Pages.
+# The site is built once: the browser tests and the published site use exactly the same files.
 # Pages must be enabled once in the repository settings with "GitHub Actions" as the source.
 name: Check and deploy
 
@@ -10,14 +11,15 @@ on:
 permissions:
   contents: read
 
+# Newer commits on a pull request make its older run pointless; runs on main always finish.
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    # Newer commits on a pull request make its older checks pointless; checks on main always finish.
-    concurrency:
-      group: check-${{ github.event.pull_request.number || github.sha }}
-      cancel-in-progress: true
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,31 +30,66 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run typecheck
       - run: npm test
+      # Checks the types first.
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Hand the site to the browser tests
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+      # Only stored here. The deploy job publishes it after the browser tests have passed.
+      - name: Store the site for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  # Drawing the 3D brain without a graphics card takes the whole machine, so the tests share several machines.
+  e2e:
+    name: e2e (${{ matrix.project }} ${{ matrix.shard }}/2)
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      # One failure should not hide the others.
+      fail-fast: false
+      matrix:
+        project: [desktop, mobile]
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2
       - name: Upload Playwright report and screenshots
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.project }}-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
             screenshots/
           if-no-files-found: ignore
           retention-days: 7
-      - name: Upload site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
+    needs: [check, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # One deployment at a time, and never interrupt one that is already running.

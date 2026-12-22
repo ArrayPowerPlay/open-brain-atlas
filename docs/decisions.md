@@ -145,3 +145,17 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Thuỳ đảo và vỏ não hồi đai được giữ lại ở nấc "Chất trắng"** trong riêng chế độ này. Nếu không, bóc vỏ não là mất cả hai và không bấm được.
 - **Hỏi cả thuỳ mà bấm vùng con thì đúng.** Hỏi vùng con mà bấm phần khác của thuỳ thì sai, có giải thích.
 - **Có cách trả lời không cần não 3D:** chọn theo mô tả vị trí, dùng được bằng bàn phím và trình đọc màn hình.
+
+## Quiz chế độ "Vùng bị che" (2026-12-23)
+
+- **5 hình cố định** (các thuỳ, vùng nhỏ của vỏ não, vùng sâu, vỏ não khuất, thân não). Mỗi vùng được hỏi ở một hình để luôn nhìn thấy rõ.
+- **Thuỳ và phần của thuỳ không bao giờ ở cùng một hình**, tránh nhập nhằng. Vùng không có nhãn thì tô xám hoặc trong suốt.
+- **Người chơi tự chấm "nhớ" hoặc "chưa nhớ"** như flashcard, nên kết quả ghi "nhớ được" thay cho "đúng".
+
+## E2E trên GitHub Actions (2026-12-23)
+
+- **Chia E2E ra 4 máy, mỗi máy một luồng.** Vẽ não 3D bằng CPU chiếm hết một máy, chạy hai trang cùng lúc chỉ làm chậm cả hai. Bản đăng lên web chính là bản đã test.
+- **Chỉ dùng GPU giả lập cho phần 3D** (`--disable-gpu-rasterization`). Trước đó cả chữ và SVG cũng vẽ bằng nó, làm trang đứng tới 5 giây.
+- **`expect` chờ tối đa 15 giây**, vì khi rời trang 3D phải đợi các khung hình đang vẽ dở. Đo được 3 giây với 4 nhân, gần 7 giây với 2 nhân; card đồ hoạ thật chỉ mất vài mili giây.
+- **E2E điện thoại vẽ ở tỉ lệ điểm ảnh 1**, ảnh để xem bằng mắt vẫn là 2.
+- **Camera trôi và bay tính theo thời gian**, không theo số khung hình, để máy yếu không bị trôi lâu.

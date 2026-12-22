@@ -33,11 +33,11 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Thanh điều hướng 5 tab, dùng được trên điện thoại
 
 ## 3. Nội dung
-- [ ] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
-- [ ] Kiểm tra toàn bộ link trong `docs/source-links.md`, sửa hoặc thay link hỏng
-- [ ] Đọc từng nguồn, viết tóm tắt tổng quan 2–4 câu, song ngữ
+- [~] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
+- [x] Kiểm tra toàn bộ link trong `docs/source-links.md`, sửa hoặc thay link hỏng
+- [x] Đọc từng nguồn, viết tóm tắt tổng quan 2–4 câu, song ngữ
 - [ ] Viết nội dung từng vùng: vị trí, chức năng, kiến thức cơ bản, link liên quan (bổ sung link nếu thiếu)
-- [ ] Sự thật thú vị và hiểu nhầm, khoảng 12–16 mục có nguồn. Gợi ý: chỉ dùng 10% não, người não trái/não phải,
+- [x] Sự thật thú vị và hiểu nhầm, khoảng 12–16 mục có nguồn. Gợi ý: chỉ dùng 10% não, người não trái/não phải,
       app luyện não, glia chỉ là "keo dán", mỗi vùng chỉ làm một việc, ảnh fMRI là ảnh chụp suy nghĩ
 
 ## 4. Trang não 3D
@@ -90,3 +90,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
 - 23/12 00:55: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.
 - 23/12 01:10: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.
+- 23/12 01:25: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).

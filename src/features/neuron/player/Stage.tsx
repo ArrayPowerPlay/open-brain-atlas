@@ -9,17 +9,20 @@ import { useClockValue } from '../clock/useClockValue.ts';
 import type { SceneDrawing } from '../scenes/types.ts';
 import styles from './Stage.module.css';
 
-/** Below this width the picture uses its layout for narrow screens. */
-const COMPACT_QUERY = '(width < 44rem)';
+/**
+ * On these screens the picture uses its compact layout, whose words are larger compared with the whole. Besides phones
+ * that includes medium-sized low windows, where the explanation stands beside the picture (see ScenePlayer.module.css).
+ */
+const COMPACT_QUERY = '(width < 56rem), (width < 72rem) and (height < 54rem)';
 
-/** Subscribes to changes of the screen width around the limit. */
+/** Subscribes to changes of the screen size around the limits. */
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(COMPACT_QUERY);
   query.addEventListener('change', onChange);
   return () => query.removeEventListener('change', onChange);
 }
 
-/** Returns whether the screen is narrow. */
+/** Returns whether the screen needs the compact layout. */
 const isCompact = () => window.matchMedia(COMPACT_QUERY).matches;
 
 /** Draws the scene at the clock's current time. */

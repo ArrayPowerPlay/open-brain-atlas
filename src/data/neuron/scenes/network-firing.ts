@@ -71,6 +71,10 @@ export const networkFiring = defineScene({
       vi: 'Mạng thật có hàng nghìn neuron và nhiều kết nối hơn hẳn. Hai mươi neuron là đủ để thấy nguyên lý.',
     },
     {
+      en: 'Between two excitatory neurons the signal runs one way here, away from the neuron that starts the wave. Excitatory and inhibitory neighbors are connected both ways, inhibitory neurons not with each other.',
+      vi: 'Giữa hai neuron kích thích, tín hiệu ở đây chỉ chạy một chiều, hướng ra xa neuron khởi đầu làn sóng. Neuron kích thích và ức chế cạnh nhau thì nối hai chiều, còn các neuron ức chế không nối với nhau.',
+    },
+    {
       en: 'The spike times were arranged by hand to show each step. They are not a recording or a simulation.',
       vi: 'Thời điểm các xung được sắp đặt để cho thấy từng bước. Đây không phải số liệu đo hay kết quả mô phỏng.',
     },

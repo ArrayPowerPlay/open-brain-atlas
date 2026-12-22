@@ -3,6 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { actionPotential, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, phaseRange } from '../../../data/neuron/index.ts';
+import * as apLayout from './actionPotentialLayout.ts';
 import * as ap from './actionPotentialModel.ts';
 import { NODE_COUNT, position, RACE_LAUNCH, strengthAt } from './myelinModel.ts';
 import * as dopamine from './dopamineModel.ts';
@@ -61,6 +62,26 @@ describe('action potential model', () => {
     for (const time of ap.POTASSIUM_CROSSINGS) {
       expect(ap.potassiumGate(time + ap.CROSSING_SECONDS / 2)).toBeGreaterThan(0.7);
     }
+  });
+
+  it.each(['WIDE', 'COMPACT'] as const)('always shows much more Na+ outside and much more K+ inside (%s)', (name) => {
+    const layout = apLayout[name];
+    /** Counts the ions of one kind on one side of the membrane. */
+    const count = (kind: 'sodium' | 'potassium', side: 'outside' | 'inside', time: number) =>
+      layout.ions.filter((ion, index) => {
+        const { x, y } = apLayout.ionPosition(ion, index, time, layout.wander);
+        return ion.kind === kind && y < apLayout.membraneAt(layout, x) === (side === 'outside');
+      }).length;
+    const end = phase('recovery').end;
+    for (const time of moments({ start: 0, end }, 300)) {
+      expect(count('sodium', 'outside', time)).toBeGreaterThanOrEqual(2 * count('potassium', 'outside', time));
+      expect(count('potassium', 'inside', time)).toBeGreaterThanOrEqual(2 * count('sodium', 'inside', time));
+      expect(count('sodium', 'outside', time)).toBeGreaterThanOrEqual(2 * count('sodium', 'inside', time));
+      expect(count('potassium', 'inside', time)).toBeGreaterThanOrEqual(2 * count('potassium', 'outside', time));
+    }
+    // Still, both kinds do cross.
+    expect(count('sodium', 'inside', end)).toBeGreaterThan(count('sodium', 'inside', 0));
+    expect(count('potassium', 'outside', end)).toBeGreaterThan(count('potassium', 'outside', 0));
   });
 });
 

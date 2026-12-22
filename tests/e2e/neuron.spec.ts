@@ -162,3 +162,205 @@ test.describe('on a phone', () => {
     }
   });
 });
+
+/** Browser windows on which nothing may need scrolling, from a phone with its address bar to a laptop. */
+const FIRST_SCREENS = [
+  { width: 390, height: 664 },
+  { width: 390, height: 844 },
+  { width: 1024, height: 600 },
+  { width: 1366, height: 650 },
+  { width: 1440, height: 900 },
+];
+
+/** Moments that are measured, spread over the whole scene. */
+const MOMENTS = 30;
+
+/**
+ * Looks at a scene's picture at many moments and returns everything that is hard to read, as short descriptions:
+ * letters that are too small, texts that leave the picture or cover each other, ions that do not hold their symbol.
+ */
+async function findUnreadable(page: Page): Promise<string[]> {
+  return page.evaluate(async (count) => {
+    const problems = new Set<string>();
+    const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
+    /** Returns how visible an element is, from its own and all outer opacities. */
+    const visibility = (element: Element) => {
+      let result = 1;
+      for (let node: Element | null = element; node && node.tagName !== 'BUTTON'; node = node.parentElement) {
+        result *= Number(getComputedStyle(node).opacity);
+      }
+      return result;
+    };
+    await document.fonts.ready;
+    for (let step = 0; step <= count; step += 1) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(slider, String((Number(slider.max) * step) / count));
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const picture = document.querySelector('main button svg')!;
+      const frame = picture.getBoundingClientRect();
+      const texts = [...picture.querySelectorAll('text')].filter((text) => visibility(text) > 0.25);
+      const words: { name: string; box: DOMRect }[] = [];
+      for (const text of texts) {
+        const name = text.textContent;
+        const scale = text.getScreenCTM()!.a;
+        const size = parseFloat(getComputedStyle(text).fontSize) * scale;
+        const ball = text.parentElement!.querySelector('circle');
+        const charge = text.querySelector('[class*=ionCharge]');
+        if (ball && charge instanceof SVGTSpanElement) {
+          // An ion: the first and last corner of its symbol lie inside the ball, and the charge is not tiny.
+          const [first, last] = [text.getStartPositionOfChar(0), text.getEndPositionOfChar(text.getNumberOfChars() - 1)];
+          const chargeSize = parseFloat(getComputedStyle(charge).fontSize);
+          const reach = Math.max(Math.hypot(first.x, first.y), Math.hypot(last.x, last.y - chargeSize * 0.62));
+          if (reach > ball.r.baseVal.value - 0.5) problems.add(`${name} leaves its ball: ${reach.toFixed(1)}`);
+          if (chargeSize * scale < 8.25) problems.add(`${name} has a charge of ${(chargeSize * scale).toFixed(1)}px`);
+          continue;
+        }
+        if (size < 11.95) problems.add(`"${name}" is ${size.toFixed(1)}px`);
+        const box = text.getBoundingClientRect();
+        if (box.left < frame.left || box.right > frame.right || box.top < frame.top - 4 || box.bottom > frame.bottom + 4) {
+          problems.add(`"${name}" leaves the picture`);
+        }
+        words.push({ name, box });
+      }
+      words.forEach(({ name, box }, index) => {
+        for (const other of words.slice(index + 1)) {
+          // Line boxes are taller than letters, so a small vertical overlap is not visible.
+          const across = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+          const down = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+          if (across > 0.5 && down > box.height * 0.3) problems.add(`"${name}" covers "${other.name}"`);
+        }
+      });
+    }
+    return [...problems];
+  }, MOMENTS);
+}
+
+for (const size of FIRST_SCREENS) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`first screen at ${size.width}×${size.height}, ${locale}`, () => {
+      test.use({ viewport: size, locale });
+
+      test('shows picture, controls and the longest explanation, all readable', async ({ page }) => {
+        await page.goto('./#/neuron');
+        for (const { id, title } of neuronScenes) {
+          await page.evaluate((hash) => (window.location.hash = hash), `#/neuron/${id}`);
+          await expect(page.getByRole('heading', { level: 2 })).toHaveText(locale === 'vi-VN' ? title.vi : title.en);
+          const { hidden, scrolled } = await page.evaluate(() => {
+            const nav = document.querySelector('header nav')!;
+            const bar = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : window.innerHeight;
+            const top = document.querySelector('header')!.getBoundingClientRect().height;
+            // The explanations of all steps lie on top of each other, so this includes the longest one.
+            const parts = document.querySelectorAll('main button svg, main input[type=range], main h3 ~ p, main article h3');
+            const outside = [...parts]
+              .filter((part) => !part.closest('section'))
+              .map((part) => ({ part: part.textContent || part.tagName, box: part.getBoundingClientRect() }))
+              .filter(({ box }) => box.bottom > bar || box.top < top)
+              .map(({ part, box }) => `${part.slice(0, 30)}: ${Math.round(box.top)}–${Math.round(box.bottom)} of ${Math.round(bar)}`);
+            return { hidden: outside, scrolled: window.scrollY };
+          });
+          expect.soft(hidden, id).toEqual([]);
+          // In a row that scrolls sideways, the open scene has to be in sight as well.
+          const current = page.locator('main ol a[aria-current]');
+          const [link, row] = [(await current.boundingBox())!, (await page.locator('main ol').boundingBox())!];
+          expect.soft(link.x, id).toBeGreaterThanOrEqual(row.x - 1);
+          expect.soft(link.x + link.width, id).toBeLessThanOrEqual(Math.min(size.width, row.x + row.width) + 1);
+          expect(scrolled).toBe(0);
+          expect.soft(await findUnreadable(page), id).toEqual([]);
+        }
+      });
+    });
+  }
+}
+
+test('no line or branch runs through the words of the charts and of the learning scene', async ({ page }) => {
+  for (const id of ['hebbian-stdp', 'dopamine-prediction-error']) {
+    await page.goto(`./#/neuron/${id}`);
+    await expect(timeline(page)).toBeVisible();
+    const crossed = await page.evaluate(async (count) => {
+      const found = new Set<string>();
+      const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
+        await document.fonts.ready;
+      for (let step = 0; step <= count; step += 1) {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(slider, String((Number(slider.max) * step) / count));
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const picture = document.querySelector('main button svg')!;
+        const lines = [...picture.querySelectorAll<SVGGeometryElement>('[class*=guide], [class*=playhead], [class*=cellEdge]')];
+        const words = [...picture.querySelectorAll<SVGTextElement>('[class*=chartTitle], [class*=_label], [class*=verdict]')];
+        for (const word of words) {
+          // The word, or a group around it, may be faded out.
+          if (word.closest('[opacity="0"]')) continue;
+          const box = word.getBBox();
+          // Points over the height of the small letters, along the whole word.
+          const points = Array.from({ length: 41 }, (_, index) => index).flatMap((index) =>
+            [0.3, 0.5, 0.72].map((share) => new DOMPoint(box.x + (box.width * index) / 40, box.y + box.height * share)),
+          );
+          const hit = lines.some((line) => {
+            const edge = line.getBBox();
+            // Only what comes close is worth a precise look. A straight line has no area, so its box is compared.
+            if (edge.x > box.x + box.width || edge.x + edge.width < box.x) return false;
+            if (edge.y > box.y + box.height * 0.8 || edge.y + edge.height < box.y + box.height * 0.25) return false;
+            return line.tagName === 'line' || points.some((point) => (line).isPointInFill(point));
+          });
+          if (hit) found.add(word.textContent);
+        }
+      }
+      return [...found];
+    }, MOMENTS);
+    expect(crossed, id).toEqual([]);
+  }
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`${colorScheme} theme`, () => {
+    test.use({ colorScheme });
+
+    test('the numbers in the list of scenes have enough contrast, also while hovered', async ({ page }) => {
+      await page.goto('./#/neuron/synapse');
+      const links = page.getByRole('navigation', { name: 'Scenes' }).getByRole('link');
+      await expect(links).toHaveCount(neuronScenes.length);
+      for (const index of [2, 3]) {
+        for (const hovered of [false, true]) {
+          if (hovered) await links.nth(index).hover();
+          else await page.mouse.move(0, 0);
+          const ratio = () =>
+            links.nth(index).evaluate((link) => {
+              const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+              /** Paints colours over each other and returns the luminance of the result. */
+              const luminance = (...colors: [color: string, alpha: number][]) => {
+                for (const [color, alpha] of colors) {
+                  context.globalAlpha = alpha;
+                  context.fillStyle = color;
+                  context.fillRect(0, 0, 1, 1);
+                }
+                const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
+                  const share = value / 255;
+                  return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+                });
+                return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!;
+              };
+              const number = getComputedStyle(link.querySelector('span')!);
+              const ground: [string, number][] = [
+                [getComputedStyle(document.body).backgroundColor, 1],
+                [getComputedStyle(link).backgroundColor, 1],
+              ];
+              const back = luminance(...ground);
+              const front = luminance(...ground, [number.color, Number(number.opacity)]);
+              return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05);
+            });
+          await expect.poll(ratio, { message: `link ${index + 1}, hovered: ${hovered}` }).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+  });
+}
+
+test('a source opens in a new tab, so the scene stays open', async ({ page, context }) => {
+  // The page behind the link is not needed, and tests must not depend on other sites.
+  await context.route(/^https:/, (route) => route.fulfill({ contentType: 'text/html', body: 'source' }));
+  await page.goto('./#/neuron/action-potential');
+  const opened = context.waitForEvent('page');
+  await page.getByRole('link', { name: /^Ionic Mechanisms and Action Potentials/ }).click();
+  expect((await opened).url()).toMatch(/^https:/);
+  await expect(page).toHaveURL(/#\/neuron\/action-potential$/);
+});

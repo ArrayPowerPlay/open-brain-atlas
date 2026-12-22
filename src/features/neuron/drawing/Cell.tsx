@@ -11,7 +11,8 @@ interface CellProps {
   /** Centre and size of the soft light on the body. */
   light: Point;
   lightRadius: number;
-  tone?: 'cell' | 'target' | 'glia';
+  /** Kind of cell. The last two are for scenes that compare neurons which excite with neurons which inhibit. */
+  tone?: 'cell' | 'target' | 'glia' | 'excitatoryCell' | 'inhibitoryCell';
 }
 
 /** Renders the outlines twice: a thicker edge behind, then the shaded fill. It never changes while a scene plays. */

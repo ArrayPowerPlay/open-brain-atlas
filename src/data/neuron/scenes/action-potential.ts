@@ -96,6 +96,10 @@ export const actionPotential = defineScene({
       vi: 'Hình chỉ vẽ vài ion và vài kênh. Kênh rò, bơm Na⁺/K⁺ và các ion khác được lược bỏ.',
     },
     {
+      en: 'In a real cell only a tiny share of all ions crosses during one action potential, so the concentrations inside and outside hardly change. Here that share looks far larger, because so few ions are drawn.',
+      vi: 'Ở tế bào thật, mỗi điện thế hoạt động chỉ làm một phần rất nhỏ số ion đi qua màng, nên nồng độ hai bên gần như không đổi. Trong hình, tỉ lệ này trông lớn hơn nhiều vì chỉ vẽ ít ion.',
+    },
+    {
       en: 'The values −70, −55 and +30 mV are common textbook numbers. They differ from one neuron to another.',
       vi: 'Các mức −70, −55 và +30 mV là số thường dùng trong sách. Mỗi neuron có thể khác đi.',
     },

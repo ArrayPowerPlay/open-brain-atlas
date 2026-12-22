@@ -48,6 +48,8 @@ interface Layout {
   terminal: string[];
   spine: string[];
   chart: { x: number; y: number; width: number; height: number };
+  /** Where Ca²⁺ gathers in the right half of the spine, below its membrane. The left half mirrors it. */
+  calcium: readonly [x: number, depth: number][];
   labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
 }
 
@@ -55,6 +57,7 @@ interface Layout {
 function createLayout(
   { centre, scaleX, scaleY, top, floor }: { centre: number; scaleX: number; scaleY: number; top: number; floor: number },
   chart: Layout['chart'],
+  calcium: Layout['calcium'],
   createLabels: (place: Layout['place']) => Layout['labels'],
 ): Layout {
   const place = (x: number, y: number): Point => ({ x: centre + x * scaleX, y: top + y * scaleY });
@@ -72,11 +75,12 @@ function createLayout(
       symmetric([[-760, floor], [-600, 470], [-190, 462], [-66, 446], [-46, 414], [-84, 384], [-176, 366], [-222, 318], [-196, 276], [-120, SPINE_EDGE], [-40, SPINE_EDGE]]),
     ],
     chart,
+    calcium,
     labels: createLabels(place),
   };
 }
 
-const WIDE = createLayout({ centre: 306, scaleX: 1.06, scaleY: 1, top: 0, floor: 620 }, { x: 640, y: 92, width: 300, height: 290 }, (place) => ({
+const WIDE = createLayout({ centre: 306, scaleX: 1.06, scaleY: 1, top: 0, floor: 620 }, { x: 640, y: 92, width: 300, height: 290 }, [[142, 66], [92, 92], [46, 62], [98, 42], [4, 88]], (place) => ({
   sender: { at: { x: 20, y: 40 }, target: place(-130, 52) },
   spine: { at: { x: 20, y: 432 }, target: place(-172, 356) },
   ampa: { at: { x: 604, y: 236 }, target: place(134, 256), anchor: 'end' },
@@ -84,12 +88,12 @@ const WIDE = createLayout({ centre: 306, scaleX: 1.06, scaleY: 1, top: 0, floor:
   glutamate: { at: { x: 146, y: 230 }, target: place(-118, 225), anchor: 'end' },
 }));
 
-const COMPACT = createLayout({ centre: 190, scaleX: 0.8, scaleY: 0.66, top: 2, floor: 502 }, { x: 8, y: 346, width: 364, height: 122 }, (place) => ({
-  sender: { at: { x: 6, y: 20 }, target: place(-140, 60) },
-  spine: { at: { x: 6, y: 294 }, target: place(-150, 356) },
-  ampa: { at: { x: 374, y: 294 }, target: place(120, 292), anchor: 'end' },
-  nmda: { at: { x: 374, y: 294 }, target: place(74, 294), anchor: 'end' },
-  glutamate: { at: { x: 374, y: 20 }, target: place(122, 224), anchor: 'end' },
+const COMPACT = createLayout({ centre: 120, scaleX: 0.52, scaleY: 0.72, top: -12, floor: 620 }, { x: 246, y: 66, width: 130, height: 166 }, [[163, 52], [98, 52], [33, 52], [98, 99], [33, 99]], (place) => ({
+  sender: { at: { x: 192, y: 16 }, target: place(66, 40) },
+  spine: { at: { x: 120, y: 234 }, anchor: 'middle' },
+  ampa: { at: { x: 376, y: 296 }, target: place(66, 292), anchor: 'end' },
+  nmda: { at: { x: 376, y: 296 }, target: place(74, 294), anchor: 'end' },
+  glutamate: { at: { x: 234, y: 44 }, target: place(202, 226) },
 }));
 
 const before = phaseRange(ltpLtd, 'before');
@@ -147,17 +151,17 @@ function Sodium({ layout, time }: { layout: Layout; time: number }) {
 
 /** Ca²⁺ that enters through the NMDA receptors and spreads inside the spine. */
 function Calcium({ layout, time }: { layout: Layout; time: number }) {
-  const { place } = layout;
+  const { place, calcium } = layout;
   return CALCIUM_ENTRIES.map((entry, index) => {
     const door = NMDA_PLACES[index % 2]!;
     const side = index % 2 === 0 ? -1 : 1;
-    const row = Math.floor(index / 2) % 5;
+    const [x, depth] = calcium[Math.floor(index / 2) % calcium.length]!;
     const share = ease(clamp01((time - entry) / 1.3));
     const route = curve([
-      place(door + side * 24, SPINE_EDGE - 52),
+      place(door + side * 44, SPINE_EDGE - 50),
       place(door, SPINE_EDGE - 22),
       place(door, SPINE_EDGE + 26),
-      place([130, 86, 44, 108, 4][row]! * side, SPINE_EDGE + [62, 92, 60, 40, 78][row]!),
+      place(x * side, SPINE_EDGE + depth),
     ], 8);
     const wander = drift(index + 40, time, 3 * (1 - pulse(share, 0, 1, 0.2)));
     const at = pointAt(route, share);
@@ -183,9 +187,11 @@ function Scene({ time, compact }: SceneProps) {
   const open = receptorOpening(time);
   const free = unplugged(time);
   const level = Math.min(1, drive(time) / 2.2);
+  // On the compact drawing the spine's name stands where Ca²⁺ gathers later, so it goes away completely.
+  const basics = 1 - (compact ? 1 : 0.55) * ramp(time, before.end, before.end + 0.5);
   const strengths: Record<LabelId, number> = {
-    sender: 1 - 0.55 * ramp(time, before.end, before.end + 0.5),
-    spine: 1 - 0.55 * ramp(time, before.end, before.end + 0.5),
+    sender: basics,
+    spine: basics,
     glutamate: pulse(time, TESTS.before + 0.1, before.end, 0.3),
     ampa: pulse(time, 0.3, 4, 0.4) + pulse(time, insertion.start + 0.3, stronger.start + 0.6, 0.4),
     nmda: pulse(time, 4.1, strong.end, 0.3) + pulse(time, weak.start + 1, weak.end - 2, 0.4),
@@ -244,8 +250,8 @@ function Scene({ time, compact }: SceneProps) {
               <Ion
                 kind="magnesium"
                 at={{
-                  x: spot.x + away.x + free * 30 * size * (index === 0 ? 1 : -1),
-                  y: spot.y - height * 0.56 - ION_RADIUS * 0.35 - free * 26 * size + away.y,
+                  x: spot.x + away.x + free * 24 * size * (index === 0 ? 1 : -1),
+                  y: spot.y - height * 0.56 - ION_RADIUS.magnesium * 0.35 - free * 26 * size + away.y,
                 }}
               />
             </g>
@@ -253,12 +259,15 @@ function Scene({ time, compact }: SceneProps) {
         })}
         <Glutamate layout={layout} time={time} />
         <Sodium layout={layout} time={time} />
-        <Calcium layout={layout} time={time} />
       </g>
 
       {(Object.keys(labels) as LabelId[]).map((id) => (
         <Label key={id} {...labels[id]} text={pick(texts[id])} strength={strengths[id]} />
       ))}
+      {/* In front of the leader lines, so that none of them runs through a symbol. */}
+      <g opacity={synapseVisibility(time)}>
+        <Calcium layout={layout} time={time} />
+      </g>
       <ResponseChart
         {...layout.chart}
         title={pick(texts.response)}
@@ -277,5 +286,5 @@ function Scene({ time, compact }: SceneProps) {
 export const ltpLtdDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 470 },
+  compactSize: { width: 380, height: 304 },
 };

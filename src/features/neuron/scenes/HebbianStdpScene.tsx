@@ -10,6 +10,7 @@ import styles from '../drawing/drawing.module.css';
 import { smoothPath, type Point } from '../drawing/geometry.ts';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, pulse, ramp } from '../drawing/motion.ts';
+import { LINE, TextLines, wrapText } from '../drawing/TextLines.tsx';
 import { buildNeuron, type NeuronShape } from '../drawing/neuronShape.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
 import { change, interval, LONGEST, PAIRS, strength, TRAVEL } from './stdpModel.ts';
@@ -56,17 +57,17 @@ const WIDE: Layout = {
 };
 
 const COMPACT: Layout = {
-  sender: buildNeuron({ body: { x: 90, y: 84 }, scale: 0.36, axon: [{ x: 148, y: 90 }, { x: 186, y: 104 }, { x: 208, y: 112 }] }),
-  receiver: buildNeuron({ body: { x: 268, y: 122 }, scale: 0.36, axon: [{ x: 322, y: 126 }, { x: 390, y: 120 }] }),
-  synapse: { x: 214, y: 114 },
-  bulb: 9.5,
-  panel: { x: 12, width: 356, title: 222, rows: { sender: 238, receiver: 264, size: 17 }, curveTitle: 302, zero: 372, unit: 58, floor: 422 },
+  sender: buildNeuron({ body: { x: 78, y: 70 }, scale: 0.3, axon: [{ x: 126, y: 72 }, { x: 146, y: 90 }, { x: 150, y: 116 }] }),
+  receiver: buildNeuron({ body: { x: 150, y: 206 }, scale: 0.3, angle: 90, axon: [{ x: 150, y: 256 }, { x: 148, y: 320 }] }),
+  synapse: { x: 150, y: 124 },
+  bulb: 10,
+  panel: { x: 230, width: 146, title: 14, rows: { sender: 24, receiver: 48, size: 17 }, curveTitle: 92, zero: 180, unit: 52, floor: 240 },
   labels: {
-    sender: { at: { x: 8, y: 180 } },
-    receiver: { at: { x: 372, y: 28 }, anchor: 'end' },
-    synapse: { at: { x: 192, y: 184 }, target: { x: 212, y: 124 }, anchor: 'end' },
+    sender: { at: { x: 220, y: 20 }, anchor: 'end' },
+    receiver: { at: { x: 4, y: 290 } },
+    synapse: { at: { x: 222, y: 98 }, target: { x: 158, y: 120 }, anchor: 'end' },
   },
-  verdict: { x: 184, y: 54 },
+  verdict: { x: 42, y: 188 },
 };
 
 const hebb = phaseRange(hebbianStdp, 'hebb');
@@ -74,6 +75,9 @@ const before = phaseRange(hebbianStdp, 'before');
 const after = phaseRange(hebbianStdp, 'after');
 const windowPhase = phaseRange(hebbianStdp, 'window');
 const variety = phaseRange(hebbianStdp, 'variety');
+
+/** Below this width the numbers of the graph would touch. */
+const NARROW = 240;
 
 /** Returns the horizontal place of an interval. */
 const along = ({ x, width }: Panel, gap: number) => x + width / 2 + (gap / LONGEST) * (width / 2 - 14);
@@ -92,11 +96,12 @@ type PanelTexts = Record<'spikes' | 'change' | 'senderFirst' | 'receiverFirst' |
 const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; texts: PanelTexts }) {
   const { x, width, title, rows, curveTitle, zero, floor } = panel;
   const middle = along(panel, 0);
+  const narrow = width < NARROW;
   /** Closes a piece of the curve along the line "no change". */
   const area = (from: number, to: number) => `${smoothPath(sample(panel, from, to, change))}V${zero}H${along(panel, from)}Z`;
   return (
     <>
-      <text className={styles.axisText} x={x} y={title}>
+      <text className={styles.chartTitle} x={x} y={title}>
         {texts.spikes}
       </text>
       {(['sender', 'receiver'] as const).map((row) => (
@@ -107,7 +112,7 @@ const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; te
           </text>
         </g>
       ))}
-      <text className={styles.axisText} x={x} y={curveTitle}>
+      <text className={styles.chartTitle} x={x} y={curveTitle}>
         {texts.change}
       </text>
       <path className={styles.gainArea} d={area(0, LONGEST)} />
@@ -115,18 +120,24 @@ const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; te
       <line className={styles.axis} x1={x} x2={x + width} y1={zero} y2={zero} />
       <line className={styles.gridLine} x1={middle} x2={middle} y1={curveTitle + 12} y2={floor} />
       <path className={styles.curve} d={smoothPath(sample(panel, -LONGEST, LONGEST, change))} />
-      <text className={styles.axisText} x={x + width} y={curveTitle + 26} textAnchor="end">
+      <text className={styles.chartTitle} x={x + width} y={curveTitle + 26} textAnchor="end">
         {texts.stronger}
       </text>
-      <text className={styles.axisText} x={x} y={floor - 4}>
+      <text className={styles.chartTitle} x={x} y={floor - 4}>
         {texts.weaker}
       </text>
-      {[-50, -20, 0, 20, 50].map((gap) => (
+      {/* On a narrow graph the unit has its own line, and the zero is left out: the vertical line already marks it. */}
+      {(narrow ? [-50, -20, 20, 50] : [-50, -20, 0, 20, 50]).map((gap) => (
         <text key={gap} className={styles.axisText} x={along(panel, gap)} y={floor + 18} textAnchor="middle">
           {gap === 0 ? '0' : `${gap < 0 ? '−' : '+'}${Math.abs(gap)}`}
-          {gap === 50 ? ' ms' : ''}
+          {gap === 50 && !narrow ? ' ms' : ''}
         </text>
       ))}
+      {narrow && (
+        <text className={styles.axisText} x={middle} y={floor + 56} textAnchor="middle">
+          ms
+        </text>
+      )}
       <text className={styles.axisText} x={along(panel, -35)} y={floor + 38} textAnchor="middle">
         ← {texts.receiverFirst}
       </text>
@@ -217,9 +228,13 @@ function Scene({ time, compact }: SceneProps) {
         </g>
         <g opacity={opposite}>
           <path className={styles.curveOpposite} d={smoothPath(sample(panel, -LONGEST, LONGEST, (value) => -change(value)))} />
-          <text className={styles.axisText} x={along(panel, -6)} y={panel.curveTitle + 26} textAnchor="end">
-            {pick(texts.opposite)}
-          </text>
+          <TextLines
+            className={styles.chartTitle}
+            lines={wrapText(pick(texts.opposite), panel.width / 2 - 10)}
+            x={along(panel, 0) - 8}
+            y={panel.curveTitle + 26}
+            anchor="end"
+          />
         </g>
         {(['sender', 'receiver'] as const).map((row) => {
           const x = along(panel, row === 'sender' ? 0 : gap);
@@ -232,7 +247,11 @@ function Scene({ time, compact }: SceneProps) {
             </g>
           );
         })}
-        <line className={styles.guide} x1={spot.x} x2={spot.x} y1={rows.receiver + rows.size + 4} y2={spot.y - 8} />
+        {/* From B's spike to the point on the curve, leaving out the words in between. */}
+        {[
+          [rows.receiver + rows.size + 4, panel.curveTitle - LINE],
+          [panel.curveTitle + 32, spot.y - 8],
+        ].map(([from, to]) => to! > from! && <line key={from} className={styles.guide} x1={spot.x} x2={spot.x} y1={from} y2={to} />)}
         <circle className={styles.traceDot} cx={spot.x} cy={spot.y} r={7} />
       </g>
     </>
@@ -242,5 +261,5 @@ function Scene({ time, compact }: SceneProps) {
 export const hebbianStdpDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 468 },
+  compactSize: { width: 380, height: 304 },
 };

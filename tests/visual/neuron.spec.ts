@@ -1,6 +1,7 @@
 /**
  * Captures every neuron scene at fixed moments. All scenes and moments in the light theme and one language per
  * screen size; the other themes and languages at every second moment. `-- -g "synapse"` captures one scene.
+ * At the end, whole pages on low screens, where the player is arranged differently.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { neuronScenes, phaseRange, type NeuronScene } from '../../src/data/neuron/index.ts';
@@ -46,5 +47,32 @@ for (const scene of neuronScenes as readonly NeuronScene[]) {
         });
       });
     }
+  }
+}
+
+/** Low screens: a phone with its browser bars, and two laptops with theirs. */
+const LOW_SCREENS = [
+  { width: 390, height: 664 },
+  { width: 1024, height: 600 },
+  { width: 1366, height: 650 },
+];
+
+for (const viewport of LOW_SCREENS) {
+  for (const [colorScheme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as const) {
+    test.describe(() => {
+      test.use({ viewport, colorScheme, locale });
+      test(`low screen ${viewport.width}x${viewport.height} ${colorScheme}`, async ({ page }, testInfo) => {
+        test.skip(testInfo.project.name !== (viewport.width < 700 ? 'mobile' : 'desktop'), 'belongs to the other kind of device');
+        for (const scene of neuronScenes as readonly NeuronScene[]) {
+          await openPaused(page, scene);
+          for (const { id } of scene.phases) {
+            const { start, end } = phaseRange(scene, id);
+            await goTo(page, start + (end - start) * 0.6);
+            const size = `${viewport.width}x${viewport.height}`;
+            await page.screenshot({ path: `screenshots/neuron/${scene.id}-${size}-${colorScheme}-${id}.png`, animations: 'disabled' });
+          }
+        }
+      });
+    });
   }
 }

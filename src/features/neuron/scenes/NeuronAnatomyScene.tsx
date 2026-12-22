@@ -52,23 +52,22 @@ const WIDE = createLayout(
 
 const COMPACT = createLayout(
   buildNeuron({
-    body: { x: 190, y: 154 },
-    scale: 0.59,
-    angle: 90,
-    axon: [{ x: 184, y: 252 }, { x: 197, y: 318 }, { x: 190, y: 384 }],
-    terminals: [{ x: 92, y: 428 }, { x: 156, y: 455 }, { x: 226, y: 455 }, { x: 290, y: 428 }],
+    body: { x: 118, y: 150 },
+    scale: 0.48,
+    axon: [{ x: 206, y: 162 }, { x: 256, y: 152 }, { x: 306, y: 158 }],
+    terminals: [{ x: 342, y: 94 }, { x: 362, y: 136 }, { x: 360, y: 184 }, { x: 338, y: 224 }],
   }),
-  20,
-  [[0.14, 0.29], [0.43, 0.58], [0.72, 0.87]],
+  16,
+  [[0.1, 0.3], [0.42, 0.62], [0.74, 0.94]],
   {
-    dendrites: { at: { x: 372, y: 20 }, target: { x: 277, y: 69 }, anchor: 'end' },
-    soma: { at: { x: 262, y: 236 }, target: { x: 207, y: 164 } },
-    nucleus: { at: { x: 138, y: 246 }, target: { x: 184, y: 154 }, anchor: 'end' },
-    hillock: { at: { x: 236, y: 267 }, target: { x: 193, y: 194 } },
-    axon: { at: { x: 142, y: 386 }, target: { x: 188, y: 377 }, anchor: 'end' },
-    myelin: { at: { x: 228, y: 310 }, target: { x: 200, y: 302 } },
-    node: { at: { x: 142, y: 287 }, target: { x: 187, y: 272 }, anchor: 'end' },
-    terminals: { at: { x: 300, y: 396 }, target: { x: 288, y: 418 }, anchor: 'middle' },
+    dendrites: { at: { x: 4, y: 22 }, target: { x: 51, y: 81 } },
+    soma: { at: { x: 176, y: 288 }, target: { x: 130, y: 164 } },
+    nucleus: { at: { x: 190, y: 38 }, target: { x: 121, y: 147 } },
+    hillock: { at: { x: 176, y: 84 }, target: { x: 151, y: 148 } },
+    axon: { at: { x: 292, y: 262 }, target: { x: 293, y: 158 }, anchor: 'middle' },
+    myelin: { at: { x: 246, y: 116 }, target: { x: 246, y: 147 }, anchor: 'middle' },
+    node: { at: { x: 232, y: 212 }, target: { x: 217, y: 166 }, anchor: 'middle' },
+    terminals: { at: { x: 376, y: 62 }, target: { x: 342, y: 86 }, anchor: 'end' },
   },
 );
 
@@ -186,5 +185,5 @@ function Scene({ time, compact }: SceneProps) {
 export const neuronAnatomyDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 470 },
+  compactSize: { width: 380, height: 304 },
 };

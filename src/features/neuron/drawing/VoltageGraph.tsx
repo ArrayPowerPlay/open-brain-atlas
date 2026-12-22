@@ -4,6 +4,7 @@
 import { memo, useId, useMemo } from 'react';
 import { smoothPath } from './geometry.ts';
 import styles from './drawing.module.css';
+import { LINE, TextLines, wrapText } from './TextLines.tsx';
 
 /** Voltages at the bottom and top of the graph, in millivolts. */
 const LOWEST = -90;
@@ -27,25 +28,33 @@ interface VoltageGraphProps {
   labels: FrameLabels;
 }
 
-/** Space for the numbers on the left, the title above and the time label below. */
+/** Space for the numbers on the left. */
 const LEFT = 44;
-const TOP = 34;
-const BOTTOM = 24;
+/** Below this width the texts stand above and below each other instead of side by side. */
+const NARROW = 240;
+
+/** Returns the lines of the title, the baseline of the current value, and the space above and below the plot. */
+function arrange(width: number, title: string) {
+  if (width >= NARROW) return { title: [title], reading: 20, top: 34, bottom: 24 };
+  const lines = wrapText(title, width);
+  const reading = 14 + lines.length * LINE + 12;
+  return { title: lines, reading, top: reading + 14, bottom: 24 + LINE };
+}
 
 /** Writes a voltage with a real minus sign. */
 const millivolts = (value: number) => `${value < 0 ? '−' : value > 0 ? '+' : ''}${Math.abs(value)}`;
 
 /** The parts that never change: axes, reference lines, texts and a pale preview of the whole line. */
 const Frame = memo(function Frame({ width, height, path, labels }: Record<'width' | 'height', number> & { path: string; labels: FrameLabels }) {
-  const plotHeight = height - TOP - BOTTOM;
+  const { title, top, bottom } = arrange(width, labels.title);
+  const narrow = width < NARROW;
+  const plotHeight = height - top - bottom;
   /** Returns the vertical position of a voltage. */
-  const level = (value: number) => TOP + (1 - (value - LOWEST) / (HIGHEST - LOWEST)) * plotHeight;
+  const level = (value: number) => top + (1 - (value - LOWEST) / (HIGHEST - LOWEST)) * plotHeight;
   // The numbers −55 and −70 are nudged apart, because low graphs leave little room between them.
   return (
     <>
-      <text className={styles.axisText} x={0} y={14}>
-        {labels.title}
-      </text>
+      <TextLines className={styles.axisText} lines={title} x={0} y={14} />
       {[30, 0, -55, -70].map((value) => (
         <g key={value}>
           <line
@@ -60,12 +69,22 @@ const Frame = memo(function Frame({ width, height, path, labels }: Record<'width
           </text>
         </g>
       ))}
-      <path className={styles.axis} d={`M${LEFT} ${TOP}V${height - BOTTOM}H${width}`} />
+      <path className={styles.axis} d={`M${LEFT} ${top}V${height - bottom}H${width}`} />
       <path className={styles.tracePreview} d={path} />
-      <text className={styles.axisText} x={width} y={level(-55) - 7} textAnchor="end">
-        {labels.threshold}
-      </text>
-      <text className={styles.axisText} x={width} y={height - 6} textAnchor="end">
+      {narrow ? (
+        // No room beside the curve: the name of the dashed line moves below the graph, like a legend.
+        <>
+          <line className={styles.thresholdLine} x1={0} x2={15} y1={height - 10.5} y2={height - 10.5} />
+          <text className={styles.axisText} x={19} y={height - 6}>
+            {labels.threshold}
+          </text>
+        </>
+      ) : (
+        <text className={styles.axisText} x={width} y={level(-55) - 7} textAnchor="end">
+          {labels.threshold}
+        </text>
+      )}
+      <text className={styles.axisText} x={width} y={height - bottom + 18} textAnchor="end">
         {labels.time} →
       </text>
     </>
@@ -76,22 +95,23 @@ const Frame = memo(function Frame({ width, height, path, labels }: Record<'width
 export function VoltageGraph({ x, y, width, height, voltage, duration, time, labels }: VoltageGraphProps) {
   const clip = useId();
   const plotWidth = width - LEFT;
-  const plotHeight = height - TOP - BOTTOM;
+  const { reading, top, bottom } = arrange(width, labels.title);
+  const plotHeight = height - top - bottom;
   const path = useMemo(() => {
     const steps = 400;
     return smoothPath(
       Array.from({ length: steps + 1 }, (_, step) => ({
         x: LEFT + (step / steps) * plotWidth,
-        y: TOP + (1 - (voltage((step / steps) * duration) - LOWEST) / (HIGHEST - LOWEST)) * plotHeight,
+        y: top + (1 - (voltage((step / steps) * duration) - LOWEST) / (HIGHEST - LOWEST)) * plotHeight,
       })),
     );
-  }, [voltage, duration, plotWidth, plotHeight]);
+  }, [voltage, duration, plotWidth, plotHeight, top]);
   const value = voltage(time);
-  const now = { x: LEFT + (time / duration) * plotWidth, y: TOP + (1 - (value - LOWEST) / (HIGHEST - LOWEST)) * plotHeight };
+  const now = { x: LEFT + (time / duration) * plotWidth, y: top + (1 - (value - LOWEST) / (HIGHEST - LOWEST)) * plotHeight };
   return (
     <g transform={`translate(${x} ${y})`}>
       <Frame width={width} height={height} path={path} labels={labels} />
-      <text className={styles.reading} x={width} y={20} textAnchor="end">
+      <text className={styles.reading} x={width} y={reading} textAnchor="end">
         {millivolts(Math.round(value))} mV
       </text>
       <clipPath id={clip}>

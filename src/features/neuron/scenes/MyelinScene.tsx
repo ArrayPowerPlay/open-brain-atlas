@@ -117,15 +117,15 @@ const COMPACT = createLayout({
   from: 24,
   to: 304,
   thickness: 27,
-  heights: { bare: 88, wrapped: 260 },
+  heights: { bare: 76, wrapped: 226 },
   bareSites: 10,
   gap: 17,
   labels: {
-    bare: { at: { x: 8, y: 26 } },
-    wrapped: { at: { x: 8, y: 194 } },
-    channels: { at: { x: 180, y: 150 }, target: { x: 180, y: 112 }, anchor: 'middle' },
-    sheath: { at: { x: 164, y: 330 }, target: { x: 164, y: 288 }, anchor: 'end' },
-    node: { at: { x: 206, y: 330 }, target: { x: 192, y: 284 } },
+    bare: { at: { x: 6, y: 20 } },
+    wrapped: { at: { x: 6, y: 168 } },
+    channels: { at: { x: 180, y: 136 }, target: { x: 180, y: 100 }, anchor: 'middle' },
+    sheath: { at: { x: 164, y: 294 }, target: { x: 164, y: 254 }, anchor: 'end' },
+    node: { at: { x: 206, y: 294 }, target: { x: 192, y: 250 } },
   },
 });
 
@@ -288,5 +288,5 @@ function Scene({ time, compact }: SceneProps) {
 export const myelinDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 470 },
-  compactSize: { width: 380, height: 350 },
+  compactSize: { width: 380, height: 304 },
 };

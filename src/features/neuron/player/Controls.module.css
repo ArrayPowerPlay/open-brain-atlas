@@ -29,6 +29,10 @@
   min-width: 5rem;
 }
 
+.speedName {
+  white-space: nowrap;
+}
+
 .limit {
   font-size: var(--text-xs);
 }
@@ -118,10 +122,48 @@
   }
 }
 
+/* In low windows a second row would cost the picture too much. */
+@media (width >= 44rem) and (height < 54rem) {
+  .controls {
+    padding-block: var(--space-1);
+  }
+
+  .speed {
+    flex: 0 1 15rem;
+  }
+}
+
 /* On phones every line counts: the picture above should stay as large as possible. */
 @media (width < 44rem) {
   .controls {
     row-gap: 0;
     padding-block: var(--space-2) 0;
+  }
+}
+
+/* Low phones: everything in one row. The speed is still named for screen readers, and "1×" speaks for itself. */
+@media (width < 44rem) and (height < 47rem) {
+  .controls {
+    flex-wrap: nowrap;
+    column-gap: var(--space-2);
+    padding-block: var(--space-1);
+  }
+
+  .controls > button:first-child {
+    flex: none;
+    padding-inline: var(--space-3);
+  }
+
+  .timeline {
+    flex: 1 1 5rem;
+  }
+
+  .speed {
+    flex: 0 0 8rem;
+  }
+
+  .speedName,
+  .limit {
+    display: none;
   }
 }

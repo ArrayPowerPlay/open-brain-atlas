@@ -19,16 +19,45 @@
 }
 
 .picture {
+  --others: 0rem;
+
   display: block;
   width: 100%;
-  max-height: max(24rem, 64dvh);
+  max-height: max(24rem, min(64dvh, 30rem));
   user-select: none;
 }
 
-/* On phones the picture leaves room for the controls and the start of the explanation: everything else on the
-   first screen takes about 26rem. Very low screens scroll instead of shrinking the picture's text too much. */
-@media (width < 44rem) {
+/* On phones and in low windows the picture takes what the rest of the first screen leaves over: everything but the
+   header, the tab bar and `--others`. Very low screens scroll instead of shrinking the words in the picture too much. */
+@media (width < 44rem), (height < 54rem) {
   .picture {
-    max-height: max(20rem, 100svh - 26.5rem);
+    max-height: max(17rem, min(100svh - var(--header-height) - var(--tabbar-height) - var(--others), 30rem));
+  }
+}
+
+@media (width < 44rem) {
+  .stage {
+    padding: var(--space-1);
+    border-radius: 0;
+  }
+
+  .picture {
+    --others: 22rem;
+  }
+}
+
+@media (width < 44rem) and (height < 47rem) {
+  .picture {
+    --others: 14rem;
+  }
+}
+
+@media (width >= 44rem) and (height < 54rem) {
+  .stage {
+    border-top-right-radius: 0;
+  }
+
+  .picture {
+    --others: 8.75rem;
   }
 }

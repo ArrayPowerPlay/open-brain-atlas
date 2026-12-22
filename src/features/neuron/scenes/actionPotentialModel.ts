@@ -50,6 +50,6 @@ export const CROSSING_SECONDS = 1.7;
 const crossings = (count: number, start: number, end: number) =>
   Array.from({ length: count }, (_, index) => start + ((end - CROSSING_SECONDS - start) * index) / (count - 1));
 
-/** When each Na⁺ sets off into the cell, and each K⁺ out of it. */
-export const SODIUM_CROSSINGS = crossings(8, depolarization.start, peak.start + 0.5);
-export const POTASSIUM_CROSSINGS = crossings(8, peak.start + 1.9, hyperpolarization.start + 3.2);
+/** When each Na⁺ sets off into the cell, and each K⁺ out of it. Only a few do: see actionPotentialLayout.ts. */
+export const SODIUM_CROSSINGS = crossings(4, depolarization.start, peak.start + 0.5);
+export const POTASSIUM_CROSSINGS = crossings(4, peak.start + 1.9, hyperpolarization.start + 3.2);

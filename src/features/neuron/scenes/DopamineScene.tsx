@@ -70,18 +70,34 @@ const WIDE: Layout = {
 };
 
 const COMPACT: Layout = {
-  neuron: buildNeuron({ body: { x: 88, y: 66 }, scale: 0.29, axon: [{ x: 160, y: 68 }, { x: 200, y: 64 }], terminals: [{ x: 222, y: 46 }, { x: 230, y: 65 }, { x: 220, y: 84 }] }),
-  neuronLabel: { at: { x: 372, y: 28 }, anchor: 'end' },
-  x: 8,
-  width: 364,
-  icons: 146,
+  neuron: buildNeuron({ body: { x: 62, y: 96 }, scale: 0.27, angle: 90, axon: [{ x: 62, y: 160 }, { x: 60, y: 196 }], terminals: [{ x: 36, y: 224 }, { x: 60, y: 232 }, { x: 86, y: 224 }] }),
+  neuronLabel: { at: { x: 4, y: 266 } },
+  x: 140,
+  width: 236,
+  icons: 20,
   iconSize: 0.8,
-  rasterTitle: 178,
-  rateTitle: 318,
-  raster: { y: 188, row: 14 },
-  rate: { y: 328, height: 112 },
-  outcomes: [0, 1, 2].map((index) => ({ x: 8, y: 148 + index * 106, width: 364, height: 98 })),
+  rasterTitle: 60,
+  rateTitle: 172,
+  raster: { y: 70, row: 10.5 },
+  rate: { y: 182, height: 96 },
+  outcomes: [0, 1, 2].map((index) => ({ x: 140, y: 2 + index * 102, width: 236, height: 94 })),
 };
+
+/**
+ * A vertical line at one moment, through the raster and the rate chart. It stops before each title and goes on below
+ * it, so that it never runs through words. `to` cuts the line short.
+ */
+function MomentLine({ layout, x, from, to, className }: { layout: Layout; x: number; from: number; to: number; className?: string }) {
+  const pieces = [
+    [from, layout.rasterTitle - 14],
+    [layout.raster.y - 6, layout.rateTitle - 14],
+    [layout.rate.y - 6, layout.rate.y + layout.rate.height],
+  ];
+  return pieces.map(([start, end]) => {
+    const [y1, y2] = [Math.max(start!, from), Math.min(end!, to)];
+    return y2 > y1 && <line key={start} className={className} x1={x} x2={x} y1={y1} y2={y2} />;
+  });
+}
 
 const error = phaseRange(dopaminePredictionError, 'error');
 
@@ -156,8 +172,8 @@ function Trials({ layout, block, time }: { layout: Layout; block: Block; time: n
 
   return (
     <>
-      {trial.light && <line className={styles.guide} x1={along(layout, LIGHT)} x2={along(layout, LIGHT)} y1={icons + 22 * iconSize} y2={floor} />}
-      {(trial.juice || omitted) && <line className={styles.guide} x1={along(layout, JUICE)} x2={along(layout, JUICE)} y1={icons + 22 * iconSize} y2={floor} />}
+      {trial.light && <MomentLine className={styles.guide} layout={layout} x={along(layout, LIGHT)} from={icons + 22 * iconSize} to={floor} />}
+      {(trial.juice || omitted) && <MomentLine className={styles.guide} layout={layout} x={along(layout, JUICE)} from={icons + 22 * iconSize} to={floor} />}
       {trial.light && (
         <>
           <Bulb x={along(layout, LIGHT)} y={icons} size={iconSize} on={flash(LIGHT, true)} />
@@ -190,13 +206,15 @@ function Trials({ layout, block, time }: { layout: Layout; block: Block; time: n
       <RateBars layout={layout} trial={trial} until={now} />
       <line className={styles.axis} x1={layout.x} x2={layout.x + layout.width} y1={floor} y2={floor} />
       <line className={styles.thresholdLine} x1={layout.x} x2={layout.x + layout.width} y1={baseline} y2={baseline} />
-      <text className={styles.axisText} x={layout.x + layout.width} y={baseline - 8} textAnchor="end">
+      {/* The name of the dashed line stands below the chart, where neither bars nor moving lines run through it. */}
+      <line className={styles.thresholdLine} x1={layout.x} x2={layout.x + 15} y1={floor + 13.5} y2={floor + 13.5} />
+      <text className={styles.axisText} x={layout.x + 19} y={floor + 18}>
         {pick(texts.baseline)}
       </text>
       <text className={styles.axisText} x={layout.x + layout.width} y={floor + 18} textAnchor="end">
         {pick(texts.time)} →
       </text>
-      {running && <line className={styles.playhead} x1={along(layout, now)} x2={along(layout, now)} y1={raster.y - 6} y2={block.oneByOne ? bottom : floor} />}
+      {running && <MomentLine className={styles.playhead} layout={layout} x={along(layout, now)} from={raster.y - 6} to={block.oneByOne ? bottom : floor} />}
     </>
   );
 }
@@ -296,5 +314,5 @@ function Scene({ time, compact }: SceneProps) {
 export const dopamineDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 468 },
+  compactSize: { width: 380, height: 304 },
 };

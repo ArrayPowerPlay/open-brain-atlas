@@ -64,6 +64,25 @@
   stop-color: var(--shade-light);
 }
 
+/* Where a scene compares both kinds of neurons, their bodies have the colours of their signals. */
+.excitatoryCell {
+  --edge: color-mix(in oklab, var(--scene-signal) 72%, var(--color-text));
+  --shade: color-mix(in oklab, var(--scene-signal) 34%, var(--color-surface));
+  --shade-light: color-mix(in oklab, var(--scene-signal) 14%, var(--color-surface));
+}
+
+.inhibitoryCell {
+  --edge: var(--scene-inhibit);
+  --shade: color-mix(in oklab, var(--scene-inhibit) 48%, var(--color-surface));
+  --shade-light: color-mix(in oklab, var(--scene-inhibit) 26%, var(--color-surface));
+}
+
+.excitatoryCell .cellEdge,
+.inhibitoryCell .cellEdge {
+  fill: var(--edge);
+  stroke: var(--edge);
+}
+
 .nucleus {
   fill: var(--scene-cell-edge);
   opacity: 0.55;
@@ -132,13 +151,13 @@
 .ionText,
 .sign {
   fill: var(--scene-on-ion);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: var(--weight-semibold);
   text-anchor: middle;
 }
 
 .ionCharge {
-  font-size: 9px;
+  font-size: 9.5px;
 }
 
 .sodium {
@@ -160,16 +179,13 @@
 /* The longest symbols need slightly smaller letters to fit the ball. */
 .calcium .ionText,
 .magnesium .ionText {
-  font-size: 10.5px;
-}
-
-.magnesium .ionText {
-  font-size: 9.5px;
+  font-size: 11px;
+  letter-spacing: -0.02em;
 }
 
 .calcium .ionCharge,
 .magnesium .ionCharge {
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .ionBall {
@@ -243,7 +259,7 @@
 
 .axisText {
   fill: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 /* A chart title that covers lines passing behind it. */
@@ -253,7 +269,7 @@
   stroke-width: 5;
   stroke-linejoin: round;
   paint-order: stroke;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .tracePreview {

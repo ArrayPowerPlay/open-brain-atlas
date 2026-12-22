@@ -58,20 +58,20 @@ const WIDE: Layout = {
 };
 
 const COMPACT: Layout = {
-  neuron: buildNeuron({ body: { x: 196, y: 134 }, scale: 0.6, axon: [{ x: 288, y: 139 }, { x: 326, y: 134 }], terminals: [{ x: 354, y: 104 }, { x: 366, y: 135 }, { x: 352, y: 166 }] }),
+  neuron: buildNeuron({ body: { x: 100, y: 130 }, scale: 0.42, angle: 90, axon: [{ x: 100, y: 198 }, { x: 98, y: 222 }], terminals: [{ x: 66, y: 256 }, { x: 98, y: 264 }, { x: 132, y: 256 }] }),
   inputs: [
-    createInput('excitatory', [-10, 18], [36, 28], [70, 40], [108, 62]),
-    createInput('excitatory', [-10, 152], [30, 140], [60, 136], [94, 134]),
-    createInput('excitatory', [-10, 206], [40, 200], [88, 190], [137, 179]),
-    createInput('inhibitory', [394, 226], [334, 216], [274, 194], [222, 165]),
+    createInput('excitatory', [222, 14], [200, 30], [176, 46], [150, 68]),
+    createInput('excitatory', [104, -10], [102, 14], [98, 34], [100, 59]),
+    createInput('excitatory', [-10, 58], [18, 66], [44, 78], [68, 89]),
+    createInput('inhibitory', [-10, 184], [24, 178], [50, 164], [78, 148]),
   ],
-  bulb: 13,
-  graph: { x: 6, y: 274, width: 364, height: 192 },
+  bulb: 12,
+  graph: { x: 230, y: 4, width: 146, height: 294 },
   labels: {
-    excitatory: { at: { x: 8, y: 87 }, target: { x: 84, y: 125 } },
-    inhibitory: { at: { x: 372, y: 254 }, target: { x: 326, y: 213 }, anchor: 'end' },
-    trigger: { at: { x: 372, y: 52 }, target: { x: 242, y: 128 }, anchor: 'end' },
-    verdict: { at: { x: 372, y: 82 }, anchor: 'end' },
+    excitatory: { at: { x: 4, y: 18 }, target: { x: 62, y: 80 } },
+    inhibitory: { at: { x: 4, y: 216 }, target: { x: 38, y: 174 } },
+    trigger: { at: { x: 218, y: 206 }, target: { x: 104, y: 170 }, anchor: 'end' },
+    verdict: { at: { x: 100, y: 294 }, anchor: 'middle' },
   },
 };
 
@@ -107,7 +107,8 @@ function Scene({ time, compact }: SceneProps) {
 
   return (
     <>
-      <Cell outlines={neuron.outlines} light={neuron.body} lightRadius={130 * neuron.scale} />
+      {/* Green like every receiving neuron: blue and orange mean inhibition and excitation here. */}
+      <Cell outlines={neuron.outlines} light={neuron.body} lightRadius={130 * neuron.scale} tone="target" />
       <Glow
         at={neuron.body}
         radius={125 * neuron.scale}
@@ -181,5 +182,5 @@ function Scene({ time, compact }: SceneProps) {
 export const excitationInhibitionDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 470 },
+  compactSize: { width: 380, height: 304 },
 };

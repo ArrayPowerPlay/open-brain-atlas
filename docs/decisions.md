@@ -159,3 +159,10 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **`expect` chờ tối đa 15 giây**, vì khi rời trang 3D phải đợi các khung hình đang vẽ dở. Đo được 3 giây với 4 nhân, gần 7 giây với 2 nhân; card đồ hoạ thật chỉ mất vài mili giây.
 - **E2E điện thoại vẽ ở tỉ lệ điểm ảnh 1**, ảnh để xem bằng mắt vẫn là 2.
 - **Camera trôi và bay tính theo thời gian**, không theo số khung hình, để máy yếu không bị trôi lâu.
+
+## Sửa tab Neuron sau soát thiết kế vòng 1 (2026-12-23)
+
+- **Hình, điều khiển và lời giải thích phải nằm gọn trong một màn hình**, có E2E đo ở 5 cỡ từ 390×664 tới 1440×900. Màn thấp hơn vẫn phải cuộn, vì thu nhỏ hình nữa thì chữ khó đọc.
+- **Chỉ có hai bản vẽ mỗi cảnh** (rộng và gọn), không thêm bản thứ ba cho màn thấp.
+- **Ion ở cảnh điện thế hoạt động:** Na⁺ luôn nhiều ở ngoài, K⁺ luôn nhiều ở trong, có unit test. Có ghi rằng thực tế tỉ lệ ion đi qua nhỏ hơn hình vẽ nhiều.
+- **Cam là kích thích, xanh dương là ức chế** ở mọi cảnh, luôn kèm dấu +/−.

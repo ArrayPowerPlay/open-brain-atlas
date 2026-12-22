@@ -4,6 +4,7 @@
 import { useId } from 'react';
 import { smoothPath } from './geometry.ts';
 import styles from './drawing.module.css';
+import { LINE, TextLines, wrapText } from './TextLines.tsx';
 
 /** One response: its name, its size compared with the first one, and how much of it has been recorded. */
 export interface Response {
@@ -27,7 +28,7 @@ interface ResponseChartProps {
   seconds: number;
 }
 
-/** Space for the title above and the names below. */
+/** Space for one line of the title above and one line of the names below. */
 const TOP = 34;
 const BOTTOM = 26;
 /** Largest response the chart has room for. */
@@ -37,13 +38,13 @@ const HIGHEST = 1.6;
 export function ResponseChart({ x, y, width, height, title, responses, shape, seconds }: ResponseChartProps) {
   const clip = useId();
   const column = width / responses.length;
-  const floor = height - BOTTOM;
-  const unit = (floor - TOP) / HIGHEST;
+  const titleLines = wrapText(title, width);
+  const names = responses.map(({ name }) => wrapText(name, column));
+  const floor = height - BOTTOM - (Math.max(...names.map((lines) => lines.length)) - 1) * LINE;
+  const unit = (floor - TOP - (titleLines.length - 1) * LINE) / HIGHEST;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <text className={styles.axisText} x={0} y={14}>
-        {title}
-      </text>
+      <TextLines className={styles.axisText} lines={titleLines} x={0} y={14} />
       <line className={styles.axis} x1={0} x2={width} y1={floor} y2={floor} />
       <line
         className={styles.thresholdLine}
@@ -77,9 +78,14 @@ export function ResponseChart({ x, y, width, height, title, responses, shape, se
             {share > 0 && share < 1 && (
               <circle className={styles.traceDot} cx={left + share * room} cy={floor - shape(age) * size * unit} r={6} />
             )}
-            <text className={styles.axisText} x={left + room / 2} y={height - 6} textAnchor="middle" opacity={share > 0 ? 1 : 0.6}>
-              {name}
-            </text>
+            <TextLines
+              className={styles.axisText}
+              lines={names[index]!}
+              x={left + room / 2}
+              y={floor + BOTTOM - 6}
+              anchor="middle"
+              opacity={share > 0 ? 1 : 0.6}
+            />
           </g>
         );
       })}

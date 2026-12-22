@@ -113,26 +113,26 @@ const WIDE = createLayout(
 );
 
 const COMPACT = createLayout(
-  { centre: 178, scaleX: 0.78, scaleY: 0.92, top: 10 },
+  { centre: 172, scaleX: 0.78, scaleY: 0.7, top: -26 },
   {
-    body: { x: 376, y: 214 },
-    radius: 25,
+    body: { x: 374, y: 142 },
+    radius: 23,
     arms: [
-      [[366, 250], [350, 268], [334, 280]],
-      [[362, 180], [368, 140], [356, 112]],
-      [[390, 262], [376, 300], [384, 330]],
+      [[362, 168], [346, 180], [328, 184]],
+      [[360, 116], [366, 88], [354, 66]],
+      [[386, 180], [374, 206], [382, 230]],
     ],
   },
   (place) => ({
-    terminal: { at: { x: 8, y: 40 }, target: place(-140, 116) },
-    nextNeuron: { at: { x: 178, y: 434 }, anchor: 'middle' },
-    cleft: { at: { x: 12, y: 394 }, target: place(-168, 294) },
-    calciumChannel: { at: { x: 12, y: 394 }, target: place(-64, 274) },
-    vesicle: { at: { x: 372, y: 40 }, target: place(62, 116), anchor: 'end' },
-    transmitter: { at: { x: 12, y: 394 }, target: place(-140, 294) },
-    receptor: { at: { x: 366, y: 394 }, target: place(126, 344), anchor: 'end' },
-    reuptake: { at: { x: 12, y: 394 }, target: place(-168, 268) },
-    astrocyte: { at: { x: 366, y: 394 }, target: { x: 352, y: 268 }, anchor: 'end' },
+    terminal: { at: { x: 4, y: 18 }, target: place(-130, 116) },
+    nextNeuron: { at: { x: 172, y: 296 }, anchor: 'middle' },
+    cleft: { at: { x: 4, y: 279 }, target: place(-168, 290) },
+    calciumChannel: { at: { x: 4, y: 279 }, target: place(-64, 274) },
+    vesicle: { at: { x: 376, y: 18 }, target: place(62, 116), anchor: 'end' },
+    transmitter: { at: { x: 4, y: 279 }, target: place(-140, 290) },
+    receptor: { at: { x: 376, y: 279 }, target: place(120, 346), anchor: 'end' },
+    reuptake: { at: { x: 4, y: 279 }, target: place(-168, 268) },
+    astrocyte: { at: { x: 376, y: 279 }, target: { x: 344, y: 182 }, anchor: 'end' },
   }),
 );
 
@@ -241,10 +241,10 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
     const share = ease(clamp01((time - departure) / 1.8));
     const side = index % 2 === 0 ? -1 : 1;
     const route = curve([
-      layout.place(channel + side * (row - 1) * 40 + side * 6, SENDER_EDGE + 40),
+      layout.place(side * [25, 75, 125][row]!, SENDER_EDGE + [44, 34, 42][row]!),
       layout.place(channel, SENDER_EDGE + 22),
       layout.place(channel, SENDER_EDGE - 26),
-      layout.place(channel + [-26, 26, 0][row]! , SENDER_EDGE - [54, 54, 84][row]!),
+      layout.place(channel + [-26, 26, 0][row]! , SENDER_EDGE - [54, 54, 100][row]!),
     ], 8);
     const wander = drift(index + 60, time, 3 * (1 - pulse(share, 0, 1, 0.2)));
     const at = pointAt(route, share);
@@ -344,7 +344,6 @@ function Scene({ time, compact }: SceneProps) {
         />
       ))}
 
-      <CalciumIons layout={layout} time={time} />
       {RELEASE_SITES.flatMap((_, site) =>
         Array.from({ length: LOAD }, (__, index) => {
           const { at, opacity } = molecule(layout, site, index, time);
@@ -362,6 +361,8 @@ function Scene({ time, compact }: SceneProps) {
           <Label key={id} {...labels[id]} text={pick(synapse.labels[id])} strength={appear * (1 - ramp(time, end - 0.2, end + 0.2))} />
         );
       })}
+      {/* In front of the leader lines, so that none of them runs through a symbol. */}
+      <CalciumIons layout={layout} time={time} />
     </>
   );
 }
@@ -369,5 +370,5 @@ function Scene({ time, compact }: SceneProps) {
 export const synapseDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 450 },
+  compactSize: { width: 380, height: 304 },
 };

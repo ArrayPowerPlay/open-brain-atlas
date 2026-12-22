@@ -2,6 +2,7 @@
  * Neuron tab: a list of animated scenes and the scene that is open.
  */
 import { useEffect, useRef, useState } from 'react';
+import { ExternalLink } from '../../components/ExternalLink.tsx';
 import { NextIcon, PreviousIcon } from '../../components/icons.tsx';
 import { usePageTitle } from '../../components/usePageTitle.ts';
 import { neuronScenes, type NeuronScene } from '../../data/neuron/index.ts';
@@ -17,16 +18,16 @@ import { drawings } from './scenes/index.ts';
 /** Returns the address of a scene. */
 const sceneHref = (scene: NeuronScene) => formatRoute({ tab: 'neuron', scene: scene.id });
 
-/** Links to all scenes: a column beside the picture, or a row that scrolls sideways on small screens. */
+/** Links to all scenes: a column beside the picture, or a row that scrolls sideways where the screen is small or low. */
 function SceneList({ current }: { current: NeuronScene }) {
   const { t, pick } = useI18n();
   const currentLink = useRef<HTMLAnchorElement>(null);
 
-  // On small screens the current scene may be outside the visible part of the row.
+  // In a row the current scene may be outside the visible part of the row.
   useEffect(() => {
     const link = currentLink.current;
     const row = link?.closest('ol');
-    if (link && row) row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
+    if (link && row) row.scrollLeft = link.offsetLeft - row.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
   }, [current]);
 
   return (
@@ -67,9 +68,7 @@ function SceneNotes({ scene }: { scene: NeuronScene }) {
         <ul>
           {scene.sources.map(resolveSource).map(({ title, publisher, url }) => (
             <li key={url}>
-              <a href={url} lang="en">
-                {title}
-              </a>
+              <ExternalLink url={url} title={title} />
               <span className={styles.publisher}>{publisher}</span>
             </li>
           ))}

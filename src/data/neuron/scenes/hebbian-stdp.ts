@@ -65,7 +65,7 @@ export const hebbianStdp = defineScene({
     stronger: { en: 'Stronger', vi: 'Mạnh lên' },
     weaker: { en: 'Weaker', vi: 'Yếu đi' },
     spikes: { en: 'When A and B fire', vi: 'Lúc A và B phát xung' },
-    change: { en: 'Change of the synapse', vi: 'Thay đổi của synapse' },
+    change: { en: 'Change in strength', vi: 'Thay đổi độ mạnh' },
     senderFirst: { en: 'A first', vi: 'A trước' },
     receiverFirst: { en: 'B first', vi: 'B trước' },
     opposite: { en: 'Opposite rule', vi: 'Quy tắc ngược' },

@@ -9,6 +9,7 @@ import styles from '../drawing/drawing.module.css';
 import { between, curve, pointAt, slice, smoothPath, taper, type Point } from '../drawing/geometry.ts';
 import { clamp01, ease, pulse, scatter } from '../drawing/motion.ts';
 import { disc } from '../drawing/neuronShape.ts';
+import { TextLines, wrapText } from '../drawing/TextLines.tsx';
 import { Glow } from '../drawing/Signal.tsx';
 import { activity, brightness, CELL_COUNT, gridPlace, inhibition, INHIBITORY, isInhibitory, LINKS, SPIKES, TRAVEL } from './networkModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
@@ -34,7 +35,8 @@ interface Layout {
   chart: Chart;
   /** Curve of the whole network's activity. */
   sum: string;
-  legend: Point;
+  /** Start of the legend, and the distance between its two entries. */
+  legend: Point & { step: number };
 }
 
 const duration = sceneDuration(networkFiring);
@@ -60,14 +62,17 @@ const along = ({ x, width }: Chart, time: number) => x + (time / duration) * wid
 interface LayoutOptions extends Pick<Layout, 'radius' | 'chart' | 'legend'> {
   origin: Point;
   step: Point;
+  /** Turns the grid on its side: its rows become columns. */
+  upright?: boolean;
 }
 
 /** Places neurons, connections and the curve of the sum for one screen shape. */
-function createLayout({ origin, step, ...base }: LayoutOptions): Layout {
+function createLayout({ origin, step, upright = false, ...base }: LayoutOptions): Layout {
   const { radius, chart } = base;
   const centres = Array.from({ length: CELL_COUNT }, (_, cell): Point => {
     const { x, y } = gridPlace(cell);
-    return { x: origin.x + x * step.x, y: origin.y + y * step.y };
+    const [across, down] = upright ? [y, x] : [x, y];
+    return { x: origin.x + across * step.x, y: origin.y + down * step.y };
   });
   const links = LINKS.map(({ from, to }) => {
     // Both directions of a pair share one line, drawn from the lower to the higher number.
@@ -102,16 +107,17 @@ const WIDE = createLayout({
   origin: { x: 74, y: 72 },
   step: { x: 111, y: 112 },
   radius: 17,
-  legend: { x: 24, y: 466 },
+  legend: { x: 24, y: 466, step: 140 },
   chart: { x: 640, width: 300, title: 40, top: 54, row: 13.5, sumTitle: 364, sumTop: 374, floor: 440 },
 });
 
 const COMPACT = createLayout({
-  origin: { x: 42, y: 36 },
-  step: { x: 72, y: 66 },
-  radius: 11.5,
-  legend: { x: 8, y: 284 },
-  chart: { x: 8, width: 364, title: 308, top: 316, row: 5, sumTitle: 0, sumTop: 432, floor: 462 },
+  origin: { x: 34, y: 24 },
+  step: { x: 51, y: 54 },
+  upright: true,
+  radius: 10.5,
+  legend: { x: 0, y: 299, step: 118 },
+  chart: { x: 230, width: 146, title: 14, top: 40, row: 8.6, sumTitle: 240, sumTop: 248, floor: 298 },
 });
 
 /** Connections and neurons. They never change while the scene plays. */
@@ -122,7 +128,7 @@ const Network = memo(function Network({ layout }: { layout: Layout }) {
         <path key={path} className={styles.connection} d={path} />
       ))}
       {layout.cells.map(({ centre, outlines }, cell) => (
-        <Cell key={cell} outlines={outlines} light={centre} lightRadius={layout.radius * 2} tone={isInhibitory(cell) ? 'glia' : 'cell'} />
+        <Cell key={cell} outlines={outlines} light={centre} lightRadius={layout.radius * 2} tone={isInhibitory(cell) ? 'inhibitoryCell' : 'excitatoryCell'} />
       ))}
     </>
   );
@@ -165,17 +171,13 @@ function SpikeChart({ layout, time }: { layout: Layout; time: number }) {
   const divider = chart.top + chart.row * EXCITATORY_COUNT + GROUP_GAP / 2 - 1;
   return (
     <>
-      <text className={styles.axisText} x={chart.x} y={chart.title}>
-        {pick(texts.spikes)}
-      </text>
+      <TextLines className={styles.axisText} lines={wrapText(pick(texts.spikes), chart.width)} x={chart.x} y={chart.title} />
       <line className={styles.gridLine} x1={chart.x} x2={chart.x + chart.width} y1={divider} y2={divider} />
       <path className={styles.networkSpike} d={marks(false) || 'M0 0'} />
       <path className={styles.networkSpikeInhibiting} d={marks(true) || 'M0 0'} />
-      {chart.sumTitle > 0 && (
-        <text className={styles.axisText} x={chart.x} y={chart.sumTitle}>
-          {pick(texts.activity)}
-        </text>
-      )}
+      <text className={styles.axisText} x={chart.x} y={chart.sumTitle}>
+        {pick(texts.activity)}
+      </text>
       <line className={styles.axis} x1={chart.x} x2={chart.x + chart.width} y1={chart.floor} y2={chart.floor} />
       <clipPath id="network-sum">
         <rect x={0} y={0} width={now} height={chart.floor + 2} />
@@ -199,12 +201,16 @@ function Scene({ time, compact }: SceneProps) {
 
   return (
     <>
+      {/* Inhibition surrounds the neurons it holds back. It stays behind them, so that their own colour does not change. */}
+      {layout.cells.map(
+        ({ centre }, cell) =>
+          !isInhibitory(cell) && <Glow key={cell} at={centre} radius={radius * 2.6} strength={held * 0.7} color="var(--scene-inhibit)" />,
+      )}
       <Network layout={layout} />
       {layout.cells.map(({ centre }, cell) => {
         const inhibiting = isInhibitory(cell);
         return (
           <g key={cell}>
-            {!inhibiting && <Glow at={centre} radius={radius * 1.7} strength={held * 0.55} color="var(--scene-inhibit)" />}
             <Glow at={centre} radius={radius * 2.6} strength={brightness(cell, time)} color={inhibiting ? 'var(--scene-inhibit)' : undefined} />
             <text className={styles.bodyLetter} x={centre.x} y={centre.y + 6}>
               {inhibiting ? '−' : '+'}
@@ -218,8 +224,8 @@ function Scene({ time, compact }: SceneProps) {
         <text x={legend.x + 17} y={legend.y}>
           {pick(texts.excitatory)}
         </text>
-        <circle className={styles.sparkInhibiting} cx={legend.x + 145} cy={legend.y - 4.5} r={5} />
-        <text x={legend.x + 157} y={legend.y}>
+        <circle className={styles.sparkInhibiting} cx={legend.x + legend.step + 5} cy={legend.y - 4.5} r={5} />
+        <text x={legend.x + legend.step + 17} y={legend.y}>
           {pick(texts.inhibitory)}
         </text>
       </g>
@@ -231,5 +237,5 @@ function Scene({ time, compact }: SceneProps) {
 export const networkDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 468 },
+  compactSize: { width: 380, height: 304 },
 };

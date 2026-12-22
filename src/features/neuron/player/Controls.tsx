@@ -74,7 +74,7 @@ function SpeedSlider({ clock, onSpeedChange }: Pick<ControlsProps, 'clock' | 'on
   const speed = useClockValue(clock, (current) => current.getSpeed());
   return (
     <label className={styles.speed}>
-      <span>{t('neuron.speed')}</span>
+      <span className={styles.speedName}>{t('neuron.speed')}</span>
       <output className={styles.value}>{speed}×</output>
       <span className={styles.limit} aria-hidden="true">
         {MIN_SPEED}×
@@ -101,7 +101,7 @@ function SpeedSlider({ clock, onSpeedChange }: Pick<ControlsProps, 'clock' | 'on
   );
 }
 
-/** Renders all controls in one row, or in two rows on a phone. */
+/** Renders all controls in one row, or in two rows on a tall phone. */
 export function Controls({ clock, scene, onSpeedChange }: ControlsProps) {
   const { t } = useI18n();
   const playing = useClockValue(clock, (current) => current.isPlaying());

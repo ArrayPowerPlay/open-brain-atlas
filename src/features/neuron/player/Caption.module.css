@@ -33,3 +33,42 @@
     opacity: 0;
   }
 }
+
+/* Beside the picture, see ScenePlayer.module.css. */
+@media (width >= 44rem) and (height < 54rem) {
+  .caption {
+    align-content: start;
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+/* On phones step and title share a line, which leaves more room for the picture. */
+@media (width < 44rem) {
+  .caption h3,
+  .step {
+    display: inline;
+  }
+
+  .step {
+    margin-right: var(--space-2);
+  }
+
+  .text {
+    line-height: 1.5;
+  }
+}
+
+@media (width < 44rem) and (height < 47rem) {
+  .caption {
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .caption h3 {
+    font-size: var(--text-md);
+  }
+
+  .text {
+    font-size: var(--text-sm);
+  }
+}

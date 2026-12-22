@@ -8,7 +8,7 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Tạo repo public `open-brain-atlas` trên GitHub, push lần đầu
 - [x] Dựng Vite + React + TypeScript, lint, Vitest, Playwright
 - [x] Xác nhận Playwright chụp được cảnh WebGL trên máy này (ảnh không bị đen)
-- [~] GitHub Actions: lint, test, build, đăng lên GitHub Pages
+- [x] GitHub Actions: lint, test, build, đăng lên GitHub Pages
 
 ## 1. Mô hình não 3D (rủi ro lớn nhất, làm sớm)
 - [ ] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:

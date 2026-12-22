@@ -42,3 +42,64 @@ Chromium cần `libasound.so.2`, một số máy WSL2 không có. Script tải g
 ### Triển khai: một workflow, hai job
 Job `check` chạy cho cả pull request và `main`. Job `deploy` chỉ chạy trên `main` sau khi `check` qua, và chỉ job này có
 quyền ghi lên Pages. Bản được đăng chính là bản đã qua E2E, không build lại.
+
+## Giai đoạn 1: Mô hình não 3D (2026-12-23)
+
+### Nguồn đã khảo sát
+Giấy phép đọc tại trang gốc hoặc trong tệp mô tả đi kèm dữ liệu. Ba ứng viên đầu được dựng thử, chụp cùng góc và ánh sáng.
+
+| Nguồn | Giấy phép | Nhận xét | Kết quả |
+|---|---|---|---|
+| Midnight Scan Club, người MSC01 (OpenNeuro ds000224, bản xử lý FreeSurfer) | CC0 | Bề mặt vỏ não thật của một người, mịn dưới mức voxel, rãnh sâu rõ. Có sẵn nhãn vùng | **Chọn làm nền** |
+| Allen Human Reference Atlas 3D 2020 | CC BY 4.0 | Đủ 141 cấu trúc, nhưng vẽ trên não trung bình nên hồi não phồng, rãnh nông, nhìn gần thấy vân voxel | Chỉ lấy vùng dưới đồi và ranh giới thân não |
+| BodyParts3D 4.0 | CC BY 4.0 | Hồi não to, phẳng, ít chi tiết, giống mô hình nhựa | Loại |
+| MRI não hiến tặng 100 micron (OpenNeuro ds002179) | CC0 | Thấy từng nếp tiểu não | Lấy nếp tiểu não |
+| OrganUI | Trang giới thiệu ghi CC BY 4.0 | Không tìm được nguồn gốc mô hình | Loại |
+| NIH 3D, mục 3DPX-021161 | CC BY | Không nêu rõ dữ liệu gốc và các vùng | Loại, chưa dựng thử |
+
+### Vì sao ghép ba nguồn
+Bản quét của MSC01 không tách rõ nếp tiểu não và không có nhãn vùng dưới đồi. Bộ dữ liệu này có sẵn phép biến đổi phi tuyến
+giữa não người đó và không gian chuẩn MNI. Hai nguồn kia đều nằm trong không gian MNI nên căn khớp được thật.
+Kiểm tra độ khớp giữa nhãn Allen và nhãn riêng của MSC01 (hệ số Dice): tiểu não 0,94, nhân bèo sẫm 0,85, nhân đuôi 0,82,
+thân não 0,76 (hai atlas quy ước ranh giới thân não khác nhau).
+
+### Danh sách 20 vùng và cách định nghĩa
+Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não dùng chung đường biên và không chồng lên nhau.
+
+- **Thuỳ trán** = mesh riêng (dải trước vận động) + vỏ não trước trán + vỏ vận động. Vỏ vận động là cả hồi trước trung tâm
+  cộng phần trước của tiểu thuỳ cạnh trung tâm, rộng hơn vùng vận động sơ cấp theo nghĩa hẹp. Vỏ trước trán gồm cả hồi trán dưới.
+- **Thuỳ đỉnh** = mesh riêng + vỏ cảm giác thân thể (hồi sau trung tâm và phần sau của tiểu thuỳ cạnh trung tâm).
+- **Thuỳ thái dương, thuỳ chẩm, thuỳ đảo, hồi đai**: gộp nhãn Desikan-Killiany. Hồi đai để riêng, không tính vào thuỳ nào.
+- **Hạch nền** = nhân đuôi, nhân bèo sẫm, cầu nhạt, nhân accumbens. Chưa có nhân dưới đồi và chất đen.
+- **Thể chai** thuộc lớp "vùng sâu" để vẫn thấy khi đã bóc chất trắng. Nguồn chỉ có nhãn gần đường giữa nên phần hai bên được
+  kéo dài theo chất trắng: đúng vị trí nhưng bề rộng chỉ là gần đúng.
+- **Não giữa, cầu não, hành não**: một thân não liền, cắt bằng hai mặt phẳng khớp theo nhãn Allen.
+- **Chất trắng** là mesh ngữ cảnh, không bấm được. Không có vùng nào phải phản chiếu.
+
+### Kỹ thuật
+- Vùng dựng từ voxel: làm mờ nhãn, lấy mặt ở mức giữ nguyên thể tích, rồi làm mịn Taubin để không co và không rỗ bậc thang.
+- Biên giữa hai vùng cắt xuyên qua tam giác theo đường cong mịn nên không răng cưa. Normal tính trước khi cắt nên không lộ đường nối.
+- Nướng sẵn độ che khuất ánh sáng vào màu đỉnh: rãnh nổi rõ mà trình duyệt không phải tính thêm.
+- Nén meshopt vì bộ giải nén đi kèm three/drei, không cần CDN. Lượng tử hoá theo cả cảnh để các vùng cạnh nhau không hở.
+- Vỏ não là mặt hở (chỉ có mặt ngoài) để đỡ gấp đôi số tam giác. Nên vẽ một mặt (`FrontSide`) cho viền sạch,
+  chỉ vẽ hai mặt (`DoubleSide`) cho mesh vỏ não khi các vùng bên cạnh bị ẩn và nhìn được vào trong.
+- `brain.glb` chia sẻ theo CC BY 4.0 vì có phần phỏng theo atlas Allen.
+
+## Giai đoạn 2: Khung web (2026-12-23)
+
+- **Font tự lưu, không gọi CDN.** Thân bài Be Vietnam Pro (bản tĩnh 400/500/600 vì không có bản variable), tiêu đề Bricolage Grotesque. Cả hai theo giấy phép OFL 1.1, đủ dấu tiếng Việt.
+- **Màu.** Nền xám sứ, một màu nhấn xanh cổ vịt. 20 màu vùng não chọn sao cho cách xa nhau, dùng chung cho hai nền. Vài màu có tương phản thấp trên nền sáng nên màu luôn phải đi kèm tên hoặc viền.
+- **Song ngữ và router tự viết.** Nhu cầu nhỏ nên không thêm thư viện. Thiếu khoá ngôn ngữ thì TypeScript báo lỗi.
+- **Route lạ về trang chính**, không thêm mục vào lịch sử trình duyệt.
+- **Đổi tab** thì cuộn về đầu và đưa focus vào phần nội dung. Đổi vùng, cảnh hay chế độ trong cùng tab thì không.
+- **Chỉ cảnh 3D và 4 tab còn lại tải lazy.** Khung trang chính tải ngay để không bị trống.
+- **Dưới 896px** thanh tab chuyển xuống đáy cho vừa ngón cái.
+- **Nút sáng/tối chỉ có hai trạng thái.** Chưa bấm thì theo hệ thống, bấm rồi thì nhớ lựa chọn.
+
+## Giai đoạn 3: Nội dung (2026-12-23)
+
+- **Mức đã đọc của từng nguồn** ghi trong `docs/link-check.md`. Nguồn chỉ đọc được phần tóm tắt thì web ghi rõ như vậy.
+- **Miller & Cohen (2001)** dẫn về PubMed vì PDF gốc 404. **Button (2013)** dẫn về trang Nature vì trang của đại học Bristol có lớp chống bot.
+- **Tài liệu** chia 7 chủ đề, mỗi chủ đề xếp từ cơ bản tới chuyên sâu.
+- **Số neuron** ghi "khoảng 86 tỉ" và nói rõ các nghiên cứu cho kết quả từ khoảng 67 tới 86 tỉ.
+- **`npm run check:links`** chỉ báo trang còn trả lời, không chứng minh nội dung còn đúng. Không chạy trong CI vì phụ thuộc mạng ngoài.

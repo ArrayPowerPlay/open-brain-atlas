@@ -11,21 +11,21 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] GitHub Actions: lint, test, build, đăng lên GitHub Pages
 
 ## 1. Mô hình não 3D (rủi ro lớn nhất, làm sớm)
-- [~] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
+- [x] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
   - Allen Human Reference Atlas 3D 2020: 141 cấu trúc, CC BY 4.0, dữ liệu voxel nên phải tạo mesh và làm mịn.
     Ảnh nền ICBM 2009b có điều khoản riêng.
   - OrganUI Brain Viewer: khoảng 19 cấu trúc, mô hình ghi CC BY 4.0, cần xác minh nguồn gốc.
   - NIH 3D (3d.nih.gov): giấy phép khác nhau theo từng mục.
-- [ ] Dựng thử, chụp cạnh nhau cùng góc và ánh sáng, chọn theo: độ đẹp, độ chi tiết, tách được vùng, giấy phép, dung lượng
-- [ ] Ghi lựa chọn và lý do vào `docs/decisions.md`
-- [ ] Chốt 15–20 vùng theo những gì mô hình tách được. Gợi ý:
+- [x] Dựng thử, chụp cạnh nhau cùng góc và ánh sáng, chọn theo: độ đẹp, độ chi tiết, tách được vùng, giấy phép, dung lượng
+- [x] Ghi lựa chọn và lý do vào `docs/decisions.md`
+- [x] Chốt 15–20 vùng theo những gì mô hình tách được. Gợi ý:
   - Vỏ não: thuỳ trán, thuỳ đỉnh, thuỳ thái dương, thuỳ chẩm, vỏ não trước trán, vỏ vận động, vỏ cảm giác thân thể, thuỳ đảo, hồi đai
   - Vùng sâu: thể chai, đồi thị, vùng dưới đồi, hồi hải mã, hạch hạnh nhân, hạch nền, não thất
   - Phía dưới: tiểu não, não giữa, cầu não, hành não
-- [ ] Vùng con nằm trong thuỳ (ví dụ vỏ vận động) có quan hệ cha/con rõ ràng, bấm không bị nhập nhằng
-- [ ] Xuất GLB đã nén, mỗi vùng một mesh có ID ổn định. Lưu script xử lý để làm lại được
-- [ ] Test: mọi vùng trong dữ liệu đều có mesh và ngược lại
-- [ ] `CREDITS.md`
+- [x] Vùng con nằm trong thuỳ (ví dụ vỏ vận động) có quan hệ cha/con rõ ràng, bấm không bị nhập nhằng
+- [x] Xuất GLB đã nén, mỗi vùng một mesh có ID ổn định. Lưu script xử lý để làm lại được
+- [x] Test: mọi vùng trong dữ liệu đều có mesh và ngược lại
+- [x] `CREDITS.md`
 
 ## 2. Khung web
 - [x] Token thiết kế, chế độ sáng/tối
@@ -91,3 +91,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 00:55: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.
 - 23/12 01:10: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.
 - 23/12 01:25: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).
+- 23/12 01:40: Xong mô hình 3D: 20 vùng, 3,5 MB, vỏ não từ Midnight Scan Club (CC0), nếp tiểu não từ ds002179 (CC0), vùng dưới đồi từ Allen (CC BY 4.0). Đang làm: trang não 3D, animation neuron đợt 1.

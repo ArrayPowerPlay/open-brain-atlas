@@ -8,8 +8,12 @@
 export const MIN_SPEED = 0.1;
 export const MAX_SPEED = 1;
 
-/** Longest step of one frame. After a hidden tab or a hiccup the animation continues instead of leaping ahead. */
-export const MAX_FRAME_SECONDS = 0.1;
+/**
+ * Longest step of one frame. After a hidden tab the animation continues instead of leaping ahead.
+ * It must stay well above the frame time of a slow device: a lower limit would not only drop frames there,
+ * but also play the whole scene in slow motion. Half a second keeps normal time down to two frames per second.
+ */
+export const MAX_FRAME_SECONDS = 0.5;
 
 /** Asks for the next frame; replaced by a fake one in tests. Times are in milliseconds. */
 export interface FrameScheduler {

@@ -31,7 +31,7 @@ describe('neuron scenes', () => {
     expect(findDuplicates(scene.phases.map((phase) => phase.id))).toEqual([]);
     expect(scene.phases.length).toBeGreaterThanOrEqual(3);
     expect(scene.simplified.length).toBeGreaterThanOrEqual(2);
-    expect(scene.sources.length).toBeGreaterThanOrEqual(1);
+    expect(scene.sources.length).toBeGreaterThanOrEqual(2);
     expect(scene.sources.map(resolveSource).flatMap(({ url }) => checkUrl('source', url))).toEqual([]);
   });
 

@@ -2,7 +2,7 @@
  * Scene 2: one action potential, seen as channels in the membrane and as a voltage trace.
  */
 import { defineScene } from '../schema.ts';
-import { OPENSTAX_ACTION_POTENTIAL } from '../sources.ts';
+import { MEASURING_POTENTIALS, UTH_IONIC_MECHANISMS } from '../sources.ts';
 
 export const actionPotential = defineScene({
   id: 'action-potential',
@@ -44,8 +44,8 @@ export const actionPotential = defineScene({
       seconds: 4,
       title: { en: 'Peak', vi: 'Đỉnh' },
       text: {
-        en: 'Near +30 mV a second gate plugs the Na⁺ channels, so Na⁺ stops flowing in. The slower K⁺ channels are now opening.',
-        vi: 'Gần +30 mV, cánh cổng thứ hai chặn kênh Na⁺ lại nên Na⁺ ngừng vào. Lúc này kênh K⁺, vốn chậm hơn, đang mở ra.',
+        en: 'Near +30 mV the Na⁺ channels block themselves, drawn here as a plug, so Na⁺ stops flowing in. The slower K⁺ channels are now opening.',
+        vi: 'Gần +30 mV, kênh Na⁺ tự khoá lại (vẽ thành một nút chặn) nên Na⁺ ngừng vào. Lúc này kênh K⁺, vốn chậm hơn, đang mở ra.',
       },
     },
     {
@@ -71,8 +71,8 @@ export const actionPotential = defineScene({
       seconds: 4.5,
       title: { en: 'Back to rest', vi: 'Về trạng thái nghỉ' },
       text: {
-        en: 'All these channels are shut and ready to work again. Leak channels and the Na⁺/K⁺ pump, not drawn here, bring the voltage back to about −70 mV.',
-        vi: 'Các kênh này đã đóng và sẵn sàng cho lần sau. Kênh rò và bơm Na⁺/K⁺ (không vẽ ở đây) đưa điện thế về khoảng −70 mV.',
+        en: 'The K⁺ channels finally shut and the voltage settles near −70 mV again. In the long run the Na⁺/K⁺ pump, not drawn here, keeps the two kinds of ions apart, ready for more signals.',
+        vi: 'Kênh K⁺ đóng hẳn và điện thế ổn định lại gần −70 mV. Về lâu dài, bơm Na⁺/K⁺ (không vẽ ở đây) giữ cho hai loại ion luôn chênh lệch, sẵn sàng cho những tín hiệu sau.',
       },
     },
   ],
@@ -88,8 +88,8 @@ export const actionPotential = defineScene({
   },
   simplified: [
     {
-      en: 'A real action potential takes about 2 milliseconds. Here it is stretched out thousands of times, some parts more than others.',
-      vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 2 mili giây. Ở đây nó được kéo dài ra hàng nghìn lần, có đoạn kéo nhiều hơn đoạn khác.',
+      en: 'A real action potential takes about 1 millisecond. Here it is stretched out thousands of times, some parts more than others.',
+      vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 1 mili giây. Ở đây nó được kéo dài ra hàng nghìn lần, có đoạn kéo nhiều hơn đoạn khác.',
     },
     {
       en: 'Only a few ions and channels are drawn. Leak channels, the Na⁺/K⁺ pump and other ions are left out.',
@@ -100,5 +100,5 @@ export const actionPotential = defineScene({
       vi: 'Các mức −70, −55 và +30 mV là số thường dùng trong sách. Mỗi neuron có thể khác đi.',
     },
   ],
-  sources: ['brainfacts-action-potentials', OPENSTAX_ACTION_POTENTIAL],
+  sources: ['brainfacts-action-potentials', MEASURING_POTENTIALS, UTH_IONIC_MECHANISMS],
 });

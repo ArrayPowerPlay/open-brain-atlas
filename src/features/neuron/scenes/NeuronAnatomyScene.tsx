@@ -52,23 +52,23 @@ const WIDE = createLayout(
 
 const COMPACT = createLayout(
   buildNeuron({
-    body: { x: 190, y: 160 },
-    scale: 0.63,
+    body: { x: 190, y: 154 },
+    scale: 0.59,
     angle: 90,
-    axon: [{ x: 184, y: 270 }, { x: 197, y: 340 }, { x: 190, y: 410 }],
-    terminals: [{ x: 92, y: 456 }, { x: 156, y: 484 }, { x: 226, y: 484 }, { x: 290, y: 456 }],
+    axon: [{ x: 184, y: 252 }, { x: 197, y: 318 }, { x: 190, y: 384 }],
+    terminals: [{ x: 92, y: 428 }, { x: 156, y: 455 }, { x: 226, y: 455 }, { x: 290, y: 428 }],
   }),
   20,
   [[0.14, 0.29], [0.43, 0.58], [0.72, 0.87]],
   {
-    dendrites: { at: { x: 372, y: 20 }, target: { x: 281, y: 77 }, anchor: 'end' },
-    soma: { at: { x: 262, y: 252 }, target: { x: 208, y: 177 } },
-    nucleus: { at: { x: 138, y: 262 }, target: { x: 184, y: 166 }, anchor: 'end' },
-    hillock: { at: { x: 236, y: 284 }, target: { x: 193, y: 208 } },
-    axon: { at: { x: 142, y: 412 }, target: { x: 188, y: 402 }, anchor: 'end' },
-    myelin: { at: { x: 228, y: 330 }, target: { x: 200, y: 322 } },
-    node: { at: { x: 142, y: 306 }, target: { x: 187, y: 290 }, anchor: 'end' },
-    terminals: { at: { x: 300, y: 424 }, target: { x: 288, y: 446 }, anchor: 'middle' },
+    dendrites: { at: { x: 372, y: 20 }, target: { x: 277, y: 69 }, anchor: 'end' },
+    soma: { at: { x: 262, y: 236 }, target: { x: 207, y: 164 } },
+    nucleus: { at: { x: 138, y: 246 }, target: { x: 184, y: 154 }, anchor: 'end' },
+    hillock: { at: { x: 236, y: 267 }, target: { x: 193, y: 194 } },
+    axon: { at: { x: 142, y: 386 }, target: { x: 188, y: 377 }, anchor: 'end' },
+    myelin: { at: { x: 228, y: 310 }, target: { x: 200, y: 302 } },
+    node: { at: { x: 142, y: 287 }, target: { x: 187, y: 272 }, anchor: 'end' },
+    terminals: { at: { x: 300, y: 396 }, target: { x: 288, y: 418 }, anchor: 'middle' },
   },
 );
 
@@ -186,5 +186,5 @@ function Scene({ time, compact }: SceneProps) {
 export const neuronAnatomyDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 500 },
+  compactSize: { width: 380, height: 470 },
 };

@@ -2,7 +2,7 @@
  * Scene 3: a signal crossing a chemical synapse that excites the next cell.
  */
 import { defineScene } from '../schema.ts';
-import { OPENSTAX_COMMUNICATION } from '../sources.ts';
+import { UTH_AMINO_ACIDS } from '../sources.ts';
 
 export const synapse = defineScene({
   id: 'synapse',
@@ -92,5 +92,5 @@ export const synapse = defineScene({
       vi: 'Cách dọn khe tuỳ vào từng chất dẫn truyền. Có chất bị enzyme phân giải, điều này không vẽ ở đây.',
     },
   ],
-  sources: ['brainfacts-synapses', OPENSTAX_COMMUNICATION],
+  sources: ['brainfacts-synapses', UTH_AMINO_ACIDS],
 });

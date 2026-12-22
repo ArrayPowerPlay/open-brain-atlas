@@ -131,6 +131,9 @@
   --scene-sodium: #b84f12;
   --scene-potassium: #0f7a72;
   --scene-calcium: #7a4fb0;
+  --scene-magnesium: #4a5b63;
+  --scene-lamp: #f7c948;
+  --scene-juice: #d8492f;
   --scene-transmitter: #c23b7e;
   --scene-on-ion: #ffffff;
 
@@ -179,6 +182,9 @@
   --scene-sodium: #ff9f63;
   --scene-potassium: #58cfc3;
   --scene-calcium: #c9a4f7;
+  --scene-magnesium: #b9c8ce;
+  --scene-lamp: #ffd75e;
+  --scene-juice: #ff7a5c;
   --scene-transmitter: #ff86bd;
   --scene-on-ion: #10191d;
 

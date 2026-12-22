@@ -30,9 +30,7 @@ export function ScenePlayer({ scene, drawing, initialSpeed, onSpeedChange }: Sce
   return (
     <div className={styles.player}>
       <Stage clock={clock} scene={scene} drawing={drawing} />
-      <div className={styles.controls}>
-        <Controls clock={clock} scene={scene} onSpeedChange={onSpeedChange} />
-      </div>
+      <Controls clock={clock} scene={scene} onSpeedChange={onSpeedChange} />
       <Caption clock={clock} scene={scene} />
     </div>
   );

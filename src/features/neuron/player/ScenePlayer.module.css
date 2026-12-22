@@ -7,10 +7,3 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-raised);
 }
-
-/* On phones the explanation comes right below the picture. It never changes height, so the controls stay put. */
-@media (width < 44rem) {
-  .controls {
-    order: 1;
-  }
-}

@@ -5,7 +5,7 @@ import type { Point } from './geometry.ts';
 import styles from './drawing.module.css';
 
 /** Symbol and charge; the charge is written small and raised. */
-const SYMBOLS = { sodium: ['Na', '+'], potassium: ['K', '+'], calcium: ['Ca', '2+'] } as const;
+const SYMBOLS = { sodium: ['Na', '+'], potassium: ['K', '+'], calcium: ['Ca', '2+'], magnesium: ['Mg', '2+'] } as const;
 export type IonKind = keyof typeof SYMBOLS;
 
 /** Radius of a ball, wide enough for the longest symbol. */

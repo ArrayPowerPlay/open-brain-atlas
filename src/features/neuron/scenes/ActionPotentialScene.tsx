@@ -175,20 +175,20 @@ const WIDE = createLayout({
 
 const COMPACT = createLayout({
   width: 380,
-  membraneY: 152,
+  membraneY: 148,
   half: 23,
   channels: [
     { kind: 'sodium', x: 112 },
     { kind: 'potassium', x: 268 },
   ],
   outside: { y: 24, height: 50 },
-  inside: { y: 248, height: 42 },
+  inside: { y: 236, height: 40 },
   columns: 8,
   rows: 1,
-  graph: { x: 6, y: 326, width: 364, height: 170 },
+  graph: { x: 6, y: 306, width: 364, height: 162 },
   labels: {
-    sodium: { at: { x: 90, y: 96 }, anchor: 'end' },
-    potassium: { at: { x: 290, y: 96 } },
+    sodium: { at: { x: 90, y: 92 }, anchor: 'end' },
+    potassium: { at: { x: 290, y: 92 } },
   },
 });
 
@@ -275,7 +275,7 @@ function Scene({ time, compact }: SceneProps) {
       <text className={styles.place} x={8} y={compact ? 16 : 22}>
         {pick(labels.outside)}
       </text>
-      <text className={styles.place} x={8} y={compact ? 308 : 470}>
+      <text className={styles.place} x={8} y={compact ? 290 : 470}>
         {pick(labels.inside)}
       </text>
       <Glow at={{ x: 30, y: layout.membraneY + half }} radius={110} strength={stimulusGlow} />
@@ -341,5 +341,5 @@ function Scene({ time, compact }: SceneProps) {
 export const actionPotentialDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 498 },
+  compactSize: { width: 380, height: 470 },
 };

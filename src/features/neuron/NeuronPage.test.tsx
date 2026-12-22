@@ -108,7 +108,7 @@ describe('NeuronPage', () => {
     open();
     expect(screen.getByRole('heading', { name: 'Simplified here' })).toBeInTheDocument();
     expect(screen.getByText(firstScene.simplified[0]!.en)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Nervous Tissue/ })).toHaveAttribute('href', expect.stringMatching(/^https:/));
+    expect(screen.getByRole('link', { name: /Organization of Cell Types/ })).toHaveAttribute('href', expect.stringMatching(/^https:/));
   });
 });
 

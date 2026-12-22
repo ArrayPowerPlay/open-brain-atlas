@@ -1,0 +1,72 @@
+/**
+ * Spike-timing-dependent plasticity as functions of scene time: when A and B fire, how far apart, and how
+ * strong their synapse is. Intervals are in milliseconds and positive when A fires first.
+ */
+import { hebbianStdp, phaseRange } from '../../../data/neuron/index.ts';
+import { keyframes, pulse, ramp } from '../drawing/motion.ts';
+
+const hebb = phaseRange(hebbianStdp, 'hebb');
+const before = phaseRange(hebbianStdp, 'before');
+const after = phaseRange(hebbianStdp, 'after');
+const windowPhase = phaseRange(hebbianStdp, 'window');
+const variety = phaseRange(hebbianStdp, 'variety');
+
+/** Longest interval shown on either side. */
+export const LONGEST = 60;
+
+/** Relative change of the synapse for an interval: up to 1 when A leads, about half as much down when B leads. */
+export function change(interval: number): number {
+  const distance = Math.abs(interval);
+  // The jump between both sides takes only a few milliseconds.
+  const jump = 1 - Math.exp(-distance / 1.5);
+  return interval >= 0 ? Math.exp(-distance / 17) * jump : -0.6 * Math.exp(-distance / 34) * jump;
+}
+
+/** Interval between the spikes at a moment of the scene. The window phase sweeps over all of them. */
+export const interval = keyframes([
+  [after.start - 0.2, 10],
+  [after.start + 0.5, -10],
+  [windowPhase.start, -10],
+  [windowPhase.start + 1.2, -LONGEST],
+  [windowPhase.end - 1, LONGEST],
+  [windowPhase.end - 0.4, LONGEST],
+  [variety.start + 1, 10],
+]);
+
+/** One pair of spikes in scene seconds. */
+interface Pair {
+  /** When A fires; its signal then travels to the synapse. */
+  sender: number;
+  receiver: number;
+}
+
+/** Seconds a signal travels from A to the synapse. */
+export const TRAVEL = 0.75;
+
+/** Builds a pair. Milliseconds are stretched so that the order is easy to see. */
+function pair(sender: number): Pair {
+  const gap = interval(sender);
+  return { sender, receiver: gap >= 0 ? sender + TRAVEL + gap * 0.012 : sender + gap * 0.035 };
+}
+
+/** Every pair of spikes, in order. */
+export const PAIRS: readonly Pair[] = [
+  hebb.start + 1.2, hebb.start + 3.8,
+  before.start + 0.7, before.start + 2.9, before.start + 5.1,
+  after.start + 1.4, after.start + 3.6, after.start + 5.8,
+  windowPhase.start + 2.8, windowPhase.start + 5.6,
+  variety.start + 1.5, variety.start + 4.2,
+].map(pair);
+
+/** Strength of the synapse, 1 at the start. Each pair moves it a step; it starts afresh for the window phase. */
+export function strength(time: number): number {
+  if (time >= windowPhase.start) {
+    const settled = 1 - ramp(time, windowPhase.start, windowPhase.start + 1);
+    const swept = pulse(time, windowPhase.start + 1, windowPhase.end, 0.5);
+    return 1 + settled * (strength(windowPhase.start - 0.001) - 1) + 0.6 * swept * change(interval(time));
+  }
+  return PAIRS.filter(({ sender }) => sender >= before.start).reduce((total, { sender, receiver }) => {
+    const done = Math.max(sender + TRAVEL, receiver);
+    return total + 0.38 * change(interval(sender)) * (sender < after.start ? 1 : 2.4) * ramp(time, done, done + 0.6);
+  }, 1);
+}

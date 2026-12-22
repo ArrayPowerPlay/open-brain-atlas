@@ -24,3 +24,11 @@
   max-height: max(24rem, 64dvh);
   user-select: none;
 }
+
+/* On phones the picture leaves room for the controls and the start of the explanation: everything else on the
+   first screen takes about 26rem. Very low screens scroll instead of shrinking the picture's text too much. */
+@media (width < 44rem) {
+  .picture {
+    max-height: max(20rem, 100svh - 26.5rem);
+  }
+}

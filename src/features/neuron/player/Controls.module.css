@@ -117,3 +117,11 @@
     flex: 0 0 19rem;
   }
 }
+
+/* On phones every line counts: the picture above should stay as large as possible. */
+@media (width < 44rem) {
+  .controls {
+    row-gap: 0;
+    padding-block: var(--space-2) 0;
+  }
+}

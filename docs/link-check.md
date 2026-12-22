@@ -145,3 +145,31 @@ Mục có dấu ★ cũng nằm trong tab Tài liệu.
 | Schnetzer et al. 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10064471/> | Tóm tắt, mở đầu, đoạn về giải phẫu |
 | Ikeda et al. 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5368202/> | Tóm tắt, mở đầu, phần cầu não |
 | Brown et al. 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3621793/> | Bài rất dài: tóm tắt và các đoạn về thân não, giấc ngủ REM |
+
+## Nguồn của 9 cảnh neuron (2026-12-23)
+
+Các cảnh neuron không còn dùng OpenStax. Nguồn thay thế khai báo ở `src/data/neuron/sources.ts`.
+Trang của UTHealth, BrainFacts và Neuronal Dynamics tải thẳng về đọc. Bài trên PMC đọc qua NCBI E-utilities,
+vì trang web của PMC yêu cầu kiểm tra trình duyệt với truy cập tự động.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho cảnh |
+|---|---|---|---|
+| UTHealth, chương 2 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter02.html> | Các đoạn về kênh Na⁺, K⁺ và điện thế hoạt động | 2 |
+| UTHealth, chương 3 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter03.html> | Các đoạn về lan truyền và myelin | 1, 5 |
+| UTHealth, chương 6 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter06.html> | Các đoạn về EPSP, IPSP và cộng dồn | 4, 7 |
+| UTHealth, chương 7 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html> | Các đoạn về LTP, LTD | 6 |
+| UTHealth, chương 8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Các đoạn về cấu tạo và loại tế bào | 1, 4 |
+| UTHealth, chương 11 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter11.html> | Các đoạn về thụ thể acetylcholine | 4 |
+| UTHealth, chương 13 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter13.html> | Các đoạn về glutamate và GABA | 3 |
+| Đo điện thế màng (2022) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9661650/> | Tóm tắt và các đoạn liên quan | 2, 4 |
+| Suminaite et al. 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6772175/> | Tóm tắt và các đoạn liên quan | 5 |
+| Cohen et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6978798/> | Tóm tắt và các đoạn liên quan | 5 |
+| Chorghay et al. 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6251003/> | Tóm tắt và các đoạn liên quan | 5 |
+| de León-López et al. 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11754374/> | Tóm tắt và các đoạn liên quan | 6 |
+| Schultz 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4826767/> | Tóm tắt và các đoạn liên quan, chú thích hình 2–4 | 8 |
+| Buzsáki & Wang 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4049541/> | Tóm tắt và các đoạn liên quan | 9 |
+| Interneuron somatostatin (2019) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6627222/> | **Chỉ tóm tắt** | 9 |
+
+Đọc lại cho các cảnh này: BrainFacts "storing memories", Neuronal Dynamics 19.1, Feldman (STDP).
+Lüscher & Malenka lần này chỉ mở được phần tóm tắt. Bản PDF của Schultz, Dayan & Montague 1997 lần này không
+đọc được chữ, nên cảnh 8 dựa vào Schultz 2016, bài có in lại hình của bài 1997.

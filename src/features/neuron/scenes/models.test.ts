@@ -2,8 +2,13 @@
  * Tests for the simplified physiology behind the scenes: the order of events and the direction of change.
  */
 import { describe, expect, it } from 'vitest';
-import { actionPotential, excitationInhibition, phaseRange } from '../../../data/neuron/index.ts';
+import { actionPotential, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, phaseRange } from '../../../data/neuron/index.ts';
 import * as ap from './actionPotentialModel.ts';
+import { NODE_COUNT, position, RACE_LAUNCH, strengthAt } from './myelinModel.ts';
+import * as dopamine from './dopamineModel.ts';
+import * as network from './networkModel.ts';
+import * as plasticity from './plasticityModel.ts';
+import * as stdp from './stdpModel.ts';
 import * as sum from './summationModel.ts';
 
 /** Returns moments of a phase, evenly spread and including both ends. */
@@ -89,5 +94,170 @@ describe('summation model', () => {
     for (let time = 0.02; time < 30; time += 0.02) {
       expect(Math.abs(sum.voltage(time) - sum.voltage(time - 0.02))).toBeLessThan(12);
     }
+  });
+});
+
+describe('conduction with and without myelin', () => {
+  const race = phaseRange(myelin, 'race');
+  /** Returns when a signal launched in the race reaches the end of its axon. */
+  const arrival = (axon: 'bare' | 'wrapped') => {
+    for (let time = RACE_LAUNCH; time < race.end; time += 0.01) if (position(axon, time) === 1) return time - RACE_LAUNCH;
+    throw new Error(`${axon} never arrives`);
+  };
+
+  it('starts both signals of the race at the same moment, and the myelinated axon wins clearly', () => {
+    expect([position('bare', RACE_LAUNCH), position('wrapped', RACE_LAUNCH)]).toEqual([0, 0]);
+    expect(arrival('bare')).toBeGreaterThan(2 * arrival('wrapped'));
+  });
+
+  it('only ever moves forward during a run', () => {
+    for (const axon of ['bare', 'wrapped'] as const) {
+      let last = 0;
+      for (let time = RACE_LAUNCH; time < race.end; time += 0.05) {
+        const now = position(axon, time) ?? last;
+        expect(now).toBeGreaterThanOrEqual(last);
+        last = now;
+      }
+    }
+  });
+
+  it('weakens under the myelin and is renewed at every node', () => {
+    const strengths = Array.from({ length: 11 }, (_, step) => strengthAt(step / 10 / (NODE_COUNT - 1)));
+    expect(strengths[0]).toBe(1);
+    expect(strengths.slice(0, 10)).toEqual([...strengths.slice(0, 10)].sort((a, b) => b - a));
+    expect(strengths[9]).toBeLessThan(0.4);
+    expect(strengths[10]).toBe(1);
+  });
+});
+
+describe('LTP and LTD', () => {
+  const strong = phaseRange(ltpLtd, 'strong');
+  const weak = phaseRange(ltpLtd, 'weak');
+  const highest = (read: (time: number) => number, phase: { start: number; end: number }) =>
+    Math.max(...moments(phase, 200).map(read));
+
+  it('keeps Mg²⁺ in the NMDA receptors during a single signal and pushes it out during strong activity', () => {
+    expect(highest(plasticity.unplugged, phaseRange(ltpLtd, 'before'))).toBe(0);
+    expect(highest(plasticity.unplugged, strong)).toBe(1);
+    const duringWeak = highest(plasticity.unplugged, weak);
+    expect(duringWeak).toBeGreaterThan(0.1);
+    expect(duringWeak).toBeLessThan(0.7);
+  });
+
+  it('lets Ca²⁺ in only while Mg²⁺ is away, and much more of it during strong activity', () => {
+    const during = ({ start, end }: { start: number; end: number }) =>
+      plasticity.CALCIUM_ENTRIES.filter((time) => time >= start && time < end).length;
+    expect(during(strong) + during(weak)).toBe(plasticity.CALCIUM_ENTRIES.length);
+    expect(during(weak)).toBeGreaterThan(0);
+    expect(during(strong)).toBeGreaterThan(3 * during(weak));
+    for (const time of plasticity.CALCIUM_ENTRIES) expect(plasticity.unplugged(time), String(time)).toBeGreaterThan(0.05);
+  });
+
+  it('answers the same signal more strongly after LTP and more weakly after LTD', () => {
+    expect(plasticity.responseSize('before')).toBe(1);
+    expect(plasticity.responseSize('potentiated')).toBeGreaterThan(1.2);
+    expect(plasticity.responseSize('depressed')).toBeLessThan(0.8);
+    expect(plasticity.responseSize('depressed')).toBeGreaterThan(0);
+  });
+});
+
+describe('spike-timing-dependent plasticity', () => {
+  it('strengthens when A leads and weakens when B leads, most of all within a few tens of milliseconds', () => {
+    for (const gap of [3, 10, 20]) {
+      expect(stdp.change(gap)).toBeGreaterThan(0.2);
+      expect(stdp.change(-gap)).toBeLessThan(-0.2);
+    }
+    expect(stdp.change(0)).toBeCloseTo(0);
+    expect(stdp.change(stdp.LONGEST)).toBeLessThan(0.05);
+    // Weakening reaches further than strengthening.
+    expect(Math.abs(stdp.change(-50))).toBeGreaterThan(stdp.change(50));
+  });
+
+  it('makes the synapse stronger while A fires first and weaker while B does', () => {
+    const before = phaseRange(hebbianStdp, 'before');
+    const after = phaseRange(hebbianStdp, 'after');
+    expect(stdp.strength(before.start)).toBe(1);
+    expect(stdp.strength(before.end)).toBeGreaterThan(1.3);
+    expect(stdp.strength(after.end)).toBeLessThan(0.9);
+    expect(stdp.strength(after.end)).toBeGreaterThan(0.3);
+  });
+
+  it('fires both neurons in the order that the interval says', () => {
+    for (const { sender, receiver } of stdp.PAIRS) {
+      expect(Math.sign(receiver - sender)).toBe(Math.sign(stdp.interval(sender)));
+    }
+  });
+});
+
+describe('dopamine and reward prediction error', () => {
+  const { rate, JUICE, LIGHT, BASELINE } = dopamine;
+  /** Returns the firing rate shortly after an event, where the response is largest. */
+  const after = (event: number, trial: dopamine.Trial) => rate(trial, event + dopamine.DELAY);
+  const surprise = { learned: 0, light: false, juice: true };
+  const predicted = { learned: 1, light: true, juice: true };
+  const omitted = { learned: 1, light: true, juice: false };
+
+  it('rises for unexpected juice', () => {
+    expect(after(JUICE, surprise)).toBeGreaterThan(3 * BASELINE);
+  });
+
+  it('moves to the light once the light predicts the juice', () => {
+    expect(after(LIGHT, { ...predicted, learned: 0 })).toBeCloseTo(BASELINE, 0);
+    expect(after(LIGHT, predicted)).toBeGreaterThan(3 * BASELINE);
+    expect(after(JUICE, predicted)).toBeCloseTo(BASELINE, 0);
+  });
+
+  it('falls below the baseline when the predicted juice does not come', () => {
+    expect(after(LIGHT, omitted)).toBeGreaterThan(3 * BASELINE);
+    expect(after(JUICE, omitted)).toBeLessThan(0.3 * BASELINE);
+  });
+
+  it('draws spikes that match these rates and are the same every time', () => {
+    /** Counts the spikes of many trials in the third of a second after the juice was due. */
+    const count = (trial: dopamine.Trial) =>
+      Array.from({ length: 40 }, (_, seed) => dopamine.spikes(trial, seed)).flat().filter((time) => time > JUICE && time < JUICE + 0.35).length;
+    expect(count(surprise)).toBeGreaterThan(2 * count(predicted));
+    expect(count(omitted)).toBeLessThan(0.6 * count(predicted));
+    expect(dopamine.spikes(surprise, 3)).toEqual(dopamine.spikes(surprise, 3));
+  });
+});
+
+describe('network firing together', () => {
+  const phase = (id: Parameters<typeof phaseRange<(typeof networkFiring.phases)[number]['id']>>[1]) => phaseRange(networkFiring, id);
+  const during = ({ start, end }: { start: number; end: number }) =>
+    network.SPIKES.filter(({ time }) => time >= start && time < end);
+
+  it('has a minority of inhibitory neurons, and a wave from the spark reaches every excitatory one', () => {
+    expect(network.INHIBITORY.length / network.CELL_COUNT).toBe(0.2);
+    expect(network.stepsFromSpark().size).toBe(network.CELL_COUNT - network.INHIBITORY.length);
+  });
+
+  it('spreads along connections: whoever fires in the wave was reached by a neighbour first', () => {
+    const wave = during(phase('spread'));
+    expect(wave[0]!.cell).toBe(network.SPARK);
+    expect(wave.length).toBe(network.CELL_COUNT - network.INHIBITORY.length);
+    for (const { cell, time } of wave.slice(1)) {
+      const causes = wave.filter((other) => network.LINKS.some(({ from, to }) => from === other.cell && to === cell));
+      expect(causes.some((other) => other.time + network.TRAVEL <= time), `neuron ${cell}`).toBe(true);
+    }
+  });
+
+  it('falls quiet after the inhibitory neurons fire', () => {
+    const { start } = phase('brake');
+    expect(during({ start, end: start + 2 }).every(({ cell }) => network.isInhibitory(cell))).toBe(true);
+    expect(during({ start: start + 2.5, end: start + 4.5 })).toEqual([]);
+  });
+
+  it('is in step during the rhythm, with inhibition after excitation, and out of step at the end', () => {
+    const highest = (range: { start: number; end: number }) => Math.max(...moments(range, 300).map(network.activity));
+    const rhythm = phase('rhythm');
+    const fading = phase('fading');
+    expect(highest({ start: rhythm.start + 4, end: rhythm.end })).toBeGreaterThan(0.6);
+    expect(highest({ start: fading.end - 4, end: fading.end })).toBeLessThan(0.3);
+    const beat = network.BEATS[6]!;
+    const near = during({ start: beat.time - 0.3, end: beat.time + 0.6 });
+    const mean = (spikes: readonly network.Spike[]) => spikes.reduce((sum, { time }) => sum + time, 0) / spikes.length;
+    const [inhibitory, excitatory] = [true, false].map((kind) => near.filter(({ cell }) => network.isInhibitory(cell) === kind));
+    expect(mean(inhibitory!)).toBeGreaterThan(mean(excitatory!) + 0.2);
   });
 });

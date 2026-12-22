@@ -2,7 +2,7 @@
  * Scene 1: the parts of a neuron, then a signal passing through them.
  */
 import { defineScene } from '../schema.ts';
-import { OPENSTAX_NERVOUS_TISSUE } from '../sources.ts';
+import { UTH_CELL_TYPES, UTH_PROPAGATION } from '../sources.ts';
 
 export const neuronAnatomy = defineScene({
   id: 'neuron-anatomy',
@@ -109,5 +109,5 @@ export const neuronAnatomy = defineScene({
       vi: 'Tín hiệu được làm chậm lại và vẽ thành một vệt sáng chạy đều. Cảnh này bỏ qua khác biệt giữa sợi nhánh, sợi trục trần và đoạn có myelin.',
     },
   ],
-  sources: ['brainfacts-neurons-glia', OPENSTAX_NERVOUS_TISSUE],
+  sources: ['brainfacts-neurons-glia', UTH_CELL_TYPES, UTH_PROPAGATION],
 });

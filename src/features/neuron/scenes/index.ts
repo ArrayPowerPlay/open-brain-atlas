@@ -3,7 +3,12 @@
  */
 import type { neuronScenes } from '../../../data/neuron/index.ts';
 import { actionPotentialDrawing } from './ActionPotentialScene.tsx';
+import { dopamineDrawing } from './DopamineScene.tsx';
 import { excitationInhibitionDrawing } from './ExcitationInhibitionScene.tsx';
+import { hebbianStdpDrawing } from './HebbianStdpScene.tsx';
+import { ltpLtdDrawing } from './LtpLtdScene.tsx';
+import { myelinDrawing } from './MyelinScene.tsx';
+import { networkDrawing } from './NetworkScene.tsx';
 import { neuronAnatomyDrawing } from './NeuronAnatomyScene.tsx';
 import { synapseDrawing } from './SynapseScene.tsx';
 import type { SceneDrawing } from './types.ts';
@@ -15,4 +20,9 @@ export const drawings: Record<SceneId, SceneDrawing> = {
   'action-potential': actionPotentialDrawing,
   synapse: synapseDrawing,
   'excitation-inhibition': excitationInhibitionDrawing,
+  myelin: myelinDrawing,
+  'ltp-ltd': ltpLtdDrawing,
+  'hebbian-stdp': hebbianStdpDrawing,
+  'dopamine-prediction-error': dopamineDrawing,
+  'network-firing': networkDrawing,
 };

@@ -58,20 +58,20 @@ const WIDE: Layout = {
 };
 
 const COMPACT: Layout = {
-  neuron: buildNeuron({ body: { x: 196, y: 142 }, scale: 0.6, axon: [{ x: 288, y: 147 }, { x: 326, y: 142 }], terminals: [{ x: 354, y: 112 }, { x: 366, y: 143 }, { x: 352, y: 174 }] }),
+  neuron: buildNeuron({ body: { x: 196, y: 134 }, scale: 0.6, axon: [{ x: 288, y: 139 }, { x: 326, y: 134 }], terminals: [{ x: 354, y: 104 }, { x: 366, y: 135 }, { x: 352, y: 166 }] }),
   inputs: [
-    createInput('excitatory', [-10, 26], [36, 36], [70, 48], [108, 70]),
-    createInput('excitatory', [-10, 160], [30, 148], [60, 144], [94, 142]),
-    createInput('excitatory', [-10, 214], [40, 208], [88, 198], [137, 187]),
-    createInput('inhibitory', [330, 300], [312, 250], [274, 208], [222, 173]),
+    createInput('excitatory', [-10, 18], [36, 28], [70, 40], [108, 62]),
+    createInput('excitatory', [-10, 152], [30, 140], [60, 136], [94, 134]),
+    createInput('excitatory', [-10, 206], [40, 200], [88, 190], [137, 179]),
+    createInput('inhibitory', [394, 226], [334, 216], [274, 194], [222, 165]),
   ],
   bulb: 13,
-  graph: { x: 6, y: 312, width: 364, height: 210 },
+  graph: { x: 6, y: 274, width: 364, height: 192 },
   labels: {
-    excitatory: { at: { x: 8, y: 95 }, target: { x: 84, y: 133 } },
-    inhibitory: { at: { x: 372, y: 224 }, target: { x: 246, y: 184 }, anchor: 'end' },
-    trigger: { at: { x: 372, y: 60 }, target: { x: 242, y: 136 }, anchor: 'end' },
-    verdict: { at: { x: 372, y: 90 }, anchor: 'end' },
+    excitatory: { at: { x: 8, y: 87 }, target: { x: 84, y: 125 } },
+    inhibitory: { at: { x: 372, y: 254 }, target: { x: 326, y: 213 }, anchor: 'end' },
+    trigger: { at: { x: 372, y: 52 }, target: { x: 242, y: 128 }, anchor: 'end' },
+    verdict: { at: { x: 372, y: 82 }, anchor: 'end' },
   },
 };
 
@@ -181,5 +181,5 @@ function Scene({ time, compact }: SceneProps) {
 export const excitationInhibitionDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 380, height: 530 },
+  compactSize: { width: 380, height: 470 },
 };

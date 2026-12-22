@@ -2,7 +2,7 @@
  * Scene 4: excitatory and inhibitory inputs adding up in one neuron.
  */
 import { defineScene } from '../schema.ts';
-import { OPENSTAX_COMMUNICATION } from '../sources.ts';
+import { MEASURING_POTENTIALS, UTH_ACETYLCHOLINE, UTH_CELL_TYPES, UTH_CENTRAL_SYNAPSES } from '../sources.ts';
 
 export const excitationInhibition = defineScene({
   id: 'excitation-inhibition',
@@ -87,9 +87,9 @@ export const excitationInhibition = defineScene({
       vi: 'Độ lớn và độ dài của các thay đổi điện thế được chọn sao cho chỉ cần ba tín hiệu là vừa đủ tới ngưỡng.',
     },
     {
-      en: 'Whether an input excites or inhibits depends on the receptors of the receiving cell, not on the neurotransmitter alone.',
-      vi: 'Một đầu vào là kích thích hay ức chế còn tuỳ thụ thể ở tế bào nhận, chứ không chỉ tuỳ chất dẫn truyền.',
+      en: 'Whether an input excites or inhibits also depends on the receptors of the receiving cell. Acetylcholine, for example, can do either.',
+      vi: 'Một đầu vào là kích thích hay ức chế còn tuỳ thụ thể ở tế bào nhận. Chẳng hạn, acetylcholine có thể gây ra cả hai tác động.',
     },
   ],
-  sources: ['brainfacts-synapses', OPENSTAX_COMMUNICATION],
+  sources: [UTH_CENTRAL_SYNAPSES, UTH_CELL_TYPES, UTH_ACETYLCHOLINE, MEASURING_POTENTIALS],
 });

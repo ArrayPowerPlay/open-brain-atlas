@@ -114,3 +114,12 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Bấm ra nền trống không đóng bảng**, để tránh đóng nhầm khi xoay.
 - **Thêm thư viện `three-mesh-bvh`** vì dò con trỏ trên khoảng 463.000 tam giác quá chậm nếu không có nó.
 - **Chỉ vẽ lại khi có thay đổi** để đỡ tốn pin.
+
+## Giai đoạn 5: Animation neuron (2026-12-23)
+
+- **Mỗi cảnh là hàm thuần của thời gian.** Cùng một thời điểm thì luôn ra cùng một hình, nên đổi tốc độ không làm nhảy cảnh, kéo thanh tiến trình được và test được đúng khoảnh khắc.
+- **Vẽ bằng SVG** để nét ở mọi cỡ màn hình, đổi màu theo sáng/tối và có bố cục riêng cho điện thoại.
+- **Cảnh tự phát khi mở và dừng ở cuối.** Tốc độ đã chọn được giữ khi đổi cảnh, không lưu qua lần tải lại trang.
+- **Nguồn:** BrainFacts, Neuroscience Online (UTHealth) và các bài tổng quan trên PMC. Điện thế trong cảnh kích thích/ức chế là mô hình minh hoạ, có ghi trong mục "Đã đơn giản hoá".
+- **Máy chậm:** mỗi khung hình được tính tối đa 0,5 giây, nên cảnh vẫn chạy đúng tốc độ thật khi máy vẽ chậm, mà không nhảy vọt khi quay lại tab.
+- **Cảnh dopamine và cảnh mạng neuron** dùng thời điểm xung do mình sắp đặt để minh hoạ, không phải số liệu đo.

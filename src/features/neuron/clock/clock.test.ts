@@ -97,11 +97,18 @@ describe('createClock', () => {
     expect(clock.getTime()).toBeCloseTo(3);
   });
 
+  it('keeps real time on a slow device that shows only three frames per second', () => {
+    const clock = startClock();
+    for (let frame = 0; frame < 9; frame += 1) frames.frame(1000 / 3);
+    expect(clock.getTime()).toBeCloseTo(3);
+  });
+
   it('takes one small step after a long gap, such as a hidden browser tab', () => {
     const clock = startClock();
     frames.run(2);
     frames.frame(60_000);
     expect(clock.getTime()).toBeCloseTo(2 + MAX_FRAME_SECONDS);
+    expect(MAX_FRAME_SECONDS).toBeLessThanOrEqual(0.5);
   });
 
   it('restarts from zero and plays, also from pause', () => {

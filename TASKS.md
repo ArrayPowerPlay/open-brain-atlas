@@ -1,0 +1,90 @@
+# TASKS
+
+Quy ước: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong **và đã kiểm chứng**, `[!]` bị chặn (ghi lý do).
+Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao diện, commit, push.
+
+## 0. Khởi tạo
+- [ ] `git init`, `.gitignore`, `LICENSE` (MIT), README song ngữ ngắn
+- [ ] Tạo repo public `open-brain-atlas` trên GitHub, push lần đầu
+- [ ] Dựng Vite + React + TypeScript, lint, Vitest, Playwright
+- [ ] Xác nhận Playwright chụp được cảnh WebGL trên máy này (ảnh không bị đen)
+- [ ] GitHub Actions: lint, test, build, đăng lên GitHub Pages
+
+## 1. Mô hình não 3D (rủi ro lớn nhất, làm sớm)
+- [ ] Khảo sát 2–3 nguồn, đọc giấy phép tại trang gốc. Ứng viên:
+  - Allen Human Reference Atlas 3D 2020: 141 cấu trúc, CC BY 4.0, dữ liệu voxel nên phải tạo mesh và làm mịn.
+    Ảnh nền ICBM 2009b có điều khoản riêng.
+  - OrganUI Brain Viewer: khoảng 19 cấu trúc, mô hình ghi CC BY 4.0, cần xác minh nguồn gốc.
+  - NIH 3D (3d.nih.gov): giấy phép khác nhau theo từng mục.
+- [ ] Dựng thử, chụp cạnh nhau cùng góc và ánh sáng, chọn theo: độ đẹp, độ chi tiết, tách được vùng, giấy phép, dung lượng
+- [ ] Ghi lựa chọn và lý do vào `docs/decisions.md`
+- [ ] Chốt 15–20 vùng theo những gì mô hình tách được. Gợi ý:
+  - Vỏ não: thuỳ trán, thuỳ đỉnh, thuỳ thái dương, thuỳ chẩm, vỏ não trước trán, vỏ vận động, vỏ cảm giác thân thể, thuỳ đảo, hồi đai
+  - Vùng sâu: thể chai, đồi thị, vùng dưới đồi, hồi hải mã, hạch hạnh nhân, hạch nền, não thất
+  - Phía dưới: tiểu não, não giữa, cầu não, hành não
+- [ ] Vùng con nằm trong thuỳ (ví dụ vỏ vận động) có quan hệ cha/con rõ ràng, bấm không bị nhập nhằng
+- [ ] Xuất GLB đã nén, mỗi vùng một mesh có ID ổn định. Lưu script xử lý để làm lại được
+- [ ] Test: mọi vùng trong dữ liệu đều có mesh và ngược lại
+- [ ] `CREDITS.md`
+
+## 2. Khung web
+- [ ] Token thiết kế, chế độ sáng/tối
+- [ ] Song ngữ Anh/Việt. Test: không thiếu khoá ở ngôn ngữ nào
+- [ ] Thanh điều hướng 5 tab, dùng được trên điện thoại
+
+## 3. Nội dung
+- [ ] Schema cho vùng não, link, sự thật; test kiểm tra dữ liệu
+- [ ] Kiểm tra toàn bộ link trong `docs/source-links.md`, sửa hoặc thay link hỏng
+- [ ] Đọc từng nguồn, viết tóm tắt tổng quan 2–4 câu, song ngữ
+- [ ] Viết nội dung từng vùng: vị trí, chức năng, kiến thức cơ bản, link liên quan (bổ sung link nếu thiếu)
+- [ ] Sự thật thú vị và hiểu nhầm, khoảng 12–16 mục có nguồn. Gợi ý: chỉ dùng 10% não, người não trái/não phải,
+      app luyện não, glia chỉ là "keo dán", mỗi vùng chỉ làm một việc, ảnh fMRI là ảnh chụp suy nghĩ
+
+## 4. Trang não 3D
+- [ ] Xoay, thu/phóng, nút về góc nhìn ban đầu
+- [ ] Hover, bấm, camera bay tới vùng, vùng khác mờ đi
+- [ ] Bảng thông tin và phần "Tìm hiểu thêm"
+- [ ] Thanh trượt bóc lớp
+- [ ] Tìm kiếm theo tên Anh, Việt (có dấu và không dấu)
+- [ ] URL riêng cho từng vùng, nút back hoạt động đúng
+- [ ] Danh sách vùng dạng chữ để dùng bằng bàn phím; thông báo dễ hiểu khi máy không có WebGL
+
+## 5. Animation neuron
+- [ ] Đồng hồ animation dùng chung: phát, dừng, phát lại, tốc độ 0.1×–1×. Test: đổi tốc độ không làm nhảy tiến trình
+- [ ] Cấu tạo neuron
+- [ ] Điện thế hoạt động
+- [ ] Truyền tin qua synapse
+- [ ] Kích thích và ức chế
+- [ ] Myelin và dẫn truyền nhảy cóc
+- [ ] LTP và LTD
+- [ ] Hebbian và STDP
+- [ ] Dopamine và sai số dự đoán phần thưởng
+- [ ] Mạng neuron cùng phát tín hiệu
+
+## 6. Quiz (tab riêng)
+- [ ] Khung quiz: điểm, giải thích, lặp lại câu sai, lưu tiến độ
+- [ ] Chế độ 1: Vùng này là gì?
+- [ ] Chế độ 2: Tìm vùng
+- [ ] Chế độ 3: Vùng bị che
+- [ ] Chế độ 4: khoảng 100 câu theo chức năng, song ngữ. Mỗi câu có 4 đáp án, đúng 1 đáp án đúng, giải thích, nguồn, độ khó
+- [ ] Test bộ câu hỏi: đủ số lượng, không trùng, ID vùng hợp lệ, đủ hai ngôn ngữ, câu chia đều các vùng
+- [ ] Một agent khác với agent viết soát lại từng câu: có hai đáp án cùng đúng không, nguồn có nói đúng ý đó không
+
+## 7. Hai tab còn lại
+- [ ] Sự thật & hiểu nhầm
+- [ ] Tài liệu: lọc theo chủ đề, loại và độ khó; sắp từ dễ tới sâu
+
+## 8. Soát và hoàn thiện
+- [ ] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
+- [ ] Sửa lỗi, soát lại
+- [ ] Kiểm tra tốc độ tải và độ mượt
+- [ ] Toàn bộ test, lint, build đều qua
+- [ ] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
+- [ ] README có ảnh chụp thật và link web
+
+## Để sau (không làm ở bản đầu)
+- "Khi bạn sợ / đọc / ngủ": các vùng liên quan sáng lên
+- Lộ trình học có đánh dấu tiến độ
+
+## Nhật ký
+<!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->

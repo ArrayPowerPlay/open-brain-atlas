@@ -88,11 +88,11 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
-- 23/12 00:55: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.
-- 23/12 01:10: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.
-- 23/12 01:25: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).
-- 23/12 01:40: Xong mô hình 3D: 20 vùng, 3,5 MB, vỏ não từ Midnight Scan Club (CC0), nếp tiểu não từ ds002179 (CC0), vùng dưới đồi từ Allen (CC BY 4.0). Đang làm: trang não 3D, animation neuron đợt 1.
-- 23/12 02:15: Xong khung tab Neuron và 4 cảnh đầu. Đang làm: trang não 3D, nội dung 20 vùng. Tiếp theo: 5 cảnh neuron còn lại (điện thoại: đưa thanh điều khiển lên ngay dưới hình).
-- 23/12 02:35: Xong trang não 3D và nội dung 20 vùng, 398 unit và 71 E2E qua. Đang làm: bộ 100 câu quiz, 5 cảnh neuron còn lại (kèm thay nguồn OpenStax ở 4 cảnh đầu). Tiếp theo: giao diện quiz, tab Sự thật và Tài liệu.
-- 23/12 02:50: Xong 100 câu quiz, agent khác đã soát: 90 đạt, 10 sửa (docs/content-review.md). Đang làm: giao diện quiz, 5 cảnh neuron còn lại.
-- 23/12 03:20: Xong đủ 9 cảnh neuron, đã gỡ nguồn OpenStax. Đang làm: khung quiz, chế độ 1 và 4. Tiếp theo: chế độ 2 và 3, tab Sự thật, tab Tài liệu, rồi soát thiết kế. Lỗi nhỏ cần sửa khi soát: nhãn "Phân tử glutamate" sát mép trái ở cảnh LTP/LTD; cảnh mạng neuron chưa ghi rằng kết nối kích thích chỉ vẽ một chiều.
+- 23/12 00:52: Tạo repo, bật Pages (nguồn GitHub Actions). Xong khung dự án, lint/test/build/E2E qua trên máy. Tiếp theo: giai đoạn 1 và 2 song song.
+- 23/12 01:05: CI và Pages chạy tốt. Xong giai đoạn 2 (khung web, song ngữ, sáng/tối, router), 75 unit và 32 E2E qua. Đang làm: mô hình 3D, kiểm tra link và viết sự thật/hiểu nhầm.
+- 23/12 01:23: Xong 38 link có tóm tắt và 16 sự thật/hiểu nhầm, song ngữ. Đang làm: mô hình 3D, animation neuron (đợt 1).
+- 23/12 01:35: Xong mô hình 3D: 20 vùng, 3,5 MB, vỏ não từ Midnight Scan Club (CC0), nếp tiểu não từ ds002179 (CC0), vùng dưới đồi từ Allen (CC BY 4.0). Đang làm: trang não 3D, animation neuron đợt 1.
+- 23/12 01:56: Xong khung tab Neuron và 4 cảnh đầu. Đang làm: trang não 3D, nội dung 20 vùng. Tiếp theo: 5 cảnh neuron còn lại (điện thoại: đưa thanh điều khiển lên ngay dưới hình).
+- 23/12 02:23: Xong trang não 3D và nội dung 20 vùng, 398 unit và 71 E2E qua. Đang làm: bộ 100 câu quiz, 5 cảnh neuron còn lại (kèm thay nguồn OpenStax ở 4 cảnh đầu). Tiếp theo: giao diện quiz, tab Sự thật và Tài liệu.
+- 23/12 02:32: Xong 100 câu quiz, agent khác đã soát: 90 đạt, 10 sửa (docs/content-review.md). Đang làm: giao diện quiz, 5 cảnh neuron còn lại.
+- 23/12 02:59: Xong đủ 9 cảnh neuron, đã gỡ nguồn OpenStax. Đang làm: khung quiz, chế độ 1 và 4. Tiếp theo: chế độ 2 và 3, tab Sự thật, tab Tài liệu, rồi soát thiết kế. Lỗi nhỏ cần sửa khi soát: nhãn "Phân tử glutamate" sát mép trái ở cảnh LTP/LTD; cảnh mạng neuron chưa ghi rằng kết nối kích thích chỉ vẽ một chiều.

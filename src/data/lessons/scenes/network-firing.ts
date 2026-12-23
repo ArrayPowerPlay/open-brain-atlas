@@ -2,7 +2,7 @@
  * Scene 9: a small network of excitatory and inhibitory neurons that wakes up, finds a rhythm and loses it again.
  */
 import { defineScene } from '../schema.ts';
-import { CORTICAL_INTERNEURONS, GAMMA_OSCILLATIONS } from '../sources.ts';
+import { CORTICAL_INTERNEURONS, GAMMA_OSCILLATIONS, UTH_CELL_TYPES } from '../sources.ts';
 
 export const networkFiring = defineScene({
   id: 'network-firing',
@@ -67,8 +67,8 @@ export const networkFiring = defineScene({
   },
   simplified: [
     {
-      en: 'Excitatory neurons are drawn pointed and inhibitory ones round, only to tell them apart; real neurons come in many shapes. Every connection has a strand of its own here, while a real axon branches to reach many neurons.',
-      vi: 'Neuron kích thích vẽ nhọn, neuron ức chế vẽ tròn chỉ để dễ phân biệt; neuron thật có rất nhiều hình dạng. Ở đây mỗi kết nối là một sợi riêng, còn sợi trục thật chia nhánh để tới nhiều neuron.',
+      en: 'Excitatory neurons are drawn pointed and inhibitory ones round, only to tell them apart; real neurons come in many shapes. Every connection has a strand of its own here, while a real axon splits into branches.',
+      vi: 'Neuron kích thích vẽ nhọn, neuron ức chế vẽ tròn chỉ để dễ phân biệt; neuron thật có rất nhiều hình dạng. Ở đây mỗi kết nối là một sợi riêng, còn sợi trục thật chia thành nhiều nhánh.',
     },
     {
       en: 'Real networks have thousands of neurons and far more connections. Twenty are enough to see the principle.',
@@ -87,5 +87,5 @@ export const networkFiring = defineScene({
       vi: 'Nhịp gamma lặp lại khoảng 30 tới 90 lần mỗi giây, nên cảnh này quay rất chậm. Thực tế, từng neuron thường bỏ nhịp và phát xung không đều.',
     },
   ],
-  sources: [GAMMA_OSCILLATIONS, CORTICAL_INTERNEURONS],
+  sources: [GAMMA_OSCILLATIONS, CORTICAL_INTERNEURONS, UTH_CELL_TYPES],
 });

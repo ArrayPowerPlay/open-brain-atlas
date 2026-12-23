@@ -101,7 +101,7 @@ chủ dự án duyệt.
 Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc sợi trục. Tự dựng hình, không dùng lại
 ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp và đọc được.
 
-- [x] Não 3D. **Chủ dự án đã duyệt thiết kế ngày 23/12/2026** (chuyển động còn chờ xem trên web). Giữ mô hình gốc vì nếp nhăn vỏ não đã tốt, chỉnh:
+- [x] Não 3D. **Chủ dự án đã duyệt thiết kế ngày 23/12/2026** và duyệt chuyển động sau khi xem trên web. Giữ mô hình gốc vì nếp nhăn vỏ não đã tốt, chỉnh:
   - [x] Màu và chất liệu: đang giống đất nặn. Màu hài hoà hơn, bề mặt hơi bóng ẩm, có ánh sáng viền
   - [x] Tiểu não: đang giống cục đá, cần nếp mảnh và đều hơn
   - [x] Ranh giới giữa các vùng: còn răng cưa, làm mượt
@@ -212,3 +212,5 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 23/12 20:08: Đã đăng "Điện thế hoạt động" 3D (bc9af78), CI xanh, đã mở bản trên web. Tạm dừng vì hạn mức phiên 98%, hẹn 00:05 chạy tiếp. Đang dở (xem progress trong `.work/`): não 3D với "Não phát sáng" bật sẵn, synapse 3D, soát nội dung tab Lịch sử. Tiếp theo: ghép các phần đó, rồi myelin, mạng neuron, kích thích/ức chế, dopamine (mỗi lúc 2–3 agent), sau đó giao diện tab Lịch sử.
 - 23/12 22:15: Tài khoản khác tiếp quản. Não 3D bản 2 đã qua đủ kiểm tra (1495 unit, E2E brain/quiz/shell/webgl cả hai cỡ), đã đăng. Synapse 3D xong, đang ghép. Tab Lịch sử: dữ liệu đã soát, chưa có giao diện.
 - 23/12 22:40: Synapse 3D xong (f2f15f3). CI trượt một test não 3D trên điện thoại vì máy GitHub có 4 nhân nên bắt đầu ngay ở mức nhẹ; đã tái hiện và cho test giả lập máy mạnh. Đang làm: myelin, mạng neuron, kích thích/ức chế. Tiếp theo: dopamine, giao diện tab Lịch sử.
+- 23/12 23:05: Đã đăng não 3D bản 2 và Synapse 3D (9322424), chủ dự án xem trên điện thoại và **duyệt cả hình lẫn chuyển động**. Yêu cầu thêm: đưa nút "Não phát sáng" sang bên trái cho dễ bấm. Mạng neuron 3D xong, nằm ở worktree `fixes` (6c59102), chờ gộp kiểm tra. Đang làm: myelin, kích thích/ức chế, dopamine.
+- 23/12 23:25: Mạng neuron 3D và Myelin 3D xong, 1614 unit, E2E máy tính 195 và điện thoại 157 qua; push để đăng. Ý "neuron nhiều hình dạng, sợi trục chia nhánh" đã đối chiếu với UTHealth chương 8. Đang làm: kích thích/ức chế, dopamine, nút "Não phát sáng" sang trái.

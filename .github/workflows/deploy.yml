@@ -50,7 +50,7 @@ jobs:
 
   # Drawing the 3D brain without a graphics card takes the whole machine, so the tests share several machines.
   e2e:
-    name: e2e (${{ matrix.project }} ${{ matrix.shard }}/2)
+    name: e2e (${{ matrix.project }} ${{ matrix.shard }}/4)
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -59,7 +59,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [desktop, mobile]
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,7 +74,7 @@ jobs:
           name: dist
           path: dist
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2
+      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/4
       - name: Upload Playwright report and screenshots
         if: failure()
         uses: actions/upload-artifact@v7

@@ -171,9 +171,6 @@
 }
 
 .moving {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   pointer-events: none;
   will-change: transform;
 }
@@ -204,6 +201,23 @@
   to {
     stroke-dashoffset: -101;
   }
+}
+
+/* The axon becomes the fibre of the page: the same colours, and the same widths at every size of the picture. See Fibre.module.css. */
+.axonAside .shine path,
+.axonBelow .shine path {
+  vector-effect: non-scaling-stroke;
+}
+
+.axonAside .edge,
+.axonBelow .edge {
+  stroke: var(--fibre-rim);
+}
+
+.axonAside .inside,
+.axonBelow .inside {
+  stroke: var(--fibre-core);
+  stroke-width: 4px;
 }
 
 /* On phones the axon has to reach the left edge at the bottom. */

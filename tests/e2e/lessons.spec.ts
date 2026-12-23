@@ -260,6 +260,29 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { 
         expect(low).toBe(0);
         expect(off).toBe(0);
       });
+
+      test('the signal of the first picture runs inside the axon', async ({ page }) => {
+        await page.goto('./#/lessons');
+        await expect(page.locator('main ol a')).toHaveCount(lessonScenes.length);
+        const distances = await page.evaluate(() => {
+          /** Returns a place on a path, given as a share of its length, in pixels of the screen. */
+          const place = (path: SVGPathElement, share: number) =>
+            path.getPointAtLength(path.getTotalLength() * share).matrixTransform(path.getScreenCTM()!);
+          const [picture, moving] = document.querySelectorAll('main section:first-of-type svg');
+          // There is one axon for phones and one for wider screens; the group of the other one is not displayed.
+          const shown = [...moving!.querySelectorAll('path')].filter((path) => getComputedStyle(path.parentElement!).display !== 'none');
+          return shown.flatMap((signal) => {
+            const axon = [...picture!.querySelectorAll('path')].find((path) => path.getAttribute('d') === signal.getAttribute('d'))!;
+            return [0, 0.25, 0.5, 0.75, 1].map((share) => {
+              const [a, b] = [place(signal, share), place(axon, share)];
+              return Math.hypot(a.x - b.x, a.y - b.y);
+            });
+          });
+        });
+        // Three layers of light, measured at five places.
+        expect(distances).toHaveLength(15);
+        expect(Math.max(...distances)).toBeLessThan(1);
+      });
     });
   }
 }

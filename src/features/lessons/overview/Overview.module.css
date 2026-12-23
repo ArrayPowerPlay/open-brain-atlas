@@ -64,13 +64,14 @@
 }
 
 .art {
-  position: relative;
+  display: grid;
   max-width: 26rem;
   padding-left: var(--fibre-x);
 }
 
 .art svg {
-  display: block;
+  /* All layers of a picture share one cell, so they always have the same size and place. */
+  grid-area: 1 / 1;
   width: 100%;
   overflow: visible;
 }

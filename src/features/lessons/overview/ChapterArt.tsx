@@ -288,7 +288,7 @@ const ART: Record<ChapterId, () => ReactNode> = {
   'everyday-brain': EverydayArt,
 };
 
-/** Renders the picture of a chapter. Its parent must be positioned, as some pictures have a second layer on top. */
+/** Renders the picture of a chapter. Some pictures have a second layer; the parent must lay all layers over each other. */
 export function ChapterArt({ id }: { id: ChapterId }) {
   const Picture = ART[id];
   return <Picture />;

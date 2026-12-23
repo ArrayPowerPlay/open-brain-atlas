@@ -101,14 +101,14 @@ chủ dự án duyệt.
 Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc sợi trục. Tự dựng hình, không dùng lại
 ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp và đọc được.
 
-- [ ] Não 3D **(chờ chủ dự án chốt)**. Giữ mô hình gốc vì nếp nhăn vỏ não đã tốt, chỉnh:
-  - [ ] Màu và chất liệu: đang giống đất nặn. Màu hài hoà hơn, bề mặt hơi bóng ẩm, có ánh sáng viền
-  - [ ] Tiểu não: đang giống cục đá, cần nếp mảnh và đều hơn
-  - [ ] Ranh giới giữa các vùng: còn răng cưa, làm mượt
-  - [ ] Chất trắng: mép sắc và góc cạnh như giấy nhàu, làm mềm
-  - [ ] Đốm nhỏ ở mặt dưới não (còn lại từ bản đầu)
-  - [ ] Nền tối, lúc chọn vùng: phần não còn lại quá chìm, làm thành não thuỷ tinh phát sáng
-  - [ ] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định
+- [x] Não 3D. **Chủ dự án đã duyệt thiết kế ngày 23/12/2026** (chuyển động còn chờ xem trên web). Giữ mô hình gốc vì nếp nhăn vỏ não đã tốt, chỉnh:
+  - [x] Màu và chất liệu: đang giống đất nặn. Màu hài hoà hơn, bề mặt hơi bóng ẩm, có ánh sáng viền
+  - [x] Tiểu não: đang giống cục đá, cần nếp mảnh và đều hơn
+  - [x] Ranh giới giữa các vùng: còn răng cưa, làm mượt
+  - [x] Chất trắng: mép sắc và góc cạnh như giấy nhàu, làm mềm
+  - [x] Đốm nhỏ ở mặt dưới não (còn lại từ bản đầu)
+  - [x] Nền tối, lúc chọn vùng: phần não còn lại quá chìm, làm thành não thuỷ tinh phát sáng
+  - [x] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. **Bật sẵn khi mở lần đầu** (chủ dự án chốt 23/12)
 - [x] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được. **Chủ dự án đã duyệt ngày 23/12/2026**, dùng làm phong cách chung
 - [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
 - [ ] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
@@ -207,3 +207,7 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 23/12: Chủ dự án duyệt cảnh mẫu "Cấu tạo neuron" 3D. Đang làm: chất liệu não 3D và não phát sáng; khung chia chương. Tiếp theo: tab Thí nghiệm, "Myelin" và "Mạng neuron" 3D.
 - 23/12: Chủ dự án duyệt trang tổng quan "Bài học". Đang dựng lại 6 cảnh cũ bằng 3D (synapse, điện thế hoạt động, myelin, mạng neuron, kích thích/ức chế, dopamine) và hoàn thiện não 3D phát sáng.
 - 23/12 17:08: Khung chia chương xong, chờ nốt E2E rồi đăng. Não 3D phát sáng gần xong. Đang dở trong các worktree: 6 cảnh 3D và tab Lịch sử. Tiếp theo: đăng khung chương, chốt não 3D, hoàn thiện từng cảnh 3D (synapse trước).
+- 23/12 18:48: Đã đăng khung chia chương (c4bef36), CI xanh. Tạm dừng vì hạn mức phiên 98%, hẹn chạy tiếp 19:05. Đang dở: synapse 3D (gần xong), não 3D phát sáng (kiểm tra), điện thế hoạt động 3D, dữ liệu tab Lịch sử, đốm sáng lệch sợi trục ở trang Bài học trên điện thoại. Tiếp theo: làm nốt các phần này rồi ghép từng cảnh, sau đó myelin, mạng neuron, kích thích/ức chế, dopamine.
+- 23/12 19:20: Chủ dự án duyệt thiết kế não 3D và chốt "Não phát sáng" bật sẵn khi mở lần đầu. Đã đăng bản sửa đốm sáng (1618e73). Đang làm: não 3D, synapse, điện thế hoạt động, soát nội dung tab Lịch sử.
+- 23/12 20:08: Đã đăng "Điện thế hoạt động" 3D (bc9af78), CI xanh, đã mở bản trên web. Tạm dừng vì hạn mức phiên 98%, hẹn 00:05 chạy tiếp. Đang dở (xem progress trong `.work/`): não 3D với "Não phát sáng" bật sẵn, synapse 3D, soát nội dung tab Lịch sử. Tiếp theo: ghép các phần đó, rồi myelin, mạng neuron, kích thích/ức chế, dopamine (mỗi lúc 2–3 agent), sau đó giao diện tab Lịch sử.
+- 23/12 22:15: Tài khoản khác tiếp quản. Não 3D bản 2 đã qua đủ kiểm tra (1495 unit, E2E brain/quiz/shell/webgl cả hai cỡ), đã đăng. Synapse 3D xong, đang ghép. Tab Lịch sử: dữ liệu đã soát, chưa có giao diện.

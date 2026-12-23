@@ -1,0 +1,106 @@
+/* Styles for GlowToggle. */
+
+.glow {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease);
+}
+
+.button svg {
+  color: var(--color-text-muted);
+}
+
+.button:hover {
+  border-color: var(--color-border-strong);
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--glow-primary);
+  box-shadow:
+    var(--shadow-raised),
+    0 0 1.25rem color-mix(in srgb, var(--glow-primary) 35%, transparent);
+}
+
+.button[aria-pressed='true'] svg {
+  color: var(--color-accent);
+}
+
+/* A small sliding switch: its position tells on from off without colour. */
+.switch {
+  position: relative;
+  width: 2rem;
+  height: 1.125rem;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: background-color var(--duration-base) var(--ease);
+}
+
+.switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.125rem - 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: translate var(--duration-base) var(--ease);
+  content: '';
+}
+
+.button[aria-pressed='true'] .switch {
+  background: var(--color-accent);
+}
+
+.button[aria-pressed='true'] .switch::after {
+  translate: 0.875rem;
+}
+
+.note {
+  max-width: 16rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  /* Looks like the page behind it, and only shows when the enlarged brain reaches this far. */
+  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
+  .glow {
+    justify-items: end;
+  }
+
+  .note {
+    text-align: right;
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .note {
+    max-width: 11rem;
+  }
+}

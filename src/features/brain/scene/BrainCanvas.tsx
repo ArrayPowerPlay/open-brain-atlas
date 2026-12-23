@@ -23,7 +23,7 @@ import { Loading } from '../../../components/Loading.tsx';
 import type { Layer, RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
-import { useTheme } from '../../../theme/theme.ts';
+import { useTheme, type Theme } from '../../../theme/theme.ts';
 import styles from './BrainCanvas.module.css';
 import { BrainModel, type Hit } from './brainModel.ts';
 import type { Inset } from './cameraMath.ts';
@@ -32,6 +32,8 @@ import { MarkerLayer, type BrainMarker, type MarkerLayerHandle } from './MarkerL
 import { reserveForLabels } from './markerLayout.ts';
 import { MarkerTracker } from './markerTracker.ts';
 import type { Palette, SceneView } from './meshLook.ts';
+import { StepClock } from './motion.ts';
+import { FrameMeter, lowerQuality, pauseAfter, SETTINGS, startQuality, type QualitySettings } from './quality.ts';
 import { HOME_DIRECTION, REGION_VIEWS, type Direction } from './regionViews.ts';
 
 export type { BrainMarker } from './MarkerLayer.tsx';
@@ -45,15 +47,18 @@ const TOOLTIP_ROOM = 380;
 /** How far, in pixels, a pointer may move between press and release and still count as a click. */
 const CLICK_TOLERANCE = { mouse: 5, touch: 12 };
 /**
- * Longest time step for animations, in seconds, so that they never jump to their end. It only matters below four
- * frames per second: a lower limit would make a flight of one second last ten on such a device.
- */
-const MAX_STEP = 0.25;
-/**
  * Smallest change of the camera, far below a pixel, that counts as turning. After a drag the camera slows down for
  * hundreds of frames that nobody can tell apart; the markers must not keep the page drawing them all.
  */
 const TURNING = 1e-4;
+/** Lamps: light from everywhere (sky and ground), a warm main lamp and a cool one from the other side. */
+const LAMPS = {
+  dark: { sky: '#eaf0ff', ground: '#5a5480', ambient: 1.25, main: 2.5, side: 0.9 },
+  light: { sky: '#ffffff', ground: '#b3a8b0', ambient: 1.6, main: 2.3, side: 0.8 },
+} as const;
+
+/** Least and most pixels drawn per CSS pixel, in each direction. The quality settings may lower the upper limit. */
+const PIXEL_RATIO: [number, number] = [1, 2];
 
 /** Commands for buttons outside the canvas. */
 export interface BrainCanvasHandle {
@@ -83,6 +88,11 @@ export interface BrainCanvasProps {
   dimOthers?: boolean;
   /** `neutral` hides the region colours, so that they cannot hint at an answer. Default `regions`. */
   palette?: Palette;
+  /**
+   * Draw the whole brain as glowing glass with signals running inside. This keeps the picture moving.
+   * Leave it out where the brain never glows, so that nothing is prepared for it.
+   */
+  glowing?: boolean;
   /** Regions to paint in one colour, together with their child regions. Pass a stable list. */
   wholeRegions?: readonly RegionId[];
   /** Labels tied to regions by a line. They follow the brain, keep apart, and fade when their region is hidden. */
@@ -115,17 +125,18 @@ interface SceneHandle extends BrainCanvasHandle {
 }
 
 /** Soft light that follows the camera, so the side facing the visitor is always well lit. */
-function Lights() {
+function Lights({ theme }: { theme: Theme }) {
   const group = useRef<Group>(null);
+  const { sky, ground, ambient, main, side } = LAMPS[theme];
   useFrame(({ camera }) => {
     group.current?.quaternion.copy(camera.quaternion);
   });
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#b9aaa0', 1.5]} />
+      <hemisphereLight color={sky} groundColor={ground} intensity={ambient} />
       <group ref={group}>
-        <directionalLight color="#fff6ea" intensity={2.2} position={[-2, 3, 7.7]} />
-        <directionalLight color="#dfe9ff" intensity={0.8} position={[3, 0.5, 4.2]} />
+        <directionalLight color="#fff3e6" intensity={main} position={[-2, 3, 7.7]} />
+        <directionalLight color="#cfdcff" intensity={side} position={[3, 0.5, 4.2]} />
       </group>
     </>
   );
@@ -164,6 +175,7 @@ function FloorShadow({ y, theme }: { y: number; theme: string }) {
 
 interface SceneProps {
   view: SceneView;
+  quality: QualitySettings;
   wholeRegions: readonly RegionId[];
   focus: RegionId | null;
   missed: RegionId | null;
@@ -178,12 +190,15 @@ interface SceneProps {
   onMotion: (moving: boolean) => void;
   onInteract: () => void;
   onReady: () => void;
+  /** Called when the device draws too slowly for the present quality. Must be stable. */
+  onSlow: () => void;
   ref: Ref<SceneHandle>;
 }
 
 /** Everything inside the canvas. Suspends while the model is downloading. */
 function Scene({
   view,
+  quality,
   wholeRegions,
   focus,
   missed,
@@ -195,11 +210,12 @@ function Scene({
   onMotion,
   onInteract,
   onReady,
+  onSlow,
   ref,
 }: SceneProps) {
   const { scene } = useGLTF(MODEL_URL, false, true);
   const { theme } = useTheme();
-  const { gl, size, invalidate, camera } = useThree();
+  const { gl, size, viewport, invalidate, camera, scene: stage } = useThree();
   // The first view is only the starting point; later ones arrive through setView.
   const [model] = useState(() => new BrainModel(scene, view));
   const [bounds] = useState(() => model.getBounds(null));
@@ -208,8 +224,12 @@ function Scene({
   const wasMoving = useRef(false);
   const [tracker] = useState(() => new MarkerTracker(model));
   /** What the markers were last looked for with. `canPick` is false until looking for them is fast. */
-  const search = useRef({ canPick: false, done: false, projection: new Matrix4() });
+  const search = useRef({ canPick: false, done: false, projection: new Matrix4(), last: new Matrix4() });
   const hasMarkers = marked.length > 0;
+  const [meter] = useState(() => new FrameMeter());
+  const [clock] = useState(() => new StepClock());
+  const pause = useRef(0);
+  const pixelRatio = Math.min(viewport.dpr, quality.pixelRatio);
 
   /** Asks for a new frame, and marks the picture as changing until the scene comes to rest. */
   const wake = useCallback(() => {
@@ -218,12 +238,19 @@ function Scene({
   }, [onMotion, invalidate]);
 
   useEffect(() => {
-    model.preparePicking(() => {
-      search.current.canPick = true;
-      wake();
+    const timer = window.setTimeout(() => {
+      // Compiles in the background where the browser can.
+      model.prepareLooks((group) => void gl.compileAsync(group, camera, stage));
+      model.preparePicking(() => {
+        search.current.canPick = true;
+        wake();
+      });
     });
-    return () => model.dispose();
-  }, [model, wake]);
+    return () => {
+      window.clearTimeout(timer);
+      model.dispose();
+    };
+  }, [model, gl, camera, stage, wake]);
 
   useLayoutEffect(() => {
     const created = new CameraRig(camera as PerspectiveCamera, gl.domElement, wake, onInteract);
@@ -236,12 +263,31 @@ function Scene({
   }, [camera, gl, wake, onInteract]);
 
   useLayoutEffect(() => {
+    model.setQuality(quality);
+    meter.reset();
+    wake();
+  }, [model, meter, quality, wake]);
+
+  useEffect(() => {
+    /** Signals rest while the browser tab is hidden; this sets them going again. */
+    const resume = () => {
+      wasMoving.current = false;
+      if (!document.hidden) invalidate();
+    };
+    document.addEventListener('visibilitychange', resume);
+    return () => {
+      document.removeEventListener('visibilitychange', resume);
+      window.clearTimeout(pause.current);
+    };
+  }, [invalidate]);
+
+  useLayoutEffect(() => {
     model.setView(view);
     wake();
   }, [model, view, wake]);
 
   useEffect(() => {
-    model.updateColors(wholeRegions);
+    model.updateColors(theme, wholeRegions);
     wake();
   }, [model, theme, wholeRegions, wake]);
 
@@ -324,10 +370,10 @@ function Scene({
     if (!hasMarkers || !search.current.canPick) return false;
     const eye = camera as PerspectiveCamera;
     eye.updateMatrixWorld();
-    const projection = new Matrix4().multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse);
-    const last = search.current.projection.elements;
+    const { projection, last: { elements: last } } = search.current;
+    search.current.last.copy(projection);
+    projection.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse);
     const turning = moving || projection.elements.some((value, index) => Math.abs(value - (last[index] ?? 0)) > TURNING);
-    search.current.projection.copy(projection);
     if (turning) search.current.done = false;
     else if (!search.current.done) {
       tracker.search(eye, size);
@@ -338,8 +384,13 @@ function Scene({
   };
 
   useFrame((_, delta) => {
-    // After a pause, `delta` covers the whole pause; start again with one normal frame.
-    const step = wasMoving.current ? Math.min(delta, MAX_STEP) : 1 / 60;
+    // Changed here, right before drawing: anywhere else the canvas would be empty for a moment.
+    if (gl.getPixelRatio() !== pixelRatio) gl.setPixelRatio(pixelRatio);
+    // After a pause, `delta` covers the whole pause; the clock starts again with one normal frame.
+    const step = clock.next(delta, !wasMoving.current);
+    if (!wasMoving.current) meter.reset();
+    else if (meter.add(delta)) onSlow();
+    model.setDistance(camera.position.distanceTo(bounds.center));
     const cameraMoving = rig.current?.tick(step) ?? false;
     const lookMoving = model.tick(step);
     const markersMoving = updateMarkers(step, cameraMoving || lookMoving);
@@ -349,12 +400,20 @@ function Scene({
     // wait for fast picking, nothing moves but the picture is not finished either.
     onMotion(moving || (hasMarkers && !search.current.canPick));
     onReady();
-    wasMoving.current = moving;
+    // Signals run on their own: the page counts as still, so that nothing waits for them.
+    const isRunning = model.hasSignals && !document.hidden;
+    if (isRunning && !moving) {
+      window.clearTimeout(pause.current);
+      const rest = pauseAfter(wasMoving.current ? delta : step, quality);
+      if (rest > 0) pause.current = window.setTimeout(invalidate, rest);
+      else invalidate();
+    }
+    wasMoving.current = moving || isRunning;
   });
 
   return (
     <>
-      <Lights />
+      <Lights theme={theme} />
       <FloorShadow y={bounds.bottom - 0.03} theme={theme} />
       <primitive object={model.group} />
     </>
@@ -375,6 +434,7 @@ export default function BrainCanvas({
   highlighted = NO_REGIONS,
   dimOthers = true,
   palette = 'regions',
+  glowing,
   wholeRegions = NO_REGIONS,
   markers = NO_MARKERS,
   missed = null,
@@ -395,11 +455,16 @@ export default function BrainCanvas({
   const pendingHover = useRef(0);
   const [hovered, setHovered] = useState<RegionId | null>(null);
   const [ready, setReady] = useState(false);
+  const [{ quality, antialias }, setQuality] = useState(startQuality);
+  const [reportSlow] = useState(
+    () => () => setQuality((now) => (now.adapts && now.quality !== lowerQuality(now.quality) ? { ...now, quality: lowerQuality(now.quality) } : now)),
+  );
+  const settings = SETTINGS[quality];
   const { top = 0, right = 0, bottom = 0, left = 0 } = inset ?? {};
   const fullInset = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
   const view = useMemo(
-    () => ({ visibleLayers, kept: keptRegions, highlighted, hovered, missed, dimOthers, palette }),
-    [visibleLayers, keptRegions, highlighted, hovered, missed, dimOthers, palette],
+    () => ({ visibleLayers, kept: keptRegions, highlighted, hovered, missed, dimOthers, palette, glowing }),
+    [visibleLayers, keptRegions, highlighted, hovered, missed, dimOthers, palette, glowing],
   );
 
   // The labels change far more often than the regions they mark; only the latter concern the scene.
@@ -483,6 +548,7 @@ export default function BrainCanvas({
       className={styles.frame}
       data-scene="loading"
       data-pointing={hovered !== null}
+      data-quality={quality}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -490,11 +556,12 @@ export default function BrainCanvas({
       onPointerLeave={stopHover}
     >
       <div role="img" aria-label={label} className={styles.canvas} data-ready={ready}>
-        <Canvas frameloop="demand" dpr={[1, 2]} camera={{ fov: FIELD_OF_VIEW, near: 0.1, far: 60, position: [...HOME_DIRECTION] }}>
+        <Canvas frameloop="demand" gl={{ antialias }} dpr={PIXEL_RATIO} camera={{ fov: FIELD_OF_VIEW, near: 0.1, far: 60, position: [...HOME_DIRECTION] }}>
           <Suspense fallback={null}>
             <Scene
               ref={scene}
               view={view}
+              quality={settings}
               wholeRegions={wholeRegions}
               focus={focus}
               missed={missed}
@@ -506,6 +573,7 @@ export default function BrainCanvas({
               onMotion={reportMotion}
               onInteract={reportInteract}
               onReady={markReady}
+              onSlow={reportSlow}
             />
           </Suspense>
         </Canvas>

@@ -3,19 +3,31 @@
 Rebuilds `public/models/brain.glb` from open data. Sources and licences: [`CREDITS.md`](../../CREDITS.md).
 
 ```bash
-scripts/model/make.sh                 # download (about 1.6 GB), build, compress; everything goes to .work/model
-.work/model/.venv/bin/python -I scripts/model/check.py .work/model/raw.glb    # closed meshes, borders, volumes
+scripts/model/make.sh                 # download (about 0.2 GB), build, compress; everything goes to .work/model
+.work/model/.venv/bin/python -I scripts/model/check.py .work/model/raw.glb    # closed meshes, smooth borders, no specks
 node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/ all    # pictures for review
 ```
 
 | File | Purpose |
 |---|---|
-| `make.sh` | Runs every step |
-| `download.sh` | Fetches the three sources |
+| `make.sh` | Runs every step. `make.sh <work> <out.glb>` writes the result somewhere else |
+| `download.sh` | Fetches the two sources |
 | `build.py` | Defines the regions and builds all meshes. `build.py <work> <out.glb> cortex` rebuilds one stage only |
 | `meshkit.py` | General helpers: smooth surfaces from voxels, region borders, ambient occlusion, GLB writer |
-| `check.py` | Geometry checks |
+| `check.py` | Geometry checks: closed meshes, border smoothness, loose crumbs, sharp or touching surfaces, triangle budget |
 | `preview/` | Draws the GLB with real three.js in Chromium |
+
+## What is measured and what is drawn
+
+- **Measured in one person's MRI:** the cortex and its folds, the white matter, the deep structures, the brainstem, and
+  the outer shape and position of the cerebellum.
+- **Drawn by rule (illustration):** the fine leaves (folia) of the cerebellum and its six deeper fissures. An ordinary scan
+  cannot resolve them. `folia_angle` in `build.py` places them like a fan: lines radiate from the roof of the fourth
+  ventricle at the midline and gather at the middle cerebellar peduncle on each side. Direction and general pattern
+  follow anatomy, but the number, width, depth and exact place of single folia and fissures are not measured.
+- **Softened on purpose:** white matter crests are blurred by 1.6 mm at equal volume, and a gap of about 1.6 mm is kept
+  around the brainstem and hypothalamus, because nearly coinciding surfaces show up as coloured specks. Borders
+  between cortical regions are smoothed lines, not exact ones.
 
 ## About the GLB
 

@@ -17,16 +17,13 @@ import nibabel as nib
 import numpy as np
 from nibabel.freesurfer import read_annot, read_geometry
 from scipy import ndimage
-from scipy.spatial import cKDTree
-from skimage.measure import marching_cubes
-from skimage.segmentation import watershed
 
 # `python -I` ignores the script's own folder, so add only that folder explicitly.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import meshkit as mk  # noqa: E402
 
 WORK = Path(sys.argv[1]).resolve()
-SUBJECT, ATLAS, EXVIVO, STAGES = WORK / 'src-msc01', WORK / 'src-allen', WORK / 'src-exvivo', WORK / 'stages'
+SUBJECT, ATLAS, STAGES = WORK / 'src-msc01', WORK / 'src-allen', WORK / 'stages'
 
 # ---- What each region is made of ------------------------------------------------------------------------------
 
@@ -51,8 +48,8 @@ DEEP = {
     'thalamus': ([10, 49], 1.3, 7000),
     'hippocampus': ([17, 53], 1.2, 9000),
     'amygdala': ([18, 54], 1.2, 4000),
-    'basal-ganglia': ([11, 12, 13, 26, 50, 51, 52, 58], 1.1, 18000),
-    'ventricles': ([4, 5, 14, 15, 43, 44], 0.9, 18000),
+    'basal-ganglia': ([11, 12, 13, 26, 50, 51, 52, 58], 1.1, 14000),
+    'ventricles': ([4, 5, 14, 15, 43, 44], 0.9, 14000),
 }
 ASEG_CALLOSUM, ASEG_STEM, ASEG_VENTRAL_DC = [251, 252, 253, 254, 255], [16], [28, 60]
 ASEG_CEREBELLUM = [7, 8, 46, 47]
@@ -61,12 +58,20 @@ ALLEN_HYPOTHALAMUS = [10467, 10468, 10473, 10483, 10495]
 ALLEN_MIDBRAIN = [12181, 12195, 12247, 12251, 12292, 12305, 12330, 12369]
 ALLEN_PONS = [12405, 12416, 12354, 12768]
 ALLEN_MEDULLA = [12535, 12538, 12600, 12741, 12826]
-ALLEN_CEREBELLUM = [10658, 10660, 10668, 12384, 12390]
 
-CORTEX_TRIANGLES, WHITE_TRIANGLES, CEREBELLUM_TRIANGLES, STEM_TRIANGLES = 112_000, 36_000, 80_000, 14_000
+CORTEX_TRIANGLES, WHITE_TRIANGLES, STEM_TRIANGLES = 112_000, 46_000, 14_000
+CEREBELLUM_BASE = 15_000  # before the mesh is cut along the folia, which gives about six times as many
 
-EXVIVO_TISSUE = 13.0  # scan intensity between the surrounding fluid (about 9) and brain tissue (15 to 35)
-FOLIA_GAIN = 1.8  # fissures are tightly closed in the scan, so they are opened a little to be visible
+MIDLINE = 2.0  # x of the midline of this person's brain in scanner space (mm)
+BORDER_ROUNDS = 90  # smoothing of the region labels along the cortex; more rounds give gentler borders
+WHITE_BLUR = 1.6  # mm; rounds the paper-thin crests of the scanned white matter surface
+
+# Cerebellar folia are drawn, not scanned (see `folia_angle`): spacing and depth in mm, and the deeper named
+# fissures as steps of 360/64 degrees up (+) or down (-) from the rearmost point, with their extra depth in mm.
+FOLIA_WIDTH, FOLIA_DEPTH, FOLIA_STEPS = 1.9, 0.85, 64
+FOLIA_SHOULDER = 0.2  # where the round top of a fold meets the groove, as a share of the fold width
+FISSURES = {'precentral': (17, 0.9), 'primary': (11, 1.7), 'posterior superior': (5, 1.1), 'horizontal': (-1, 1.7),
+            'prebiventer': (-8, 1.3), 'secondary': (-14, 1.1)}
 
 # ---- Reading ------------------------------------------------------------------------------------------------
 
@@ -116,11 +121,6 @@ def to_mni(points):
     return warp(points, 'from-MNI152NLin2009cAsym_to-T1w')
 
 
-def from_mni(points):
-    """Moves points from MNI space to the person's scanner space."""
-    return warp(points, 'from-T1w_to-MNI152NLin2009cAsym')
-
-
 def save(stage, meshes):
     """Stores one stage's meshes: name -> (positions, normals, openness, faces)."""
     STAGES.mkdir(exist_ok=True)
@@ -139,7 +139,7 @@ def shaded(verts, faces, occluders, reach, normals=None):
 # ---- Stages ---------------------------------------------------------------------------------------------------
 
 
-def region_scores(hemi, faces):
+def region_scores(hemi, verts, faces):
     """
     Returns (regions + 1 'none' column) scores per full-resolution vertex, softened so borders become smooth curves.
     """
@@ -151,6 +151,9 @@ def region_scores(hemi, faces):
     for k, parts in enumerate(CORTEX.values()):
         region[np.isin(codes, [names.index(p) for p in parts])] = k
     order = list(CORTEX)
+    # The insula label runs on under the brain toward the midline; that strip belongs to the orbital cortex there.
+    stray = (region == order.index('insula')) & (np.abs(verts[:, 0] - MIDLINE) < 20)
+    region[stray] = order.index('prefrontal-cortex')
 
     def nearness(wanted):
         """Returns a smooth map that is high on and around the named Brodmann areas."""
@@ -166,7 +169,7 @@ def region_scores(hemi, faces):
     behind = mk.diffuse(np.isin(region, [rest, order.index('motor-cortex')]).astype(float), faces, 300) > 0.45
     split = np.isin(region, [front, rest])
     region[split] = np.where(behind, rest, front)[split]
-    return mk.diffuse(np.eye(len(CORTEX) + 1)[region], faces, 25)
+    return mk.diffuse(np.eye(len(CORTEX) + 1)[region], faces, BORDER_ROUNDS)
 
 
 def cortex():
@@ -176,20 +179,38 @@ def cortex():
         verts, faces = surface(hemi, 'pial.T2')
         faces = mk.outward(verts, faces)
         verts = mk.taubin(verts, faces, 10)
-        normals, scores = mk.diffuse(mk.vertex_normals(verts, faces), faces, 4), region_scores(hemi, faces)
+        normals, scores = mk.diffuse(mk.vertex_normals(verts, faces), faces, 4), region_scores(hemi, verts, faces)
         v, f = mk.decimate(verts, faces, CORTEX_TRIANGLES)
         match = mk.matching_vertices(v, mk.vertex_normals(v, f), verts, normals)
         v, n, grey, f = shaded(v, f, [(v, f)], 16, normals[match])
-        attrs, parts = mk.split_by_score(np.column_stack([v, n, grey]), f, scores[match])
+        # Scores are averaged around each kept vertex, as taking single vertices would make the border zigzag.
+        local = mk.diffuse(mk.diffuse(scores, faces, 6)[match], f, 4)
+        attrs, parts = mk.split_by_score(np.column_stack([v, n, grey]), f, local)
+        attrs = mk.smooth_borders(attrs, parts)
         for k, name in enumerate(CORTEX):
             regions[name].append((attrs[:, :3], attrs[:, 3:6], attrs[:, 6], parts[k]))
-        verts, faces = surface(hemi, 'white')
-        faces = mk.outward(verts, faces)
-        verts = mk.taubin(verts, faces, 20)
-        v, f = mk.decimate(verts, faces, WHITE_TRIANGLES)
-        match = mk.matching_vertices(v, mk.vertex_normals(v, f), verts, mk.vertex_normals(verts, faces))
-        white.append(shaded(v, f, [(v, f)], 16, mk.vertex_normals(verts, faces)[match]))
+        white.append(white_matter(hemi))
     save('cortex', {name: join(parts) for name, parts in {**regions, 'white-matter': white}.items()})
+
+
+def white_matter(hemi):
+    """
+    White matter of one hemisphere with soft, rounded crests. The scanned surface has crests thinner than a
+    millimetre that look like crumpled paper, so its inside is filled, blurred a little and cut again at equal volume.
+    The brainstem and hypothalamus are cleared with a margin: two almost coinciding surfaces would show as specks.
+    """
+    verts, faces = surface(hemi, 'white')
+    mask, affine = mk.mask_from_surface(verts, mk.outward(verts, faces), 0.5)
+    aseg, scan = volume(SUBJECT / 'aseg.mgz')
+    others = stem_mask(aseg, scan) | hypothalamus_mask(aseg, scan)
+    grid = np.linalg.inv(scan) @ affine
+    near = ndimage.distance_transform_edt(~others) * abs(scan[0, 0])
+    mask &= ndimage.affine_transform(near, grid[:3, :3], grid[:3, 3], mask.shape, order=1, cval=99) > 1.6
+    mask = ndimage.binary_opening(mask, ndimage.generate_binary_structure(3, 3))  # drop slivers left by the cut
+    fine, tri = mk.largest_parts(*mk.surface_from_mask(mask, affine, WHITE_BLUR, step=0.5, rounds=15))
+    v, f = mk.largest_parts(*mk.decimate(fine, tri, WHITE_TRIANGLES))
+    normals = mk.vertex_normals(fine, tri)
+    return shaded(v, f, [(v, f)], 16, normals[mk.matching_vertices(v, mk.vertex_normals(v, f), fine, normals)])
 
 
 def join(parts):
@@ -224,7 +245,7 @@ def callosum_mask(aseg, affine):
     along = (front - ends.mean()) / (np.ptp(ends) / 2 + 3)
     edge = side[:, None] / (13 * np.sqrt(np.clip(1 - along**2, 1e-6, 1)))[None]  # 0 at the midline, 1 at the rim
     allowed &= (reach[None] <= 0.5) & (edge[:, None] < 1)
-    return ndimage.binary_closing(ndimage.binary_propagation(seed, mask=allowed), iterations=2)
+    return ndimage.binary_closing(ndimage.binary_propagation(seed, mask=allowed), iterations=5)
 
 
 def deep():
@@ -232,9 +253,12 @@ def deep():
     aseg, affine = volume(SUBJECT / 'aseg.mgz')
     solids = {}
     for name, (labels, blur, target) in DEEP.items():
-        solids[name] = simplified(np.isin(aseg, labels), affine, blur, target)
-    solids['corpus-callosum'] = simplified(callosum_mask(aseg, affine), affine, 1.3, 9000)
-    solids['hypothalamus'] = hypothalamus(aseg, affine)
+        mask = np.isin(aseg, labels)
+        if name == 'ventricles':
+            mask &= ~exposed_ventricle(aseg)
+        solids[name] = simplified(mask, affine, blur, target)
+    solids['corpus-callosum'] = simplified(callosum_mask(aseg, affine), affine, 1.8, 7000)
+    solids['hypothalamus'] = simplified(hypothalamus_mask(aseg, affine), affine, 1.1, 4000)
     save('deep', {name: shaded(*mesh, [mesh], 14) for name, mesh in solids.items()})
 
 
@@ -250,27 +274,44 @@ def allen_at(points):
     return atlas[tuple(np.clip(index, 0, np.array(atlas.shape) - 1).T)]
 
 
-def hypothalamus(aseg, affine):
+def exposed_ventricle(aseg):
+    """Returns ventricle voxels so close to the outside of the brain that they would show as a blue speck."""
+    outside = ndimage.binary_opening(np.isin(aseg, [0, 24]))
+    return np.isin(aseg, [14, 15]) & ndimage.binary_dilation(outside, iterations=4)
+
+
+def hypothalamus_mask(aseg, affine):
     """Hypothalamus from the Allen atlas, moved onto this person and kept clear of ventricle, thalamus and callosum."""
     where = np.argwhere(ndimage.binary_dilation(np.isin(aseg, ASEG_VENTRAL_DC + [14, 10, 49]), iterations=14))
     mask = np.zeros(aseg.shape, bool)
     mask[tuple(where.T)] = np.isin(allen_at(mk.apply_affine(affine, where.astype(float))), ALLEN_HYPOTHALAMUS)
     mask &= ~np.isin(aseg, [14, 10, 49, 13, 52, 16, 4, 43])
-    return simplified(mask, affine, 1.1, 4000)
+    # The floor of the third ventricle is hypothalamus: fill the part taken away from the ventricle.
+    return mask | (exposed_ventricle(aseg) & (aseg == 14))
+
+
+def stem_labels(aseg, affine):
+    """Returns candidate brainstem voxels, their positions and which of them are midbrain, pons and medulla."""
+    where = np.argwhere(np.isin(aseg, ASEG_STEM + ASEG_VENTRAL_DC))
+    points = mk.apply_affine(affine, where.astype(float))
+    labels = allen_at(points)
+    return where, points, [np.isin(labels, group) for group in (ALLEN_MIDBRAIN, ALLEN_PONS, ALLEN_MEDULLA)]
+
+
+def stem_mask(aseg, affine):
+    """Returns the whole brainstem including the cerebral peduncles, which FreeSurfer files under "ventral DC"."""
+    where, _, (mid, _, _) = stem_labels(aseg, affine)
+    base = np.isin(aseg, ASEG_STEM)
+    mask = base.copy()
+    mask[tuple(where[mid].T)] = True
+    return ndimage.binary_opening(mask, iterations=1) | base
 
 
 def stem():
     """Midbrain, pons and medulla: one smooth brainstem cut by two planes fitted to the Allen atlas labels."""
     aseg, affine = volume(SUBJECT / 'aseg.mgz')
-    base = np.isin(aseg, ASEG_STEM)
-    where = np.argwhere(base | np.isin(aseg, ASEG_VENTRAL_DC))
-    points = mk.apply_affine(affine, where.astype(float))
-    labels = allen_at(points)
-    mid, pons, med = (np.isin(labels, group) for group in (ALLEN_MIDBRAIN, ALLEN_PONS, ALLEN_MEDULLA))
-    mask = base.copy()
-    mask[tuple(where[mid].T)] = True  # cerebral peduncles, which FreeSurfer files under "ventral DC"
-    mask = ndimage.binary_opening(mask, iterations=1) | base
-    verts, faces = simplified(mask, affine, 1.4, STEM_TRIANGLES)
+    _, points, (mid, pons, med) = stem_labels(aseg, affine)
+    verts, faces = simplified(stem_mask(aseg, affine), affine, 1.4, STEM_TRIANGLES)
 
     def plane(upper, lower):
         """Least-squares plane separating two point sets: returns (unit normal pointing up, offset)."""
@@ -315,110 +356,150 @@ def stem():
     save('stem', out)
 
 
-def exvivo_crop():
-    """Cuts the hindbrain out of the 200 micron ex vivo scan, reading slabs so the whole file never sits in memory."""
-    cache = STAGES / 'exvivo-crop.npz'
-    if not cache.exists():
-        image = nib.load(EXVIVO / 'Synthesized_FLASH25_in_MNI_v2_200um.nii.gz')
-        (x0, y0, _), (x1, y1, _) = (np.round((np.array(p) - image.affine[:3, 3]) / 0.2).astype(int) for p in ((-62, -102, 0), (62, -18, 0)))
-        slabs = [np.asarray(image.dataobj[:, :, k:k + 20], dtype=np.float32)[x0:x1, y0:y1] for k in range(0, 400, 20)]
-        affine = image.affine.copy()
-        affine[:2, 3] += [x0 * 0.2, y0 * 0.2]
-        STAGES.mkdir(exist_ok=True)
-        np.savez(cache, data=np.concatenate(slabs, 2), affine=affine)
-    with np.load(cache) as file:
-        return file['data'], file['affine']
+def hinge_offset(points):
+    """Returns how far behind and above the cerebellar hinge (see `folia_angle`) each point lies, in mm."""
+    side = np.sqrt((points[:, 0] - MIDLINE + 2) ** 2 + 36) - 6
+    return -17 + 0.42 * side - points[:, 1], points[:, 2] + 21 + 0.10 * side
 
 
-def exvivo_cerebellum():
+def folia_angle(points):
     """
-    Returns the ex vivo cerebellum in MNI space as (smooth outer surface, faces, depth of the fissures below it in mm).
-    The outer shape and the folia are kept apart so that the shape can be fitted before the folia are carved.
+    Returns the direction of each point around the "hinge" of the cerebellum, in turns (0 = straight back, + = up).
+
+    Real folia are leaves of a fan: at the midline they radiate from the roof of the fourth ventricle, and toward the
+    sides they bend forward and meet at the middle cerebellar peduncle. A left-right axis through these places is
+    that hinge, and lines of equal angle on the surface follow the course of the folia. A slow wobble keeps the
+    lines from looking machine-made.
     """
-    scan, affine = exvivo_crop()
-    half = scan[::2, ::2, ::2]
-    half_affine = affine @ np.diag([2, 2, 2, 1])
-    soft = ndimage.gaussian_filter(half, 0.8)
-    tissue = soft > EXVIVO_TISSUE
-    atlas, atlas_affine = volume(ATLAS / 'annotation_full.nii.gz')
-    grid = np.linalg.inv(atlas_affine) @ half_affine
-    labels = ndimage.affine_transform(atlas.astype(np.int32), grid[:3, :3], grid[:3, 3], half.shape, order=0)
-    target = np.isin(labels, ALLEN_CEREBELLUM)
-    core = ndimage.binary_erosion(target, iterations=9) & tissue
-    others = ndimage.binary_erosion((labels > 0) & ~target, iterations=7) & tissue
-    seeds = core * 1 + others * 2
-    # Bright tissue floods first; the thin dark gap to the occipital lobe is where the two floods meet.
-    found = watershed(-soft, seeds, mask=tissue) == 1
-    found = ndimage.binary_opening(found, iterations=3)
-    parts, _ = ndimage.label(found)
-    found = parts == np.bincount(parts.ravel())[1:].argmax() + 1
-    ball = ndimage.distance_transform_edt(~found) <= 4  # close the fissures (1.6 mm) to get the outer shape
-    hull = ndimage.binary_fill_holes(ndimage.distance_transform_edt(ball) > 4)
-    verts, faces, _, _ = marching_cubes(ndimage.gaussian_filter(hull.astype(np.float32), 3.0), 0.5)
-    faces = mk.outward(verts, faces)
-    verts = mk.taubin(verts, faces, 10)
-    normals = mk.vertex_normals(verts, faces)
-    del soft, labels, seeds, atlas
-    gc.collect()
-    bright = ndimage.gaussian_filter(ndimage.maximum_filter(half, 7), 3)
-    contrast = scan / np.maximum(ndimage.zoom(bright, 2, order=1)[:scan.shape[0], :scan.shape[1], :scan.shape[2]], 1e-3)
-    depth = np.zeros(len(verts))
-    for mm in np.arange(-0.2, 1.8, 0.2):
-        at = (verts - normals * mm / 0.4) * 2
-        depth += np.clip((0.86 - ndimage.map_coordinates(contrast, at.T, order=1)) / 0.3, 0, 1) * 0.2
-    return mk.apply_affine(half_affine, verts), faces.astype(np.int64), depth
+    x, y, z = points.T
+    back, up = hinge_offset(points)
+    angle = np.arctan2(up, back) / (2 * np.pi)
+    wobble = np.sin(x / 9 + y / 14 + 1) + np.sin(x / 15 - z / 8 + 2) + 0.6 * np.sin(x / 5.5 + z / 11 + y / 9)
+    return angle + 0.0035 * wobble
 
 
-def fit_shape(verts, faces, goal, rounds=14):
+def folia_gradient(points, normals):
+    """Returns how `folia_angle` changes along the surface, in steps per mm: (direction of steepest change, speed)."""
+    def slope(axis):
+        """Change of the angle per mm along one axis, ignoring the jump where the angle wraps around."""
+        step = np.eye(3)[axis] * 0.05
+        change = folia_angle(points + step) - folia_angle(points - step)
+        return (change - np.round(change)) / 0.1
+
+    gradient = np.stack([slope(k) for k in range(3)], 1) * FOLIA_STEPS
+    gradient -= np.einsum('ij,ij->i', gradient, normals)[:, None] * normals
+    speed = np.maximum(np.linalg.norm(gradient, axis=1), 1e-6)
+    return gradient / speed[:, None], speed
+
+
+def folia_split(faces, speed):
     """
-    Bends a surface onto a goal surface with a smooth deformation: every round moves each vertex toward the closest
-    goal point, but only by the locally averaged amount, so fine detail travels along instead of being squashed.
+    Returns how often the basic folia must be halved at each vertex (as a fraction) to be about FOLIA_WIDTH wide.
+    It follows from how fast the angle changes along the surface.
     """
-    goal_verts, goal_faces = goal
-    goal_normals, tree = mk.vertex_normals(goal_verts, goal_faces), cKDTree(goal_verts)
-    mean = mk.averaging_matrix(faces, len(verts))
-    for step in range(rounds):
-        idx = tree.query(verts)[1]
-        n = mk.vertex_normals(verts, faces)
-        gap = goal_verts[idx] - verts
-        trust = np.clip(np.einsum('ij,ij->i', n, goal_normals[idx]), 0.02, 1)[:, None]
-        push, weight = gap * trust, trust
-        for _ in range(int(240 * 0.75**step) + 12):
-            push, weight = mean @ push, mean @ weight
-        verts = verts + push / weight
-    return verts, tree.query(verts)[0]
+    return np.clip(np.log2(1 / (FOLIA_WIDTH * np.maximum(mk.diffuse(speed, faces, 100), 1e-3))), -3, 3)
+
+
+def folia_level(split):
+    """Turns the fractional `folia_split` into (whole halvings, 0..1 progress of the next halving)."""
+    level = np.floor(split)
+    blend = np.clip((split - level - 0.3) / 0.4, 0, 1)
+    return level, blend**2 * (3 - 2 * blend)
+
+
+def nearest_line(cycles):
+    """Returns the closest fold line (groove bottom or groove shoulder) to positions counted in folds."""
+    lines = np.stack([np.round(cycles - at) + at for at in (0, FOLIA_SHOULDER, 1 - FOLIA_SHOULDER)])
+    return np.take_along_axis(lines, np.abs(lines - cycles).argmin(0)[None], 0)[0]
+
+
+def folia_lines(turn, split):
+    """
+    For mesh edges, given both ends' angle in steps (n, 2) and their mean split, returns the fold line crossing each
+    edge nearest its middle: (position 0..1 along the edge, NaN when none). Lines run along the bottom of every
+    groove and along both of its shoulders, so the mesh follows the folia instead of cutting across them.
+    """
+    level, blend = folia_level(split)
+    scale = 2 ** (level + (blend > 0))
+    a, b = turn[:, 0] * scale, turn[:, 1] * scale
+    middle = (a + b) / 2
+    best = np.full(len(a), np.nan)
+    for shift in (0, FOLIA_SHOULDER, 1 - FOLIA_SHOULDER):
+        line = np.round(middle - shift) + shift
+        with np.errstate(divide='ignore', invalid='ignore'):
+            t = (line - a) / (b - a)
+        inside = (t > 1e-6) & (t < 1 - 1e-6) & (np.abs(turn[:, 0] - turn[:, 1]) < FOLIA_STEPS / 4)
+        best = np.where(inside & ~(np.abs(best - 0.5) <= np.abs(t - 0.5)), t, best)
+    return best
+
+
+def folia_depth(points, turn, split):
+    """
+    Returns the drawn groove depth (mm) from the angle in steps and the split at each point.
+
+    Grooves sit at whole steps of `folia_angle`. Where the fan spreads out, each step is split in two again, so folia
+    branch like real ones and keep an even width. The named fissures are deeper, wider grooves on the same lines.
+    """
+    level, blend = folia_level(split)
+
+    def grooves(cycles):
+        """Depth across the folia: round tops (0) between narrow grooves (about 1), some shallower than others."""
+        number = np.round(cycles)  # changes only on the tops, where the depth is 0
+        vary = 0.8 + 0.25 * np.sin(number * 2.4 + points[:, 0] / 13) * np.sin(number * 1.1 + 1)
+        return (1 - np.sqrt(np.abs(np.sin(np.pi * cycles)))) * vary
+
+    depth = FOLIA_DEPTH * ((1 - blend) * grooves(turn * 2**level) + blend * grooves(turn * 2 ** (level + 1)))
+    for at, extra in FISSURES.values():
+        away = (turn - at) * FOLIA_WIDTH * 2**split  # mm along the surface
+        depth += extra * np.exp(-np.abs(away / 0.8) ** 1.5)
+    return depth * folia_fade(points)
+
+
+def folia_fade(points):
+    """Returns 0..1: all lines run together at the ends of the hinge, where the peduncle enters, so they fade there."""
+    return np.clip((np.hypot(*hinge_offset(points)) - 4) / 8, 0, 1)
 
 
 def cerebellum():
     """
-    Cerebellum with real folia: shape and position come from the same person as the cortex, the fine folds from the
-    200 micron ex vivo scan, brought together through MNI space and a smooth fit.
+    Cerebellum: outer shape and position measured in the same person as the cortex, folia drawn by rule on top
+    (an ordinary scan cannot resolve them). They fade out next to the brainstem, where the peduncles enter.
     """
     aseg, affine = volume(SUBJECT / 'aseg.mgz')
-    goal = mk.surface_from_mask(np.isin(aseg, ASEG_CEREBELLUM), affine, 1.4, step=0.27)
-    goal = mk.largest_parts(*goal)
-    verts, faces, depth = exvivo_cerebellum()
-    verts, faces, used = mk.compact(verts, faces)
-    depth = depth[used]
-    verts, gap = fit_shape(from_mni(verts), faces, goal)
-    normals = mk.vertex_normals(verts, faces)
-    print('cerebellum fit: median / 95% distance to the person\'s own surface (mm)', np.percentile(gap, [50, 95]).round(2))
-    np.savez(STAGES / 'cerebellum-shape.npz', verts=verts, faces=faces, depth=depth, normals=normals)
-    # Carve the folia into the person's own clean surface, reading the depth from the fitted scan next to it.
-    base, faces = goal
-    out = mk.vertex_normals(base, faces)
-    depth = depth[mk.matching_vertices(base, out, verts, normals)]
-    depth = mk.smooth_along_folds(depth, base, faces, out)
-    # Keep only the grooves themselves, not slow brightness changes of the scan.
-    depth = np.clip(depth - 0.8 * mk.diffuse(depth, faces, 120), 0, None) * FOLIA_GAIN
-    carved = base - out * depth[:, None]
-    fine = mk.vertex_normals(carved, faces)
-    v, f = mk.decimate(carved, faces, CEREBELLUM_TRIANGLES)
-    match = mk.matching_vertices(v, mk.vertex_normals(v, f), carved, fine)
-    v, n, grey, f = shaded(v, f, [(v, f)], 7, fine[match])
-    # The grooves are narrower than the mesh can fully hold, so they also darken the baked shading.
-    grey = grey * (1 - 0.6 * np.clip(depth[match] / 1.0, 0, 1))
+    fine, tri = mk.largest_parts(*mk.surface_from_mask(np.isin(aseg, ASEG_CEREBELLUM), affine, 1.4))
+    fine_normals = mk.vertex_normals(fine, tri)
+    split = folia_split(tri, folia_gradient(fine, fine_normals)[1])
+    base, faces = mk.decimate(fine, tri, CEREBELLUM_BASE)
+    match = mk.matching_vertices(base, mk.vertex_normals(base, faces), fine, fine_normals)
+    normals, split = fine_normals[match], split[match]
+    # Slide every vertex onto the nearest fold line, then add the lines that are still missing between them.
+    turn, (way, speed) = folia_angle(base) * FOLIA_STEPS, folia_gradient(base, normals)
+    level, blend = folia_level(split)
+    scale = 2 ** (level + (blend > 0))
+    slide = (nearest_line(turn * scale) / scale - turn) / speed
+    slide = np.where(np.abs(slide) < 0.6, slide, 0)
+    base, turn = base + way * slide[:, None], turn + slide * speed
+    attrs, faces = mk.cut_along_lines(
+        np.column_stack([base, normals, turn, split]), faces,
+        lambda i, j: folia_lines(np.stack([i[:, 6], j[:, 6]], 1), (i[:, 7] + j[:, 7]) / 2))
+    base, normals, turn, split = attrs[:, :3], attrs[:, 3:6], attrs[:, 6], attrs[:, 7]
+    normals = normals / np.linalg.norm(normals, axis=1, keepdims=True)
+    away = ndimage.distance_transform_edt(aseg != ASEG_STEM[0]) * abs(affine[0, 0])
+    gap = ndimage.map_coordinates(away, mk.apply_affine(np.linalg.inv(affine), base).T, order=1)
+    fade = np.clip((gap - 1.5) / 3, 0, 1)
+    depth = folia_depth(base, turn, split) * fade
+    # Shading normals come from the fold formula itself; the few triangles per fold are too coarse to give them.
+    way, speed = folia_gradient(base, normals)
+    near = 0.12 * 2.0**-split  # a tenth of a fold to either side
+    steep = (folia_depth(base, turn + near, split) - folia_depth(base, turn - near, split)) * fade / (2 * near) * speed
+    tilted = normals + way * np.clip(steep, -1.5, 1.5)[:, None]
+    tilted /= np.linalg.norm(tilted, axis=1, keepdims=True)
+    carved = base - normals * depth[:, None]
+    v, n, grey, f = shaded(carved, faces, [(carved, faces)], 7, tilted)
+    # The folds are shallow on their own, so the grooves also darken the baked shading.
+    grey = grey * (1 - 0.4 * np.clip(depth / FOLIA_DEPTH, 0, 1))
     save('cerebellum', {'cerebellum': (v, n, grey, f)})
+
 
 # ---- Export ---------------------------------------------------------------------------------------------------
 

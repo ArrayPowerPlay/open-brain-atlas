@@ -45,6 +45,21 @@ const SHOTS = {
   stem: { dir: V.quarter, show: STEM, dist: 3, target: [0, -0.4, -0.3] },
   'stem-back': { dir: V.rear, show: STEM, dist: 3, target: [0, -0.4, -0.3] },
   'stem-only': { dir: V.left, show: STEM.slice(1), dist: 2.2, target: [0, -0.45, -0.1] },
+  // Close-ups for checking surface quality: folia, region borders, white matter rims, specks underneath.
+  'cerebellum-back': { dir: V.back, show: STEM, dist: 1.9, target: [0, -0.4, -0.45] },
+  'cerebellum-side': { dir: V.left, show: STEM, dist: 1.9, target: [0, -0.42, -0.35] },
+  'cerebellum-under': { ...BOTTOM, show: STEM, dist: 1.9, target: [0, -0.4, -0.4] },
+  'cerebellum-close': { dir: V.rear, show: STEM, dist: 0.95, target: [0.3, -0.42, -0.55] },
+  'border-central': { dir: [1, 0.5, 0.05], dist: 1.4, target: [0.45, 0.35, 0.05] },
+  'border-temporal': { dir: [1, -0.1, -0.2], dist: 1.4, target: [0.6, -0.1, -0.35] },
+  'border-front': { dir: [0.8, 0.5, 0.75], dist: 1.4, target: [0.35, 0.35, 0.45] },
+  'white-left': { dir: V.left, show: ['white-matter'], dist: 4.4 },
+  'white-close': { dir: V.quarter, show: ['white-matter'], dist: 1.8, target: [0.35, 0.2, 0.35] },
+  'white-under': { ...BOTTOM, show: ['white-matter'], dist: 3.4 },
+  'callosum-rear': { dir: [0.6, -0.2, -0.9], show: ['corpus-callosum'], dist: 1.8 },
+  'white-top': { ...TOP, show: ['white-matter'], dist: 4.4 },
+  'bottom-close': { ...BOTTOM, dist: 2.2, target: [0, -0.3, 0.25] },
+  'bottom-front': { dir: [0.2, -0.8, 0.6], dist: 2.2, target: [0, -0.2, 0.4] },
   motor: { dir: V.left, show: ['motor-cortex', 'white-matter', ...STEM] },
 };
 

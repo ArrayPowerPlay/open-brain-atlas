@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the three open data sources used by build.py (about 1.6 GB) into <work-folder>.
+# Downloads the two open data sources used by build.py (about 0.2 GB) into <work-folder>.
 # Usage: scripts/model/download.sh <work-folder>
 # Files that already exist are kept, so an interrupted run can be repeated.
 set -euo pipefail
@@ -26,12 +26,7 @@ for hemi in lh rh; do
 done
 fetch src-msc01 "$subject/mri/aseg.mgz"
 fetch src-msc01 "$subject/mri/orig.mgz"
-for way in from-MNI152NLin2009cAsym_to-T1w from-T1w_to-MNI152NLin2009cAsym; do
-  fetch src-msc01 "$msc/sub-MSC01/anat/sub-MSC01_${way}_mode-image_xfm.h5"
-done
+fetch src-msc01 "$msc/sub-MSC01/anat/sub-MSC01_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5"
 
-# 2. Allen Human Reference Atlas - 3D, 2020 (CC BY 4.0): hypothalamus, brainstem borders, cerebellum mask.
+# 2. Allen Human Reference Atlas - 3D, 2020 (CC BY 4.0): hypothalamus and brainstem borders.
 fetch src-allen https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/annotation_full.nii.gz
-
-# 3. 7 tesla ex vivo human brain (CC0): the fine folds of the cerebellum. 1.15 GB.
-fetch src-exvivo https://s3.amazonaws.com/openneuro.org/ds002179/derivatives/sub-EXC004/processed_data/MNI/Synthesized_FLASH25_in_MNI_v2_200um.nii.gz

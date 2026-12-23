@@ -30,13 +30,17 @@ export interface SceneView {
   /** Mute everything that is not highlighted, and turn what covers a highlighted region to glass. */
   dimOthers: boolean;
   palette: Palette;
+  /** The "glowing brain": everything that is not highlighted is glass, with room for signals inside. Undefined where it is never used. */
+  glowing?: boolean;
 }
 
 /** The look of one mesh. */
 export interface MeshLook {
   visible: boolean;
-  /** False draws the mesh as clear glass that shows what is behind it. */
+  /** False makes the mesh clear glass: it shows what is behind it, and the pointer reaches through. */
   solid: boolean;
+  /** True draws a mesh as glowing glass although the pointer meets it like a solid one. */
+  glassy: boolean;
   /** True replaces the region colour with a neutral tissue colour. */
   muted: boolean;
   /** True replaces the region colour with the accent colour that all regions share. */
@@ -48,6 +52,8 @@ export interface MeshLook {
   missed: boolean;
   /** Glass meshes of tier 1 lie inside those of tier 0, so they are drawn first. */
   tier: 0 | 1;
+  /** True when other parts of the brain lie in front of a highlighted region, whatever side it is seen from. */
+  inside: boolean;
   /** Cortical meshes are open sheets; their back must be drawn when it can be seen. */
   doubleSided: boolean;
 }
@@ -64,6 +70,11 @@ export const MESH_IDS: readonly string[] = [...MESHES.keys()];
 /** Returns the region that a mesh belongs to, or null when the mesh is only shown for context. */
 export function regionOfMesh(mesh: string): RegionId | null {
   return MESHES.get(mesh)?.region ?? null;
+}
+
+/** Returns the layer that a mesh belongs to. */
+export function layerOfMesh(mesh: string): Layer {
+  return MESHES.get(mesh)?.layer ?? 'cortex';
 }
 
 /** For each cover: which layers turn to glass and which disappear. Layers not listed stay solid. */
@@ -93,8 +104,8 @@ const uncoverOf = (id: RegionId) => UNCOVER[REGION_VIEWS[id].cover];
  * a deep missed one becomes glass as well, but keeps its colour.
  */
 export function getMeshLook(mesh: string, view: SceneView): MeshLook {
-  const { layer } = MESHES.get(mesh) ?? { layer: 'cortex' as const };
-  const { visibleLayers, kept = [], highlighted, hovered, missed = null, dimOthers, palette } = view;
+  const layer = layerOfMesh(mesh);
+  const { visibleLayers, kept = [], highlighted, hovered, missed = null, dimOthers, palette, glowing = false } = view;
   const isNeutral = palette === 'neutral';
   const isHighlighted = highlighted.some((id) => getRegionMeshes(id).includes(mesh));
   const isKept = kept.some((id) => getRegionMeshes(id).includes(mesh));
@@ -107,18 +118,26 @@ export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   let solid = !isGlassFor(uncover);
   if (isHighlighted) solid = isGlassFor(forHighlighted) || layer !== 'cortex' || !isGlassFor(forMissed);
   else if (isMissed) solid = !isGlassFor(forHighlighted);
-  const isPeeledOff = !visibleLayers.includes(layer) || isBuried(mesh, layer, visibleLayers);
-  const cortexOpened = !visibleLayers.includes('cortex') || uncover.some(({ glass }) => glass.includes('cortex'));
+  const othersAreGlass = glowing || (dimOthers && highlighted.length > 0);
+  const glassy = solid && othersAreGlass && !isHighlighted && !isMissed;
+  const isPeeledOff = !visibleLayers.includes(layer) || (isBuried(mesh, layer, visibleLayers) && !glassy);
+  // White matter behind glass cortex would only cloud it. Deep structures shine through where the glass is clear, which
+  // it is in the glowing mode; elsewhere drawing them would be wasted.
+  const isClouding =
+    glassy && visibleLayers.includes('cortex') && (layer === 'white-matter' || (layer === 'deep' && !glowing));
+  const cortexOpened = !visibleLayers.includes('cortex') || othersAreGlass || uncover.some(({ glass }) => glass.includes('cortex'));
 
   return {
-    visible: isHighlighted || isMissed || isKept || (!isPeeledOff && !uncover.some(({ hidden }) => hidden.includes(layer))),
+    visible: isHighlighted || isMissed || isKept || (!isPeeledOff && !isClouding && !uncover.some(({ hidden }) => hidden.includes(layer))),
     solid,
+    glassy,
     muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
     accented: isNeutral,
     shaded: isNeutral && regionOfMesh(mesh) !== null && isWhiteMatterOutside(visibleLayers),
     lit: isHighlighted ? 'selected' : isHovered ? 'hovered' : 'none',
     missed: isMissed,
     tier: layer === 'deep' || (isMissed && REGION_VIEWS[missed].cover !== 'surface') ? 1 : 0,
+    inside: isHighlighted && isGlassFor(forHighlighted),
     doubleSided: layer === 'cortex' && (isHighlighted || isMissed || isKept) && cortexOpened,
   };
 }

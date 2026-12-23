@@ -101,19 +101,25 @@ export function fitPoints(
   return { target, position: target.clone().addScaledVector(back, distance) };
 }
 
+/** Used again in every frame, so that flying leaves nothing behind for the browser to clean up. */
+const scratch = { offset: new Vector3(), start: new Spherical(), end: new Spherical() };
+
 /**
  * Returns the pose a share `t` (0–1) of the way between two poses. The camera moves on an arc around
- * the point it looks at, the short way round, so it never cuts through the brain or tips over.
+ * the point it looks at, the short way round, so it never cuts through the brain or tips over. The result is written
+ * into `result`, which must not be one of the two poses.
  */
-export function interpolatePose(from: CameraPose, to: CameraPose, t: number): CameraPose {
-  const target = new Vector3().lerpVectors(from.target, to.target, t);
-  const start = new Spherical().setFromVector3(new Vector3().subVectors(from.position, from.target));
-  const end = new Spherical().setFromVector3(new Vector3().subVectors(to.position, to.target));
+export function interpolatePose(
+  from: CameraPose,
+  to: CameraPose,
+  t: number,
+  result: CameraPose = { position: new Vector3(), target: new Vector3() },
+): CameraPose {
+  const start = scratch.start.setFromVector3(scratch.offset.subVectors(from.position, from.target));
+  const end = scratch.end.setFromVector3(scratch.offset.subVectors(to.position, to.target));
   const turn = MathUtils.euclideanModulo(end.theta - start.theta + Math.PI, 2 * Math.PI) - Math.PI;
-  const offset = new Spherical(
-    MathUtils.lerp(start.radius, end.radius, t),
-    MathUtils.lerp(start.phi, end.phi, t),
-    start.theta + turn * t,
-  );
-  return { target, position: new Vector3().setFromSpherical(offset).add(target) };
+  start.set(MathUtils.lerp(start.radius, end.radius, t), MathUtils.lerp(start.phi, end.phi, t), start.theta + turn * t);
+  result.target.lerpVectors(from.target, to.target, t);
+  result.position.setFromSpherical(start).add(result.target);
+  return result;
 }

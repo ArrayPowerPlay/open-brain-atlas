@@ -12,6 +12,7 @@ import { useI18n } from '../../i18n/index.ts';
 import { createPreference } from '../../lib/preference.ts';
 import { navigate, useRoute } from '../../router/useRoute.ts';
 import styles from './BrainPage.module.css';
+import { GlowToggle } from './controls/GlowToggle.tsx';
 import { LayerSlider } from './controls/LayerSlider.tsx';
 import { ModelInfo } from './controls/ModelInfo.tsx';
 import { ViewControls } from './controls/ViewControls.tsx';
@@ -35,6 +36,13 @@ const hintPreference = createPreference<'show' | 'done'>({
   detect: () => 'show',
 });
 
+/** Whether the brain is shown as glowing glass with signals inside, as it is on the first visit, or in the colours of its regions. */
+const glowPreference = createPreference<'on' | 'off'>({
+  key: 'oba-brain-glow',
+  values: ['on', 'off'],
+  detect: () => 'on',
+});
+
 /** Renders the brain over the whole area between the navigation bars, with controls and panel on top. */
 export function BrainPage() {
   const { t, language } = useI18n();
@@ -50,6 +58,7 @@ export function BrainPage() {
   const canvas = useRef<BrainCanvasHandle>(null);
   const inset = useStageInset(stage, free, selected !== null);
   const hint = hintPreference.use();
+  const glowing = glowPreference.use() === 'on';
   const [has3D, setHas3D] = useState(supportsWebGL);
   const [reportFailure] = useState(() => () => setHas3D(false));
   const [listOpen, setListOpen] = useState(false);
@@ -161,6 +170,7 @@ export function BrainPage() {
           label={t('brain.canvasLabel')}
           visibleLayers={visibleLayers}
           highlighted={highlighted}
+          glowing={glowing}
           focus={selected}
           inset={inset}
           getHoverLabel={describeRegion}
@@ -181,6 +191,9 @@ export function BrainPage() {
 
       {has3D && (
         <div className={styles.controls}>
+          <div className={styles.glow}>
+            <GlowToggle on={glowing} onChange={(on) => glowPreference.set(on ? 'on' : 'off')} />
+          </div>
           <div className={styles.peel}>
             {hint === 'show' && !selected && !notice && <p className={styles.hint}>{t('brain.hint')}</p>}
             <div className={styles.slider}>

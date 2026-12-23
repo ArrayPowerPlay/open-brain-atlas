@@ -41,6 +41,36 @@ export async function largestDifference(page: Page, first: Buffer, second: Buffe
 }
 
 /**
+ * Returns how strongly a fine grid of 2 by 2 pixels shows in a picture: 1 when there is none. Graphics cards shade
+ * pixels in such blocks. Without a grid, neighbours inside a block differ as much as neighbours of two blocks.
+ */
+export async function measureGrid(page: Page, png: Buffer): Promise<number> {
+  return page.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!context) throw new Error('2D canvas is not available');
+    context.drawImage(bitmap, 0, 0);
+    const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    /** Compares the steps from even to odd pixels with those from odd to even ones. Outlines and even areas do not count. */
+    const compare = (next: number, positionOf: (pixel: number) => number) => {
+      const steps = [0, 0];
+      const counts = [0, 0];
+      for (let pixel = 0; pixel < width * (height - 1) - 1; pixel += 1) {
+        const step = Math.abs((data[pixel * 4 + 1] ?? 0) - (data[(pixel + next) * 4 + 1] ?? 0));
+        if (step < 2 || step > 25) continue;
+        const side = positionOf(pixel) % 2;
+        steps[side] = (steps[side] ?? 0) + step;
+        counts[side] = (counts[side] ?? 0) + 1;
+      }
+      const [even = 0, odd = 0] = steps.map((sum, side) => sum / Math.max(counts[side] ?? 0, 1));
+      return Math.max(even, odd) / Math.min(even, odd);
+    };
+    return Math.max(compare(1, (pixel) => pixel % width), compare(width, (pixel) => Math.floor(pixel / width)));
+  }, png.toString('base64'));
+}
+
+/**
  * Decodes a PNG inside the browser (so no image library is needed) and summarises its colours.
  * It reads the screenshot, not the WebGL buffer, so it measures what a user would actually see.
  */

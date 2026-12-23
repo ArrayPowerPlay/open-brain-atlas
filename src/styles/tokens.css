@@ -54,26 +54,26 @@
 
   /* Brain regions: the same muted colours in both themes, at least 1.75:1 on light and 3.5:1 on dark.
      Neighbours in this list look clearly different. Always pair a colour with a name or outline. */
-  --region-1: #738e78;
-  --region-2: #e9a2e2;
-  --region-3: #ad546a;
-  --region-4: #efa566;
-  --region-5: #6bc1fb;
-  --region-6: #6a6ab7;
-  --region-7: #a5c56f;
-  --region-8: #9e6706;
-  --region-9: #34c3b6;
-  --region-10: #a3a1c0;
-  --region-11: #2f85a6;
-  --region-12: #af72b5;
-  --region-13: #e48491;
-  --region-14: #6c7e21;
-  --region-15: #826c84;
-  --region-16: #ae9836;
-  --region-17: #bcb091;
-  --region-18: #13895f;
-  --region-19: #b17e6b;
-  --region-20: #b4abff;
+  --region-1: #7c9381;
+  --region-2: #e29fc1;
+  --region-3: #a54f62;
+  --region-4: #f1ab69;
+  --region-5: #6cb0dc;
+  --region-6: #6869ac;
+  --region-7: #91bb7a;
+  --region-8: #a16a3e;
+  --region-9: #57b5a9;
+  --region-10: #b5b9d9;
+  --region-11: #4184a4;
+  --region-12: #b172ae;
+  --region-13: #cc6c7d;
+  --region-14: #737a39;
+  --region-15: #88778c;
+  --region-16: #a99849;
+  --region-17: #c4bb9f;
+  --region-18: #2d8e68;
+  --region-19: #cc8f72;
+  --region-20: #a296d5;
 }
 
 /* The site has three layouts. Style sheets repeat these conditions, because CSS cannot give them a name:

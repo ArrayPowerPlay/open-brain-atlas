@@ -28,6 +28,27 @@ function contrast(a: string, b: string): number {
   return (high + 0.05) / (low + 0.05);
 }
 
+/** Returns how different two colours look: their distance in the OKLab colour space, where black and white are 1 apart. */
+function difference(a: string, b: string): number {
+  /** Converts #rrggbb to lightness, green–red and blue–yellow. */
+  const toLab = (hex: string) => {
+    const [r = 0, g = 0, b = 0] = [1, 3, 5].map((start) => {
+      const share = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+    });
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [
+      0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    ];
+  };
+  const [first, second] = [toLab(a), toLab(b)];
+  return Math.hypot(...first.map((value, index) => value - (second[index] ?? 0)));
+}
+
 /** Colours that are drawn on top of each other: front, grounds, and the least contrast. Text needs 4.5, shapes need 3. */
 const PAIRS: [front: string, grounds: string[], least: number][] = [
   ['--color-text', ['--color-bg', '--color-surface', '--color-surface-muted', '--color-accent-soft'], 4.5],
@@ -60,5 +81,26 @@ describe('design tokens', () => {
         .filter(({ ratio }) => ratio < least),
     );
     expect(tooWeak).toEqual([]);
+  });
+
+  describe('brain regions', () => {
+    const regions = [...css.matchAll(/(--region-\d+):\s*(#[\da-f]{6});/g)].map(([, name = '', color = '']) => ({ name, color }));
+
+    it('stand out from the page in both themes', () => {
+      expect(regions).toHaveLength(20);
+      const ratios = (theme: string) => regions.map(({ color }) => contrast(color, themeTokens(theme).get('--color-bg') ?? ''));
+      expect(Math.min(...ratios('light'))).toBeGreaterThanOrEqual(1.74);
+      expect(Math.min(...ratios('dark'))).toBeGreaterThanOrEqual(3.5);
+    });
+
+    it('can be told from each other', () => {
+      const tooClose = regions.flatMap((one, index) =>
+        regions
+          .slice(index + 1)
+          .filter((other) => difference(one.color, other.color) < 0.083)
+          .map((other) => `${one.name} and ${other.name}`),
+      );
+      expect(tooClose).toEqual([]);
+    });
   });
 });

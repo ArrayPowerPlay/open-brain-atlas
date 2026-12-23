@@ -73,6 +73,14 @@
   margin-bottom: var(--space-2);
 }
 
+/* Below the search box. */
+.glow {
+  grid-area: 1 / 1 / span 1 / span 2;
+  align-self: start;
+  justify-self: start;
+  margin-top: 4.25rem;
+}
+
 .peel {
   display: grid;
   grid-area: 2 / 1 / span 2;
@@ -91,7 +99,7 @@
   box-shadow: var(--shadow-raised);
 }
 
-.controls > :not([role='group'], .peel) {
+.controls > :not([role='group'], .peel, .glow) {
   grid-area: 3 / 2;
 }
 
@@ -193,12 +201,19 @@
     margin-bottom: 0;
   }
 
+  /* In the corner across from the search box. */
+  .glow {
+    grid-area: 1 / 1 / span 1 / span 3;
+    justify-self: end;
+    margin-top: var(--space-4);
+  }
+
   .peel {
     grid-area: 3 / 2;
     padding-right: 0;
   }
 
-  .controls > :not([role='group'], .peel) {
+  .controls > :not([role='group'], .peel, .glow) {
     grid-area: 3 / 1;
     justify-self: start;
   }
@@ -253,9 +268,14 @@
     margin-bottom: var(--space-2);
   }
 
-  .controls > :not([role='group'], .peel) {
+  .controls > :not([role='group'], .peel, .glow) {
     grid-area: 3 / 2;
     justify-self: end;
+  }
+
+  .glow {
+    grid-area: 1 / 2;
+    margin-top: var(--space-1);
   }
 
   .peel {

@@ -118,6 +118,28 @@ def surface_from_mask(mask, affine, sigma, step=0.4, rounds=10):
     return verts, faces.astype(np.int64)
 
 
+def mask_from_surface(verts, faces, step):
+    """
+    Fills a closed surface with voxels of `step` mm. Returns (mask, voxel-to-mm matrix). Lines are shot through the
+    surface along x; a voxel is inside when it has passed an odd number of walls.
+    """
+    low = verts.min(0) - 4 * step
+    size = np.ceil((verts.max(0) - low) / step).astype(int) + 4
+    j, k = (a.ravel() for a in np.meshgrid(np.arange(size[1]), np.arange(size[2]), indexing='ij'))
+    # The tiny offset keeps lines from running exactly through vertices.
+    start = np.column_stack([np.full(len(j), low[0] - 1), low[1] + j * step + 1e-3, low[2] + k * step + 1.3e-3])
+    mesh = trimesh.Trimesh(verts, faces, process=False)
+    spot, line, _ = RayMeshIntersector(mesh).intersects_location(start, np.tile([1.0, 0, 0], (len(j), 1)), multiple_hits=True)
+    walls = np.zeros(size, np.int32)
+    at = np.clip(np.ceil((spot[:, 0] - low[0]) / step).astype(int), 0, size[0] - 1)
+    np.add.at(walls, (at, j[line], k[line]), 1)
+    mask = np.cumsum(walls, 0) % 2 == 1
+    mask[:, mask[-1]] = False  # a line that never came out again met a flaw in the surface
+    affine = np.diag([step, step, step, 1.0])
+    affine[:3, 3] = low
+    return ndimage.median_filter(mask, 3), affine
+
+
 def outward(verts, faces):
     """Returns the faces of a closed mesh wound so that normals point outwards."""
     tri = verts[faces]
@@ -165,7 +187,7 @@ def split_by_score(attrs, faces, scores):
             i, j = key
             gi = scores[i, label[i]] - scores[i, label[j]]
             gj = scores[j, label[i]] - scores[j, label[j]]
-            t = np.clip(gi / max(gi - gj, 1e-12), 0.03, 0.97)
+            t = np.clip(gi / max(gi - gj, 1e-12), 0.02, 0.98)
             cuts[key] = add((1 - t) * attrs[i] + t * attrs[j])
         return cuts[key]
 
@@ -186,6 +208,78 @@ def split_by_score(attrs, faces, scores):
         parts[label[b]] += [[[ab, b, c], [ab, c, ca]]]
     out = np.vstack([attrs, np.array(extra).reshape(-1, attrs.shape[1])])
     return out, {r: np.vstack([np.asarray(p).reshape(-1, 3) for p in q]).astype(np.int64) for r, q in parts.items()}
+
+
+def cut_along_lines(attrs, faces, crossing, passes=12):
+    """
+    Refines a mesh so that its edges follow a family of lines on the surface.
+
+    `attrs` is (n, m) per-vertex data (position first). `crossing(a, b)` gets the data of both ends of every edge and
+    returns where a line crosses it (0..1) or NaN. Crossed edges are cut there, one cut
+    per edge and pass. The decision is made per edge, so no cracks can appear.
+    """
+    for _ in range(passes):
+        sides = np.sort(np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+        edges, index = np.unique(sides, axis=0, return_inverse=True)
+        index = index.reshape(3, -1).T
+        t = crossing(attrs[edges[:, 0]], attrs[edges[:, 1]])
+        cut = np.isfinite(t) & (t > 0.02) & (t < 0.98)
+        if not cut.any():
+            break
+        spot = np.full(len(edges), -1)
+        spot[cut] = len(attrs) + np.arange(cut.sum())
+        w = t[cut, None]
+        attrs = np.vstack([attrs, (1 - w) * attrs[edges[cut, 0]] + w * attrs[edges[cut, 1]]])
+        faces = split_triangles(attrs[:, :3], faces, spot[index])
+    return attrs, faces
+
+
+def split_triangles(points, faces, spot):
+    """Splits triangles at new points on their sides 0-1, 1-2 and 2-0 (`spot`, -1 for none) and returns all faces."""
+    count = (spot >= 0).sum(1)
+    out = [faces[count == 0]]
+    for number in (1, 2, 3):
+        f, m = faces[count == number], spot[count == number]
+        # Turn each triangle so that its first side is cut and, with two cuts, the last side is the whole one.
+        first = {1: (m >= 0).argmax(1), 2: ((m < 0).argmax(1) + 1) % 3, 3: np.zeros(len(m), int)}[number]
+        turn = (first[:, None] + np.arange(3)) % 3
+        (a, b, c), (ab, bc, ca) = np.take_along_axis(f, turn, 1).T, np.take_along_axis(m, turn, 1).T
+        if number == 1:
+            new = [(a, ab, c), (ab, b, c)]
+        elif number == 3:
+            new = [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+        else:
+            short = np.linalg.norm(points[a] - points[bc], axis=1) < np.linalg.norm(points[ab] - points[c], axis=1)
+            new = [(ab, b, bc), (a, ab, np.where(short, bc, c)), (np.where(short, a, ab), bc, c)]
+        out += [np.stack(part, 1) for part in new]
+    return np.vstack(out)
+
+
+def smooth_borders(attrs, parts, rounds=30):
+    """
+    Evens out the border lines left by `split_by_score`: each border point moves toward the middle of its two
+    neighbours on the line (alternating shrink and inflate, so loops keep their size). Points where three regions
+    meet, and the rim of the sheet, stay fixed. The points are shared by both regions, so no gap can open.
+    """
+    edges = [border_edges(f) for f in parts.values() if len(f)]
+    keys, count = np.unique(np.sort(np.vstack(edges), axis=1), axis=0, return_counts=True)
+    keys = keys[count == 2]
+    size = len(attrs)
+    link = sparse.csr_matrix((np.ones(2 * len(keys)), (np.r_[keys[:, 0], keys[:, 1]], np.r_[keys[:, 1], keys[:, 0]])), (size, size))
+    move = np.flatnonzero(np.asarray(link.sum(1)).ravel() == 2)
+    mean = link[move] / 2
+    attrs = attrs.copy()
+    for _ in range(rounds):
+        for weight in (0.5, -0.52):
+            attrs[move] += weight * (mean @ attrs - attrs[move])
+    return attrs
+
+
+def border_edges(faces):
+    """Returns the edges used by one triangle only, in the direction of that triangle."""
+    edges = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+    _, inverse, count = np.unique(np.sort(edges, axis=1), axis=0, return_inverse=True, return_counts=True)
+    return edges[count[inverse.ravel()] == 1]
 
 
 def cap_loops(verts, faces, normal):
@@ -280,28 +374,3 @@ def write_glb(path, meshes):
         out.write(struct.pack('<4sII', b'glTF', 2, 28 + len(text) + len(blob)))
         out.write(struct.pack('<I4s', len(text), b'JSON') + text)
         out.write(struct.pack('<I4s', len(blob), b'BIN\0') + blob)
-
-
-def smooth_along_folds(depth, verts, faces, normals, rounds=30):
-    """
-    Cleans a groove-depth map by averaging it along the grooves but not across them.
-    The local groove direction comes from a structure tensor (blurred outer product of the depth gradient).
-    Scan noise disappears while long parallel folds become continuous, crisp lines.
-    """
-    count = len(verts)
-    i = np.concatenate([faces[:, 0], faces[:, 1], faces[:, 2], faces[:, 1], faces[:, 2], faces[:, 0]])
-    j = np.concatenate([faces[:, 1], faces[:, 2], faces[:, 0], faces[:, 0], faces[:, 1], faces[:, 2]])
-    edge = verts[j] - verts[i]
-    length = np.maximum(np.linalg.norm(edge, axis=1), 1e-6)
-    way = edge / length[:, None]
-    slope = (diffuse(depth, faces, 2)[j] - diffuse(depth, faces, 2)[i]) / length
-    gradient = np.stack([np.bincount(i, slope * way[:, k], count) for k in range(3)], 1)
-    gradient -= np.einsum('ij,ij->i', gradient, normals)[:, None] * normals
-    tensor = diffuse(np.einsum('ij,ik->ijk', gradient, gradient).reshape(count, 9), faces, 40).reshape(count, 3, 3)
-    across = np.linalg.eigh(tensor)[1][:, :, 2]
-    weight = np.exp(-(np.einsum('ij,ij->i', way, across[i]) / 0.3) ** 2)
-    link = sparse.csr_matrix((weight, (i, j)), (count, count)) + sparse.identity(count) * 0.5
-    link = sparse.diags(1 / np.asarray(link.sum(1)).ravel()) @ link
-    for _ in range(rounds):
-        depth = link @ depth
-    return depth

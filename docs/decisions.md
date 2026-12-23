@@ -260,3 +260,15 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Ion mờ dần trước khi tới gần bảng hoặc tên**, không bị cắt ngang.
 - Thời điểm, cổng và điện thế vẫn lấy từ `actionPotentialModel.ts`, chung với bản SVG dự phòng.
 - Đo được 12 lệnh vẽ mỗi khung; 157.579 tam giác, bản nhẹ 52.503. Chưa đo trên card đồ hoạ thật.
+
+## Não 3D bản 2: chất liệu mới và "Não phát sáng" (2026-12-23)
+
+- **"Não phát sáng" bật sẵn khi mở lần đầu** (chủ dự án chốt), có nút tắt để về não màu, có ghi nhớ. Quiz vẫn dùng não màu, vì ở đó phải phân biệt vùng.
+  Luôn ghi rõ đường tín hiệu là minh hoạ, không phải bó sợi thần kinh đo được.
+- **Mô não ẩm**: vệt bóng, viền sáng lạnh, màu loang nhẹ. Khi chọn vùng, phần còn lại thành thuỷ tinh phát sáng. Không dùng bloom, không thêm thư viện.
+- **Độ dốc của hạt bề mặt tính bằng công thức, không dùng `dFdx/dFdy`**, vì cách đó tạo lưới 2×2 điểm ảnh trong vệt bóng. Có E2E canh.
+- **Ba mức chất lượng**: đoán theo máy, tự hạ khi dưới 45 khung/giây, không tự tăng lại trong lần mở đó, không lưu mức tự hạ.
+  Máy không có card đồ hoạ bắt đầu ngay ở mức nhẹ nhất và không khử răng cưa, vì khử răng cưa ngốn hơn nửa thời gian vẽ.
+- **Chuyển động theo thời gian thật**; chuyến bay camera mới nối tiếp vận tốc của chuyến cũ.
+- **E2E đo màu hoặc so hai ảnh thì tắt chế độ phát sáng trước**, vì chỉ não màu mới đứng yên. Ngưỡng đo giữ nguyên.
+- Đo được khoảng 44 lệnh vẽ và 800 nghìn tam giác mỗi khung (tính cả các lượt vẽ lặp). Chưa đo trên card đồ hoạ thật và điện thoại thật.

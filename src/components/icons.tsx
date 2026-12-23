@@ -54,6 +54,15 @@ export function QuizIcon() {
   );
 }
 
+/** A star of light with a smaller one beside it. */
+export function SparkIcon() {
+  return (
+    <Icon>
+      <path d="M10.5 4.5c.7 4 2.5 5.8 6.5 6.5-4 .7-5.8 2.5-6.5 6.5-.7-4-2.5-5.8-6.5-6.5 4-.7 5.8-2.5 6.5-6.5ZM18.2 15.2c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" />
+    </Icon>
+  );
+}
+
 /** A light bulb. */
 export function FactsIcon() {
   return (

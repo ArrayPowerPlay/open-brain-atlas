@@ -79,9 +79,17 @@ describe('getMeshLook', () => {
     expect(getMeshLook('amygdala', view({ visibleLayers: LAYERS.slice(2) })).visible).toBe(true);
   });
 
+  it('knows which highlighted regions are only seen through others', () => {
+    for (const id of ['hippocampus', 'insula', 'pons'] as const) expect(getMeshLook(id, view({ highlighted: [id] })).inside).toBe(true);
+    for (const id of ['motor-cortex', 'cerebellum'] as const) expect(getMeshLook(id, view({ highlighted: [id] })).inside).toBe(false);
+    expect(getMeshLook('temporal-lobe', view({ highlighted: ['hippocampus'] })).inside).toBe(false);
+  });
+
   it('draws both sides of a cortical sheet only when its neighbours no longer cover its back', () => {
     expect(getMeshLook('frontal-lobe', view()).doubleSided).toBe(false);
-    expect(getMeshLook('frontal-lobe', view({ highlighted: ['frontal-lobe'] })).doubleSided).toBe(false);
+    // Glass around it lets the visitor see into the sheet.
+    expect(getMeshLook('frontal-lobe', view({ highlighted: ['frontal-lobe'] })).doubleSided).toBe(true);
+    expect(getMeshLook('frontal-lobe', view({ highlighted: ['frontal-lobe'], dimOthers: false })).doubleSided).toBe(false);
     expect(getMeshLook('insula', view({ highlighted: ['insula'] })).doubleSided).toBe(true);
   });
 
@@ -122,6 +130,45 @@ describe('getMeshLook', () => {
     for (const other of [view({ palette: 'neutral' }), view({ palette: 'neutral', visibleLayers: LAYERS.slice(2) }), view({ visibleLayers: LAYERS.slice(1) })]) {
       for (const mesh of MESH_IDS) expect(getMeshLook(mesh, other).shaded).toBe(false);
     }
+  });
+
+  describe('as glowing glass', () => {
+    it('turns everything around a chosen region to glass that still blocks the pointer', () => {
+      const chosen = view({ highlighted: ['motor-cortex'] });
+      expect(getMeshLook('motor-cortex', chosen).glassy).toBe(false);
+      expect(getMeshLook('temporal-lobe', chosen)).toMatchObject({ visible: true, solid: true, glassy: true });
+      expect(getMeshLook('cerebellum', chosen).glassy).toBe(true);
+      // It would only cloud the glass in front of it.
+      expect(getMeshLook('white-matter', chosen).visible).toBe(false);
+      // Hardly seen through that glass, so not worth drawing.
+      expect(getMeshLook('thalamus', chosen).visible).toBe(false);
+      expect(getMeshLook('thalamus', { ...chosen, glowing: true }).visible).toBe(true);
+      expect(getMeshLook('white-matter', view({ highlighted: ['cerebellum'], visibleLayers: LAYERS.slice(1) }))).toMatchObject({ visible: true, glassy: true });
+    });
+
+    it('leaves the brain solid while nothing is chosen or dimming is off', () => {
+      for (const plain of [view(), view({ hovered: 'insula' }), view({ palette: 'neutral' }), view({ highlighted: ['pons'], dimOthers: false })]) {
+        for (const mesh of MESH_IDS) expect(getMeshLook(mesh, plain).glassy).toBe(false);
+      }
+    });
+
+    it('does so for the whole brain in the glowing mode, on every level', () => {
+      for (const level of LAYERS.keys()) {
+        const glowing = view({ glowing: true, visibleLayers: LAYERS.slice(level) });
+        for (const mesh of MESH_IDS) {
+          const look = getMeshLook(mesh, glowing);
+          if (look.visible) expect(look).toMatchObject({ solid: true, glassy: true });
+        }
+      }
+      expect(getMeshLook('temporal-lobe', view({ glowing: true, visibleLayers: LAYERS.slice(2) })).visible).toBe(false);
+      expect(getMeshLook('white-matter', view({ glowing: true })).visible).toBe(false);
+      expect(getMeshLook('white-matter', view({ glowing: true, visibleLayers: LAYERS.slice(1) })).visible).toBe(true);
+    });
+
+    it('keeps the chosen region solid in the glowing mode, and still tells a hovered one apart', () => {
+      expect(getMeshLook('motor-cortex', view({ glowing: true, highlighted: ['motor-cortex'] }))).toMatchObject({ glassy: false, lit: 'selected' });
+      expect(getMeshLook('motor-cortex', view({ glowing: true, hovered: 'motor-cortex' }))).toMatchObject({ glassy: true, lit: 'hovered' });
+    });
   });
 
   describe('beside a region that was chosen by mistake', () => {

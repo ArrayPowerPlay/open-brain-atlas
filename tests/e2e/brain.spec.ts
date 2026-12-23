@@ -2,7 +2,7 @@
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { largestDifference, measureBrain, readPixelStats } from './support/pixels.ts';
+import { largestDifference, measureBrain, measureGrid, readPixelStats } from './support/pixels.ts';
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 import { chooseTheme } from './support/theme.ts';
 
@@ -16,6 +16,14 @@ const search = (page: Page) => page.getByRole('combobox', { name: 'Search region
 async function open(page: Page, hash = '#/') {
   await page.goto(`./${hash}`);
   await waitForStillScene(page);
+}
+
+/**
+ * Shows the brain in the colours of its regions instead of glowing, as after turning the glowing mode off. For tests that
+ * measure the picture: only this one comes to rest, and only its colours tell the brain from the ground.
+ */
+async function showColours(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('oba-brain-glow', 'off'));
 }
 
 /** Returns a point on the page that lies on the brain: the middle of the free part of the stage. */
@@ -32,6 +40,7 @@ async function press(page: Page, point: { x: number; y: number }, isMobile: bool
 }
 
 test('pressing the brain opens the region under the pointer, and dragging only turns it', async ({ page, isMobile }) => {
+  await showColours(page);
   await open(page);
   const point = await pointOnBrain(page);
   const before = await page.locator('canvas').screenshot();
@@ -89,6 +98,100 @@ test('peeled layers no longer react, and a hidden region comes back when it is o
   await page.goto('./#/region/motor-cortex');
   await expect(title(page)).toHaveText('Motor cortex');
   await expect(slider).toHaveAttribute('aria-valuetext', 'Cortex');
+});
+
+test('the first visit shows the glowing brain, and its signals keep running', async ({ page }) => {
+  await open(page);
+  const canvas = page.locator('canvas');
+  await expect(page.getByRole('button', { name: 'Glowing brain' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('The signal paths are an illustration')).toBeInViewport({ ratio: 1 });
+  const first = await canvas.screenshot();
+  await expect(async () => {
+    expect(await largestDifference(page, await canvas.screenshot(), first)).toBeGreaterThan(50);
+  }).toPass();
+});
+
+test('turned off, the brain shows its colours, comes to rest, and stays like that on the next visit', async ({ page }) => {
+  const canvas = page.locator('canvas');
+  const toggle = page.getByRole('button', { name: 'Glowing brain' });
+  await open(page);
+  const glowing = await canvas.screenshot();
+  await toggle.click();
+  await expect(page.getByText('The signal paths are an illustration')).toHaveCount(0);
+  await waitForStillScene(page);
+  // A picture that only changes when something happens.
+  const rest = await canvas.screenshot();
+  expect(await largestDifference(page, rest, glowing)).toBeGreaterThan(50);
+  await page.waitForTimeout(1000);
+  expect(await largestDifference(page, await canvas.screenshot(), rest)).toBeLessThanOrEqual(2);
+
+  await page.reload();
+  await waitForStillScene(page);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(page.getByText('The signal paths are an illustration')).toBeVisible();
+});
+
+test('without the glowing mode, regions can be pointed at, opened and peeled as well', async ({ page, isMobile }) => {
+  await showColours(page);
+  await open(page);
+  const point = await pointOnBrain(page);
+  const label = page.getByTestId('hover-label');
+  let name = /./;
+  if (!isMobile) {
+    await page.mouse.move(point.x, point.y);
+    await expect(label).not.toBeEmpty();
+    name = new RegExp(`^${await label.locator('span').evaluate((element) => element.firstChild?.textContent ?? '')}$`);
+  }
+  await press(page, point, isMobile);
+  await expect(title(page)).toHaveText(name);
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toHaveCount(0);
+
+  const slider = page.getByRole('slider', { name: 'Peel layers' });
+  await slider.press('ArrowRight');
+  await slider.press('ArrowRight');
+  await waitForStillScene(page);
+  await press(page, point, isMobile);
+  await expect(page).toHaveURL(/#\/region\/(corpus-callosum|thalamus|basal-ganglia|ventricles|hippocampus|amygdala)$/);
+});
+
+test('without a graphics card, the brain starts with the lightest picture', async ({ page }) => {
+  await page.goto('./');
+  // Never anything else, not even before the first frame.
+  const quality = await page.waitForFunction(() => document.querySelector<HTMLElement>('[data-quality]')?.dataset.quality);
+  expect(await quality.jsonValue()).toBe('light');
+});
+
+test('a device that draws slowly gets a lighter picture', async ({ page }) => {
+  // The tests draw in software, which is always slow. Under the name of a real card that is only found out by measuring.
+  // The glowing brain draws all the time, so there is enough to measure.
+  await page.addInitScript(() => {
+    const getParameter = Object.getOwnPropertyDescriptor(WebGL2RenderingContext.prototype, 'getParameter')?.value as (key: number) => unknown;
+    WebGL2RenderingContext.prototype.getParameter = function (key: number) {
+      const value = getParameter.call(this, key);
+      return typeof value === 'string' && value.includes('SwiftShader') ? 'ANGLE (Intel, Intel(R) UHD Graphics, OpenGL 4.6)' : value;
+    };
+    // Every quality that the page shows, from the first one on.
+    const seen: string[] = [];
+    Object.assign(window, { seenQualities: seen });
+    new MutationObserver(() => {
+      const now = document.querySelector<HTMLElement>('[data-quality]')?.dataset.quality;
+      if (now && now !== seen.at(-1)) seen.push(now);
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-quality'] });
+  });
+  await page.goto('./');
+  await expect(page.locator('[data-quality]')).toHaveAttribute('data-quality', 'light', { timeout: 80_000 });
+  const seen = await page.evaluate(() => (window as unknown as { seenQualities: string[] }).seenQualities);
+  expect(seen.length, `went through ${seen.join(', ')}`).toBeGreaterThan(1);
+});
+
+test('the moist surface shows no fine grid', async ({ page }) => {
+  // Only the better pictures have moist reflections.
+  await page.addInitScript(() => localStorage.setItem('oba-brain-quality', 'full'));
+  await showColours(page);
+  await open(page);
+  expect(await measureGrid(page, await page.locator('canvas').screenshot())).toBeLessThan(1.04);
 });
 
 test('search works without accents and with the keyboard only', async ({ page }) => {
@@ -235,6 +338,7 @@ test('the hint disappears after the first touch and does not come back', async (
 });
 
 test('the zoom buttons change the picture, and the camera returns to the first view', async ({ page }) => {
+  await showColours(page);
   await open(page);
   const canvas = page.locator('canvas');
   const first = await canvas.screenshot();
@@ -252,6 +356,7 @@ test('the zoom buttons change the picture, and the camera returns to the first v
 });
 
 test('the whole brain stays in view beside the panel of a region', async ({ page, isMobile }) => {
+  await showColours(page);
   for (const region of ['medulla', 'pons', 'hippocampus', 'cerebellum']) {
     await open(page, `#/region/${region}`);
     await expect(title(page)).toBeVisible();
@@ -274,6 +379,7 @@ for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
     test.skip(isMobile, 'The size is set here, so one project is enough');
     await page.setViewportSize({ width, height });
     await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
+    await showColours(page);
     await open(page);
     const hint = page.getByText('Drag to rotate');
     const clip = await hint.boundingBox();
@@ -287,6 +393,7 @@ for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
 
 test('the controls stay readable in front of an enlarged brain', async ({ page }) => {
   await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
+  await showColours(page);
   await open(page);
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Zoom in' }).click();
   await waitForStillScene(page);
@@ -377,6 +484,7 @@ for (const [width, height] of LOW_SCREENS) {
     test('shows a large brain clear of its controls', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
       await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
+      await showColours(page);
       await open(page);
       const brain = await measureBrain(page);
       expect(brain.height).toBeGreaterThan(height * 0.55);
@@ -393,6 +501,7 @@ for (const [width, height] of LOW_SCREENS) {
     test('puts the panel beside the brain', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
       await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
+      await showColours(page);
       await open(page, '#/region/motor-cortex');
       await expect(title(page)).toBeVisible();
       await waitForStillScene(page);

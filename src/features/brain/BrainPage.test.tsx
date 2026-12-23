@@ -2,7 +2,7 @@
  * Component tests for the 3D brain page: search, list, panel, layers and address, without drawing 3D.
  * The scene is replaced by a stand-in that shows what it was asked to draw.
  */
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RegionContent } from '../../data/regions/index.ts';
@@ -15,7 +15,7 @@ const written = vi.hoisted((): { content: unknown; sceneFails: boolean } => ({ c
 vi.mock('./scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
 
 vi.mock('./scene/BrainCanvas.tsx', () => ({
-  default: ({ highlighted, focus, visibleLayers, onRegionClick, getHoverLabel }: BrainCanvasProps) => {
+  default: ({ highlighted, focus, visibleLayers, glowing, onRegionClick, getHoverLabel }: BrainCanvasProps) => {
     if (written.sceneFails) throw new Error('The model did not load');
     return (
       <>
@@ -24,6 +24,7 @@ vi.mock('./scene/BrainCanvas.tsx', () => ({
           data-highlighted={highlighted?.join()}
           data-focus={focus ?? ''}
           data-layers={visibleLayers.join()}
+          data-glowing={glowing}
           onClick={() => onRegionClick?.('motor-cortex')}
         />
         <span data-testid="hover-part">{getHoverLabel?.('prefrontal-cortex')}</span>
@@ -279,6 +280,62 @@ describe('layers', () => {
   });
 });
 
+describe('glowing brain', () => {
+  const toggle = () => screen.getByRole('button', { name: 'Glowing brain' });
+
+  it('is on at first, turns off and on, and says that the signals are an illustration', async () => {
+    const scene = await open();
+    expect(scene).toHaveAttribute('data-glowing', 'true');
+    expect(toggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/signal paths are an illustration/)).toBeInTheDocument();
+
+    await userEvent.click(toggle());
+    expect(toggle()).toHaveAttribute('aria-pressed', 'false');
+    expect(scene).toHaveAttribute('data-glowing', 'false');
+    expect(screen.queryByText(/signal paths are an illustration/)).not.toBeInTheDocument();
+
+    await userEvent.click(toggle());
+    expect(scene).toHaveAttribute('data-glowing', 'true');
+    expect(screen.getByText(/signal paths are an illustration/)).toBeInTheDocument();
+  });
+
+  it('stays off on the next visit once it was turned off', async () => {
+    await open();
+    await userEvent.click(toggle());
+    cleanup();
+    expect(await open()).toHaveAttribute('data-glowing', 'false');
+    expect(toggle()).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('is on when the remembered choice makes no sense', async () => {
+    localStorage.setItem('oba-brain-glow', 'purple');
+    expect(await open()).toHaveAttribute('data-glowing', 'true');
+  });
+
+  it('is on when the browser blocks storage, and can still be turned off', async () => {
+    const blocked = () => {
+      throw new DOMException('Blocked', 'SecurityError');
+    };
+    const spies = [vi.spyOn(Storage.prototype, 'getItem'), vi.spyOn(Storage.prototype, 'setItem')];
+    spies.forEach((spy) => spy.mockImplementation(blocked));
+    const scene = await open();
+    expect(scene).toHaveAttribute('data-glowing', 'true');
+    await userEvent.click(toggle());
+    expect(scene).toHaveAttribute('data-glowing', 'false');
+    spies.forEach((spy) => spy.mockRestore());
+    // Without storage the choice lives in memory, so leave none behind for the next test.
+    await userEvent.click(toggle());
+  });
+
+  it('stays as it is while regions are opened and layers are peeled', async () => {
+    const scene = await open();
+    fireEvent.change(screen.getByRole('slider', { name: 'Peel layers' }), { target: { value: '2' } });
+    goTo('#/region/thalamus');
+    expect(scene).toHaveAttribute('data-highlighted', 'thalamus');
+    expect(scene).toHaveAttribute('data-glowing', 'true');
+  });
+});
+
 describe('when the model does not load', () => {
   it('says so, offers another try, hides what only works with the model, and keeps the rest', async () => {
     written.sceneFails = true;
@@ -292,6 +349,7 @@ describe('when the model does not load', () => {
     expect(screen.queryByRole('slider')).not.toBeInTheDocument();
     expect(screen.queryByText(/Drag to rotate/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Zoom in' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Glowing brain' })).not.toBeInTheDocument();
     await userEvent.type(searchBox(), 'pons{Enter}');
     goTo(window.location.hash);
     expect(await panel('Pons')).toBeInTheDocument();
@@ -312,13 +370,15 @@ describe('without WebGL', () => {
 });
 
 describe('about the model', () => {
-  it('credits the three datasets and says it is not for medical use', async () => {
+  it('credits both datasets, says what is drawn by rule and that it is not for medical use', async () => {
     await open();
     await userEvent.click(screen.getByRole('button', { name: 'About the model' }));
     const about = screen.getByRole('region', { name: 'Where this model comes from' });
     expect(about).toHaveTextContent('Allen Institute');
     expect(about).toHaveTextContent('Midnight Scan Club');
-    expect(about).toHaveTextContent('ds002179');
+    expect(about).toHaveTextContent('Built from two open datasets');
+    expect(about).toHaveTextContent(/folds and the fissures of the cerebellum are an illustration/);
+    expect(about).not.toHaveTextContent('ds002179');
     expect(about).toHaveTextContent(/not for medical use/);
     expect(within(about).getAllByRole('link', { name: 'CC BY 4.0' })[0]).toHaveAttribute(
       'href',

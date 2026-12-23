@@ -54,6 +54,7 @@ export function ModelInfo() {
           <p>
             <strong>{t('brain.about.disclaimer')}</strong> {t('brain.about.intro')}
           </p>
+          <p>{t('brain.about.cerebellum')}</p>
           <ul>
             {MODEL_SOURCES.map(({ title, authors, url, licence }) => (
               <li key={url}>

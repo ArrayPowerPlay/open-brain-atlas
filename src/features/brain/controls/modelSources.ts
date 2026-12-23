@@ -29,10 +29,4 @@ export const MODEL_SOURCES: readonly ModelSource[] = [
     url: 'https://openneuro.org/datasets/ds000224',
     licence: CC0,
   },
-  {
-    title: '7 Tesla MRI of the ex vivo human brain at 100 micron resolution (OpenNeuro ds002179)',
-    authors: 'Edlow et al., 2019',
-    url: 'https://openneuro.org/datasets/ds002179',
-    licence: CC0,
-  },
 ];

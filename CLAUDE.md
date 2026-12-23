@@ -23,7 +23,8 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 - Mỗi vùng có URL riêng để chia sẻ.
 - Mô hình phải đẹp và chi tiết: thấy rõ nếp nhăn vỏ não, bề mặt mịn, không rỗ bậc thang.
 - Có 20 vùng được viết kỹ, không chạy theo số lượng.
-- Có thêm chế độ "não phát sáng": trong suốt, tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định.
+- Mở lần đầu là chế độ "Não phát sáng": trong suốt, tín hiệu chạy bên trong. Có nút tắt để về não màu từng vùng, có ghi nhớ.
+  Quiz vẫn dùng não màu.
 
 ### Bài học
 - 4 chương: Tế bào não; Kết nối và học; Cảm nhận và cử động; Não trong đời sống. Danh sách cảnh, mục tiêu, thứ tự và

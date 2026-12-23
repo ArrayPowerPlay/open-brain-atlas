@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 9: twenty connected neurons, beside a chart of all their spikes and their sum.
+ * Drawing of scene 9: twenty connected neurons, beside a chart of all their spikes and their sum. Browsers with 3D
+ * graphics show NetworkStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { memo } from 'react';
+import { lazy, memo } from 'react';
 import { networkFiring, sceneDuration } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -238,4 +239,5 @@ export const networkDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./NetworkStage.tsx')),
 };

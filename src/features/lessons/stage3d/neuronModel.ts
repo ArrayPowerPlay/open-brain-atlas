@@ -89,7 +89,7 @@ interface Bulb {
 }
 
 /** Collects vertices and triangles. */
-class Mesh {
+export class Mesh {
   position: number[] = [];
   normal: number[] = [];
   aura: number[] = [];
@@ -130,18 +130,18 @@ class Mesh {
 }
 
 /** Returns two directions that stand at right angles to a line and to each other. */
-function crossAxes(tangent: Vector3): [Vector3, Vector3] {
+export function crossAxes(tangent: Vector3): [Vector3, Vector3] {
   const helper = Math.abs(tangent.y) < 0.9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0);
   const first = new Vector3().crossVectors(tangent, helper).normalize();
   return [first, new Vector3().crossVectors(tangent, first).normalize()];
 }
 
 /** Returns the direction of a line of points at one of them. */
-const tangentAt = (points: readonly Vector3[], index: number) =>
+export const tangentAt = (points: readonly Vector3[], index: number) =>
   new Vector3().subVectors(points[Math.min(points.length - 1, index + 1)]!, points[Math.max(0, index - 1)]!).normalize();
 
 /** Returns the smooth line through some places, as points about `step` apart. */
-function smoothLine(places: readonly Vector3[], step: number): Vector3[] {
+export function smoothLine(places: readonly Vector3[], step: number): Vector3[] {
   const line = new CatmullRomCurve3([...places], false, 'centripetal');
   return line.getSpacedPoints(Math.max(3, Math.ceil(line.getLength() / step)));
 }
@@ -292,7 +292,7 @@ class Surface {
 const COVERED = 0.24;
 
 /** Joins two distances so that the surfaces melt together where they are close. */
-function melt(first: number, second: number, reach = MELT): number {
+export function melt(first: number, second: number, reach = MELT): number {
   if (first === Infinity) return second;
   const overlap = Math.max(reach - Math.abs(first - second), 0) / reach;
   return Math.min(first, second) - (overlap * overlap * reach) / 4;
@@ -314,7 +314,7 @@ function slope(measure: (point: Vector3) => number, point: Vector3): Vector3 {
 }
 
 /** Pulls a point onto the common surface and returns its normal there. Points deep inside stay where they are, unseen. */
-function settle(measure: (point: Vector3) => number, point: Vector3, outward: Vector3): Vector3 {
+export function settle(measure: (point: Vector3) => number, point: Vector3, outward: Vector3): Vector3 {
   if (measure(point) < -0.45) return outward;
   let normal = slope(measure, point);
   for (const steps of [2, 1]) {

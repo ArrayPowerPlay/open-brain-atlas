@@ -28,6 +28,8 @@ export interface CameraPose {
   azimuth: number;
   elevation: number;
   distance: number;
+  /** Moves the picture to the left, as a share of its width, to make room for something on the right. */
+  aside?: number;
 }
 
 /** Vertical field of view in degrees. */
@@ -52,6 +54,7 @@ function between(from: CameraPose, to: CameraPose, share: number): CameraPose {
     elevation: mix(from.elevation, to.elevation, share),
     // In equal ratios, so that coming closer looks even.
     distance: from.distance * (to.distance / from.distance) ** share,
+    ...(to.aside !== undefined && { aside: mix(from.aside ?? 0, to.aside, share) }),
   };
 }
 

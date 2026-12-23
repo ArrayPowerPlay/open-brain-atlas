@@ -99,10 +99,12 @@ interface Stage3DProps {
   onReady: () => void;
   /** Things to draw; they read the moment with `useMoment`. */
   children: ReactNode;
+  /** Page content on top of the picture, such as a chart. Clicks and drags pass through it. */
+  overlay?: ReactNode;
 }
 
 /** Renders the stage. A click or tap plays or pauses, a drag turns the scene. */
-export function Stage3D({ clock, script, labels, name, description, light, onReady, children }: Stage3DProps) {
+export function Stage3D({ clock, script, labels, name, description, light, onReady, children, overlay }: Stage3DProps) {
   const { t } = useI18n();
   const playing = useClockValue(clock, (current) => current.isPlaying());
   const frame = useRef<HTMLDivElement>(null);
@@ -139,6 +141,7 @@ export function Stage3D({ clock, script, labels, name, description, light, onRea
         </Canvas>
       </div>
       <LabelLayer ref={layer} labels={labels} onResize={redraw} />
+      {overlay}
       <button
         ref={surface}
         type="button"

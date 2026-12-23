@@ -13,6 +13,8 @@ export function placeCamera(camera: PerspectiveCamera, pose: CameraPose, aspect:
   camera.aspect = aspect;
   camera.position.set(...cameraPosition(pose));
   camera.lookAt(...pose.look);
+  if (pose.aside) camera.setViewOffset(aspect, 1, pose.aside * aspect, 0, aspect, 1);
+  else if (camera.view?.enabled) camera.clearViewOffset();
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
 }

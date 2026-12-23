@@ -280,3 +280,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Ion là hạt thuỷ tinh có ký hiệu**, cùng kiểu với cảnh "Điện thế hoạt động". Hạt chờ thưa ra để không che nhau và không che ký hiệu.
 - Phần dùng lại được cho LTP/LTD và STDP: `Beads.tsx`, `glassShapes.ts`, `membraneCut.ts` trong `stage3d/`.
 - Đo được 24–25 lệnh vẽ; 177 nghìn tam giác, bản nhẹ 90 nghìn; dựng hình khoảng 0,3 giây lúc máy bận. Chưa đo trên card đồ hoạ thật.
+
+## Cảnh "Mạng neuron" 3D (2026-12-23)
+
+- **Hai loại neuron khác nhau ở hình thân, đầu sợi và dấu ±**, không chỉ ở màu. Neuron có nhãn sáng hơn hẳn phần còn lại.
+- **Bảng xung xếp hàng theo thứ tự sóng chạm tới**, nên sóng lan hiện thành một đường chéo. Hàng của neuron đang có nhãn được tô nền.
+- **Trên điện thoại bảng xung là cửa sổ 18 giây trượt theo thời gian**; máy tính hiện cả cảnh.
+- **Mỗi kết nối vẽ một sợi riêng** để dễ theo dõi; mục "đã đơn giản hoá" ghi rõ sợi trục thật chia nhánh.
+- Đo được 9 lệnh vẽ; 196 nghìn tam giác, bản nhẹ 107 nghìn. Chưa đo trên card đồ hoạ thật.

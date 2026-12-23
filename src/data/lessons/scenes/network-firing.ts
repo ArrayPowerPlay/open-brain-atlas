@@ -67,6 +67,10 @@ export const networkFiring = defineScene({
   },
   simplified: [
     {
+      en: 'Excitatory neurons are drawn pointed and inhibitory ones round, only to tell them apart; real neurons come in many shapes. Every connection has a strand of its own here, while a real axon branches to reach many neurons.',
+      vi: 'Neuron kích thích vẽ nhọn, neuron ức chế vẽ tròn chỉ để dễ phân biệt; neuron thật có rất nhiều hình dạng. Ở đây mỗi kết nối là một sợi riêng, còn sợi trục thật chia nhánh để tới nhiều neuron.',
+    },
+    {
       en: 'Real networks have thousands of neurons and far more connections. Twenty are enough to see the principle.',
       vi: 'Mạng thật có hàng nghìn neuron và nhiều kết nối hơn hẳn. Hai mươi neuron là đủ để thấy nguyên lý.',
     },

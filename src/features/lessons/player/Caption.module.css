@@ -23,6 +23,10 @@
   font-size: var(--text-sm);
 }
 
+.caption h2 {
+  font-size: var(--text-lg);
+}
+
 .text {
   max-width: var(--measure);
   margin-top: var(--space-1);
@@ -45,7 +49,7 @@
 
 /* On phones step and title share a line, which leaves more room for the picture. */
 @media (width < 44rem), (height <= 500px) {
-  .caption h3,
+  .caption h2,
   .step {
     display: inline;
   }
@@ -64,7 +68,7 @@
     padding-block: var(--space-1) var(--space-3);
   }
 
-  .caption h3 {
+  .caption h2 {
     font-size: var(--text-md);
   }
 
@@ -89,14 +93,14 @@
 
 @media (height <= 500px) and (width >= 35rem) {
   .caption {
-    grid-area: 3 / 2;
+    grid-area: 3 / 2 / auto / span 2;
     align-content: start;
     padding: var(--space-2) var(--space-3);
     border-left: 1px solid var(--color-border);
     background: var(--color-surface);
   }
 
-  .caption h3 {
+  .caption h2 {
     font-size: var(--text-md);
   }
 

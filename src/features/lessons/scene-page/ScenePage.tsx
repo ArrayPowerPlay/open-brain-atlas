@@ -1,0 +1,123 @@
+/**
+ * One open scene: where it stands among the others, its player, its notes, and the ways to its neighbours.
+ */
+import { ExternalLink } from '../../../components/ExternalLink.tsx';
+import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
+import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
+import { resolveSource } from '../../../data/sources.ts';
+import { useI18n } from '../../../i18n/index.ts';
+import { ScenePlayer } from '../player/ScenePlayer.tsx';
+import { sceneHref } from '../sceneHref.ts';
+import { drawings } from '../scenes/index.ts';
+import { SceneMenu } from './SceneMenu.tsx';
+import styles from './ScenePage.module.css';
+
+/** What the scene leaves out, and where to read more. */
+function SceneNotes({ scene }: { scene: LessonScene }) {
+  const { t, pick } = useI18n();
+  return (
+    <div className={styles.notes}>
+      <section>
+        <h2>{t('lessons.simplified')}</h2>
+        <ul>
+          {scene.simplified.map((note) => (
+            <li key={note.en}>{pick(note)}</li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>{t('lessons.sources')}</h2>
+        <ul>
+          {scene.sources.map(resolveSource).map(({ title, publisher, url }) => (
+            <li key={url}>
+              <ExternalLink url={url} title={title} />
+              <span className={styles.publisher}>{publisher}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+type Neighbours = Pick<ScenePlace, 'previous' | 'next'>;
+
+/** Two arrows that are in sight without scrolling. Without a previous scene its place stays empty, so "next" never moves. */
+function Arrows({ previous, next }: Neighbours) {
+  const { t, pick } = useI18n();
+  return (
+    <div className={styles.arrows}>
+      {previous && (
+        <a href={sceneHref(previous)} aria-label={t('lessons.goPrevious', { scene: pick(previous.title) })} title={pick(previous.title)}>
+          <PreviousIcon />
+        </a>
+      )}
+      {next && (
+        <a href={sceneHref(next)} aria-label={t('lessons.goNext', { scene: pick(next.title) })} title={pick(next.title)} className={styles.onwards}>
+          <NextIcon />
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Links with the names of the scenes before and after this one, for whoever has read to the end. */
+function NeighbourLinks({ previous, next }: Neighbours) {
+  const { t, pick } = useI18n();
+  return (
+    <div className={styles.neighbours}>
+      {previous && (
+        <a href={sceneHref(previous)}>
+          <PreviousIcon />
+          <span>
+            <small>{t('lessons.previous')}</small> {pick(previous.title)}
+          </span>
+        </a>
+      )}
+      {next && (
+        <a href={sceneHref(next)} className={styles.next}>
+          <span>
+            <small>{t('lessons.next')}</small> {pick(next.title)}
+          </span>
+          <NextIcon />
+        </a>
+      )}
+    </div>
+  );
+}
+
+interface ScenePageProps {
+  place: ScenePlace;
+  /** Speed to start with. */
+  speed: number;
+  onSpeedChange: (speed: number) => void;
+}
+
+/** Renders the scene. Its title takes the focus when the visitor comes from another page, see LessonsPage. */
+export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
+  const { t, pick } = useI18n();
+  const { scene, chapter, chapterNumber, position, previous, next } = place;
+  return (
+    <div className={styles.page}>
+      <SceneMenu place={place} />
+      <Arrows previous={previous} next={next} />
+      <article className={styles.scene}>
+        <header>
+          <h1 tabIndex={-1}>{pick(scene.title)}</h1>
+          <p>
+            {t('lessons.place', { number: chapterNumber, chapter: pick(chapter.title), position, total: chapter.scenes.length })}
+          </p>
+        </header>
+        <ScenePlayer
+          key={scene.id}
+          scene={scene}
+          drawing={drawings[scene.id]}
+          initialSpeed={speed}
+          onSpeedChange={onSpeedChange}
+        />
+        <SceneNotes scene={scene} />
+        <NeighbourLinks previous={previous} next={next} />
+      </article>
+    </div>
+  );
+}

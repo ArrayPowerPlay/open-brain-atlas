@@ -37,7 +37,7 @@
   }
 }
 
-/* Phones held sideways: the parts stand in the grid of the page, see LessonsPage.module.css. */
+/* Phones held sideways: the parts stand in the grid of the page, see ../scene-page/ScenePage.module.css. */
 @media (height <= 500px) and (width >= 35rem) {
   .player {
     display: contents;

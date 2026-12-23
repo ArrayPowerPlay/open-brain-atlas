@@ -1,0 +1,231 @@
+/* Styles for ChapterArt. */
+
+.art {
+  background: var(--stage-depth);
+}
+
+.edge,
+.wall,
+.inside,
+.sleeve,
+.sleeveEdge,
+.axonInside,
+.rimLight,
+.grooveLight,
+.pulseGlow,
+.pulseCore,
+.fold,
+.sense,
+.signal,
+.signalGlow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Soft light around everything made of glass. */
+.shine {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--glow-primary) 45%, transparent));
+}
+
+.edge {
+  stroke: var(--glass-rim);
+}
+
+.wall {
+  stroke: color-mix(in srgb, var(--glass-rim) 42%, var(--glass-body));
+}
+
+.inside {
+  stroke: color-mix(in srgb, var(--glass-body) 72%, var(--color-bg));
+}
+
+.distant {
+  filter: blur(4px);
+  opacity: 0.2;
+}
+
+.dust {
+  fill: var(--glass-rim);
+  opacity: 0.55;
+}
+
+/* Myelin: a second, violet layer of glass around the axon. */
+.sleeveEdge {
+  stroke: color-mix(in srgb, var(--glow-secondary) 80%, var(--glass-rim));
+  stroke-width: 17px;
+  opacity: 0.85;
+}
+
+.sleeve {
+  stroke: color-mix(in srgb, var(--glow-secondary) 30%, var(--glass-body));
+  stroke-width: 14.6px;
+  opacity: 0.8;
+}
+
+/* The axon shines through its sleeves. */
+.axonInside {
+  stroke: var(--glass-rim);
+  stroke-width: 6px;
+  opacity: 0.5;
+}
+
+.rimLight {
+  filter: blur(6px);
+  stroke: var(--glass-rim);
+  stroke-width: 16px;
+  opacity: 0.55;
+}
+
+.grooveLight {
+  filter: blur(2.5px);
+  stroke: var(--glass-rim);
+  stroke-width: 7px;
+  opacity: 0.3;
+}
+
+.bodyWall {
+  fill: color-mix(in srgb, var(--glass-rim) 42%, var(--glass-body));
+}
+
+.bodyFade {
+  stop-color: color-mix(in srgb, var(--glass-body) 72%, var(--color-bg));
+  stop-opacity: 0;
+}
+
+.bodyEdge {
+  fill: var(--glass-rim);
+}
+
+.nucleolus {
+  fill: var(--scene-signal-core);
+  opacity: 0.75;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--glass-rim);
+  stroke-width: 1.4px;
+}
+
+.bodyLight {
+  stop-color: color-mix(in srgb, var(--glass-rim) 14%, var(--glass-body));
+}
+
+.bodyDark {
+  stop-color: color-mix(in srgb, var(--glass-body) 72%, var(--color-bg));
+}
+
+.nucleus {
+  fill: color-mix(in srgb, var(--glow-secondary) 75%, var(--glass-body));
+  stroke: color-mix(in srgb, var(--glow-secondary) 60%, var(--color-surface));
+  stroke-width: 1.5px;
+}
+
+.fold {
+  stroke: var(--glass-rim);
+  stroke-width: 1.8px;
+  opacity: 0.7;
+}
+
+.contact {
+  fill: color-mix(in srgb, var(--glass-rim) 35%, var(--glass-body));
+  stroke: var(--glass-rim);
+  stroke-width: 1.4px;
+}
+
+.signal {
+  stroke: var(--scene-signal-core);
+}
+
+.signalGlow {
+  stroke: var(--scene-signal);
+  opacity: 0.35;
+}
+
+.signalCore {
+  fill: var(--scene-signal-core);
+  stroke: var(--scene-signal);
+  stroke-width: 3px;
+}
+
+.sense {
+  stroke: var(--glow-primary);
+  stroke-width: 2.4px;
+}
+
+.spot {
+  fill: var(--color-surface);
+  stroke: var(--glow-primary);
+  stroke-width: 3px;
+}
+
+.moon {
+  fill: var(--scene-signal-core);
+  stroke: var(--scene-signal);
+  stroke-width: 1.4px;
+}
+
+.star {
+  fill: var(--glass-rim);
+}
+
+.moving {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* A signal on the axon of the first picture; it shows which way the page goes. The path counts as 100 long. */
+.pulseGlow,
+.pulseCore {
+  stroke-dasharray: 9 200;
+  animation: travel 4.5s linear infinite;
+}
+
+.pulseGlow {
+  stroke: var(--scene-signal);
+  opacity: 0.4;
+}
+
+.pulseCore {
+  stroke: var(--scene-signal-core);
+}
+
+/* It starts inside the cell body and leaves at the end of the picture, where it hides behind the fibre. */
+@keyframes travel {
+  from {
+    stroke-dashoffset: 10;
+  }
+
+  65%,
+  to {
+    stroke-dashoffset: -101;
+  }
+}
+
+/* On phones the axon has to reach the left edge at the bottom. */
+.lead {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+.axonAside {
+  display: none;
+}
+
+@media (width >= 44rem), (height <= 500px) and (width >= 35rem) {
+  .lead {
+    transform: none;
+  }
+
+  .axonAside {
+    display: inline;
+  }
+
+  .axonBelow {
+    display: none;
+  }
+}

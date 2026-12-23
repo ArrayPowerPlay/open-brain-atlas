@@ -11,6 +11,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 | **Bài học** | 4 chương, 25 cảnh animation từ tế bào tới não trong đời sống, có thanh chỉnh tốc độ và lộ trình cá nhân |
 | **Thí nghiệm** | Người xem tự chỉnh thông số và thấy kết quả ngay |
 | **Quiz** | Tab riêng, 4 chế độ đoán vùng não |
+| **Lịch sử** | Dòng thời gian khoa học về bộ não: mỗi mốc có ảnh, mô tả, link và nhận xét đúng hay sai |
 | **Sự thật & hiểu nhầm** | Sự thật thú vị và những điều hay bị hiểu nhầm về não |
 | **Tài liệu** | Link, blog, video, paper cho người mới, mỗi link có tóm tắt |
 

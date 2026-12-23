@@ -19,7 +19,7 @@ export function Caption({ clock, scene }: { clock: Clock; scene: LessonScene }) 
       {scene.phases.map(({ id, title, text }, index) => (
         <div key={id} className={index === current ? styles.current : styles.hidden}>
           <p className={styles.step}>{t('lessons.step', { step: index + 1, total: scene.phases.length })}</p>
-          <h3>{pick(title)}</h3>
+          <h2>{pick(title)}</h2>
           <p className={styles.text}>{pick(text)}</p>
         </div>
       ))}

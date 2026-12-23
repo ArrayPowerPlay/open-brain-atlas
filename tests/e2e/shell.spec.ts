@@ -8,13 +8,13 @@ import { chooseTheme } from './support/theme.ts';
 /** Every tab in navigation order: its hash, and something that is only there once its content has loaded. */
 const TAB_CONTENTS = {
   '#/': 'canvas',
-  '#/lessons': 'main nav a',
+  '#/lessons': 'main ol a',
   '#/quiz': 'main a[href^="#/quiz/"]',
   '#/facts': 'main article a[href*="mcgovern.mit.edu"]',
   '#/resources': 'main article a[href*="deepmind.google"]',
 };
 
-/** The main navigation in either language. The lesson page has a second one for its scenes. */
+/** The main navigation in either language. A lesson scene has a second one. */
 const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ });
 
 /** Returns the navigation link of a tab by its accessible name. */
@@ -40,12 +40,13 @@ test('tabs open pages and the back button returns to the previous one', async ({
 test('an address from before the tab was called Lessons still opens its scene', async ({ page }) => {
   await page.goto('./#/neuron/synapse');
   await expect(tab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
-  const scenes = page.getByRole('navigation', { name: 'Scenes' });
-  await expect(scenes.locator('[aria-current]')).toHaveAttribute('href', '#/lessons/synapse');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crossing a synapse');
+  await expect(page.getByRole('navigation', { name: 'Scenes' }).locator('[aria-current]')).toHaveAttribute('href', '#/lessons/synapse');
 
   await page.goto('./#/facts');
   await page.goto('./#/neuron');
-  await expect(scenes.locator('[aria-current]')).toHaveAttribute('href', '#/lessons/neuron-anatomy');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lessons');
+  await expect(page.locator('main ol a').first()).toHaveAttribute('href', '#/lessons/neuron-anatomy');
 });
 
 test('an unknown address opens the 3D brain and does not trap the back button', async ({ page }) => {

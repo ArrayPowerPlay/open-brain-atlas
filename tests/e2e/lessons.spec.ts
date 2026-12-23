@@ -2,7 +2,7 @@
  * End-to-end tests for the lesson scenes: playing, slow motion, dragging the timeline and moving between scenes.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { dopaminePredictionError, hebbianStdp, ltpLtd, lessonScenes, phaseRange, synapse, type LessonScene } from '../../src/data/lessons/index.ts';
+import { dopaminePredictionError, hebbianStdp, ltpLtd, lessonScenes, openChapters, phaseRange, synapse, type LessonScene } from '../../src/data/lessons/index.ts';
 import { MAX_FRAME_SECONDS } from '../../src/features/lessons/clock/clock.ts';
 import { CROSSING, TESTS } from '../../src/features/lessons/scenes/plasticityModel.ts';
 import { CALCIUM_DEPARTURES, CALCIUM_SECONDS } from '../../src/features/lessons/scenes/synapseModel.ts';
@@ -17,10 +17,25 @@ const now = async (page: Page) => Number(await timeline(page).inputValue());
 /** Waits until the scene has reached a moment. */
 const reach = (page: Page, time: number) => expect.poll(() => now(page)).toBeGreaterThan(time);
 
-/** Opens the tab and returns the address of every scene. Waits for the list first: reading an empty list would test nothing. */
+/** The address of the first scene, for tests that work with any scene. */
+const FIRST = `./#/lessons/${lessonScenes[0].id}`;
+
+/** The menu of scenes. On small screens its chapters are in a panel. */
+const menu = (page: Page) => page.getByRole('navigation', { name: /^(Scenes|Các cảnh)$/ });
+
+/** The button that opens the panel. It is not there where the menu stands beside the picture. */
+const chooser = (page: Page) => page.getByRole('button', { name: /^(Choose a scene|Chọn cảnh)/ });
+
+/** Opens the panel of the menu if there is one. */
+async function showMenu(page: Page) {
+  await expect(menu(page)).toBeVisible();
+  if (await chooser(page).isVisible()) await chooser(page).click();
+}
+
+/** Opens the overview and returns the address of every scene. Waits for the list first: reading an empty list would test nothing. */
 async function sceneAddresses(page: Page): Promise<string[]> {
   await page.goto('./#/lessons');
-  const links = page.getByRole('navigation', { name: 'Scenes' }).getByRole('link');
+  const links = page.locator('main ol').getByRole('link');
   await expect(links).toHaveCount(lessonScenes.length);
   return links.evaluateAll((all) => all.map((link) => link.getAttribute('href')!));
 }
@@ -43,7 +58,7 @@ type ProbedWindow = Window & { probe: Probe };
 /** Opens a scene, waits for its fonts, pauses it, and adds the helpers for measuring its picture to the page. */
 async function openScene(page: Page, { id, title }: LessonScene, vietnamese = false) {
   await page.goto(`./#/lessons/${id}`);
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText(vietnamese ? title.vi : title.en);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(vietnamese ? title.vi : title.en);
   // Pressed inside the page: a real click first scrolls the button into view, and some tests check that nothing scrolls.
   await page
     .getByRole('button', { name: vietnamese ? 'Tạm dừng' : 'Pause', exact: true })
@@ -84,7 +99,7 @@ function useScreen(viewport: { width: number; height: number }) {
 }
 
 test('a scene plays by itself, stands still while paused, and starts over on request', async ({ page }) => {
-  await page.goto('./#/lessons');
+  await page.goto(FIRST);
   await reach(page, 0.5);
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const paused = await now(page);
@@ -122,7 +137,7 @@ test('changing the speed while playing neither jumps nor restarts', async ({ pag
 });
 
 test('a slow device shows fewer frames, but the scene still takes its normal time', async ({ page }) => {
-  await page.goto('./#/lessons');
+  await page.goto(FIRST);
   // The scene starts with its first picture.
   await reach(page, 0);
   const { played, frames } = await page.evaluate(async () => {
@@ -152,7 +167,7 @@ test('a slow device shows fewer frames, but the scene still takes its normal tim
 });
 
 test('the space bar pauses the picture and does not scroll the page', async ({ page }) => {
-  await page.goto('./#/lessons');
+  await page.goto(FIRST);
   await page.getByRole('button', { name: /^Pause the animation/ }).focus();
   await page.keyboard.press('Space');
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
@@ -160,30 +175,103 @@ test('the space bar pauses the picture and does not scroll the page', async ({ p
 });
 
 test('links and the back button move between scenes, keeping the speed', async ({ page }) => {
-  await page.goto('./#/lessons');
+  await page.goto(FIRST);
   await speed(page).fill('0.5');
   await page.getByRole('link', { name: /^Next/ }).click();
   await expect(page).toHaveURL(/#\/lessons\/action-potential$/);
-  await expect(page.getByRole('heading', { level: 2, name: 'Action potential' })).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1, name: 'Action potential' })).toBeFocused();
   expect(await now(page)).toBeLessThan(5);
   await expect(speed(page)).toHaveValue('0.5');
 
-  await page.getByRole('navigation', { name: 'Scenes' }).getByRole('link', { name: /crossing a synapse/i }).click();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Crossing a synapse');
+  await showMenu(page);
+  await menu(page).getByRole('button', { name: 'Chapter 2: Connections and learning' }).click();
+  await menu(page).getByRole('link', { name: 'Crossing a synapse' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crossing a synapse');
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Action potential');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Action potential');
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Parts of a neuron');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parts of a neuron');
 });
+
+test('the overview leads to every scene, and back to where the visitor left it', async ({ page }) => {
+  await page.goto('./#/lessons');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(openChapters.map(({ title }) => title.en));
+  const last = lessonScenes.at(-1)!;
+  const link = page.locator('main ol').getByRole('link', { name: last.title.en });
+  await link.click();
+  await expect(page.getByRole('heading', { level: 1, name: last.title.en })).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await menu(page).getByRole('link', { name: 'All chapters' }).click();
+  await expect(page).toHaveURL(/#\/lessons$/);
+  await expect(link).toBeFocused();
+  // In sight, and not below the tab bar of phones.
+  const box = (await link.boundingBox())!;
+  expect(box.y).toBeGreaterThan(60);
+  expect(box.y + box.height).toBeLessThan(page.viewportSize()!.height - 60);
+});
+
+test('the arrows lead from the last scene of a chapter to the next chapter and back', async ({ page }) => {
+  await page.goto('./#/lessons/myelin');
+  await page.getByRole('link', { name: 'Go to the next scene: Crossing a synapse' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Crossing a synapse' })).toBeFocused();
+  await showMenu(page);
+  await expect(menu(page).getByRole('button', { name: /^Chapter 2/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(menu(page).getByRole('button', { name: /^Chapter 1/ })).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: /^Go to the previous scene/ }).click();
+  await expect(page).toHaveURL(/#\/lessons\/myelin$/);
+});
+
+test('an unknown scene opens the overview and does not trap the back button', async ({ page }) => {
+  await page.goto('./#/lessons/myelin');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Myelin and jumping signals');
+  await page.evaluate(() => (window.location.hash = '#/lessons/no-such-scene'));
+  await expect(page).toHaveURL(/#\/lessons$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lessons');
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/lessons\/myelin$/);
+});
+
+for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 1024 }, { width: 1024, height: 600 }, { width: 1440, height: 900 }]) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`overview at ${size.width}×${size.height}, ${locale}`, () => {
+      useScreen(size);
+      test.use({ locale });
+
+      test('fits the width, and every scene has a finger-sized link whose knot lies on the fibre', async ({ page }) => {
+        await page.goto('./#/lessons');
+        await expect(page.locator('main ol a')).toHaveCount(lessonScenes.length);
+        await page.evaluate(() => document.fonts.ready);
+        const { overflow, low, off } = await page.evaluate(() => {
+          const links = [...document.querySelectorAll<HTMLElement>('main ol a')];
+          return {
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            low: links.filter((link) => link.offsetHeight < 44).length,
+            off: links.filter((link) => {
+              const knot = link.querySelector('[aria-hidden]')!.getBoundingClientRect();
+              const content = link.closest('ol')!.parentElement!;
+              const fibre = getComputedStyle(content, '::before');
+              const middle = content.getBoundingClientRect().left + parseFloat(fibre.left) + parseFloat(fibre.width) / 2;
+              return Math.abs(knot.left + knot.width / 2 - middle) > 1;
+            }).length,
+          };
+        });
+        expect(overflow).toBeLessThanOrEqual(0);
+        expect(low).toBe(0);
+        expect(off).toBe(0);
+      });
+    });
+  }
+}
 
 test('switching the language keeps the scene, the moment and the pause', async ({ page }) => {
   await page.goto('./#/lessons/synapse');
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const moment = String(phaseRange(synapse, 'release').start + 1);
   await timeline(page).fill(moment);
-  await expect(page.getByRole('heading', { level: 3, name: 'Vesicles release' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Vesicles release' })).toBeVisible();
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
-  await expect(page.getByRole('heading', { level: 3, name: 'Các túi thả chất dẫn truyền' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Các túi thả chất dẫn truyền' })).toBeVisible();
   await expect(page.getByRole('slider', { name: 'Tiến trình' })).toHaveValue(moment);
   await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
 });
@@ -192,7 +280,9 @@ test('every scene fits the screen and stops at its end', async ({ page }) => {
   for (const address of await sceneAddresses(page)) {
     await page.goto(`./${address}`);
     const scene = lessonScenes.find(({ id }) => address.endsWith(id))!;
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText(scene.title.en);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(scene.title.en);
+    // Before its first picture a scene stands still, also at the end of the timeline.
+    await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     const end = Number(await timeline(page).getAttribute('max'));
     await timeline(page).fill(String(end - 0.2));
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
@@ -211,11 +301,11 @@ test.describe('on a phone', () => {
     for (const address of await sceneAddresses(page)) {
       await page.goto(`./${address}`);
       const scene = lessonScenes.find(({ id }) => address.endsWith(id))!;
-      await expect(page.getByRole('heading', { level: 2 })).toHaveText(scene.title.en);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(scene.title.en);
       const picture = (await page.getByRole('button', { name: /the animation/ }).boundingBox())!;
       const play = (await page.getByRole('button', { name: /^(Play|Pause)$/ }).boundingBox())!;
       const rate = (await speed(page).boundingBox())!;
-      const title = (await page.getByRole('heading', { level: 3 }).first().boundingBox())!;
+      const title = (await page.getByRole('heading', { level: 2 }).first().boundingBox())!;
       const tabs = (await page.getByRole('navigation', { name: 'Main' }).boundingBox())!;
       // The first line of the text is as tall as the title and follows right below it.
       const firstLine = title.y + title.height * 2;
@@ -352,20 +442,27 @@ for (const size of FIRST_SCREENS) {
             const bar = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : window.innerHeight;
             const top = document.querySelector('header')!.getBoundingClientRect().height;
             // The explanations of all steps lie on top of each other, so this includes the longest one.
-            const parts = document.querySelectorAll('main button, main input[type=range], main h3 ~ p, main article h3');
+            const parts = document.querySelectorAll('main button, main input[type=range], main h2 ~ p, main article h2');
             const outside = [...parts]
               .filter((part) => !part.closest('section'))
+              // The panel of the menu is closed; everything else must be there.
+              .filter((part) => !part.closest('nav') || part.checkVisibility())
               .map((part) => ({ part: part.textContent || part.tagName, box: part.getBoundingClientRect() }))
               .filter(({ box }) => box.bottom > bar || box.top < top)
               .map(({ part, box }) => `${part.slice(0, 30)}: ${Math.round(box.top)}–${Math.round(box.bottom)} of ${Math.round(bar)}`);
             return { hidden: outside, scrolled: window.scrollY };
           });
           expect.soft(hidden).toEqual([]);
-          // In a row that scrolls sideways, the open scene has to be in sight as well.
-          const current = page.locator('main ol a[aria-current]');
-          const [link, row] = [(await current.boundingBox())!, (await page.locator('main ol').boundingBox())!];
-          expect.soft(link.x).toBeGreaterThanOrEqual(row.x - 1);
-          expect.soft(link.x + link.width).toBeLessThanOrEqual(Math.min(size.width, row.x + row.width) + 1);
+          // The menu names the open scene, either in its column or on the button of its panel, and all of it is in reach.
+          const shown = (await chooser(page).isVisible()) ? chooser(page) : menu(page).locator('a[aria-current]');
+          await expect.soft(shown).toContainText(locale === 'vi-VN' ? scene.title.vi : scene.title.en);
+          for (const part of [shown, menu(page).getByRole('link').first(), page.locator('main nav + div a').last()]) {
+            const box = (await part.boundingBox())!;
+            expect.soft(box.x).toBeGreaterThanOrEqual(0);
+            expect.soft(box.x + box.width).toBeLessThanOrEqual(size.width);
+            expect.soft(box.y + box.height).toBeLessThanOrEqual(size.height);
+            expect.soft(box.height).toBeGreaterThanOrEqual(43.9);
+          }
           expect(scrolled).toBe(0);
           expect.soft(await findUnreadable(page)).toEqual([]);
         });
@@ -487,7 +584,7 @@ test.describe('on a very small phone', () => {
           const hidden = await page.evaluate(() => {
             const top = document.querySelector('header')!.getBoundingClientRect().bottom;
             const bottom = document.querySelector('header nav')!.getBoundingClientRect().top;
-            return [document.querySelector('[data-stage="3d"], main button svg')!, ...document.querySelectorAll('main article h3, main article h3 + p')]
+            return [document.querySelector('[data-stage="3d"], main button svg')!, ...document.querySelectorAll('main article h2, main article h2 + p')]
               .filter((part) => !part.closest('section'))
               .map((part) => ({ name: part.textContent.slice(0, 30), box: part.getBoundingClientRect() }))
               .filter(({ box }) => box.top < top || box.bottom > bottom)
@@ -519,7 +616,7 @@ for (const viewport of FIRST_SCREENS) {
     useScreen(viewport);
 
     test('the two sliders cannot be mixed up', async ({ page }) => {
-      await page.goto('./#/lessons');
+      await page.goto(FIRST);
       await expect(page.getByText('Speed', { exact: true })).toBeVisible();
       const [time, rate] = [(await timeline(page).boundingBox())!, (await speed(page).boundingBox())!];
       const stacked = rate.y >= time.y + time.height;
@@ -573,10 +670,11 @@ for (const theme of ['light', 'dark'] as const) {
   test.describe(`${theme} theme`, () => {
     test.beforeEach(({ page }) => chooseTheme(page, theme));
 
-    test('the numbers in the list of scenes have enough contrast, also while hovered', async ({ page }) => {
+    test('the numbers in the menu of scenes have enough contrast, also while hovered', async ({ page }) => {
       await page.goto('./#/lessons/synapse');
-      const links = page.getByRole('navigation', { name: 'Scenes' }).getByRole('link');
-      await expect(links).toHaveCount(lessonScenes.length);
+      await showMenu(page);
+      const links = menu(page).locator('ol').getByRole('link');
+      await expect(links).toHaveCount(openChapters[1]!.scenes.length);
       for (const index of [2, 3]) {
         for (const hovered of [false, true]) {
           if (hovered) await links.nth(index).hover();
@@ -600,6 +698,7 @@ for (const theme of ['light', 'dark'] as const) {
               const number = getComputedStyle(link.querySelector('span')!);
               const ground: [string, number][] = [
                 [getComputedStyle(document.body).backgroundColor, 1],
+                [getComputedStyle(link.closest('nav > div > div')!).backgroundColor, 1],
                 [getComputedStyle(link).backgroundColor, 1],
               ];
               const back = luminance(...ground);

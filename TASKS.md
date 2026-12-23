@@ -129,7 +129,7 @@ nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soá
 | 4. Não trong đời sống | Trí nhớ; khi ta sợ; chú ý và quyết định; giấc ngủ; não thay đổi theo tuổi; khi não gặp trục trặc |
 
 - [ ] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
-- [ ] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2
+- [x] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2. **Chủ dự án đã duyệt ngày 23/12/2026**
 - [ ] Các cảnh mới của chương 1 và 2
 - [ ] Chương 3, diễn trên não 3D
 - [ ] Chương 4, diễn trên não 3D. Phần bệnh chỉ để hiểu biết, không chẩn đoán hay khuyên chữa trị
@@ -162,8 +162,19 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
       mạng neuron nhỏ, so sánh hai thiết lập cạnh nhau, thử thách nhỏ, có mẫu sẵn và nút đặt lại, chia sẻ thiết lập bằng link
 - [ ] Mỗi thí nghiệm có câu "Thử xem", giải thích điều vừa xảy ra, và link tới bài học liên quan
 
+## 15. Tab "Lịch sử" (History): con người đã hiểu về bộ não như thế nào
+Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của khoa học về bộ não, từ thời cổ đại tới nay.
+
+- [ ] Chọn khoảng 18–24 mốc, có cả ý tưởng đúng, sai và nửa đúng nửa sai. Không chỉ kể về phương Tây hay về các "thiên tài" đơn lẻ
+- [ ] Mỗi mốc có: năm, tên, mô tả ngắn, **ảnh** (giấy phép cho đăng lại, ghi nguồn và tác giả), **link** bài báo gốc hoặc bài tổng quan, blog, video
+- [ ] Mỗi mốc có **nhận xét**: khi đó họ đúng ở đâu, sai ở đâu, ngày nay hiểu thế nào. Có nhãn: đúng / đúng một phần / sai / còn tranh luận
+- [ ] Nối tới vùng não 3D và bài học liên quan
+- [ ] Giao diện dòng thời gian phát sáng, đẹp ngang các tab khác, animation mượt. Lọc theo thời kỳ hoặc theo nhãn đúng/sai
+- [ ] Thanh điều hướng vẫn gọn khi có 7 tab, nhất là trên điện thoại
+- [ ] Agent khác với agent viết soát lại nội dung và giấy phép ảnh
+
 ## 14. Hoàn thiện bản 2
-- [ ] Soát thiết kế đủ 6 tab, sửa hết lỗi nặng và vừa
+- [ ] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
 - [ ] Toàn bộ test, lint, build đều qua; đo lại tốc độ tải
 - [ ] Cập nhật README, ảnh chụp, `CREDITS.md`
 - [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
@@ -194,3 +205,5 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 - 23/12 14:40: Chốt 4 chương, 25 cảnh (`docs/lessons-plan.md`), cập nhật `CLAUDE.md`. Đang làm: nền tối và đổi tên tab. Tiếp theo: não 3D và cảnh mẫu "Cấu tạo neuron".
 - 23/12 15:05: Xong mục 9 (nền tối, tab "Bài học", danh sách chương). Hình khối não 3D mới đã làm xong, chưa đưa vào web. Đang làm: chất liệu và chế độ não phát sáng; cảnh mẫu "Cấu tạo neuron" 3D. Tiếp theo: gửi ảnh chủ dự án chốt.
 - 23/12: Chủ dự án duyệt cảnh mẫu "Cấu tạo neuron" 3D. Đang làm: chất liệu não 3D và não phát sáng; khung chia chương. Tiếp theo: tab Thí nghiệm, "Myelin" và "Mạng neuron" 3D.
+- 23/12: Chủ dự án duyệt trang tổng quan "Bài học". Đang dựng lại 6 cảnh cũ bằng 3D (synapse, điện thế hoạt động, myelin, mạng neuron, kích thích/ức chế, dopamine) và hoàn thiện não 3D phát sáng.
+- 23/12 17:08: Khung chia chương xong, chờ nốt E2E rồi đăng. Não 3D phát sáng gần xong. Đang dở trong các worktree: 6 cảnh 3D và tab Lịch sử. Tiếp theo: đăng khung chương, chốt não 3D, hoàn thiện từng cảnh 3D (synapse trước).

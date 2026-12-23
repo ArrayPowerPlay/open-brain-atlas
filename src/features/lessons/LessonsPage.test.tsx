@@ -1,16 +1,17 @@
 /**
- * Tests for the lesson page: choosing a scene, the controls, the texts of each phase and the language switch.
+ * Tests for the lesson page: the overview of the chapters, choosing a scene, the controls, the texts of each phase and the language switch.
  * Exact timing is covered by the clock tests; here frames are paused by default so that nothing moves on its own.
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { lessonScenes, phaseRange, sceneDuration } from '../../data/lessons/index.ts';
+import { chapters, lessonScenes, openChapters, phaseRange, sceneDuration } from '../../data/lessons/index.ts';
 import { App } from '../../app/App.tsx';
 import LessonsPage from './LessonsPage.tsx';
 import { drawings } from './scenes/index.ts';
 
 const [firstScene, secondScene] = lessonScenes;
+const FIRST = `#/lessons/${firstScene.id}`;
 
 /** Opens the page at an address. */
 function open(hash = '#/lessons') {
@@ -30,39 +31,150 @@ beforeEach(() => {
   vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
 });
 
-describe('LessonsPage', () => {
-  it('opens the first scene by default and lists every scene as a link', () => {
+/** Waits for an address, which jsdom changes a moment later. */
+const expectHash = (hash: string) => waitFor(() => expect(window.location.hash).toBe(hash));
+
+/** Goes to another address on the open page. */
+const goTo = (hash: string) =>
+  act(async () => {
+    window.location.hash = hash;
+    await new Promise((done) => window.addEventListener('hashchange', done, { once: true }));
+  });
+
+describe('overview of the chapters', () => {
+  it('shows each chapter that has scenes, with its description and all its scenes in order', () => {
     open();
     expect(screen.getByRole('heading', { level: 1, name: 'Lessons' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: firstScene.title.en })).toBeInTheDocument();
-    const list = within(screen.getByRole('navigation', { name: 'Scenes' }));
-    expect(list.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
-      lessonScenes.map(({ id }) => `#/lessons/${id}`),
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(
+      openChapters.map(({ title }) => title.en),
     );
-    expect(list.getByRole('link', { current: 'page' })).toHaveTextContent(firstScene.title.en);
+    for (const chapter of openChapters) {
+      const region = within(screen.getByRole('region', { name: chapter.title.en }));
+      expect(region.getByText(chapter.description.en)).toBeInTheDocument();
+      expect(region.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
+        chapter.scenes.map(({ id }) => `#/lessons/${id}`),
+      );
+    }
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
   });
 
-  it('opens the scene in the address and links to its neighbours', () => {
-    open(`#/lessons/${secondScene.id}`);
-    expect(screen.getByRole('heading', { level: 2, name: secondScene.title.en })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^Previous/ })).toHaveAttribute('href', `#/lessons/${firstScene.id}`);
-    expect(screen.getByRole('link', { name: /^Next/ })).toHaveAttribute('href', `#/lessons/${lessonScenes[2].id}`);
+  it('does not mention chapters without scenes', () => {
+    open();
+    for (const { title } of chapters.filter(({ scenes }) => scenes.length === 0)) {
+      expect(screen.queryByText(title.en)).not.toBeInTheDocument();
+    }
   });
 
-  it('replaces an unknown scene with the first one', async () => {
+  it('marks exactly the scenes that go deeper', () => {
+    open();
+    expect(screen.getAllByRole('link', { name: /Deeper$/ }).map((link) => link.getAttribute('href'))).toEqual([
+      '#/lessons/ltp-ltd', '#/lessons/hebbian-stdp',
+    ]);
+  });
+
+  it('offers a start for newcomers', () => {
+    open();
+    expect(screen.getByRole('link', { name: 'Start with the first scene' })).toHaveAttribute('href', `#/lessons/${firstScene.id}`);
+  });
+
+  it('replaces an unknown scene', async () => {
     open('#/lessons/no-such-scene');
-    await waitFor(() => expect(window.location.hash).toBe('#/lessons'));
+    await expectHash('#/lessons');
+    expect(screen.getByRole('heading', { level: 1, name: 'Lessons' })).toBeInTheDocument();
+  });
+
+  it('gives the focus to the title of an opened scene, and back to its link afterwards', async () => {
+    open();
+    expect(document.title).toMatch(/^Lessons ·/);
+    await goTo('#/lessons/synapse');
+    expect(screen.getByRole('heading', { level: 1, name: 'Crossing a synapse' })).toHaveFocus();
+    expect(document.title).toMatch(/^Crossing a synapse ·/);
+    await goTo('#/lessons');
+    expect(screen.getByRole('link', { name: 'Crossing a synapse' })).toHaveFocus();
+    expect(document.title).toMatch(/^Lessons ·/);
+  });
+});
+
+describe('menu of a scene', () => {
+  const menu = () => within(screen.getByRole('navigation', { name: 'Scenes' }));
+
+  it('opens the chapter of the scene and keeps the others closed', async () => {
+    open('#/lessons/action-potential');
+    expect(menu().getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '#/lessons', ...openChapters[0]!.scenes.map(({ id }) => `#/lessons/${id}`),
+    ]);
+    expect(menu().getByRole('link', { current: 'page' })).toHaveTextContent('Action potential');
+    const [first, second] = menu().getAllByRole('button', { name: /^Chapter \d/ });
+    expect(first).toHaveAttribute('aria-expanded', 'true');
+    expect(second).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(second!);
+    expect(first).toHaveAttribute('aria-expanded', 'false');
+    expect(menu().getByRole('link', { name: 'Crossing a synapse' })).toBeInTheDocument();
+    await userEvent.click(second!);
+    expect(second).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('follows the scene into another chapter', async () => {
+    open('#/lessons/myelin');
+    await goTo('#/lessons/synapse');
+    expect(menu().getByRole('link', { current: 'page' })).toHaveTextContent('Crossing a synapse');
+    expect(menu().queryByRole('link', { name: 'Parts of a neuron' })).not.toBeInTheDocument();
+  });
+
+  it('is a panel behind a button on small screens, closed by Escape, a click elsewhere or a choice', async () => {
+    open('#/lessons/action-potential');
+    const button = () => screen.getByRole('button', { name: /^Choose a scene/ });
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
+    expect(button()).toHaveAccessibleName(`Choose a scene. Now open: Action potential, chapter 1, scene 2 of ${openChapters[0]!.scenes.length}`);
+    await userEvent.click(button());
+    expect(button()).toHaveAttribute('aria-expanded', 'true');
+    menu().getByRole('link', { name: 'Parts of a neuron' }).focus();
+    await userEvent.keyboard('{Escape}');
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
+    expect(button()).toHaveFocus();
+
+    await userEvent.click(button());
+    await userEvent.click(screen.getByRole('heading', { level: 1 }));
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(button());
+    await userEvent.click(menu().getByRole('link', { name: 'Parts of a neuron' }));
+    await expectHash('#/lessons/neuron-anatomy');
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+describe('scene', () => {
+  it('says where it is and links to its neighbours, also across chapters', () => {
+    open('#/lessons/myelin');
+    expect(screen.getByRole('heading', { level: 1, name: 'Myelin and jumping signals' })).toBeInTheDocument();
+    expect(screen.getByText('Chapter 1: Brain cells · Scene 3 of 3')).toBeInTheDocument();
+    for (const name of [/^Previous/, 'Go to the previous scene: Action potential']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/action-potential');
+    }
+    for (const name of [/^Next/, 'Go to the next scene: Crossing a synapse']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/synapse');
+    }
+  });
+
+  it('has no way back before the first and none onwards after the last', () => {
+    const { unmount } = open(`#/lessons/${firstScene.id}`);
+    expect(screen.queryByRole('link', { name: /previous/i })).not.toBeInTheDocument();
+    unmount();
+    open(`#/lessons/${lessonScenes.at(-1)!.id}`);
+    expect(screen.queryByRole('link', { name: /next/i })).not.toBeInTheDocument();
   });
 
   it('starts playing, and the button pauses and continues', async () => {
-    open();
+    open(FIRST);
     await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
   });
 
   it('uses the space bar on the picture to pause, but leaves it alone on the sliders', async () => {
-    open();
+    open(FIRST);
     speed().focus();
     await userEvent.keyboard(' ');
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
@@ -79,7 +191,7 @@ describe('LessonsPage', () => {
   });
 
   it('keeps the moment when the speed or the language changes', async () => {
-    window.location.hash = '#/lessons';
+    window.location.hash = FIRST;
     render(<App />);
     await screen.findByRole('slider', { name: 'Timeline' });
     setSlider(timeline(), 12);
@@ -92,20 +204,20 @@ describe('LessonsPage', () => {
   });
 
   it('starts the next scene from zero at the speed already chosen', async () => {
-    open();
+    open(FIRST);
     setSlider(timeline(), 12);
     setSlider(speed(), 0.3);
     act(() => {
       window.location.hash = `#/lessons/${secondScene.id}`;
     });
-    await screen.findByRole('heading', { level: 2, name: secondScene.title.en });
+    await screen.findByRole('heading', { level: 1, name: secondScene.title.en });
     expect(timeline().value).toBe('0');
     expect(speed().value).toBe('0.3');
-    expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
 
   it('names what is simplified and links to the sources', () => {
-    open();
+    open(FIRST);
     expect(screen.getByRole('heading', { name: 'Simplified here' })).toBeInTheDocument();
     expect(screen.getByText(firstScene.simplified[0]!.en)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Organization of Cell Types/ })).toHaveAttribute('href', expect.stringMatching(/^https:/));

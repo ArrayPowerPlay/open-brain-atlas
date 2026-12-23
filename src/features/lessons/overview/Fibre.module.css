@@ -1,0 +1,57 @@
+/* Styles for Fibre. The same widths as the straight pieces in Overview.module.css. */
+
+.rim,
+.core {
+  fill: none;
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+}
+
+.rim {
+  stroke: var(--fibre-rim);
+  stroke-width: 7px;
+}
+
+.core {
+  stroke: var(--fibre-core);
+  stroke-width: 4px;
+}
+
+.bulb {
+  fill: var(--fibre-core);
+  stroke: var(--fibre-rim);
+  stroke-width: 1.5px;
+}
+
+.crossing {
+  display: none;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glow-primary) 40%, transparent));
+}
+
+.end {
+  position: absolute;
+  bottom: -5.25rem;
+  /* The branches leave from x = 28 of 84. */
+  left: calc(var(--fibre-x) - 1.75rem);
+  width: 5.25rem;
+  height: 5.25rem;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glow-primary) 40%, transparent));
+}
+
+/* Pictures alternate between the sides, see Overview.module.css. */
+@media (width >= 44rem), (height <= 500px) and (width >= 35rem) {
+  .crossing {
+    position: absolute;
+    top: 0;
+    left: var(--fibre-x);
+    display: block;
+    width: calc(var(--art) - var(--fibre-x));
+    height: var(--crossing);
+  }
+
+  section:nth-of-type(odd) > .crossing {
+    transform: scaleX(-1);
+  }
+}

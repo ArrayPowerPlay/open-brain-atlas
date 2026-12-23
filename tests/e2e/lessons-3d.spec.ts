@@ -213,7 +213,7 @@ test('Three.js is loaded for a 3D stage, and not for a flat scene', async ({ pag
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   expect(await loadsThree()).toBe(false);
   // The same check must notice Three.js where it is needed, or it would prove nothing.
-  await page.getByRole('navigation', { name: 'Scenes' }).getByRole('link').first().click();
+  await page.goto('./#/lessons/neuron-anatomy');
   await expect(page.locator('[data-shown]')).toBeVisible();
   expect(await loadsThree()).toBe(true);
 });

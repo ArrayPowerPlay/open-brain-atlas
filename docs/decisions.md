@@ -242,3 +242,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Quầng sáng làm bằng fresnel và sprite cộng màu**, không dùng bloom toàn màn hình và không thêm thư viện, để điện thoại chạy được.
 - Đo bằng SwiftShader (không có GPU): khoảng 13 lệnh vẽ mỗi khung, 212 nghìn tam giác ở bản đầy đủ và 108 nghìn ở bản nhẹ. Chưa đo trên thiết bị thật.
 - **Chủ dự án đã duyệt phong cách này**; các cảnh sau làm theo, lấy `stage3d/` làm nền.
+
+## Khung chia chương của tab "Bài học" (2026-12-23)
+
+- **`#/lessons` là trang tổng quan**: một sợi trục chạy từ neuron đầu tiên xuống hết trang, mỗi nút là một cảnh. Không dùng lưới thẻ vì các bài có thứ tự.
+- **Chương khai báo ở `src/data/lessons/chapters.ts`.** Thêm cảnh mới gồm ba bước: viết dữ liệu, thêm vào chương, đăng ký hình vẽ. Có test bắt cảnh sót, trùng, sai thứ tự.
+- **Chương chưa có cảnh thì tự ẩn**, không ghi "sắp có". Số chương tính theo các chương đang hiện.
+- **Màn rộng có cột danh sách, chỉ mở chương hiện tại.** Màn khác dùng một thanh chọn gọn. Nút trước/sau đi qua cả ranh giới chương.
+- **Ở trang cảnh, tên cảnh là tiêu đề cấp 1, tên bước là cấp 2.** Quay về tổng quan thì focus vào cảnh vừa xem.
+- **Chỗ chừa cho lộ trình cá nhân**: nút bắt đầu thành "Học tiếp", nút tròn trên sợi thành dấu đã xem, dòng "Chương N" thêm tiến độ, cuối danh sách đặt quiz.

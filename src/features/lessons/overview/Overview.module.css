@@ -1,0 +1,224 @@
+/* Styles for Overview. Phones: one column with the fibre along its left edge. Wider screens: picture and scenes side by
+   side, changing sides with every chapter, while the fibre swings across the page in between. */
+
+.page {
+  --fibre-rim: color-mix(in srgb, var(--glass-rim) 80%, var(--color-bg));
+  --fibre-core: color-mix(in srgb, var(--glass-body) 75%, var(--color-bg));
+  /* Centre of the fibre, from the edge of the column. */
+  --fibre-x: 0.875rem;
+  --knot: 1.75rem;
+
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(var(--space-5), 4vw, var(--space-7)) var(--page-gutter) calc(var(--space-8) + 5rem);
+  overflow-x: clip;
+  container-type: inline-size;
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro p {
+  max-width: 40rem;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-5);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-sm);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.start:hover {
+  background: var(--color-accent-hover);
+}
+
+.chapter {
+  position: relative;
+}
+
+/* The straight fibre: beside the picture on phones, from the second chapter on, and beside the scenes everywhere. */
+.chapter + .chapter::before,
+.content::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--fibre-x) - 3.5px);
+  width: 7px;
+  border-inline: 1.5px solid var(--fibre-rim);
+  background: var(--fibre-core);
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--glow-primary) 22%, transparent);
+  content: '';
+}
+
+.art {
+  position: relative;
+  max-width: 26rem;
+  padding-left: var(--fibre-x);
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.chapter + .chapter .art {
+  padding: var(--space-5) 0 0 calc(2 * var(--fibre-x) + var(--space-3));
+}
+
+.content {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-5) calc(2 * var(--fibre-x) + var(--space-4));
+}
+
+.number {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.content h2 {
+  margin-top: var(--space-1);
+}
+
+.description {
+  max-width: 30rem;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.scenes {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole row is the link, from the knot on the fibre to the end of the line. */
+.scenes a {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: 3rem;
+  margin-left: calc(-1 * var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.scenes a:hover {
+  background: var(--color-surface-muted);
+}
+
+.knot {
+  position: absolute;
+  top: 50%;
+  /* From the edge of the link back to the fibre. */
+  left: calc(-1 * (var(--fibre-x) + var(--space-4) - var(--space-3) + var(--knot) / 2));
+  display: grid;
+  width: var(--knot);
+  height: var(--knot);
+  place-items: center;
+  border: 1.5px solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow-primary) 30%, transparent);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+  transition:
+    border-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease);
+}
+
+/* A signal arrives at the scene that is about to be opened. */
+.scenes a:hover .knot,
+.scenes a:focus-visible .knot {
+  border-color: var(--scene-signal);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--scene-signal) 35%, transparent),
+    0 0 20px 2px color-mix(in srgb, var(--scene-signal) 60%, transparent);
+}
+
+.deeper {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+@media (width >= 44rem), (height <= 500px) and (width >= 35rem) {
+  .page {
+    /* Width of the pictures, and therefore the place of the fibre beside them. */
+    --art: clamp(16rem, 44cqi, 28rem);
+    --crossing: 7rem;
+  }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: var(--art) minmax(0, 1fr);
+    /* The picture may be taller than the scenes, or the other way round. */
+    align-items: start;
+  }
+
+  .chapter + .chapter {
+    padding-top: var(--crossing);
+  }
+
+  .chapter + .chapter::before {
+    content: none;
+  }
+
+  .art,
+  .chapter + .chapter .art {
+    max-width: none;
+    padding: 0;
+  }
+
+  .content {
+    align-self: stretch;
+    padding-block: 0 var(--space-5);
+  }
+
+  /* Picture on the left: the fibre runs exactly along its right edge. */
+  .chapter:nth-of-type(odd) .content {
+    margin-left: calc(-1 * var(--fibre-x));
+  }
+
+  /* Here the axon of the neuron in the picture arrives, see NeuronArt. */
+  .chapter:nth-of-type(1) .content::before {
+    top: calc(var(--art) * 0.3);
+  }
+
+  .chapter:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) var(--art);
+  }
+
+  .chapter:nth-of-type(even) .art {
+    grid-area: 1 / 2;
+  }
+
+  .chapter:nth-of-type(even) .content {
+    grid-area: 1 / 1;
+  }
+}

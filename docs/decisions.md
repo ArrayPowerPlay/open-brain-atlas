@@ -205,7 +205,7 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Chạm và đau lên trước nhìn và nghe**: nối tiếp cảnh phản xạ, và việc bắt chéo trái/phải ở xúc giác dễ hiểu hơn.
 - **"Cảm xúc và nỗi sợ" thu hẹp thành "Khi ta sợ"**, vì một cảnh không gánh nổi mọi cảm xúc.
 - **LTP/LTD và Hebb/STDP gắn nhãn "Đi sâu hơn"**, vì khó hơn hẳn phần còn lại.
-- **Phần bệnh kể ba kiểu hỏng khác nhau**, không liệt kê triệu chứng. Có một câu trung tính "Đột quỵ là tình huống khẩn cấp" kèm link
-  cơ quan y tế; đây là thông tin an toàn, không phải lời khuyên chữa trị.
+- **Giữ cảnh "Khi não gặp trục trặc"** (chủ dự án chốt): kể ba kiểu hỏng khác nhau của não, không liệt kê triệu chứng.
+  Không thêm câu "Đột quỵ là tình huống khẩn cấp", vì cảnh này để hiểu về não, không phải để hướng dẫn y tế.
 - **Cảnh trên não 3D tính hình thẳng từ thời điểm**, không dùng phần chuyển dần của trang Não 3D, để kéo thanh thời gian không bị lệch.
   Ánh sáng có tham số bên trái/phải và "đốm" nhỏ trong vùng, làm bằng shader, không dựng lại mô hình.

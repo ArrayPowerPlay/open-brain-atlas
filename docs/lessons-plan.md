@@ -401,7 +401,7 @@ Quy ước chung:
 
 - Chỉ giải thích cơ chế. **Không** có danh sách triệu chứng để tự kiểm tra, không quiz kiểu "người này bị bệnh gì", không nói về thuốc, liều, cách chữa hay cách phòng.
 - Luôn có câu: "Trang này chỉ để hiểu biết. Nếu lo lắng về sức khoẻ, hãy hỏi bác sĩ."
-- Riêng đột quỵ có thể thêm một câu trung tính "Đột quỵ là tình huống khẩn cấp", kèm link [NHLBI] hoặc [CDC]. Đây không phải lời khuyên điều trị, nhưng nên để chủ dự án duyệt câu chữ.
+- Không thêm câu "Đột quỵ là tình huống khẩn cấp" (chủ dự án đã chốt). Cảnh tập trung vào chuyện gì xảy ra trong não.
 - Màu dịu, không dùng đỏ máu, không âm thanh, không hình người bệnh. Vùng bị ảnh hưởng thì mờ và có hoạ tiết, không chỉ đổi màu.
 - Dùng "người mắc bệnh Alzheimer", không gọi người bằng tên bệnh.
 

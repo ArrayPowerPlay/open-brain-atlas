@@ -14,38 +14,38 @@ export const actionPotential = defineScene({
   phases: [
     {
       id: 'rest',
-      seconds: 4.5,
+      seconds: 7,
       title: { en: 'At rest', vi: 'Trạng thái nghỉ' },
       text: {
-        en: 'At rest, the inside of the membrane is at about −70 mV compared with the outside. There is more Na⁺ outside and more K⁺ inside, and these channels are shut.',
-        vi: 'Khi nghỉ, mặt trong màng ở khoảng −70 mV so với bên ngoài. Na⁺ có nhiều ở ngoài, K⁺ có nhiều ở trong, và các kênh này đang đóng.',
+        en: 'Inside, a resting neuron is at about −70 mV compared with outside. Sodium (Na⁺) is plentiful outside, potassium (K⁺) inside.',
+        vi: 'Khi nghỉ, bên trong neuron ở khoảng −70 mV so với bên ngoài. Natri (Na⁺) có nhiều ở ngoài, kali (K⁺) có nhiều ở trong.',
       },
     },
     {
       id: 'stimulus',
-      seconds: 4.5,
+      seconds: 7,
       title: { en: 'Towards threshold', vi: 'Tiến tới ngưỡng' },
       text: {
-        en: 'A stimulus makes the inside a little less negative. If the voltage falls short of about −55 mV, the threshold, no action potential follows.',
-        vi: 'Một kích thích làm bên trong bớt âm đi một chút. Nếu điện thế chưa tới khoảng −55 mV, tức là ngưỡng, thì sẽ không có điện thế hoạt động.',
+        en: 'A stimulus makes the inside less negative. Only at about −55 mV, the threshold, does the neuron fire an action potential.',
+        vi: 'Một kích thích làm bên trong bớt âm. Tới khoảng −55 mV, gọi là ngưỡng, neuron mới phát xung, tức là tạo ra điện thế hoạt động.',
       },
     },
     {
       id: 'depolarization',
-      seconds: 5,
+      seconds: 5.5,
       title: { en: 'Depolarization', vi: 'Khử cực' },
       text: {
-        en: 'Threshold reached. Voltage-gated Na⁺ channels open, Na⁺ rushes in, and the inside quickly turns positive.',
-        vi: 'Đã chạm ngưỡng. Kênh Na⁺ phụ thuộc điện thế mở ra, Na⁺ ùa vào và bên trong nhanh chóng chuyển sang dương.',
+        en: 'At the threshold, voltage-sensitive Na⁺ channels open. Na⁺ rushes in, and the inside quickly turns positive.',
+        vi: 'Tới ngưỡng, các kênh Na⁺ nhạy với điện thế mở ra. Na⁺ ùa vào, bên trong nhanh chóng chuyển sang dương.',
       },
     },
     {
       id: 'peak',
-      seconds: 4,
+      seconds: 6,
       title: { en: 'Peak', vi: 'Đỉnh' },
       text: {
-        en: 'Near +30 mV the Na⁺ channels block themselves, drawn here as a plug, so Na⁺ stops flowing in. The slower K⁺ channels are now opening.',
-        vi: 'Gần +30 mV, kênh Na⁺ tự khoá lại (vẽ thành một nút chặn) nên Na⁺ ngừng vào. Lúc này kênh K⁺, vốn chậm hơn, đang mở ra.',
+        en: 'Near +30 mV the Na⁺ channels block themselves (drawn as a plug). The slower K⁺ channels now open.',
+        vi: 'Gần +30 mV, kênh Na⁺ tự khoá (vẽ thành nút chặn) nên Na⁺ ngừng vào. Kênh K⁺ chậm hơn, giờ mới mở.',
       },
     },
     {
@@ -53,26 +53,26 @@ export const actionPotential = defineScene({
       seconds: 5,
       title: { en: 'Repolarization', vi: 'Tái cực' },
       text: {
-        en: 'K⁺ flows out and takes positive charge with it. The inside becomes negative again.',
+        en: 'K⁺ flows out, taking positive charge with it. The inside becomes negative again.',
         vi: 'K⁺ đi ra ngoài, mang theo điện tích dương. Bên trong màng trở lại âm.',
       },
     },
     {
       id: 'hyperpolarization',
-      seconds: 4.5,
+      seconds: 5.5,
       title: { en: 'Hyperpolarization', vi: 'Tăng phân cực' },
       text: {
-        en: 'K⁺ channels are slow to close, so a little more K⁺ leaves. For a short while the voltage dips below its resting value.',
-        vi: 'Kênh K⁺ đóng chậm nên thêm một ít K⁺ thoát ra. Trong chốc lát, điện thế xuống thấp hơn cả mức nghỉ.',
+        en: 'K⁺ channels close slowly, so extra K⁺ leaves. The voltage briefly dips below its resting value.',
+        vi: 'Kênh K⁺ đóng chậm nên K⁺ còn thoát thêm. Điện thế xuống thấp hơn mức nghỉ trong chốc lát.',
       },
     },
     {
       id: 'recovery',
-      seconds: 4.5,
+      seconds: 7.5,
       title: { en: 'Back to rest', vi: 'Về trạng thái nghỉ' },
       text: {
-        en: 'The K⁺ channels finally shut and the voltage settles near −70 mV again. In the long run the Na⁺/K⁺ pump, not drawn here, keeps the two kinds of ions apart, ready for more signals.',
-        vi: 'Kênh K⁺ đóng hẳn và điện thế ổn định lại gần −70 mV. Về lâu dài, bơm Na⁺/K⁺ (không vẽ ở đây) giữ cho hai loại ion luôn chênh lệch, sẵn sàng cho những tín hiệu sau.',
+        en: 'The voltage settles near −70 mV. In the long run, a pump (not drawn) keeps more Na⁺ outside and more K⁺ inside.',
+        vi: 'Điện thế ổn định lại gần −70 mV. Về lâu dài, một loại bơm (không vẽ) giữ cho Na⁺ nhiều ở ngoài, K⁺ nhiều ở trong.',
       },
     },
   ],

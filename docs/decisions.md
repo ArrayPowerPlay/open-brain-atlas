@@ -174,3 +174,13 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **"Tìm vùng" trả lời sai thì hiện cả vùng đã chọn (✕) và đáp án (✓)**, không chỉ dựa vào màu.
 - **Mô hình 3D tải lỗi thì vẫn đọc được từng vùng** qua tìm kiếm và danh sách.
 - **Tab Tài liệu mở đầu bằng bài nhập môn về não**; bài quan điểm về AI chuyển sang nhóm tính dẻo.
+
+## Sửa sau soát thiết kế vòng 2 (2026-12-23)
+
+- **Mọi nhãn có đường chỉ trong cảnh neuron được test tự động**: đầu đường chỉ phải nằm trên đúng thứ mà nhãn gọi tên, ở 91 thời điểm mỗi cảnh. Trước đó nhãn "Thụ thể AMPA" ở bản vẽ gọn chỉ nhầm sang NMDA.
+- **Lời giải thích đủ chậm để đọc**: tối đa 4 âm tiết/giây (Việt) và 3 từ/giây (Anh) ở tốc độ 1×. Mỗi cảnh không dài quá 45 giây nên có chỗ rút chữ.
+- **Điện thoại xoay ngang có bố cục riêng** (cao tới 500px, rộng từ 35rem): tab nằm trên header, hình bên trái, chữ bên phải.
+- **Chọn phần của thân não thì tiểu não cũng trong như kính**, để vùng được chọn nổi lên.
+- **Lớp "Chất trắng" chỉ hiện chất trắng**, vùng sâu chờ tới lớp của nó.
+- **Không dựng lại mô hình** chỉ vì vài đốm nhỏ ở mặt dưới não và mép chất trắng hơi góc cạnh. Gộp vào lần dựng sau.
+- **28 đáp án quiz sai quá lộ được thay**, danh sách ở `docs/content-review.md`.

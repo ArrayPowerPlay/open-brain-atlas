@@ -1,7 +1,7 @@
 /**
  * One quiz mode in play: the round's progress, the open question, what comes after an answer, and the result.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import { usePageTitle } from '../../../components/usePageTitle.ts';
@@ -48,12 +48,44 @@ function No3D({ mode }: { mode: QuizMode }) {
   );
 }
 
+/** Room above a question that the page scrolls to, in pixels: too little for the line before it to show. */
+const ABOVE_QUESTION = 8;
+
+/**
+ * Scrolls a page without a picture until the verdict is in view above the button that sticks to the bottom. It stops
+ * only where a part of the page begins, so that the header never cuts through a line: at the top if the whole verdict
+ * fits, else at the question, and at the verdict itself on very small screens.
+ */
+function scrollToVerdict(prompt: HTMLElement, line: HTMLElement, verdict: HTMLElement, button: HTMLElement) {
+  const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));
+  const edge = header * parseFloat(getComputedStyle(document.documentElement).fontSize) + ABOVE_QUESTION;
+  /** Returns how far to scroll to bring the end of an element above the button. */
+  const reach = (element: HTMLElement) => element.getBoundingClientRect().bottom + window.scrollY - button.getBoundingClientRect().top;
+  /** Returns how far to scroll to bring the start of an element below the header. */
+  const startOf = (element: HTMLElement) => element.getBoundingClientRect().top + window.scrollY - edge;
+  let top = startOf(prompt);
+  if (reach(verdict) <= 0) top = 0;
+  else if (reach(line) > top) top = startOf(line);
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+interface FeedbackProps {
+  mode: QuizMode;
+  round: Round;
+  /** The question above, to scroll to. */
+  prompt: RefObject<HTMLElement | null>;
+  onNext: () => void;
+}
+
 /** The verdict with its explanation, the way on, and links to learn more. */
-function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNext: () => void }) {
+function Feedback({ mode, round, prompt, onNext }: FeedbackProps) {
   const { t, language } = useI18n();
   const { question, chosen } = round;
-  const { Explanation, Sources, selfGraded, largeStage } = mode;
+  const { Explanation, Sources, selfGraded } = mode;
+  const hasStage = mode.Stage !== undefined;
   const box = useRef<HTMLDivElement>(null);
+  const verdictBox = useRef<HTMLDivElement>(null);
+  const line = useRef<HTMLParagraphElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const correct = chosen === question.answer;
   const verdict = selfGraded
@@ -64,10 +96,18 @@ function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNex
     if (chosen === null) return;
     // Enter then goes on, without a search for the button.
     next.current?.focus({ preventScroll: true });
-    // The verdict appears right below a large picture, so the top of the page shows both.
-    if (largeStage) window.scrollTo({ top: 0, behavior: 'smooth' });
-    else box.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
-  }, [chosen, largeStage]);
+    if (!next.current || !line.current || !verdictBox.current || !prompt.current) return;
+    if (!hasStage) {
+      scrollToVerdict(prompt.current, line.current, verdictBox.current, next.current);
+      return;
+    }
+    // The verdict appears right below the picture, so the top of the page shows both.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Beside the picture, the panel with the question may have to scroll by itself.
+    const panel = box.current?.parentElement;
+    const hidden = line.current.getBoundingClientRect().bottom - next.current.getBoundingClientRect().top;
+    panel?.scrollTo?.({ top: Math.max(panel.scrollTop + hidden + ABOVE_QUESTION, 0), behavior: 'smooth' });
+  }, [chosen, hasStage, prompt]);
 
   useEffect(() => {
     if (chosen === null) return;
@@ -83,10 +123,10 @@ function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNex
   return (
     <div ref={box} className={styles.feedback}>
       {/* Always on the page, so that screen readers announce what appears inside. */}
-      <div role="status" className={styles.verdict}>
+      <div ref={verdictBox} role="status" className={styles.verdict}>
         {chosen !== null && (
           <>
-            <p className={styles.result} data-correct={correct}>
+            <p ref={line} className={styles.result} data-correct={correct}>
               <ResultMark correct={correct} />
               {verdict}
             </p>
@@ -142,6 +182,7 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
     if (shownNumber.current === number) return;
     shownNumber.current = number;
     window.scrollTo(0, 0);
+    prompt.current?.parentElement?.scrollTo?.(0, 0);
     prompt.current?.focus({ preventScroll: true });
   }, [number]);
 
@@ -171,7 +212,7 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
           <Prompt question={question} />
         </h2>
         {Answers && <Answers {...questionProps} />}
-        <Feedback mode={mode} round={round} onNext={next} />
+        <Feedback mode={mode} round={round} prompt={prompt} onNext={next} />
       </div>
     </div>
   );

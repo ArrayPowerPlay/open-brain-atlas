@@ -14,11 +14,11 @@ export const neuronAnatomy = defineScene({
   phases: [
     {
       id: 'overview',
-      seconds: 4,
+      seconds: 5.5,
       title: { en: 'Meet a neuron', vi: 'Làm quen với neuron' },
       text: {
-        en: 'This is a neuron, a cell that passes on electrical signals. Neurons come in many shapes, but most share the same basic parts.',
-        vi: 'Đây là neuron, loại tế bào chuyên truyền tín hiệu điện. Neuron có nhiều hình dạng, nhưng đa số có chung vài bộ phận cơ bản.',
+        en: 'A neuron is a cell that passes on electrical signals. Most share the same basic parts.',
+        vi: 'Neuron là loại tế bào chuyên truyền tín hiệu điện. Đa số neuron có chung vài bộ phận cơ bản.',
       },
     },
     {
@@ -26,53 +26,53 @@ export const neuronAnatomy = defineScene({
       seconds: 4.5,
       title: { en: 'Dendrites', vi: 'Sợi nhánh (dendrite)' },
       text: {
-        en: 'Dendrites branch out from the cell body. They collect signals from other neurons at contact points called synapses.',
-        vi: 'Sợi nhánh toả ra từ thân tế bào. Chúng nhận tín hiệu của các neuron khác tại những điểm tiếp xúc gọi là synapse.',
+        en: 'These branches collect signals from other neurons at contact points called synapses.',
+        vi: 'Các nhánh này nhận tín hiệu của neuron khác tại những điểm tiếp xúc gọi là synapse.',
       },
     },
     {
       id: 'soma',
-      seconds: 4.5,
+      seconds: 5.5,
       title: { en: 'Cell body', vi: 'Thân tế bào (soma)' },
       text: {
-        en: 'The cell body, or soma, holds the nucleus and the machinery that builds the proteins the cell needs. Incoming signals pass through it on their way to the axon.',
-        vi: 'Thân tế bào chứa nhân và bộ máy tạo ra protein mà tế bào cần. Tín hiệu nhận được đi qua đây để tới sợi trục.',
+        en: 'The cell body holds the nucleus and makes the cell’s proteins. Incoming signals pass through it.',
+        vi: 'Thân tế bào chứa nhân và tạo ra protein mà tế bào cần. Tín hiệu nhận được đi qua đây.',
       },
     },
     {
       id: 'hillock',
-      seconds: 4.5,
+      seconds: 5,
       title: { en: 'Axon hillock', vi: 'Gò sợi trục (axon hillock)' },
       text: {
-        en: 'Here the cell body narrows into the axon. The hillock and the first stretch of axon form the trigger zone, where the neuron’s own signal starts.',
-        vi: 'Đây là chỗ thân tế bào thu hẹp lại thành sợi trục. Gò sợi trục cùng đoạn đầu sợi trục là nơi neuron bắt đầu phát ra tín hiệu của chính nó.',
+        en: 'In this area, where the cell body becomes the axon, the neuron’s own signal starts.',
+        vi: 'Ở vùng này, nơi thân tế bào chuyển thành sợi trục, neuron bắt đầu phát tín hiệu của chính nó.',
       },
     },
     {
       id: 'axon',
-      seconds: 4.5,
+      seconds: 5.5,
       title: { en: 'Axon', vi: 'Sợi trục (axon)' },
       text: {
-        en: 'The axon carries the signal away from the cell body. Some are only a fraction of a centimeter long, others more than a meter.',
-        vi: 'Sợi trục dẫn tín hiệu rời khỏi thân tế bào. Có sợi chưa tới một xentimét, có sợi dài hơn một mét.',
+        en: 'The axon carries the signal away. Some are under a centimetre long, others over a metre.',
+        vi: 'Sợi trục dẫn tín hiệu đi xa. Có sợi chưa tới một xentimét, có sợi dài hơn một mét.',
       },
     },
     {
       id: 'myelin',
-      seconds: 5,
+      seconds: 6.5,
       title: { en: 'Myelin', vi: 'Bao myelin' },
       text: {
-        en: 'Many axons are wrapped in myelin, a fatty layer made by glial cells that insulates them. The small gaps in it, the nodes of Ranvier, matter for how the signal travels.',
-        vi: 'Nhiều sợi trục được bọc myelin, lớp chất béo cách điện do tế bào thần kinh đệm tạo ra. Các khe hở nhỏ, gọi là eo Ranvier, có vai trò quan trọng trong cách tín hiệu truyền đi.',
+        en: 'Helper cells called glia wrap many axons in myelin, a fatty insulating layer. Its gaps are nodes of Ranvier.',
+        vi: 'Tế bào thần kinh đệm bọc nhiều sợi trục bằng myelin, một lớp chất béo cách điện. Các khe hở nhỏ gọi là eo Ranvier.',
       },
     },
     {
       id: 'terminals',
-      seconds: 4.5,
+      seconds: 5.5,
       title: { en: 'Axon terminals', vi: 'Đầu tận cùng sợi trục' },
       text: {
-        en: 'At its end the axon splits into branches tipped with small bulbs. These release chemical messengers, neurotransmitters, to the next cell.',
-        vi: 'Ở cuối, sợi trục chia nhánh, mỗi nhánh kết thúc bằng một chỗ phình nhỏ. Từ đây chất dẫn truyền thần kinh được thả ra cho tế bào kế tiếp.',
+        en: 'The axon ends in branches with bulbs. These release neurotransmitters, chemical messengers for the next cell.',
+        vi: 'Cuối sợi trục là các đầu phình. Chúng thả chất dẫn truyền thần kinh, chất mang tin tới tế bào kế tiếp.',
       },
     },
     {
@@ -80,8 +80,8 @@ export const neuronAnatomy = defineScene({
       seconds: 7,
       title: { en: 'The whole trip', vi: 'Trọn hành trình' },
       text: {
-        en: 'Now all together: signals arrive at the dendrites, cross the cell body, set off a new signal at the start of the axon, and run to the terminals.',
-        vi: 'Giờ ghép lại: tín hiệu tới sợi nhánh, qua thân tế bào, làm bật lên một tín hiệu mới ở đầu sợi trục, rồi chạy tới các đầu tận cùng.',
+        en: 'All together: signals cross dendrites and cell body, then a new signal starts and runs along the axon to the terminals.',
+        vi: 'Ghép lại: tín hiệu qua sợi nhánh và thân tế bào, rồi một tín hiệu mới bật lên và chạy dọc sợi trục tới các đầu tận cùng.',
       },
     },
   ],

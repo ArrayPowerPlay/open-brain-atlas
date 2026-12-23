@@ -4,7 +4,7 @@
 import { useEffect, useRef } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { NextIcon } from '../../../components/icons.tsx';
-import { useI18n, type MessageKey } from '../../../i18n/index.ts';
+import { useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { RegionName } from '../../brain/panel/RegionName.tsx';
 import { missedRegions, ROUND_LENGTH, score, type Round } from '../engine/round.ts';
@@ -13,23 +13,28 @@ import { startNewRound } from '../state/quizState.ts';
 import { RoundMarks } from './RoundMarks.tsx';
 import styles from './Summary.module.css';
 
-/** Returns a friendly sentence that fits the score. */
+/** Returns a sentence that fits the score: praise only where it is earned, and always what comes next. */
 function commentOn(points: number, selfGraded: boolean) {
-  if (selfGraded) {
-    return points === ROUND_LENGTH ? ('quiz.self.summary.perfect' satisfies MessageKey) : ('quiz.self.summary.good' satisfies MessageKey);
-  }
-  if (points === ROUND_LENGTH) return 'quiz.summary.perfect' satisfies MessageKey;
-  return points >= ROUND_LENGTH * 0.6 ? ('quiz.summary.good' satisfies MessageKey) : ('quiz.summary.start' satisfies MessageKey);
+  const share = points / ROUND_LENGTH;
+  let grade: 'perfect' | 'good' | 'half' | 'start' = 'start';
+  if (share === 1) grade = 'perfect';
+  else if (share >= 0.7) grade = 'good';
+  else if (share >= 0.4) grade = 'half';
+  return selfGraded ? (`quiz.self.summary.${grade}` as const) : (`quiz.summary.${grade}` as const);
 }
 
-/** Renders the result of a finished round and moves the focus to it. */
+/** Renders the result of a finished round from its beginning and moves the focus to it. */
 export function Summary({ mode, round }: { mode: QuizMode; round: Round }) {
   const { t } = useI18n();
   const title = useRef<HTMLHeadingElement>(null);
   const points = score(round);
   const missed = missedRegions(round);
 
-  useEffect(() => title.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    // The last question may have been scrolled.
+    window.scrollTo(0, 0);
+    title.current?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <section className={styles.summary}>

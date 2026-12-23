@@ -72,3 +72,35 @@ export async function readPixelStats(page: Page, png: Buffer): Promise<PixelStat
     };
   }, png.toString('base64'));
 }
+
+/**
+ * Returns the box around the drawn brain in CSS pixels of the page, with everything in front of it hidden for the
+ * moment. The brain is found by its colours, vivid or warm; the backgrounds and the shadow are cool greys. Use the
+ * light theme.
+ */
+export async function measureBrain(page: Page): Promise<{ x: number; y: number; width: number; height: number }> {
+  const style = await page.addStyleTag({
+    content: 'body * { visibility: hidden !important; } body canvas { visibility: visible !important; }',
+  });
+  const png = await page.screenshot({ scale: 'css' });
+  await style.evaluate((element) => (element as Element).remove());
+  const box = await page.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!context) throw new Error('2D canvas is not available');
+    context.drawImage(bitmap, 0, 0);
+    const { data, width } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < data.length; i += 4) {
+      const [r = 0, g = 0, b = 0] = data.subarray(i, i + 3);
+      if (Math.max(r, g, b) - Math.min(r, g, b) < 40 && r - b < 6) continue;
+      const x = (i / 4) % width;
+      const y = Math.floor(i / 4 / width);
+      [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+    }
+    return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
+  }, png.toString('base64'));
+  if (!Number.isFinite(box.width)) throw new Error('Nothing is drawn');
+  return box;
+}

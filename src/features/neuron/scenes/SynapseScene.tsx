@@ -6,7 +6,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
 import { Channel } from '../drawing/Channel.tsx';
 import styles from '../drawing/drawing.module.css';
-import { curve, pointAt, smoothPath, taper, type Point } from '../drawing/geometry.ts';
+import { channelWall, curve, pointAt, smoothPath, taper, type Point } from '../drawing/geometry.ts';
 import { disc } from '../drawing/neuronShape.ts';
 import { Ion } from '../drawing/Ion.tsx';
 import { Label } from '../drawing/Label.tsx';
@@ -15,6 +15,8 @@ import { Glow, Signal } from '../drawing/Signal.tsx';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
 type LabelId = keyof typeof synapse.labels;
+/** Place of a label. Labels of proteins and molecules get their target from the thing itself. */
+type LabelPlace = { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' };
 
 /** Heights of the two membranes that face each other, before scaling. */
 const SENDER_EDGE = 252;
@@ -26,6 +28,14 @@ const CALCIUM_CHANNELS = [-52, 52];
 const TRANSPORTERS = [-164, 164];
 const RECEPTORS = [-104, 0, 104];
 
+/** Where each kind of protein stands and how large it is, before scaling. Both the drawing and the labels use this. */
+const proteinAt = {
+  calciumChannel: (x: number) => ({ x, y: SENDER_EDGE - 1, width: 13, height: 38 }),
+  reuptake: (x: number) => ({ x, y: SENDER_EDGE - 9, width: 13, height: 38 }),
+  receptor: (x: number) => ({ x, y: RECEIVER_EDGE + 4, width: 19, height: 44 }),
+};
+
+const arrival = phaseRange(synapse, 'arrival');
 const calcium = phaseRange(synapse, 'calcium');
 const release = phaseRange(synapse, 'release');
 const binding = phaseRange(synapse, 'binding');
@@ -49,14 +59,14 @@ interface Layout {
   /** End of the arm that reaches into the synapse. */
   astrocyteTip: Point;
   impulse: string;
-  labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
+  labels: Record<LabelId, LabelPlace>;
 }
 
 /** Builds the outlines for one screen shape. */
 function createLayout(
   { centre, scaleX, scaleY, top }: { centre: number; scaleX: number; scaleY: number; top: number },
   astrocyte: { body: Point; radius: number; arms: [number, number][][] },
-  createLabels: (place: Layout['place']) => Layout['labels'],
+  createLabels: (place: Layout['place']) => Record<LabelId, LabelPlace>,
 ): Layout {
   const place = (x: number, y: number): Point => ({ x: centre + x * scaleX, y: top + y * scaleY });
   /** Mirrors half an outline to the other side and closes it below or above the drawing. */
@@ -64,11 +74,18 @@ function createLayout(
     const points = [...half, ...half.map(([x, y]): [number, number] => [-x, y]).reverse()];
     return smoothPath(curve(points.map(([x, y]) => place(x, y))), true);
   };
+  const size = Math.sqrt(scaleX * scaleY);
+  /** Returns a spot on the wall of a protein. */
+  const onWall = (kind: keyof typeof proteinAt, position: number, side: -1 | 1, level: number) => {
+    const { x, y, width, height } = proteinAt[kind](position);
+    return channelWall(place(x, y), { width: width * size, height: height * size }, side, level);
+  };
+  const labels = createLabels(place);
   const { body, radius } = astrocyte;
   const arms = astrocyte.arms.map((points) => curve([body, ...points.map(([x, y]) => ({ x, y }))]));
   return {
     place,
-    size: Math.sqrt(scaleX * scaleY),
+    size,
     terminal: [
       symmetric([[-30, -60], [-31, 30], [-62, 74], [-150, 98], [-205, 150], [-206, 206], [-172, 240], [-100, SENDER_EDGE], [-30, SENDER_EDGE]]),
     ],
@@ -82,7 +99,12 @@ function createLayout(
     astrocyteBody: body,
     astrocyteTip: arms[0]!.at(-1)!,
     impulse: smoothPath(curve([place(0, -70), place(0, 40), place(0, 130), place(0, SENDER_EDGE - 30)])),
-    labels: createLabels(place),
+    labels: {
+      ...labels,
+      calciumChannel: { ...labels.calciumChannel, target: onWall('calciumChannel', CALCIUM_CHANNELS[0]!, -1, 0.6) },
+      receptor: { ...labels.receptor, target: onWall('receptor', RECEPTORS[2]!, 1, 0.6) },
+      reuptake: { ...labels.reuptake, target: onWall('reuptake', TRANSPORTERS[0]!, -1, 0.5) },
+    },
   };
 }
 
@@ -102,12 +124,12 @@ const WIDE = createLayout(
   (place) => ({
     terminal: { at: { x: 180, y: 84 }, target: place(-150, 118) },
     nextNeuron: { at: { x: 470, y: 440 }, anchor: 'middle' },
-    cleft: { at: { x: 212, y: 295 }, target: place(-196, 290), anchor: 'end' },
-    calciumChannel: { at: { x: 212, y: 295 }, target: place(-66, 272), anchor: 'end' },
+    cleft: { at: { x: 212, y: 295 }, target: place(-160, 290), anchor: 'end' },
+    calciumChannel: { at: { x: 212, y: 295 }, anchor: 'end' },
     vesicle: { at: { x: 596, y: 56 }, target: place(62, 116) },
-    transmitter: { at: { x: 212, y: 295 }, target: place(-168, 290), anchor: 'end' },
-    receptor: { at: { x: 660, y: 408 }, target: place(122, 346), anchor: 'middle' },
-    reuptake: { at: { x: 196, y: 254 }, target: place(-190, 246), anchor: 'end' },
+    transmitter: { at: { x: 212, y: 295 }, anchor: 'end' },
+    receptor: { at: { x: 660, y: 408 }, anchor: 'middle' },
+    reuptake: { at: { x: 196, y: 254 }, anchor: 'end' },
     astrocyte: { at: { x: 776, y: 40 }, target: { x: 862, y: 180 }, anchor: 'middle' },
   }),
 );
@@ -126,25 +148,25 @@ const COMPACT = createLayout(
   (place) => ({
     terminal: { at: { x: 4, y: 18 }, target: place(-130, 116) },
     nextNeuron: { at: { x: 172, y: 296 }, anchor: 'middle' },
-    cleft: { at: { x: 4, y: 279 }, target: place(-168, 290) },
-    calciumChannel: { at: { x: 4, y: 279 }, target: place(-64, 274) },
+    cleft: { at: { x: 4, y: 279 }, target: place(-150, 290) },
+    calciumChannel: { at: { x: 4, y: 279 } },
     vesicle: { at: { x: 376, y: 18 }, target: place(62, 116), anchor: 'end' },
-    transmitter: { at: { x: 4, y: 279 }, target: place(-140, 290) },
-    receptor: { at: { x: 376, y: 279 }, target: place(120, 346), anchor: 'end' },
-    reuptake: { at: { x: 4, y: 279 }, target: place(-168, 268) },
+    transmitter: { at: { x: 4, y: 279 } },
+    receptor: { at: { x: 376, y: 279 }, anchor: 'end' },
+    reuptake: { at: { x: 4, y: 279 } },
     astrocyte: { at: { x: 376, y: 279 }, target: { x: 344, y: 182 }, anchor: 'end' },
   }),
 );
 
-/** When each label is visible: first and last phase. */
+/** When each label is visible. Those of the channels are gone before ions rush through and hide what they point at. */
 const LABEL_TIMES: Record<LabelId, [start: number, end: number]> = {
   terminal: [0, calcium.start],
   nextNeuron: [0, cleanup.end + 1],
-  cleft: [0, calcium.start],
-  calciumChannel: [calcium.start, release.start],
+  cleft: [0, arrival.end - 2.6],
+  calciumChannel: [arrival.end - 2.2, calcium.start + 1.6],
   vesicle: [release.start, binding.start],
-  transmitter: [release.start + 2, response.start],
-  receptor: [binding.start, cleanup.start],
+  transmitter: [release.start + 3.2, response.start],
+  receptor: [binding.start, response.start + 1.5],
   reuptake: [cleanup.start + 0.4, cleanup.end + 1],
   astrocyte: [cleanup.start + 0.4, cleanup.end + 1],
 };
@@ -162,7 +184,7 @@ const vesicleHeight = (site: number, time: number) =>
 /** A closed vesicle with its load; `molecules` is false once they are drawn on their own. */
 function Vesicle({ at, size, molecules = true }: { at: Point; size: number; molecules?: boolean }) {
   return (
-    <g transform={`translate(${at.x} ${at.y}) scale(${size})`}>
+    <g data-part="vesicle" transform={`translate(${at.x} ${at.y}) scale(${size})`}>
       <circle className={styles.vesicle} r={20} />
       {molecules && Array.from({ length: LOAD }, (_, index) => {
         const { x, y } = insideVesicle(index);
@@ -186,6 +208,9 @@ function fusedPocket(x: number, y: number, open: number, size: number): string {
   const belly = mix(20, 30, open) * size;
   return `M${x - mouth} ${y + 3}V${y}C${x - belly - 6 * size * (1 - open)} ${y - depth * 0.25} ${x - belly} ${y - depth} ${x} ${y - depth}C${x + belly} ${y - depth} ${x + belly + 6 * size * (1 - open)} ${y - depth * 0.25} ${x + mouth} ${y}V${y + 3}`;
 }
+
+/** The molecule that the label follows: it leaves the first vesicle and stays in the cleft until the end. */
+const LABELLED = { site: 0, index: 4 };
 
 /** Returns the position and visibility of one released molecule. */
 function molecule(layout: Layout, site: number, index: number, time: number): { at: Point; opacity: number } {
@@ -226,7 +251,8 @@ function molecule(layout: Layout, site: number, index: number, time: number): { 
     const door = place(TRANSPORTERS[site === 2 ? 1 : site === 0 ? 0 : index % 2]!, SENDER_EDGE - 4);
     const route = toAstrocyte
       ? [at, { x: mix(at.x, layout.astrocyteTip.x, 0.6), y: at.y }, layout.astrocyteTip]
-      : [at, { x: door.x, y: door.y + 26 * size }, { x: door.x, y: door.y - 42 * size }];
+      : // Two points below the door make the way through it straight, so that nothing passes over its walls.
+        [at, ...[32, 16, -42].map((below) => ({ x: door.x, y: door.y + below * size }))];
     at = pointAt(curve(route, 8), gone);
   }
   return { at, opacity: 1 - ramp(time, leaving + 1.4, leaving + 1.9) };
@@ -237,7 +263,7 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
   return Array.from({ length: 6 }, (_, index) => {
     const channel = CALCIUM_CHANNELS[index % 2]!;
     const row = Math.floor(index / 2);
-    const departure = calcium.start + 1 + index * 0.38;
+    const departure = calcium.start + 2.2 + index * 0.38;
     const share = ease(clamp01((time - departure) / 1.8));
     const side = index % 2 === 0 ? -1 : 1;
     const route = curve([
@@ -253,7 +279,7 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
         key={index}
         kind="calcium"
         at={{ x: at.x + wander.x, y: at.y + wander.y }}
-        opacity={ramp(time, calcium.start - 0.6, calcium.start) * (1 - ramp(time, release.end - 1.2, release.end))}
+        opacity={ramp(time, calcium.start + 1.3, calcium.start + 1.9) * (1 - ramp(time, release.end - 1.2, release.end))}
       />
     );
   });
@@ -290,22 +316,49 @@ function Scene({ time, compact }: SceneProps) {
   const layout = compact ? COMPACT : WIDE;
   const { place, size, labels } = layout;
   const calciumOpen = ramp(time, calcium.start + 0.3, calcium.start + 0.9) * (1 - ramp(time, release.start, release.start + 0.8));
+  /** Returns place and size of a protein in this layout. */
+  const protein = (kind: keyof typeof proteinAt, position: number) => {
+    const { x, y, width, height } = proteinAt[kind](position);
+    return { ...place(x, y), width: width * size, height: height * size };
+  };
+  /** Draws a label with the visibility it has now. */
+  const label = (id: LabelId) => {
+    const [start, end] = LABEL_TIMES[id];
+    const appear = start === 0 ? 1 : ramp(time, start + 0.2, start + 0.7);
+    return (
+      <Label
+        key={id}
+        part={id}
+        {...labels[id]}
+        {...(id === 'transmitter' && { target: molecule(layout, LABELLED.site, LABELLED.index, time).at })}
+        text={pick(synapse.labels[id])}
+        strength={appear * (1 - ramp(time, end - 0.2, end + 0.2))}
+      />
+    );
+  };
   const reuptake = ramp(time, cleanup.start + 0.6, cleanup.start + 1.2) * (1 - ramp(time, cleanup.end - 1, cleanup.end - 0.2));
 
   return (
     <>
-      <Cell outlines={layout.astrocyte} light={layout.astrocyteBody} lightRadius={160} tone="glia" />
+      <rect
+        className={styles.region}
+        data-part="cleft"
+        {...place(-200, SENDER_EDGE)}
+        width={place(200, 0).x - place(-200, 0).x}
+        height={place(0, RECEIVER_EDGE).y - place(0, SENDER_EDGE).y}
+      />
+      <Cell outlines={layout.astrocyte} light={layout.astrocyteBody} lightRadius={160} tone="glia" part="astrocyte" />
       <circle className={styles.gliaNucleus} cx={layout.astrocyteBody.x} cy={layout.astrocyteBody.y} r={15 * size} />
-      <Cell outlines={layout.receiver} light={place(0, RECEIVER_EDGE + 10)} lightRadius={260 * size} tone="target" />
+      <Cell outlines={layout.receiver} light={place(0, RECEIVER_EDGE + 10)} lightRadius={260 * size} tone="target" part="nextNeuron" />
       <Glow
         at={place(0, RECEIVER_EDGE + 40)}
         radius={210 * size}
         within={layout.receiver}
         strength={0.75 * pulse(time, response.start + 1.3, cleanup.start + 1.6, 1.2)}
       />
-      <Cell outlines={layout.terminal} light={place(0, 170)} lightRadius={220 * size} />
-      <Glow within={layout.terminal} at={place(0, 180)} radius={230 * size} strength={0.8 * pulse(time, 2.2, calcium.start + 1.4, 1)} />
-      <Signal path={layout.impulse} progress={clamp01((time - 0.7) / 2.3)} width={6 * size} length={0.35} />
+      <Cell outlines={layout.terminal} light={place(0, 170)} lightRadius={220 * size} part="terminal" />
+      <Glow within={layout.terminal} at={place(0, 180)} radius={230 * size} strength={0.8 * pulse(time, 2.8, calcium.start + 1.4, 1)} />
+      <Signal path={layout.impulse} progress={clamp01((time - 1) / 2.8)} width={6 * size} length={0.35} />
 
       {RESERVE.map(([x, y], index) => {
         const home = place(x, y);
@@ -325,42 +378,37 @@ function Scene({ time, compact }: SceneProps) {
       })}
 
       {CALCIUM_CHANNELS.map((x) => (
-        <Channel key={x} {...place(x, SENDER_EDGE - 1)} height={38 * size} width={13 * size} open={calciumOpen} tone="calcium" />
+        <Channel key={x} {...protein('calciumChannel', x)} open={calciumOpen} tone="calcium" part="calciumChannel" />
       ))}
       {TRANSPORTERS.map((x) => (
-        <Channel key={x} {...place(x, SENDER_EDGE - 9)} height={38 * size} width={13 * size} open={reuptake * 0.5} tone="transporter" />
+        <Channel key={x} {...protein('reuptake', x)} open={reuptake * 0.5} tone="transporter" part="reuptake" />
       ))}
       {RECEPTORS.map((x, index) => (
         <Channel
           key={x}
-          {...place(x, RECEIVER_EDGE + 4)}
-          height={44 * size}
-          width={19 * size}
+          {...protein('receptor', x)}
           open={
             ramp(time, response.start + 0.2 + index * 0.15, response.start + 0.9 + index * 0.15) *
             (1 - ramp(time, cleanup.start + 0.4, cleanup.start + 1.2))
           }
           tone="receptor"
+          part="receptor"
         />
       ))}
 
+      {/* Behind the molecules, so that the end of the line does not hide the small one it follows. */}
+      {label('transmitter')}
       {RELEASE_SITES.flatMap((_, site) =>
         Array.from({ length: LOAD }, (__, index) => {
           const { at, opacity } = molecule(layout, site, index, time);
           if (opacity <= 0) return null;
-          return <circle key={`${site}-${index}`} className={styles.transmitter} cx={at.x} cy={at.y} r={4.6 * Math.sqrt(size)} opacity={opacity} />;
+          return <circle key={`${site}-${index}`} data-part="transmitter" className={styles.transmitter} cx={at.x} cy={at.y} r={4.6 * Math.sqrt(size)} opacity={opacity} />;
         }),
       )}
 
       <SodiumIons layout={layout} time={time} />
 
-      {(Object.keys(labels) as LabelId[]).map((id) => {
-        const [start, end] = LABEL_TIMES[id];
-        const appear = start === 0 ? 1 : ramp(time, start + 0.2, start + 0.7);
-        return (
-          <Label key={id} {...labels[id]} text={pick(synapse.labels[id])} strength={appear * (1 - ramp(time, end - 0.2, end + 0.2))} />
-        );
-      })}
+      {(Object.keys(labels) as LabelId[]).filter((id) => id !== 'transmitter').map(label)}
       {/* In front of the leader lines, so that none of them runs through a symbol. */}
       <CalciumIons layout={layout} time={time} />
     </>

@@ -46,13 +46,18 @@ export interface NeuronShape {
   body: Point;
   scale: number;
   outlines: string[];
+  /** Which part each outline belongs to. */
+  outlineParts: string[];
   /** Outlines of single parts, used to highlight them. */
   parts: { dendrites: string[]; body: string; hillock: string; axon: string; terminals: string[] };
-  /** From each dendrite tip to the cell body. */
+  /** From each dendrite tip to the cell body, as points and as paths. */
+  dendritePoints: Point[][];
   dendriteLines: string[];
   /** Tips of all dendrites, in the order of `dendriteLines`. */
   dendriteTips: Point[];
   axonPoints: Point[];
+  /** Centres of the bulbs at the ends of the terminals. */
+  terminalTips: readonly Point[];
   axonLine: string;
   /** From the end of the axon to each terminal. */
   terminalLines: string[];
@@ -121,9 +126,18 @@ export function buildNeuron({ body, scale, angle = 0, axon, terminals = [] }: Ne
     scale,
     parts,
     outlines: [...parts.dendrites, parts.body, parts.hillock, parts.axon, ...parts.terminals],
+    outlineParts: [
+      ...parts.dendrites.map(() => 'dendrites'),
+      'soma',
+      'hillock',
+      'axon',
+      ...parts.terminals.map(() => 'terminals'),
+    ],
+    dendritePoints: routes,
     dendriteLines: routes.map((points) => smoothPath(points)),
     dendriteTips: routes.map((points) => points[0]!),
     axonPoints,
+    terminalTips: terminals,
     axonLine: smoothPath([...hillock, ...axonPoints]),
     terminalLines: twigs.map((points) => smoothPath(points)),
   };

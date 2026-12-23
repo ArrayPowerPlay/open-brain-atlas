@@ -101,7 +101,7 @@ function SpeedSlider({ clock, onSpeedChange }: Pick<ControlsProps, 'clock' | 'on
   );
 }
 
-/** Renders all controls in one row, or in two rows on a tall phone. */
+/** Renders all controls in one row, or on phones in two: the speed gets its own row, so that nobody drags the wrong slider. */
 export function Controls({ clock, scene, onSpeedChange }: ControlsProps) {
   const { t } = useI18n();
   const playing = useClockValue(clock, (current) => current.isPlaying());

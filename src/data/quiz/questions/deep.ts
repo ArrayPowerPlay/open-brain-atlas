@@ -41,12 +41,12 @@ export const deepQuestions: readonly FunctionQuestion[] = [
       { id: 'nerve-fibres', text: { en: 'A thick bundle of nerve fibres', vi: 'Một bó sợi thần kinh dày' } },
       { id: 'fluid', text: { en: 'A pocket filled with clear fluid', vi: 'Một túi chứa đầy chất lỏng trong suốt' } },
       { id: 'cortex', text: { en: 'A folded sheet of grey matter', vi: 'Một lớp chất xám gấp nếp' } },
-      { id: 'gland', text: { en: 'Gland tissue that makes hormones', vi: 'Mô tuyến chuyên tiết ra hormone' } },
+      { id: 'blood-vessels', text: { en: 'A dense web of blood vessels', vi: 'Một mạng mạch máu dày đặc' } },
     ],
     answer: 'nerve-fibres',
     explanation: {
-      en: 'It holds roughly 300 million nerve fibres and is the largest white-matter structure in the brain. Its job is to carry signals across, not to store fluid or make hormones.',
-      vi: 'Nó có khoảng 300 triệu sợi thần kinh và là cấu trúc chất trắng lớn nhất trong não. Nó truyền tín hiệu qua lại chứ không chứa dịch hay tiết hormone.',
+      en: 'It holds roughly 300 million nerve fibres and is the largest white-matter structure in the brain. Its job is to carry signals across, not to store fluid or feed the brain with blood.',
+      vi: 'Nó có khoảng 300 triệu sợi thần kinh và là cấu trúc chất trắng lớn nhất trong não. Nó truyền tín hiệu qua lại chứ không chứa dịch hay đưa máu nuôi não.',
     },
     regionId: 'corpus-callosum',
     difficulty: 1,
@@ -76,7 +76,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
     },
     options: [
       { id: 'stop-spread', text: { en: 'To stop seizures from spreading across the brain', vi: 'Ngăn cơn động kinh lan rộng trong não' } },
-      { id: 'improve-memory', text: { en: 'To make room for new memories to be stored', vi: 'Tạo thêm chỗ để não lưu ký ức mới' } },
+      { id: 'remove-origin', text: { en: 'To remove the place where the seizures begin', vi: 'Lấy đi chỗ mà cơn động kinh bắt đầu' } },
       { id: 'drain-fluid', text: { en: 'To drain extra fluid from the middle of the brain', vi: 'Dẫn lượng dịch dư ra khỏi phần giữa não' } },
       { id: 'balance-halves', text: { en: 'To let the weaker half of the brain grow stronger', vi: 'Giúp nửa não yếu hơn trở nên khoẻ hơn' } },
     ],
@@ -173,9 +173,9 @@ export const deepQuestions: readonly FunctionQuestion[] = [
     },
     options: [
       { id: 'active-partner', text: { en: 'As an active partner of the cortex in thinking', vi: 'Là đối tác tích cực của vỏ não khi ta suy nghĩ' } },
-      { id: 'smell-only', text: { en: 'As a relay that serves the sense of smell only', vi: 'Là trạm chuyển chỉ phục vụ riêng khứu giác' } },
+      { id: 'one-way', text: { en: 'As a relay that gets nothing back from the cortex', vi: 'Là trạm chuyển một chiều, vỏ não không gửi gì ngược lại' } },
       { id: 'memory-store', text: { en: 'As the place where all lifelong memories are stored', vi: 'Là nơi lưu giữ toàn bộ ký ức của cả đời người' } },
-      { id: 'unused', text: { en: 'As a leftover that adults no longer use', vi: 'Là phần sót lại mà người lớn không còn dùng tới' } },
+      { id: 'movement-only', text: { en: 'As a relay for movement, with no part in the senses', vi: 'Là trạm chuyển cho cử động, không liên quan tới giác quan' } },
     ],
     answer: 'active-partner',
     explanation: {
@@ -420,7 +420,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
       { id: 'also-rewards', text: { en: 'It also takes part in learning about rewards', vi: 'Nó còn tham gia vào việc học về phần thưởng' } },
       { id: 'no-fear', text: { en: 'It has been shown to play no part in fear', vi: 'Nó đã được chứng minh là không liên quan tới sợ hãi' } },
       { id: 'only-sounds', text: { en: 'It reacts to sounds but never to anything seen', vi: 'Nó chỉ phản ứng với âm thanh, không bao giờ với hình ảnh' } },
-      { id: 'children-only', text: { en: 'It stops working once childhood is over', vi: 'Nó ngừng hoạt động khi hết tuổi thơ' } },
+      { id: 'only-when-aware', text: { en: 'It reacts only once we know that we are afraid', vi: 'Nó chỉ phản ứng khi ta đã biết rõ là mình đang sợ' } },
     ],
     answer: 'also-rewards',
     explanation: {
@@ -528,7 +528,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
       { id: 'unintended', text: { en: 'Movements that the person does not intend', vi: 'Xuất hiện những cử động ngoài ý muốn' } },
       { id: 'one-side-paralysed', text: { en: 'Sudden and complete loss of movement on one side', vi: 'Đột ngột mất hẳn cử động ở một bên người' } },
       { id: 'only-eyes', text: { en: 'Loss of every movement except those of the eyes', vi: 'Mất mọi cử động, chỉ còn cử động được mắt' } },
-      { id: 'dream-only', text: { en: 'Trouble moving that appears only during dreams', vi: 'Khó cử động, nhưng chỉ xảy ra khi đang mơ' } },
+      { id: 'slow-start', text: { en: 'Movements that turn slow and hard to start', vi: 'Cử động trở nên chậm và khó bắt đầu' } },
     ],
     answer: 'unintended',
     explanation: {
@@ -596,8 +596,8 @@ export const deepQuestions: readonly FunctionQuestion[] = [
     options: [
       { id: 'cerebrospinal-fluid', text: { en: 'Clear fluid', vi: 'Dịch trong suốt' } },
       { id: 'blood', text: { en: 'Flowing blood', vi: 'Dòng máu chảy' } },
-      { id: 'air', text: { en: 'Air from the nose', vi: 'Không khí từ mũi' } },
-      { id: 'fat', text: { en: 'Soft fatty tissue', vi: 'Mô mỡ mềm' } },
+      { id: 'empty', text: { en: 'Nothing at all', vi: 'Không chứa gì cả' } },
+      { id: 'white-matter', text: { en: 'Dense white matter', vi: 'Chất trắng dày đặc' } },
     ],
     answer: 'cerebrospinal-fluid',
     explanation: {
@@ -617,7 +617,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
     options: [
       { id: 'grow-larger', text: { en: 'They can grow larger', vi: 'Chúng có thể giãn rộng ra' } },
       { id: 'shrink-away', text: { en: 'They can shrink until they close', vi: 'Chúng có thể co lại tới mức khép kín' } },
-      { id: 'fill-with-neurons', text: { en: 'They can fill up with new neurons', vi: 'Chúng có thể được lấp đầy bằng neuron mới' } },
+      { id: 'thicker-walls', text: { en: 'Their walls can thicken and leave less room', vi: 'Thành của chúng dày lên và lòng bị hẹp lại' } },
       { id: 'no-change', text: { en: 'They always keep the same size', vi: 'Kích thước của chúng luôn giữ nguyên' } },
     ],
     answer: 'grow-larger',
@@ -639,7 +639,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
       { id: 'renewed', text: { en: 'The fluid is replaced several times a day', vi: 'Dịch được thay mới vài lần trong ngày' } },
       { id: 'keeps-rising', text: { en: 'The amount in the head keeps rising all day', vi: 'Lượng dịch trong đầu tăng dần suốt cả ngày' } },
       { id: 'lifelong', text: { en: 'The same fluid stays in place for a lifetime', vi: 'Cùng một lượng dịch đó nằm yên suốt đời' } },
-      { id: 'made-at-night', text: { en: 'The fluid must be made only during the night', vi: 'Dịch chắc chắn chỉ được tạo ra vào ban đêm' } },
+      { id: 'one-third', text: { en: 'About a third of the fluid is replaced each day', vi: 'Mỗi ngày chỉ khoảng một phần ba lượng dịch được thay' } },
     ],
     answer: 'renewed',
     explanation: {

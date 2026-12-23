@@ -11,9 +11,10 @@ import styles from './Stage.module.css';
 
 /**
  * On these screens the picture uses its compact layout, whose words are larger compared with the whole. Besides phones
- * that includes medium-sized low windows, where the explanation stands beside the picture (see ScenePlayer.module.css).
+ * that includes medium-sized low windows and phones held sideways, where the explanation stands beside the picture
+ * (see ScenePlayer.module.css).
  */
-const COMPACT_QUERY = '(width < 56rem), (width < 72rem) and (height < 54rem)';
+const COMPACT_QUERY = '(width < 56rem), (width < 72rem) and (height < 54rem), (height <= 500px)';
 
 /** Subscribes to changes of the screen size around the limits. */
 function subscribe(onChange: () => void) {

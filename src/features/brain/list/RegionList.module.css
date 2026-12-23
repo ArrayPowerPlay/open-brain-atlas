@@ -56,7 +56,7 @@
   outline-offset: -3px;
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem) and (height > 500px) {
   /* A mouse needs less room than a finger, so more of the list fits. */
   .list a {
     min-height: 2.25rem;

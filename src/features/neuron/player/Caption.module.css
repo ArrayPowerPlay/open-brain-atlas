@@ -35,7 +35,7 @@
 }
 
 /* Beside the picture, see ScenePlayer.module.css. */
-@media (width >= 44rem) and (height < 54rem) {
+@media (width >= 44rem) and (500px < height < 54rem) {
   .caption {
     align-content: start;
     border-top: 0;
@@ -44,7 +44,7 @@
 }
 
 /* On phones step and title share a line, which leaves more room for the picture. */
-@media (width < 44rem) {
+@media (width < 44rem), (height <= 500px) {
   .caption h3,
   .step {
     display: inline;
@@ -59,9 +59,28 @@
   }
 }
 
-@media (width < 44rem) and (height < 47rem) {
+@media (width < 35rem) and (height < 47rem), (width < 44rem) and (500px < height < 47rem) {
   .caption {
-    padding-block: var(--space-2) var(--space-3);
+    padding-block: var(--space-1) var(--space-3);
+  }
+
+  .caption h3 {
+    font-size: var(--text-md);
+  }
+
+  .text {
+    margin-top: 0;
+    font-size: var(--text-sm);
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .caption {
+    grid-area: 3 / 2;
+    align-content: start;
+    padding: var(--space-2) var(--space-3);
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
 
   .caption h3 {

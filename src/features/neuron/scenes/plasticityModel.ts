@@ -19,14 +19,14 @@ const series = (start: number, count: number, spacing: number) =>
 
 /** The three single signals whose responses are compared. */
 export const TESTS = {
-  before: before.start + 2.2,
+  before: before.start + 1.8,
   potentiated: stronger.start + 1.2,
   depressed: weaker.start + 1.2,
 } as const;
 export type Test = keyof typeof TESTS;
 
 const BURST = series(strong.start + 0.9, 10, 0.4);
-const SLOW = series(weak.start + 1.2, 7, 0.8);
+const SLOW = series(weak.start + 1, 7, 0.75);
 
 /** Every moment at which the sending neuron releases glutamate. */
 export const SIGNALS: readonly number[] = [TESTS.before, ...BURST, TESTS.potentiated, ...SLOW, TESTS.depressed];
@@ -51,7 +51,7 @@ export const receptorOpening = (time: number) =>
   Math.min(1, SIGNALS.reduce((sum, signal) => sum + ramp(time, signal + CROSSING, signal + CROSSING + 0.15) * (1 - ramp(time, signal + CROSSING + 0.45, signal + CROSSING + 0.75)), 0));
 
 /** When single Ca²⁺ ions enter: many during strong activity, few during weak activity. */
-export const CALCIUM_ENTRIES: readonly number[] = [...series(BURST[4]!, 9, 0.28), SLOW[3]! + 0.6, SLOW[5]! + 0.6];
+export const CALCIUM_ENTRIES: readonly number[] = [...series(BURST[4]!, 7, 0.34), SLOW[3]! + 0.6, SLOW[5]! + 0.6];
 
 /** How each AMPA receptor is involved: always there, added by LTP, or removed by LTD. */
 export type AmpaRole = 'constant' | 'added' | 'removed';

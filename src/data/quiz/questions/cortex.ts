@@ -144,8 +144,8 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
     options: regionOptions('prefrontal-cortex', 'basal-ganglia', 'amygdala', 'hypothalamus'),
     answer: 'prefrontal-cortex',
     explanation: {
-      en: 'Flexible thinking that depends on the prefrontal cortex suffers first. Habits supported by the basal ganglia and emotional reactions that involve the amygdala can even gain influence for a while.',
-      vi: 'Kiểu suy nghĩ linh hoạt dựa vào vỏ não trước trán bị ảnh hưởng trước. Thói quen có hạch nền hỗ trợ và phản ứng cảm xúc có hạch hạnh nhân tham gia thậm chí còn có thể tạm lấn át.',
+      en: 'Flexible thinking that depends on the prefrontal cortex suffers first. Habits supported by the basal ganglia and emotional reactions that involve the amygdala can even win out over it for a while.',
+      vi: 'Kiểu suy nghĩ linh hoạt dựa vào vỏ não trước trán bị ảnh hưởng trước. Thói quen có hạch nền hỗ trợ và phản ứng cảm xúc có hạch hạnh nhân tham gia thậm chí có thể tạm thời lấn át lối suy nghĩ đó.',
     },
     regionId: 'prefrontal-cortex',
     difficulty: 2,
@@ -163,16 +163,16 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
         text: { en: 'His behaviour changed, but many tales are unreliable', vi: 'Hành vi của ông có thay đổi, nhưng nhiều lời kể không đáng tin' },
       },
       {
-        id: 'no-change',
-        text: { en: 'His behaviour stayed exactly the same as before the accident', vi: 'Hành vi của ông vẫn y như trước tai nạn, không thay đổi chút nào' },
+        id: 'invented',
+        text: { en: 'His behaviour never changed; later writers made it all up', vi: 'Hành vi của ông không hề thay đổi, người đời sau dựng chuyện' },
       },
       {
         id: 'never-worked',
         text: { en: 'He never worked or travelled again after the accident', vi: 'Sau tai nạn, ông không bao giờ đi làm hay đi xa được nữa' },
       },
       {
-        id: 'only-vision',
-        text: { en: 'The rod only damaged the areas that process vision', vi: 'Thanh sắt chỉ làm hỏng những vùng xử lý hình ảnh' },
+        id: 'all-confirmed',
+        text: { en: 'The famous stories about him have all been confirmed', vi: 'Những lời kể nổi tiếng về ông đều đã được xác nhận là đúng' },
       },
     ],
     answer: 'changed-but-exaggerated',
@@ -200,12 +200,12 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
         text: { en: 'It is one uniform area that works for language and nothing else', vi: 'Nó là một vùng đồng nhất, chỉ lo ngôn ngữ chứ không làm gì khác' },
       },
       {
-        id: 'no-language-role',
-        text: { en: 'It turned out to play no part in language at all', vi: 'Hoá ra nó hoàn toàn không tham gia vào ngôn ngữ' },
+        id: 'mouth-only',
+        text: { en: 'It moves the mouth but plays no part in language', vi: 'Nó điều khiển miệng chứ không tham gia vào ngôn ngữ' },
       },
       {
-        id: 'visual-system',
-        text: { en: 'It is mainly a part of the visual system', vi: 'Nó chủ yếu là một phần của hệ thống thị giác' },
+        id: 'all-language',
+        text: { en: 'It has several parts, but all of them serve language only', vi: 'Nó gồm nhiều phần, nhưng phần nào cũng chỉ lo ngôn ngữ' },
       },
     ],
     answer: 'two-networks',
@@ -261,7 +261,7 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
       { id: 'right-side', text: { en: 'On the right side of the body', vi: 'Nửa người bên phải' } },
       { id: 'left-side', text: { en: 'On the left side of the body', vi: 'Nửa người bên trái' } },
       { id: 'both-sides', text: { en: 'On both sides to the same degree', vi: 'Cả hai bên, mức độ như nhau' } },
-      { id: 'neck-only', text: { en: 'In the muscles of the neck only', vi: 'Chỉ ở các cơ vùng cổ' } },
+      { id: 'legs-only', text: { en: 'In both legs, but not in the arms', vi: 'Ở cả hai chân, còn hai tay thì không' } },
     ],
     answer: 'right-side',
     explanation: {
@@ -282,7 +282,7 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
       { id: 'fine-movements', text: { en: 'They make precise, delicate movements', vi: 'Chúng làm những cử động tinh tế, chính xác' } },
       { id: 'largest-muscles', text: { en: 'They contain the largest muscles of the body', vi: 'Chúng có những cơ lớn nhất trên cơ thể' } },
       { id: 'closest-to-brain', text: { en: 'They are the body parts closest to the brain', vi: 'Chúng là những bộ phận nằm gần não nhất' } },
-      { id: 'most-heat', text: { en: 'They lose more heat than the rest of the body', vi: 'Chúng mất nhiệt nhiều hơn phần còn lại của cơ thể' } },
+      { id: 'most-strength', text: { en: 'They need more strength than the trunk and legs', vi: 'Chúng cần nhiều sức hơn thân mình và chân' } },
     ],
     answer: 'fine-movements',
     explanation: {
@@ -502,7 +502,7 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
       { id: 'other-areas', text: { en: 'Other areas, such as the insula, also process pain', vi: 'Các vùng khác như thuỳ đảo cũng xử lý cảm giác đau' } },
       { id: 'made-in-skin', text: { en: 'Pain is created entirely in the skin, not in the brain', vi: 'Cảm giác đau được tạo ra hoàn toàn ở da chứ không ở não' } },
       { id: 'no-pain-role', text: { en: 'This area receives no pain signals whatsoever', vi: 'Vùng này hoàn toàn không nhận tín hiệu đau nào' } },
-      { id: 'regrows', text: { en: 'The damaged cortex grows back within a few hours', vi: 'Phần vỏ não bị tổn thương mọc lại sau vài giờ' } },
+      { id: 'other-half', text: { en: 'The same area in the other half of the brain takes over fully', vi: 'Vùng tương ứng ở nửa não bên kia làm thay hoàn toàn' } },
     ],
     answer: 'other-areas',
     explanation: {
@@ -525,16 +525,16 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
         text: { en: 'Movement areas get less information about touch and position', vi: 'Vùng vận động nhận ít thông tin hơn về xúc giác và tư thế' },
       },
       {
-        id: 'muscles-gone',
-        text: { en: 'The muscles of the hand waste away as soon as the damage occurs', vi: 'Cơ bàn tay teo đi ngay khi tổn thương xảy ra' },
+        id: 'direct-orders',
+        text: { en: 'This area sends most of the orders to the hand muscles itself', vi: 'Chính vùng này gửi phần lớn mệnh lệnh tới các cơ bàn tay' },
       },
       {
         id: 'spinal-cord-silent',
         text: { en: 'The spinal cord stops carrying any signals to the hand', vi: 'Tuỷ sống ngừng hẳn việc truyền tín hiệu tới bàn tay' },
       },
       {
-        id: 'vision-lost',
-        text: { en: 'The person can no longer see what the hand is doing', vi: 'Người đó không còn nhìn thấy bàn tay mình đang làm gì' },
+        id: 'wrong-fingers',
+        text: { en: 'Orders from the movement areas now reach the wrong fingers', vi: 'Mệnh lệnh từ vùng vận động nay đi nhầm sang ngón khác' },
       },
     ],
     answer: 'less-feedback',
@@ -817,7 +817,7 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
       },
       {
         id: 'always-lost',
-        text: { en: 'Every patient studied has lost the feeling of disgust for good', vi: 'Mọi người được nghiên cứu đều mất hẳn cảm giác ghê tởm, không trừ ai' },
+        text: { en: 'Every patient studied has lost the feeling of disgust', vi: 'Mọi người được nghiên cứu đều mất cảm giác ghê tởm' },
       },
       {
         id: 'stronger',
@@ -846,8 +846,8 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
     options: [
       { id: 'rarely-alone', text: { en: 'It is very rarely damaged on its own', vi: 'Rất hiếm khi chỉ riêng nó bị tổn thương' } },
       { id: 'too-small', text: { en: 'It is too small to appear on any brain scan', vi: 'Nó quá nhỏ nên không hiện trên ảnh quét não nào' } },
-      { id: 'half-of-people', text: { en: 'Only half of all people have an insula', vi: 'Chỉ một nửa số người có thuỳ đảo' } },
-      { id: 'no-effects', text: { en: 'Damage there never causes any change', vi: 'Tổn thương ở đó không bao giờ gây thay đổi gì' } },
+      { id: 'few-links', text: { en: 'It has too few links with other areas', vi: 'Nó có quá ít liên kết với các vùng khác' } },
+      { id: 'no-effects', text: { en: 'Damage there causes no change that can be noticed', vi: 'Tổn thương ở đó không gây ra thay đổi nào nhận thấy được' } },
     ],
     answer: 'rarely-alone',
     explanation: {
@@ -884,9 +884,9 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
     },
     options: [
       { id: 'different-links', text: { en: 'Its parts are linked with different areas', vi: 'Mỗi phần của nó liên kết với những vùng khác nhau' } },
-      { id: 'no-links', text: { en: 'It has no links with any other brain area', vi: 'Nó không liên kết với bất kỳ vùng não nào khác' } },
-      { id: 'sleep-only', text: { en: 'It works only while a person is asleep', vi: 'Nó chỉ hoạt động khi người ta đang ngủ' } },
-      { id: 'left-only', text: { en: 'It is found only in the left half of the brain', vi: 'Nó chỉ có ở nửa não bên trái' } },
+      { id: 'receives-only', text: { en: 'It receives signals but sends none out', vi: 'Nó chỉ nhận tín hiệu chứ không gửi đi đâu' } },
+      { id: 'place-varies', text: { en: 'It lies in a different place in each person', vi: 'Vị trí của nó ở mỗi người một khác' } },
+      { id: 'part-of-callosum', text: { en: 'It is really a part of the corpus callosum', vi: 'Thật ra nó là một phần của thể chai' } },
     ],
     answer: 'different-links',
     explanation: {
@@ -938,7 +938,7 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
     options: [
       { id: 'parietal-hippocampus', text: { en: 'The parietal lobe and the hippocampus', vi: 'Thuỳ đỉnh và hồi hải mã' } },
       { id: 'cerebellum-medulla', text: { en: 'The cerebellum and the medulla', vi: 'Tiểu não và hành não' } },
-      { id: 'pons-spinal-cord', text: { en: 'The pons and the lower end of the spinal cord', vi: 'Cầu não và đầu dưới của tuỷ sống' } },
+      { id: 'pons-spinal-cord', text: { en: 'The pons and the spinal cord', vi: 'Cầu não và tuỷ sống' } },
       { id: 'pituitary-hypothalamus', text: { en: 'The pituitary gland and the hypothalamus', vi: 'Tuyến yên và vùng dưới đồi' } },
     ],
     answer: 'parietal-hippocampus',

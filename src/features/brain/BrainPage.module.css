@@ -1,4 +1,4 @@
-/* Styles for BrainPage. Phones first; the panel moves from the bottom to the right on wide screens. */
+/* Styles for BrainPage. Phones first; the panel moves from the bottom to the right on wide and on low screens. */
 
 /* Fills exactly the space between the bars; the soft light behind the model gives it depth. */
 .stage {
@@ -14,6 +14,17 @@
   position: absolute;
   inset: 0;
   display: flex;
+}
+
+/* The part of the stage that nothing covers, where the brain belongs. Only measured, never seen. */
+.free {
+  position: absolute;
+  inset: 4rem 0 7.375rem;
+  visibility: hidden;
+}
+
+.stage[data-region-open='true'] .free {
+  inset: 3.75rem 0 48%;
 }
 
 .finder {
@@ -73,6 +84,7 @@
 
 .slider {
   width: 100%;
+  max-width: 23rem;
   padding: var(--space-2) var(--space-4) 0;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -131,7 +143,7 @@
   }
 }
 
-@media (width < 56rem) {
+@media (width < 35rem), (width < 56rem) and (height > 500px) {
   /* The sheet covers this area; hidden controls must not be reachable either. */
   .stage[data-region-open='true'] .controls {
     visibility: hidden;
@@ -147,9 +159,17 @@
   }
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .stage {
     --panel-width: clamp(20rem, 28vw, 25rem);
+  }
+
+  .free {
+    inset: 0 0 7.875rem;
+  }
+
+  .stage[data-region-open='true'] .free {
+    inset: 0 calc(var(--panel-width) + var(--page-gutter)) 6rem 0;
   }
 
   .finder {
@@ -197,5 +217,69 @@
       translate: 2rem 0;
       opacity: 0;
     }
+  }
+}
+
+/* A phone held sideways: search and slider in a column at the left, buttons at the right, the brain in between with the
+   whole height. An open panel takes the place of slider and buttons. */
+@media (height <= 500px) and (width >= 35rem) {
+  .stage {
+    --panel-width: clamp(16rem, 38vw, 21rem);
+    --column-width: clamp(11rem, 29vw, 16rem);
+  }
+
+  .free {
+    inset: 0 calc(var(--page-gutter) + var(--tap-target)) 0 calc(var(--page-gutter) + var(--column-width));
+  }
+
+  .stage[data-region-open='true'] .free {
+    inset: 3.5rem calc(var(--panel-width) + var(--page-gutter)) 0 0;
+  }
+
+  .finder {
+    top: var(--space-1);
+    width: var(--column-width);
+    max-height: calc(100% - var(--space-1) - var(--space-3));
+  }
+
+  .controls {
+    grid-template-columns: var(--column-width) 1fr;
+    grid-template-rows: 1fr auto auto;
+    padding-bottom: var(--space-3);
+  }
+
+  .controls > [role='group'] {
+    grid-area: 2 / 2;
+    margin-bottom: var(--space-2);
+  }
+
+  .controls > :not([role='group'], .peel) {
+    grid-area: 3 / 2;
+    justify-self: end;
+  }
+
+  .peel {
+    grid-area: 2 / 1 / span 2;
+  }
+
+  .slider {
+    padding-inline: var(--space-3);
+  }
+
+  .hint {
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .slot {
+    inset-block: var(--space-1) var(--space-3);
+  }
+
+  .stage[data-region-open='true'] .controls {
+    visibility: hidden;
+  }
+
+  .stage[data-region-open='true'] .finder > section {
+    display: none;
   }
 }

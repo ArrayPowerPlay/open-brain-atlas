@@ -2,8 +2,8 @@
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { largestDifference, readPixelStats } from './support/pixels.ts';
-import { waitForStillScene } from './support/scene.ts';
+import { largestDifference, measureBrain, readPixelStats } from './support/pixels.ts';
+import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -327,5 +327,56 @@ for (const language of ['en-US', 'vi-VN']) {
       expect((close?.x ?? 0) + (close?.width ?? 0)).toBeLessThanOrEqual(320);
       expect(close?.width).toBeGreaterThanOrEqual(44);
     });
+  });
+}
+
+for (const [width, height] of LOW_SCREENS) {
+  test.describe(`a phone held sideways, ${width} by ${height}`, () => {
+    test.use({ locale: 'vi-VN', viewport: { width, height } });
+
+    test('shows a large brain clear of its controls', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await open(page);
+      const brain = await measureBrain(page);
+      expect(brain.height).toBeGreaterThan(height * 0.55);
+      expect(brain.width).toBeGreaterThan(270);
+      const controls = [page.getByRole('combobox'), page.getByRole('slider'), page.getByRole('button', { name: 'Phóng to' })];
+      for (const control of controls) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+        const box = await control.boundingBox();
+        // The corners of the box around the brain are empty, so a little may be shared.
+        if (box) expect(overlap(brain, box).width).toBeLessThan(30);
+      }
+    });
+
+    test('puts the panel beside the brain', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await open(page, '#/region/motor-cortex');
+      await expect(title(page)).toBeVisible();
+      await waitForStillScene(page);
+      const brain = await measureBrain(page);
+      const beside = await panel(page).boundingBox();
+      if (!beside) throw new Error('There is no panel');
+      expect(brain.width).toBeGreaterThan(260);
+      expect(brain.x + brain.width).toBeLessThanOrEqual(beside.x);
+      expect(beside.height).toBeGreaterThan(height * 0.7);
+      expect(beside.y + beside.height).toBeLessThanOrEqual(height);
+      await expect(panel(page).getByRole('heading', { name: 'Vị trí' })).toBeInViewport({ ratio: 1 });
+      await panel(page).getByRole('button', { name: 'Đóng' }).click();
+      await expect(panel(page)).toHaveCount(0);
+    });
+  });
+}
+
+for (const [width, height] of [[768, 1024], [844, 1000]] as const) {
+  test(`the slider fills its card in a window of ${width} by ${height}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'The size is set here, so one project is enough');
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const slider = await page.getByRole('slider').boundingBox();
+    const card = await page.getByRole('slider').locator('xpath=ancestor::div[1]').boundingBox();
+    if (!slider || !card) throw new Error('The slider is missing');
+    expect(slider.width).toBeGreaterThan(card.width * 0.85);
+    expect(slider.width).toBeGreaterThan(250);
   });
 }

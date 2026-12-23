@@ -53,7 +53,7 @@ function OutcomePin({ outcome }: { outcome: 'right' | 'wrong' }) {
   );
 }
 
-/** Returns how much of the lower part of the scene is covered by the controls. On phones they stand below it. */
+/** Returns how much of the lower part of the scene is covered by the controls. On phones they stand below or beside it. */
 function useCoveredHeight(isOpen: boolean) {
   const scene = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -61,9 +61,10 @@ function useCoveredHeight(isOpen: boolean) {
   useLayoutEffect(() => {
     /** Compares both places on the page. */
     const measure = () => {
-      const edge = controls.current?.getBoundingClientRect().top;
-      const end = scene.current?.getBoundingClientRect().bottom;
-      setBottom(edge === undefined || end === undefined ? 0 : Math.max(end - edge, 0));
+      const bar = controls.current?.getBoundingClientRect();
+      const picture = scene.current?.getBoundingClientRect();
+      const isInFront = bar && picture && bar.left < picture.right;
+      setBottom(isInFront ? Math.max(picture.bottom - bar.top, 0) : 0);
     };
     measure();
     window.addEventListener('resize', measure);

@@ -21,7 +21,7 @@ export const voltage = keyframes([
   [rest.end, REST],
   [depolarization.start, THRESHOLD],
   [depolarization.start + 2.4, -18],
-  [peak.start + 0.6, PEAK],
+  [peak.start + 1.6, PEAK],
   [repolarization.start + 2, -30],
   [repolarization.end, REST],
   [hyperpolarization.start + 2, -78],
@@ -35,12 +35,12 @@ export const sodiumGate = (time: number) =>
 
 /** How far the Na⁺ channel's second gate plugs it (0–1). It lets go only after the main gate has shut. */
 export const sodiumPlug = (time: number) =>
-  ramp(time, peak.start + 0.2, peak.start + 1) *
+  ramp(time, peak.start + 1.2, peak.start + 2) *
   (1 - ramp(time, hyperpolarization.start + 0.5, hyperpolarization.start + 1.7));
 
 /** How far the K⁺ channel is open (0–1). It opens later than the Na⁺ channel and is slow to close. */
 export const potassiumGate = (time: number) =>
-  ramp(time, peak.start + 1.2, peak.start + 3) *
+  ramp(time, peak.start + 2.6, peak.start + 4.4) *
   (1 - ramp(time, hyperpolarization.start + 2.6, hyperpolarization.end - 0.2));
 
 /** Time one ion needs from its place on one side to its place on the other. */
@@ -51,5 +51,5 @@ const crossings = (count: number, start: number, end: number) =>
   Array.from({ length: count }, (_, index) => start + ((end - CROSSING_SECONDS - start) * index) / (count - 1));
 
 /** When each Na⁺ sets off into the cell, and each K⁺ out of it. Only a few do: see actionPotentialLayout.ts. */
-export const SODIUM_CROSSINGS = crossings(4, depolarization.start, peak.start + 0.5);
-export const POTASSIUM_CROSSINGS = crossings(4, peak.start + 1.9, hyperpolarization.start + 3.2);
+export const SODIUM_CROSSINGS = crossings(4, depolarization.start, peak.start + 1.5);
+export const POTASSIUM_CROSSINGS = crossings(4, peak.start + 3.3, hyperpolarization.start + 3.2);

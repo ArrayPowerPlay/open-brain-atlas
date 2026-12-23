@@ -7,6 +7,12 @@ import { neuronScenes, phaseIndexAt, phaseRange, sceneDuration } from '../../../
 import { resolveSource } from '../../../src/data/sources.ts';
 import { checkId, checkText, checkUrl, findDuplicates } from './checks.ts';
 
+/** Most syllables (Vietnamese) or words (English) per second that a beginner can read while watching the picture. */
+const PACE = { vi: 4, en: 3 };
+
+/** Counts what spaces separate: words in English, syllables in Vietnamese. */
+const countWords = (text: string) => text.split(/\s+/).length;
+
 describe('neuron scenes', () => {
   it('have unique ids and titles', () => {
     expect(findDuplicates(neuronScenes.map((scene) => scene.id))).toEqual([]);
@@ -38,6 +44,33 @@ describe('neuron scenes', () => {
   it.each(neuronScenes.map((scene) => [scene.id, scene] as const))('%s gives each phase time to be read', (_, scene) => {
     for (const phase of scene.phases) expect(phase.seconds, phase.id).toBeGreaterThanOrEqual(3);
     expect(sceneDuration(scene)).toBeLessThanOrEqual(45);
+    const tooFast = scene.phases.flatMap(({ id, seconds, text }) =>
+      (['vi', 'en'] as const).flatMap((language) => {
+        const pace = countWords(text[language]) / seconds;
+        return pace > PACE[language] ? [`${id} (${language}): ${pace.toFixed(1)} per second`] : [];
+      }),
+    );
+    expect(tooFast).toEqual([]);
+  });
+
+  it('are written in British English, like the rest of the site', () => {
+    const texts = neuronScenes.flatMap((scene) => [
+      scene.title, scene.description, ...scene.phases.flatMap(({ title, text }) => [title, text]), ...Object.values(scene.labels), ...scene.simplified,
+    ]);
+    const american = /\b(\w*meters?|neighbor\w*|\w*colou?r(?<!colour)|center\w*|fiber\w*|behavior\w*|gray|\w+(?<!s)ize[ds]?(?<!size[ds]?))\b/i;
+    expect(texts.map(({ en }) => en).filter((text) => american.test(text))).toEqual([]);
+  });
+
+  it('introduce every ion by name before they use its symbol', () => {
+    const names = { 'Na⁺': ['sodium', 'natri'], 'K⁺': ['potassium', 'kali'], 'Ca²⁺': ['calcium', 'canxi'], 'Mg²⁺': ['magnesium', 'magiê'] };
+    for (const scene of neuronScenes) {
+      for (const [symbol, [en, vi]] of Object.entries(names)) {
+        const first = scene.phases.find(({ text }) => text.en.replaceAll('Na⁺/K⁺', '').includes(symbol));
+        if (!first) continue;
+        expect(first.text.en, `${scene.id} ${first.id}`).toMatch(new RegExp(`${en}\\b[^.]*\\(${symbol}\\)`, 'i'));
+        expect(first.text.vi, `${scene.id} ${first.id}`).toMatch(new RegExp(`${vi}\\s\\(${symbol}\\)`, 'i'));
+      }
+    }
   });
 });
 

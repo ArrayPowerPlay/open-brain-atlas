@@ -2,22 +2,26 @@
 
 .marks {
   display: flex;
-  gap: 0.3125rem;
+  align-items: center;
+  min-width: 0;
+  gap: clamp(0.125rem, 0.7vw, 0.3125rem);
 }
 
 .marks span {
   display: grid;
   place-items: center;
+  /* Smaller where the card is narrow. */
   width: 1rem;
-  height: 1rem;
+  min-width: 0;
+  aspect-ratio: 1;
   border-radius: var(--radius-full);
   color: var(--color-surface);
   background: var(--color-border);
 }
 
 .marks svg {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 75%;
+  height: 75%;
   stroke-width: 3.4;
 }
 

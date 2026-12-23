@@ -60,6 +60,25 @@ describe('getMeshLook', () => {
     expect(getMeshLook('white-matter', chosen).visible).toBe(false);
   });
 
+  it.each(['midbrain', 'pons', 'medulla'] as const)('turns the cerebellum and the rest of the brainstem to glass around the %s', (id) => {
+    const chosen = view({ highlighted: [id] });
+    expect(getMeshLook('cerebellum', chosen)).toMatchObject({ visible: true, solid: false, muted: true });
+    for (const other of ['midbrain', 'pons', 'medulla']) expect(getMeshLook(other, chosen).solid).toBe(other === id);
+    expect(getMeshLook('cerebellum', view({ highlighted: [id, 'cerebellum'] })).solid).toBe(true);
+    expect(getMeshLook('cerebellum', view({ highlighted: ['occipital-lobe'] })).solid).toBe(true);
+  });
+
+  it('shows deep regions only once the white matter around them is gone', () => {
+    const whiteMatter = view({ visibleLayers: LAYERS.slice(1) });
+    expect(getMeshLook('white-matter', whiteMatter).visible).toBe(true);
+    expect(getMeshLook('cerebellum', whiteMatter).visible).toBe(true);
+    for (const id of ['amygdala', 'hippocampus', 'hypothalamus']) expect(getMeshLook(id, whiteMatter).visible).toBe(false);
+    // It is white matter itself, and closes the gap between the two halves.
+    expect(getMeshLook('corpus-callosum', whiteMatter).visible).toBe(true);
+    expect(getMeshLook('amygdala', view({ visibleLayers: LAYERS.slice(1), highlighted: ['amygdala'] })).visible).toBe(true);
+    expect(getMeshLook('amygdala', view({ visibleLayers: LAYERS.slice(2) })).visible).toBe(true);
+  });
+
   it('draws both sides of a cortical sheet only when its neighbours no longer cover its back', () => {
     expect(getMeshLook('frontal-lobe', view()).doubleSided).toBe(false);
     expect(getMeshLook('frontal-lobe', view({ highlighted: ['frontal-lobe'] })).doubleSided).toBe(false);

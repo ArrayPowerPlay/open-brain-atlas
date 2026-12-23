@@ -9,9 +9,10 @@ import { functionQuestions } from '../../data/quiz/index.ts';
 import { displayName, getRegion, isRegionId, LAYERS, REGIONS, type RegionId } from '../../data/regions/index.ts';
 import type { BrainCanvasProps } from '../brain/scene/BrainCanvas.tsx';
 import { supportsWebGL } from '../brain/scene/webgl.ts';
+import { byFunction } from './engine/byFunction.ts';
 import { findRegion } from './engine/findRegion.ts';
 import { figureOf, hiddenLabels } from './engine/hiddenLabels.ts';
-import { ROUND_LENGTH } from './engine/round.ts';
+import { ROUND_LENGTH, type Round } from './engine/round.ts';
 import QuizPage from './QuizPage.tsx';
 import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
 
@@ -75,6 +76,16 @@ function goTo(hash: string) {
 function open(hash = '#/quiz') {
   window.location.hash = hash;
   return render(<QuizPage />);
+}
+
+/** Opens a mode whose round is over, with a number of right answers. */
+function openFinished(mode: 'by-function' | 'hidden-labels', points: number) {
+  const source = mode === 'by-function' ? byFunction : hiddenLabels;
+  const question = source.build(source.cards[0]?.id ?? '', () => 0);
+  const results = Array.from({ length: ROUND_LENGTH }, (_, index) => ({ regionId: question.regionId, correct: index < points }));
+  const round: Round = { question, chosen: question.answer, results, finished: true };
+  sessionStorage.setItem(`${ROUND_KEY}${mode}`, JSON.stringify(round));
+  open(`#/quiz/${mode}`);
 }
 
 const options = () => within(screen.getByRole('list')).getAllByRole('button');
@@ -208,6 +219,30 @@ describe('guess by function', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Play another round' }));
     expect(screen.getByText(/Question 1 of 10/)).toBeInTheDocument();
+  });
+
+  it.each([
+    [10, 'Every single one'],
+    [9, 'Nicely done'],
+    [7, 'Nicely done'],
+    [6, 'You know some of these'],
+    [4, 'You know some of these'],
+    [3, 'This round was a hard one'],
+    [1, 'This round was a hard one'],
+    [0, 'This round was a hard one'],
+  ])('comments honestly on %i of 10 right', (points, comment) => {
+    openFinished('by-function', points);
+    expect(screen.getByText(new RegExp(comment))).toBeInTheDocument();
+  });
+
+  it.each([
+    [10, 'You remembered every name'],
+    [7, 'You remembered most of the names'],
+    [5, 'You remembered some of the names'],
+    [1, 'Most of these names have not stuck yet'],
+  ])('comments on %i of 10 names that the visitor remembered', (points, comment) => {
+    openFinished('hidden-labels', points);
+    expect(screen.getByText(new RegExp(comment))).toBeInTheDocument();
   });
 
   it('keeps the question and the order of its answers in the other language', () => {

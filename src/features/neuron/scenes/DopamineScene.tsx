@@ -243,12 +243,15 @@ function Outcome({ box, index, time }: { box: Box; index: number; time: number }
   const level = floor - (BASELINE / HIGHEST_RATE) * (floor - top);
   const curve = Array.from({ length: 81 }, (_, step) => point(from + (step / 80) * (to - from) * shown));
   const juice = point(JUICE).x;
+  // Only once the trials have faded out, so that both never lie on top of each other.
+  const visible = ramp(time, error.start + 0.3 + index * 0.9, error.start + 0.9 + index * 0.9);
+  if (visible <= 0) return null;
   return (
-    <g opacity={ramp(time, error.start + 0.2 + index * 0.9, error.start + 0.8 + index * 0.9)}>
+    <g opacity={visible}>
       <text className={styles.verdict} x={box.x} y={box.y + 14}>
         {sign}
       </text>
-      <text className={styles.place} x={box.x + 16} y={box.y + 14}>
+      <text className={styles.place} x={box.x + 20} y={box.y + 14}>
         {pick(dopaminePredictionError.labels[name])}
       </text>
       <line className={styles.guide} x1={juice} x2={juice} y1={top + 14} y2={floor} />

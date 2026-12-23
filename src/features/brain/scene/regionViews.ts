@@ -10,10 +10,10 @@ export type Direction = readonly [number, number, number];
 /**
  * What covers the region:
  * - `surface`: nothing, it can be seen from outside;
- * - `inside`: cortex, white matter and other deep parts;
- * - `stem`: cortex and white matter; the parts around it at the base of the brain may stay.
+ * - `inside`: cortex, white matter and other parts inside or below them. For the brainstem that includes the cerebellum,
+ *   whose many folds would draw more attention than the region.
  */
-export type Cover = 'surface' | 'inside' | 'stem';
+export type Cover = 'surface' | 'inside';
 
 /** Camera direction and cover of one region. */
 export interface RegionView {
@@ -42,7 +42,7 @@ export const REGION_VIEWS: Readonly<Record<RegionId, RegionView>> = {
   'basal-ganglia': { direction: [1, 0.25, 0.6], cover: 'inside' },
   ventricles: { direction: [1, 0.35, 0.5], cover: 'inside' },
   cerebellum: { direction: [0.8, 0.05, -1], cover: 'surface' },
-  midbrain: { direction: [1, 0.1, 0.5], cover: 'stem' },
-  pons: { direction: [1, 0.02, 0.6], cover: 'stem' },
-  medulla: { direction: [1, -0.05, 0.5], cover: 'stem' },
+  midbrain: { direction: [1, 0.1, 0.5], cover: 'inside' },
+  pons: { direction: [1, 0.02, 0.6], cover: 'inside' },
+  medulla: { direction: [1, -0.05, 0.5], cover: 'inside' },
 };

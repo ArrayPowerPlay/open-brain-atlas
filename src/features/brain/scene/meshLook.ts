@@ -68,8 +68,16 @@ export function regionOfMesh(mesh: string): RegionId | null {
 const UNCOVER: Readonly<Record<Cover, { glass: readonly Layer[]; hidden: readonly Layer[] }>> = {
   surface: { glass: [], hidden: [] },
   inside: { glass: ['cortex', 'deep', 'brainstem-cerebellum'], hidden: ['white-matter'] },
-  stem: { glass: ['cortex', 'deep'], hidden: ['white-matter'] },
 };
+
+/**
+ * Tells whether a mesh lies inside the white matter that is now on the outside. Without the cortex a few deep regions
+ * would stick out of it as coloured lumps. The corpus callosum is white matter itself, so it stays.
+ */
+function isBuried(mesh: string, layer: Layer, visibleLayers: readonly Layer[]): boolean {
+  const isOutside = visibleLayers.includes('white-matter') && !visibleLayers.includes('cortex');
+  return isOutside && layer === 'deep' && mesh !== 'corpus-callosum';
+}
 
 /** Returns what has to move out of the way of one region. */
 const uncoverOf = (id: RegionId) => UNCOVER[REGION_VIEWS[id].cover];
@@ -94,10 +102,11 @@ export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   let solid = !isGlassFor(uncover);
   if (isHighlighted) solid = isGlassFor(forHighlighted) || layer !== 'cortex' || !isGlassFor(forMissed);
   else if (isMissed) solid = !isGlassFor(forHighlighted);
+  const isPeeledOff = !visibleLayers.includes(layer) || isBuried(mesh, layer, visibleLayers);
   const cortexOpened = !visibleLayers.includes('cortex') || uncover.some(({ glass }) => glass.includes('cortex'));
 
   return {
-    visible: isHighlighted || isMissed || isKept || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
+    visible: isHighlighted || isMissed || isKept || (!isPeeledOff && !uncover.some(({ hidden }) => hidden.includes(layer))),
     solid,
     muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
     accented: isNeutral,

@@ -94,7 +94,7 @@ const LAG = 0.34;
 
 /** Beats that tighten during the rhythm and come apart afterwards. */
 export const BEATS: readonly Beat[] = [
-  { time: brake.start + 5.3, spreadOut: 0.42, share: 0.6 },
+  { time: brake.end - 1.2, spreadOut: 0.42, share: 0.6 },
   ...[0.32, 0.2, 0.12, 0.07, 0.05, 0.05, 0.06].map((spreadOut, index) => ({
     time: rhythm.start + 0.35 + index * PERIOD,
     spreadOut,
@@ -110,7 +110,7 @@ export const BEATS: readonly Beat[] = [
 function arrange(): Spike[] {
   const list: Spike[] = [];
   // Quiet: single spikes, never two at once.
-  for (let index = 0; index < 9; index += 1) {
+  for (let index = 0; index < 13; index += 1) {
     list.push({ cell: Math.floor(scatter(index + 11) * CELL_COUNT), time: quiet.start + 0.6 + index * 0.55 + scatter(index + 31) * 0.45 });
   }
   // The wave runs along the connections.

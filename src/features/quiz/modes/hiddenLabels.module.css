@@ -145,8 +145,9 @@
   grid-auto-flow: column;
   gap: var(--space-2);
   margin-inline: calc(-1 * var(--page-gutter));
-  padding: var(--space-2) var(--page-gutter) var(--space-3);
-  background: linear-gradient(transparent, var(--color-bg) var(--space-3));
+  margin-top: calc(-1 * var(--space-2));
+  padding: var(--space-4) var(--page-gutter) var(--space-3);
+  background: linear-gradient(transparent, var(--color-bg) var(--space-4));
 }
 
 .actions:focus {
@@ -171,7 +172,7 @@
   font-size: var(--text-xs);
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .scene {
     position: absolute;
     inset: 0;
@@ -217,9 +218,49 @@
   }
 
   .actions {
-    position: static;
-    margin: 0;
-    padding: var(--space-2) 0 0;
+    margin-inline: 0;
+    padding-inline: 0;
+    background: linear-gradient(transparent, var(--color-surface) var(--space-4));
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  /* Phones have no keys. */
+  .actions kbd {
+    display: none;
+  }
+
+  /* The labels end above the bar, which would cover them. */
+  .scene {
+    bottom: 2rem;
+  }
+
+  .bar {
+    bottom: 0;
+    justify-content: space-between;
+    padding-left: var(--space-1);
+  }
+
+  .bar > * {
+    pointer-events: auto;
+  }
+
+  .showAll {
     background: none;
+    box-shadow: none;
+  }
+
+  .reset {
+    display: block;
+  }
+
+  .name {
+    max-width: 8rem;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .solutionName {
+    font-size: var(--text-md);
   }
 }

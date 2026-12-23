@@ -3,7 +3,7 @@
  * Na⁺ outside and much more K⁺ inside, and an action potential hardly changes that. So many ions stay where they are,
  * only a few cross, and the difference between both sides stays plain to see at every moment.
  */
-import { curve, pointAt, type Point } from '../drawing/geometry.ts';
+import { channelWall, curve, pointAt, type Point } from '../drawing/geometry.ts';
 import { ION_RADIUS, type IonKind } from '../drawing/Ion.tsx';
 import { clamp01, drift, ease, pulse, scatter } from '../drawing/motion.ts';
 import { CROSSING_SECONDS, POTASSIUM_CROSSINGS, SODIUM_CROSSINGS } from './actionPotentialModel.ts';
@@ -18,6 +18,9 @@ export interface IonPlan {
 
 /** Distance from the middle of a channel to its outer edge. */
 export const CHANNEL_WIDTH = 28;
+
+/** Height of a channel in a membrane whose half thickness is given. It reaches a little past both sides. */
+export const channelHeight = (half: number) => half * 2 + 34;
 
 /** Size and place of a label. */
 interface LabelPlace {
@@ -58,7 +61,8 @@ interface Area {
   height: number;
 }
 
-interface LayoutOptions extends Omit<Layout, 'ions' | 'lipids'> {
+interface LayoutOptions extends Omit<Layout, 'ions' | 'lipids' | 'labels'> {
+  labels: Record<'sodium' | 'potassium', LabelPlace & { pointsAt?: { channel: number; side: -1 | 1 } }>;
   outside: Area;
   inside: Area;
   columns: number;
@@ -138,9 +142,17 @@ function createLayout({ outside, inside, columns, rows, crossing, rare, ...base 
   }
 
   const sodium = plan(above, 'sodium', SODIUM_CROSSINGS, landings);
+  /** Adds the spot on a channel that a label points at. */
+  const aim = ({ pointsAt, ...label }: LayoutOptions['labels']['sodium']): LabelPlace => {
+    if (!pointsAt) return label;
+    const { x } = base.channels[pointsAt.channel]!;
+    const size = { width: CHANNEL_WIDTH, height: channelHeight(base.half) };
+    return { ...label, target: channelWall({ x, y: membraneAt(base, x) }, size, pointsAt.side, -0.78) };
+  };
   const vacated = sodium.filter(({ departure }) => departure !== undefined).map(({ home }) => home);
   return {
     ...base,
+    labels: { sodium: aim(base.labels.sodium), potassium: aim(base.labels.potassium) },
     ions: [
       ...sodium,
       ...plan(below, 'potassium', POTASSIUM_CROSSINGS, vacated),
@@ -171,8 +183,8 @@ export const WIDE = createLayout({
   wander: 3,
   graph: { x: 626, y: 60, width: 318, height: 350 },
   labels: {
-    sodium: { at: { x: 130, y: 168 }, target: { x: 122, y: 188 } },
-    potassium: { at: { x: 456, y: 168 }, target: { x: 464, y: 188 }, anchor: 'end' },
+    sodium: { at: { x: 134, y: 172 }, pointsAt: { channel: 0, side: 1 } },
+    potassium: { at: { x: 452, y: 172 }, anchor: 'end', pointsAt: { channel: 3, side: -1 } },
   },
   outsideLabel: 20,
   insideLabel: 472,
@@ -188,13 +200,13 @@ export const COMPACT = createLayout({
     { kind: 'potassium', x: 156 },
   ],
   charges: [9, 108, 204],
-  outside: { y: 18, height: 66 },
-  inside: { y: 216, height: 68 },
+  outside: { y: 16, height: 68 },
+  inside: { y: 215, height: 70 },
   columns: 6,
   rows: 2,
   crossing: 2,
   rare: 1,
-  wander: 1.8,
+  wander: 1.6,
   graph: { x: 230, y: 4, width: 146, height: 294 },
   labels: {
     sodium: { at: { x: 59, y: 97 }, anchor: 'middle' },

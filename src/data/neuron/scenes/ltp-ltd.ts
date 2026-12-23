@@ -6,19 +6,28 @@ import { AMPA_RECEPTORS, UTH_PLASTICITY } from '../sources.ts';
 
 export const ltpLtd = defineScene({
   id: 'ltp-ltd',
-  title: { en: 'LTP and LTD', vi: 'LTP và LTD' },
+  title: { en: 'Stronger or weaker synapses (LTP/LTD)', vi: 'Synapse mạnh lên, yếu đi (LTP/LTD)' },
   description: {
     en: 'A synapse on a small spine, with AMPA and NMDA receptors, next to a chart of the response. Strong activity lets in a lot of calcium and adds AMPA receptors, while long, weak activity lets in little and removes some.',
     vi: 'Một synapse trên gai nhánh có thụ thể AMPA và NMDA, bên cạnh là hình so sánh đáp ứng. Hoạt động mạnh cho nhiều canxi vào và thêm thụ thể AMPA, còn hoạt động yếu, kéo dài cho ít canxi vào và rút bớt thụ thể.',
   },
   phases: [
     {
+      id: 'receptors',
+      seconds: 6.5,
+      title: { en: 'Two kinds of receptor', vi: 'Hai loại thụ thể' },
+      text: {
+        en: 'This bump on a dendrite, a spine, has two kinds of receptor for chemical signals: AMPA and NMDA.',
+        vi: 'Phía dưới là gai nhánh, một mấu nhỏ trên sợi nhánh. Nó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
+      },
+    },
+    {
       id: 'before',
-      seconds: 6,
+      seconds: 6.5,
       title: { en: 'An ordinary signal', vi: 'Một tín hiệu bình thường' },
       text: {
-        en: 'Glutamate opens the AMPA receptors, and Na⁺ flows into the spine. It also reaches the NMDA receptors, but a magnesium ion (Mg²⁺) plugs them.',
-        vi: 'Glutamate làm thụ thể AMPA mở ra và Na⁺ đi vào gai nhánh. Nó cũng gắn vào thụ thể NMDA, nhưng một ion magiê (Mg²⁺) đang bịt chỗ này.',
+        en: 'The sender releases glutamate, a chemical messenger. AMPA receptors let sodium (Na⁺) in; magnesium (Mg²⁺) plugs the NMDA ones.',
+        vi: 'Neuron gửi thả ra glutamate, một chất mang tin. Thụ thể AMPA cho natri (Na⁺) vào. Thụ thể NMDA thì vẫn bị magiê (Mg²⁺) bịt kín.',
       },
     },
     {
@@ -26,8 +35,8 @@ export const ltpLtd = defineScene({
       seconds: 7,
       title: { en: 'Strong activity', vi: 'Hoạt động mạnh' },
       text: {
-        en: 'Now many signals arrive in quick succession. The inside of the spine turns so positive that Mg²⁺ is pushed out, and a lot of Ca²⁺ flows in through the NMDA receptors.',
-        vi: 'Giờ nhiều tín hiệu tới dồn dập. Bên trong gai nhánh trở nên dương tới mức đẩy Mg²⁺ ra, và nhiều Ca²⁺ đi vào qua thụ thể NMDA.',
+        en: 'Signals now come thick and fast. The spine turns so positive that Mg²⁺ is pushed out and much calcium (Ca²⁺) enters.',
+        vi: 'Giờ tín hiệu tới dồn dập. Bên trong gai nhánh trở nên dương tới mức đẩy Mg²⁺ ra, và nhiều canxi (Ca²⁺) đi vào.',
       },
     },
     {
@@ -44,26 +53,26 @@ export const ltpLtd = defineScene({
       seconds: 5.5,
       title: { en: 'LTP: a bigger response', vi: 'LTP: đáp ứng lớn hơn' },
       text: {
-        en: 'The same amount of glutamate now opens more channels, so the response is bigger. This lasting gain is long-term potentiation, or LTP.',
-        vi: 'Vẫn lượng glutamate đó, nhưng giờ có nhiều kênh mở hơn nên đáp ứng lớn hơn. Sự tăng lâu dài này gọi là tăng cường dài hạn (LTP).',
+        en: 'The same glutamate now causes a bigger response. This lasting gain is long-term potentiation (LTP).',
+        vi: 'Vẫn lượng glutamate đó nhưng đáp ứng lớn hơn. Sự tăng lâu dài này gọi là tăng cường dài hạn (LTP).',
       },
     },
     {
       id: 'weak',
-      seconds: 8.5,
+      seconds: 7.5,
       title: { en: 'Weak activity that goes on', vi: 'Hoạt động yếu, kéo dài' },
       text: {
-        en: 'At another synapse, slow signals keep coming for a long time. Only a little Ca²⁺ gets in. That sets off different reactions, and AMPA receptors are taken out of the membrane.',
-        vi: 'Ở một synapse khác, tín hiệu thưa thớt nhưng kéo dài. Chỉ một ít Ca²⁺ vào được. Mức này khởi động những phản ứng khác, và một số thụ thể AMPA bị rút khỏi màng.',
+        en: 'At another synapse, slow signals go on for long. Only a little Ca²⁺ gets in, and some AMPA receptors are removed.',
+        vi: 'Ở một synapse khác, tín hiệu thưa thớt nhưng kéo dài. Chỉ một ít Ca²⁺ vào được, và một số thụ thể AMPA bị rút khỏi màng.',
       },
     },
     {
       id: 'weaker',
-      seconds: 6,
+      seconds: 7,
       title: { en: 'LTD: a smaller response', vi: 'LTD: đáp ứng nhỏ hơn' },
       text: {
-        en: 'The same glutamate now gives a smaller response. This is long-term depression, or LTD. Thanks to it, synapses do not get stuck at their maximum and can still learn something new.',
-        vi: 'Cùng lượng glutamate nay cho đáp ứng nhỏ hơn, gọi là suy giảm dài hạn (LTD). Nhờ có nó, các synapse không bị kẹt ở mức mạnh nhất và vẫn còn học được điều mới.',
+        en: 'The response is now smaller: long-term depression (LTD). It saves synapses from getting stuck at full strength, so learning continues.',
+        vi: 'Đáp ứng nay nhỏ hơn: suy giảm dài hạn (LTD). Nhờ đó synapse không bị kẹt ở mức mạnh nhất và vẫn còn học được.',
       },
     },
   ],

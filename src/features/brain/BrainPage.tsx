@@ -46,8 +46,9 @@ export function BrainPage() {
 
   const stage = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
+  const free = useRef<HTMLDivElement>(null);
   const canvas = useRef<BrainCanvasHandle>(null);
-  const inset = useStageInset(stage, slot, selected !== null);
+  const inset = useStageInset(stage, free, selected !== null);
   const hint = hintPreference.use();
   const [has3D, setHas3D] = useState(supportsWebGL);
   const [reportFailure] = useState(() => () => setHas3D(false));
@@ -138,6 +139,7 @@ export function BrainPage() {
   return (
     <div ref={stage} className={styles.stage} data-region-open={selected !== null}>
       <h1 className="visually-hidden">Open Brain Atlas</h1>
+      <div ref={free} className={styles.free} />
 
       <div className={styles.finder}>
         <div className={styles.finderBar}>

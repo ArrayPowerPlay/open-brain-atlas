@@ -1,6 +1,9 @@
 /* Styles for NeuronPage. On every screen the picture, its controls and the whole explanation should fit without
-   scrolling, so there are three arrangements: phones, low windows and everything else. The same limits are used in
-   player/, and the choice of drawing in Stage.tsx follows them. */
+   scrolling, so there are four arrangements. The same limits are used in player/, and Stage.tsx follows them, too:
+   - phones: (width < 35rem), (width < 44rem) and (height > 500px), with an even tighter one below a height of 47rem
+   - phones held sideways, as in tokens.css: (height <= 500px) and (width >= 35rem)
+   - low windows: (width >= 44rem) and (500px < height < 54rem)
+   - everything else. */
 
 .page {
   display: grid;
@@ -140,7 +143,7 @@
 }
 
 /* Low phones, or phones whose browser bars are in the way: the tab bar already names the page. */
-@media (width < 44rem) and (height < 47rem) {
+@media (width < 35rem) and (height < 47rem), (width < 44rem) and (500px < height < 47rem) {
   .intro {
     position: absolute;
     overflow: hidden;
@@ -157,7 +160,7 @@
 }
 
 /* Low windows, such as a laptop with browser bars: title and scenes share one row. */
-@media (width >= 44rem) and (height < 54rem) {
+@media (width >= 44rem) and (500px < height < 54rem) {
   .page {
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -187,7 +190,10 @@
   .intro p {
     display: block;
   }
+}
 
+/* Wide and high enough for the list to stand beside the picture. */
+@media (width >= 72rem) and (height >= 54rem) {
   .scene h2 {
     position: static;
     width: auto;
@@ -195,10 +201,7 @@
     margin-bottom: var(--space-3);
     clip-path: none;
   }
-}
 
-/* Wide and high enough for the list to stand beside the picture. */
-@media (width >= 72rem) and (height >= 54rem) {
   .page {
     grid-template: auto 1fr / 14.5rem 1fr;
     gap: var(--space-5) var(--space-7);
@@ -214,5 +217,45 @@
     margin: 0 calc(-1 * var(--space-3));
     padding: 0;
     overflow: visible;
+  }
+}
+
+/* Phones held sideways: the picture takes the full height on the left; scenes, controls and explanation share the right.
+   The article and the player give up their boxes, so that their parts become part of this grid. */
+@media (height <= 500px) and (width >= 35rem) {
+  .page {
+    grid-template: auto auto 1fr / auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .intro {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .page > nav {
+    grid-area: 1 / 2;
+  }
+
+  .list {
+    margin-inline: 0;
+    padding: 0 0 0 var(--space-3);
+  }
+
+  .list a {
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .scene {
+    display: contents;
+  }
+
+  .notes,
+  .neighbours {
+    grid-column: 1 / -1;
   }
 }

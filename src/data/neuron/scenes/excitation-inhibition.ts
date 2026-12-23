@@ -14,38 +14,38 @@ export const excitationInhibition = defineScene({
   phases: [
     {
       id: 'rest',
-      seconds: 4.5,
+      seconds: 8,
       title: { en: 'Four inputs', vi: 'Bốn đầu vào' },
       text: {
-        en: 'This neuron listens to three excitatory inputs (+) and one inhibitory input (−). Its voltage rests at about −70 mV.',
-        vi: 'Neuron này nhận ba đầu vào kích thích (+) và một đầu vào ức chế (−). Điện thế của nó đang nghỉ ở khoảng −70 mV.',
+        en: 'Three excitatory inputs (+) push this neuron towards firing; one inhibitory input (−) holds it back. Its voltage rests near −70 mV.',
+        vi: 'Ba đầu vào kích thích (+) đẩy neuron này tới gần mức phát xung, một đầu vào ức chế (−) kìm nó lại. Điện thế đang nghỉ ở khoảng −70 mV.',
       },
     },
     {
       id: 'single',
-      seconds: 5,
+      seconds: 6,
       title: { en: 'One excitatory signal', vi: 'Một tín hiệu kích thích' },
       text: {
-        en: 'One excitatory input fires. The voltage rises a little, fails to reach the threshold and fades away.',
-        vi: 'Một đầu vào kích thích phát tín hiệu. Điện thế nhích lên một chút, chưa tới ngưỡng rồi tắt dần.',
+        en: 'One excitatory input fires. The voltage rises a little, misses the threshold for firing and fades away.',
+        vi: 'Một đầu vào kích thích phát tín hiệu. Điện thế nhích lên một chút, chưa tới ngưỡng phát xung rồi tắt dần.',
       },
     },
     {
       id: 'summation',
-      seconds: 4,
+      seconds: 5,
       title: { en: 'Signals add up', vi: 'Tín hiệu cộng dồn' },
       text: {
-        en: 'All three excitatory inputs fire at nearly the same time. Their small effects add up, which is called summation.',
+        en: 'All three excitatory inputs fire at nearly the same time. Their small effects add up.',
         vi: 'Cả ba đầu vào kích thích phát gần như cùng lúc. Các tác động nhỏ cộng dồn lại với nhau.',
       },
     },
     {
       id: 'spike',
-      seconds: 4.5,
+      seconds: 7,
       title: { en: 'The neuron fires', vi: 'Neuron phát xung' },
       text: {
-        en: 'At the start of the axon the total passes about −55 mV. The neuron fires an action potential that runs down the axon.',
-        vi: 'Ở đầu sợi trục, tổng điện thế vượt khoảng −55 mV. Neuron phát ra một điện thế hoạt động chạy dọc sợi trục.',
+        en: 'At the start of the axon, the total passes about −55 mV. The neuron fires an impulse, an action potential.',
+        vi: 'Ở đầu sợi trục, tổng điện thế vượt khoảng −55 mV. Neuron phát ra một xung (điện thế hoạt động) chạy dọc sợi trục.',
       },
     },
     {
@@ -59,11 +59,11 @@ export const excitationInhibition = defineScene({
     },
     {
       id: 'balance',
-      seconds: 7,
+      seconds: 7.5,
       title: { en: 'All four at once', vi: 'Cả bốn cùng lúc' },
       text: {
-        en: 'The same three excitatory signals arrive, this time together with the inhibitory one. The total stays below the threshold, so the neuron does not fire.',
-        vi: 'Vẫn ba tín hiệu kích thích đó, nhưng lần này có thêm tín hiệu ức chế. Tổng điện thế không tới ngưỡng, nên neuron không phát xung.',
+        en: 'The same three signals arrive together with the inhibitory one. The total stays below the threshold, so the neuron does not fire.',
+        vi: 'Vẫn ba tín hiệu kích thích đó, nhưng lần này có thêm tín hiệu ức chế. Tổng không tới ngưỡng nên neuron không phát xung.',
       },
     },
   ],

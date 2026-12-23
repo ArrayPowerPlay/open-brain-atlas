@@ -354,18 +354,12 @@ export const brainstemCerebellumQuestions: readonly FunctionQuestion[] = [
         },
       },
       {
-        id: 'skin-damage',
-        text: {
-          en: 'The skin of the face and body was damaged at the same time',
-          vi: 'Da ở mặt và ở thân đã bị tổn thương cùng một lúc',
-        },
+        id: 'odd-supply',
+        text: { en: 'The medulla only serves the left of the face and the right of the body', vi: 'Hành não chỉ phụ trách mặt bên trái và nửa thân bên phải' },
       },
       {
-        id: 'random',
-        text: {
-          en: 'Nerve pathways are laid out at random in each person',
-          vi: 'Đường dẫn thần kinh ở mỗi người được sắp xếp ngẫu nhiên',
-        },
+        id: 'same-crossing',
+        text: { en: 'Pathways from the face and the body all cross at one point', vi: 'Đường dẫn từ mặt và từ thân đều bắt chéo ở cùng một chỗ' },
       },
     ],
     answer: 'packed-pathways',

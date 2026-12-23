@@ -6,7 +6,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
 import { Channel } from '../drawing/Channel.tsx';
 import styles from '../drawing/drawing.module.css';
-import { curve, pointAt, smoothPath, type Point } from '../drawing/geometry.ts';
+import { channelWall, curve, pointAt, smoothPath, type Point } from '../drawing/geometry.ts';
 import { Ion, ION_RADIUS } from '../drawing/Ion.tsx';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, drift, ease, mix, pulse, ramp, scatter } from '../drawing/motion.ts';
@@ -39,6 +39,12 @@ const SPINE_EDGE = 268;
 const AMPA_PLACES = [-26, 26, -116, 116, -160, 160];
 const NMDA_PLACES = [-70, 70];
 const RELEASE_SITES = [-92, 0, 92];
+/** Size of the receptors, before scaling. */
+const AMPA_SIZE = { width: 17, height: 46 };
+const NMDA_SIZE = { width: 21, height: 51.5 };
+/** Height of the middle of the receptors: slightly below the membrane's edge, and lower towards its bent sides. */
+const receptorY = (x: number) => SPINE_EDGE + 4 + Math.max(0, Math.abs(x) - 120) * 0.12;
+
 /** Glutamate molecules drawn for one signal. */
 const MOLECULES = 15;
 
@@ -50,7 +56,23 @@ interface Layout {
   chart: { x: number; y: number; width: number; height: number };
   /** Where Ca²⁺ gathers in the right half of the spine, below its membrane. The left half mirrors it. */
   calcium: readonly [x: number, depth: number][];
-  labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
+  labels: Record<LabelId, LabelPlace>;
+}
+
+/** Place of a label. */
+interface LabelPlace {
+  at: Point;
+  target?: Point;
+  anchor?: 'start' | 'middle' | 'end';
+}
+
+/** How a layout places its labels. The two receptors are met at a height from -1 (upper end) to 1 (lower end). */
+interface LabelOptions {
+  sender: LabelPlace;
+  spine: LabelPlace;
+  glutamate: LabelPlace;
+  ampa: { at: Point; level: number };
+  nmda: { at: Point; level: number };
 }
 
 /** Builds the outlines for one screen shape. `floor` is the lower edge of the dendrite that carries the spine. */
@@ -58,7 +80,7 @@ function createLayout(
   { centre, scaleX, scaleY, top, floor }: { centre: number; scaleX: number; scaleY: number; top: number; floor: number },
   chart: Layout['chart'],
   calcium: Layout['calcium'],
-  createLabels: (place: Layout['place']) => Layout['labels'],
+  createLabels: (place: Layout['place']) => LabelOptions,
 ): Layout {
   const place = (x: number, y: number): Point => ({ x: centre + x * scaleX, y: top + y * scaleY });
   /** Mirrors half an outline to the other side and closes it. */
@@ -66,9 +88,16 @@ function createLayout(
     const points = [...half, ...half.map(([x, y]): [number, number] => [-x, y]).reverse()];
     return smoothPath(curve(points.map(([x, y]) => place(x, y))), true);
   };
+  const size = Math.sqrt(scaleX * scaleY);
+  const { ampa, nmda, ...others } = createLabels(place);
+  /** Lets a label point at the right wall of a receptor. */
+  const aim = ({ at, level }: LabelOptions['ampa'], x: number, { width, height }: typeof AMPA_SIZE): LabelPlace => ({
+    at,
+    target: channelWall(place(x, receptorY(x)), { width: width * size, height: height * size }, 1, level),
+  });
   return {
     place,
-    size: Math.sqrt(scaleX * scaleY),
+    size,
     terminal: [symmetric([[-28, -60], [-30, -10], [-72, 26], [-160, 48], [-206, 96], [-196, 158], [-140, SENDER_EDGE - 2], [-40, SENDER_EDGE]])],
     // A mushroom-shaped head on a thin neck that grows out of the dendrite below.
     spine: [
@@ -76,34 +105,43 @@ function createLayout(
     ],
     chart,
     calcium,
-    labels: createLabels(place),
+    labels: { ...others, ampa: aim(ampa, AMPA_PLACES[3]!, AMPA_SIZE), nmda: aim(nmda, NMDA_PLACES[1]!, NMDA_SIZE) },
   };
 }
 
 const WIDE = createLayout({ centre: 306, scaleX: 1.06, scaleY: 1, top: 0, floor: 620 }, { x: 640, y: 92, width: 300, height: 290 }, [[142, 66], [92, 92], [46, 62], [98, 42], [4, 88]], (place) => ({
   sender: { at: { x: 20, y: 40 }, target: place(-130, 52) },
   spine: { at: { x: 20, y: 432 }, target: place(-172, 356) },
-  ampa: { at: { x: 604, y: 236 }, target: place(134, 256), anchor: 'end' },
-  nmda: { at: { x: 604, y: 236 }, target: place(84, 254), anchor: 'end' },
-  glutamate: { at: { x: 146, y: 230 }, target: place(-118, 225), anchor: 'end' },
+  ampa: { at: { x: 454, y: 226 }, level: -0.3 },
+  nmda: { at: { x: 412, y: 336 }, level: 0.75 },
+  glutamate: { at: { x: 540, y: 60 } },
 }));
 
-const COMPACT = createLayout({ centre: 120, scaleX: 0.52, scaleY: 0.72, top: -12, floor: 620 }, { x: 246, y: 66, width: 130, height: 166 }, [[163, 52], [98, 52], [33, 52], [98, 99], [33, 99]], (place) => ({
+const COMPACT = createLayout({ centre: 120, scaleX: 0.52, scaleY: 0.72, top: -12, floor: 620 }, { x: 240, y: 66, width: 136, height: 166 }, [[110, 50], [182, 50], [36.5, 50], [36.5, 103]], (place) => ({
   sender: { at: { x: 192, y: 16 }, target: place(66, 40) },
   spine: { at: { x: 120, y: 234 }, anchor: 'middle' },
-  ampa: { at: { x: 376, y: 296 }, target: place(66, 292), anchor: 'end' },
-  nmda: { at: { x: 376, y: 296 }, target: place(74, 294), anchor: 'end' },
-  glutamate: { at: { x: 234, y: 44 }, target: place(202, 226) },
+  ampa: { at: { x: 268, y: 296 }, level: 0.7 },
+  nmda: { at: { x: 268, y: 296 }, level: 0.8 },
+  glutamate: { at: { x: 234, y: 42 } },
 }));
 
+const receptors = phaseRange(ltpLtd, 'receptors');
 const before = phaseRange(ltpLtd, 'before');
 const strong = phaseRange(ltpLtd, 'strong');
 const insertion = phaseRange(ltpLtd, 'insertion');
 const stronger = phaseRange(ltpLtd, 'stronger');
-const weak = phaseRange(ltpLtd, 'weak');
 
 /** Vesicles waiting inside the sending neuron: for looks only. */
 const VESICLES: [number, number][] = [[-140, 98], [-92, 132], [-50, 78], [0, 124], [50, 80], [96, 134], [142, 100], [-150, 146], [150, 148]];
+/** The vesicle whose glutamate is labelled. */
+const LABELLED_VESICLE = 6;
+
+/** Returns where a vesicle floats at a moment. */
+function vesicleAt({ place }: Layout, index: number, time: number): Point {
+  const home = place(...VESICLES[index]!);
+  const wander = drift(index + 20, time, 2.5);
+  return { x: home.x + wander.x, y: home.y + wander.y };
+}
 
 /** Glutamate on its way across the gap, for every signal that is in progress. */
 function Glutamate({ layout, time }: { layout: Layout; time: number }) {
@@ -122,6 +160,7 @@ function Glutamate({ layout, time }: { layout: Layout; time: number }) {
       return (
         <circle
           key={seed}
+          data-part="glutamate"
           className={styles.transmitter}
           cx={at.x}
           cy={at.y}
@@ -188,37 +227,38 @@ function Scene({ time, compact }: SceneProps) {
   const free = unplugged(time);
   const level = Math.min(1, drive(time) / 2.2);
   // On the compact drawing the spine's name stands where Ca²⁺ gathers later, so it goes away completely.
-  const basics = 1 - (compact ? 1 : 0.55) * ramp(time, before.end, before.end + 0.5);
+  const basics = (1 - (compact ? 1 : 0.55) * ramp(time, before.end, before.end + 0.5)) * synapseVisibility(time);
   const strengths: Record<LabelId, number> = {
     sender: basics,
     spine: basics,
-    glutamate: pulse(time, TESTS.before + 0.1, before.end, 0.3),
-    ampa: pulse(time, 0.3, 4, 0.4) + pulse(time, insertion.start + 0.3, stronger.start + 0.6, 0.4),
-    nmda: pulse(time, 4.1, strong.end, 0.3) + pulse(time, weak.start + 1, weak.end - 2, 0.4),
+    glutamate: pulse(time, before.start + 0.3, before.end, 0.3),
+    // Again when the new receptors are in place and Ca²⁺, which would hide the line, has gone.
+    ampa: pulse(time, receptors.start + 0.4, receptors.start + 3.4, 0.4) + pulse(time, insertion.end - 1.4, stronger.end, 0.4),
+    // Only as long as Mg²⁺ plugs them. Later Ca²⁺ gathers around the spot.
+    nmda: pulse(time, receptors.start + 3.4, before.end, 0.4),
   };
-  const height = 46 * size;
 
   return (
     <>
       <g opacity={synapseVisibility(time)}>
-        <Cell outlines={layout.spine} light={place(0, SPINE_EDGE + 40)} lightRadius={230 * size} tone="target" />
+        <Cell outlines={layout.spine} light={place(0, SPINE_EDGE + 40)} lightRadius={230 * size} tone="target" part="spine" />
         <Glow at={place(0, SPINE_EDGE + 44)} radius={225 * size} within={layout.spine} strength={level} />
-        <Cell outlines={layout.terminal} light={place(0, 110)} lightRadius={220 * size} />
+        <Cell outlines={layout.terminal} light={place(0, 110)} lightRadius={220 * size} part="sender" />
         <Glow
           at={place(0, 110)}
           radius={220 * size}
           within={layout.terminal}
           strength={0.8 * Math.min(1, SIGNALS.reduce((sum, signal) => sum + pulse(time, signal - 0.35, signal + 0.4, 0.3), 0))}
         />
-        {VESICLES.map(([x, y], index) => {
-          const home = place(x, y);
-          const wander = drift(index + 20, time, 2.5);
+        {VESICLES.map((_, index) => {
+          const at = vesicleAt(layout, index, time);
           return (
-            <g key={index} transform={`translate(${home.x + wander.x} ${home.y + wander.y}) scale(${size * 0.82})`}>
+            <g key={index} data-part="vesicle" transform={`translate(${at.x} ${at.y}) scale(${size * 0.82})`}>
               <circle className={styles.vesicle} r={20} />
               {[0, 1, 2, 3, 4].map((dot) => (
                 <circle
                   key={dot}
+                  data-part="glutamate"
                   className={styles.transmitter}
                   cx={dot === 0 ? 0 : Math.cos(dot * 1.57) * 10}
                   cy={dot === 0 ? 0 : Math.sin(dot * 1.57) * 10}
@@ -234,35 +274,52 @@ function Scene({ time, compact }: SceneProps) {
           if (present <= 0) return null;
           const x = AMPA_PLACES[index]!;
           // Receptors come from, and return to, the inside of the spine.
-          const spot = place(mix(x * 0.62, x, present), mix(SPINE_EDGE + 78, SPINE_EDGE + 4 + Math.max(0, Math.abs(x) - 120) * 0.12, present));
+          const spot = place(mix(x * 0.62, x, present), mix(SPINE_EDGE + 78, receptorY(x), present));
           return (
             <g key={index} opacity={ramp(present, 0, 0.25)}>
-              <Channel {...spot} height={height} width={17 * size} open={open * ramp(present, 0.95, 1)} tone="sodium" />
+              <Channel {...spot} height={AMPA_SIZE.height * size} width={AMPA_SIZE.width * size} open={open * ramp(present, 0.95, 1)} tone="sodium" part="ampa" />
             </g>
           );
         })}
+        {NMDA_PLACES.map((x) => (
+          <Channel
+            key={x}
+            {...place(x, receptorY(x))}
+            height={NMDA_SIZE.height * size}
+            width={NMDA_SIZE.width * size}
+            open={0.35 + 0.65 * Math.max(open, free)}
+            tone="calcium"
+            part="nmda"
+          />
+        ))}
+        <Glutamate layout={layout} time={time} />
+        {/* In front of the glutamate, whose dots would hide the symbols. */}
         {NMDA_PLACES.map((x, index) => {
-          const spot = place(x, SPINE_EDGE + 4);
+          const spot = place(x, receptorY(x));
           const away = drift(index + 70, time, 3 * free);
           return (
-            <g key={x}>
-              <Channel {...spot} height={height * 1.12} width={21 * size} open={0.35 + 0.65 * Math.max(open, free)} tone="calcium" />
-              <Ion
-                kind="magnesium"
-                at={{
-                  x: spot.x + away.x + free * 24 * size * (index === 0 ? 1 : -1),
-                  y: spot.y - height * 0.56 - ION_RADIUS.magnesium * 0.35 - free * 26 * size + away.y,
-                }}
-              />
-            </g>
+            <Ion
+              key={x}
+              kind="magnesium"
+              at={{
+                x: spot.x + away.x + free * 24 * size * (index === 0 ? 1 : -1),
+                y: spot.y - (NMDA_SIZE.height * size) / 2 - ION_RADIUS.magnesium * 0.35 - free * 26 * size + away.y,
+              }}
+            />
           );
         })}
-        <Glutamate layout={layout} time={time} />
         <Sodium layout={layout} time={time} />
       </g>
 
       {(Object.keys(labels) as LabelId[]).map((id) => (
-        <Label key={id} {...labels[id]} text={pick(texts[id])} strength={strengths[id]} />
+        <Label
+          key={id}
+          part={id}
+          {...labels[id]}
+          {...(id === 'glutamate' && { target: vesicleAt(layout, LABELLED_VESICLE, time) })}
+          text={pick(texts[id])}
+          strength={strengths[id]}
+        />
       ))}
       {/* In front of the leader lines, so that none of them runs through a symbol. */}
       <g opacity={synapseVisibility(time)}>

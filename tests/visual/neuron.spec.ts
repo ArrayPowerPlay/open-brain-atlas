@@ -1,7 +1,7 @@
 /**
  * Captures every neuron scene at fixed moments. All scenes and moments in the light theme and one language per
  * screen size; the other themes and languages at every second moment. `-- -g "synapse"` captures one scene.
- * At the end, whole pages on low screens, where the player is arranged differently.
+ * At the end, whole pages on screens where the player is arranged differently.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { neuronScenes, phaseRange, type NeuronScene } from '../../src/data/neuron/index.ts';
@@ -50,18 +50,25 @@ for (const scene of neuronScenes as readonly NeuronScene[]) {
   }
 }
 
-/** Low screens: a phone with its browser bars, and two laptops with theirs. */
-const LOW_SCREENS = [
+/** Other screens: a phone with its browser bars, two laptops with theirs, tablets, and phones held sideways. */
+const OTHER_SCREENS = [
   { width: 390, height: 664 },
   { width: 1024, height: 600 },
   { width: 1366, height: 650 },
+  { width: 768, height: 900 },
+  { width: 768, height: 1024 },
+  { width: 820, height: 1180 },
+  { width: 1024, height: 768 },
+  { width: 740, height: 360 },
+  { width: 844, height: 390 },
+  { width: 932, height: 430 },
 ];
 
-for (const viewport of LOW_SCREENS) {
+for (const viewport of OTHER_SCREENS) {
   for (const [colorScheme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as const) {
     test.describe(() => {
       test.use({ viewport, colorScheme, locale });
-      test(`low screen ${viewport.width}x${viewport.height} ${colorScheme}`, async ({ page }, testInfo) => {
+      test(`screen ${viewport.width}x${viewport.height} ${colorScheme}`, async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== (viewport.width < 700 ? 'mobile' : 'desktop'), 'belongs to the other kind of device');
         for (const scene of neuronScenes as readonly NeuronScene[]) {
           await openPaused(page, scene);

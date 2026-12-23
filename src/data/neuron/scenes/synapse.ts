@@ -14,34 +14,34 @@ export const synapse = defineScene({
   phases: [
     {
       id: 'arrival',
-      seconds: 4.5,
+      seconds: 7.5,
       title: { en: 'An impulse arrives', vi: 'Xung điện tới nơi' },
       text: {
-        en: 'An action potential reaches the axon terminal. Electricity cannot jump the gap, so the message has to be carried across by chemicals.',
-        vi: 'Một điện thế hoạt động chạy tới đầu tận cùng sợi trục. Tín hiệu điện không vượt qua được khe hở, nên thông điệp phải nhờ hoá chất mang sang.',
+        en: 'An action potential, the neuron’s electrical impulse, reaches the axon terminal. It cannot jump the gap, so chemicals must carry the message.',
+        vi: 'Điện thế hoạt động, tức xung điện của neuron, chạy tới đầu tận cùng. Xung điện không vượt được khe hở nên phải nhờ hoá chất mang tin sang.',
       },
     },
     {
       id: 'calcium',
-      seconds: 5,
+      seconds: 6.5,
       title: { en: 'Calcium enters', vi: 'Canxi đi vào' },
       text: {
-        en: 'The change in voltage opens calcium channels. Ca²⁺ flows into the terminal.',
-        vi: 'Điện thế thay đổi làm các kênh canxi mở ra. Ca²⁺ chảy vào đầu tận cùng.',
+        en: 'The change in voltage opens calcium channels. Calcium ions (Ca²⁺) flow into the terminal.',
+        vi: 'Điện thế thay đổi làm các kênh canxi mở ra. Ion canxi (Ca²⁺) chảy vào đầu tận cùng.',
       },
     },
     {
       id: 'release',
-      seconds: 5,
+      seconds: 6.5,
       title: { en: 'Vesicles release', vi: 'Các túi thả chất dẫn truyền' },
       text: {
-        en: 'Ca²⁺ makes small packages called vesicles fuse with the membrane. They empty their neurotransmitter into the gap, the synaptic cleft.',
-        vi: 'Ca²⁺ khiến những túi nhỏ (vesicle) hoà vào màng. Chúng trút chất dẫn truyền thần kinh vào khe synapse.',
+        en: 'Ca²⁺ makes small packages, vesicles, fuse with the membrane. They empty their neurotransmitter into the gap, the synaptic cleft.',
+        vi: 'Ca²⁺ khiến những túi nhỏ (vesicle) hoà vào màng. Chúng trút chất dẫn truyền thần kinh vào khe hở, gọi là khe synapse.',
       },
     },
     {
       id: 'binding',
-      seconds: 5,
+      seconds: 6.5,
       title: { en: 'Receptors catch it', vi: 'Gắn vào thụ thể' },
       text: {
         en: 'The molecules drift across the cleft and dock on receptors that fit them, like a key in a lock.',
@@ -50,20 +50,20 @@ export const synapse = defineScene({
     },
     {
       id: 'response',
-      seconds: 5,
+      seconds: 7,
       title: { en: 'Channels open', vi: 'Kênh mở ra' },
       text: {
-        en: 'The receptors here are also channels, and docking opens them. Na⁺ flows in and nudges the next neuron closer to firing.',
-        vi: 'Thụ thể ở đây cũng chính là kênh, có phân tử gắn vào thì mở. Na⁺ đi vào, đẩy neuron kế tiếp tới gần mức phát xung hơn.',
+        en: 'These receptors are also channels, and docking opens them. Sodium (Na⁺) flows in, nudging the next neuron closer to firing.',
+        vi: 'Thụ thể ở đây cũng là kênh, có phân tử gắn vào thì mở. Natri (Na⁺) đi vào, đẩy neuron kế tiếp tới gần mức phát xung hơn.',
       },
     },
     {
       id: 'cleanup',
-      seconds: 6.5,
+      seconds: 7.5,
       title: { en: 'Clearing up', vi: 'Dọn dẹp' },
       text: {
-        en: 'The molecules let go and the channels close. The terminal takes some back in, called reuptake, and a neighboring astrocyte mops up the rest.',
-        vi: 'Các phân tử rời ra và kênh đóng lại. Đầu tận cùng thu hồi một phần, gọi là tái hấp thu, còn tế bào hình sao bên cạnh dọn nốt phần còn lại.',
+        en: 'The channels close. The terminal takes some molecules back (reuptake), and a neighbouring helper cell, the astrocyte, clears the rest.',
+        vi: 'Kênh đóng lại. Đầu tận cùng thu hồi một phần (tái hấp thu), còn tế bào hình sao, một tế bào hỗ trợ ở cạnh, dọn phần còn lại.',
       },
     },
   ],

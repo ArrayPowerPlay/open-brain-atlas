@@ -7,7 +7,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
 import { Channel } from '../drawing/Channel.tsx';
 import styles from '../drawing/drawing.module.css';
-import { smoothPath, taper, type Point } from '../drawing/geometry.ts';
+import { channelWall, smoothPath, taper, type Point } from '../drawing/geometry.ts';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, drift, mix, pulse, ramp } from '../drawing/motion.ts';
 import { disc } from '../drawing/neuronShape.ts';
@@ -40,22 +40,32 @@ interface Layout {
   to: number;
   thickness: number;
   axons: AxonLayout[];
+  /** Width of a node of Ranvier. */
+  gap: number;
   labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
 }
 
-interface LayoutOptions extends Pick<Layout, 'from' | 'to' | 'thickness' | 'labels'> {
+interface LayoutOptions extends Pick<Layout, 'from' | 'to' | 'thickness' | 'gap'> {
   width: number;
   /** Height of the middle of each axon. */
   heights: Record<Axon, number>;
   /** Groups of channels along the bare axon. */
   bareSites: number;
-  /** Width of a node of Ranvier. */
-  gap: number;
+  /** Places of the labels, measured from what they point at where they point at something. */
+  labels: Record<'bare' | 'wrapped', Point> & Record<'channels' | 'sheath' | 'node', { dx: number; y: number; anchor?: 'start' | 'middle' | 'end' }>;
+  /** Which group of channels, piece of myelin and node the labels point at, and whether the myelin is met from above. */
+  pointsAt: { channels: number; sheath: number; node: number; sheathSide: -1 | 1 };
 }
 
+/** Size of a channel in an axon of the given thickness. */
+const channelSize = (thickness: number) => ({ width: thickness * 0.2, height: thickness * 0.55 });
+
+/** How far the myelin reaches from the middle of the axon, compared with the thickness of the axon. */
+const MYELIN_REACH = 0.975;
+
 /** Builds both axons for one screen shape. */
-function createLayout({ width, heights, bareSites, gap, ...base }: LayoutOptions): Layout {
-  const { from, to, thickness } = base;
+function createLayout({ width, heights, bareSites, labels: places, pointsAt, ...base }: LayoutOptions): Layout {
+  const { from, to, thickness, gap } = base;
   /** Returns the middle of an axon at a horizontal position; it is gently curved. */
   const middle = (kind: Axon, x: number): Point => ({
     x,
@@ -92,7 +102,24 @@ function createLayout({ width, heights, bareSites, gap, ...base }: LayoutOptions
       bulb,
     };
   });
-  return { ...base, axons };
+  const [bareAxon, wrappedAxon] = axons as [AxonLayout, AxonLayout];
+  /** Builds a label beside the spot it points at. */
+  const pointing = ({ dx, y, anchor }: LayoutOptions['labels']['node'], target: Point) => ({ at: { x: target.x + dx, y }, target, anchor });
+  const channel = bareAxon.sites[pointsAt.channels]!.at;
+  const sleeve = wrappedAxon.sleeves[pointsAt.sheath]!.centre;
+  const node = wrappedAxon.sites[pointsAt.node]!.at;
+  return {
+    ...base,
+    axons,
+    labels: {
+      bare: { at: places.bare },
+      wrapped: { at: places.wrapped },
+      channels: pointing(places.channels, channelWall({ x: channel.x, y: channel.y + thickness / 2 }, channelSize(thickness), 1, 0.6)),
+      sheath: pointing(places.sheath, { x: sleeve.x, y: sleeve.y + pointsAt.sheathSide * thickness * 0.76 }),
+      // In the gap, but beside the channel in its middle and the ion that waits below it.
+      node: pointing(places.node, { x: node.x + gap * 0.28, y: node.y + thickness * 0.86 }),
+    },
+  };
 }
 
 const WIDE = createLayout({
@@ -104,12 +131,13 @@ const WIDE = createLayout({
   bareSites: 17,
   gap: 26,
   labels: {
-    bare: { at: { x: 24, y: 44 } },
-    wrapped: { at: { x: 24, y: 254 } },
-    channels: { at: { x: 440, y: 210 }, target: { x: 441, y: 162 }, anchor: 'middle' },
-    sheath: { at: { x: 440, y: 254 }, target: { x: 441, y: 312 }, anchor: 'middle' },
-    node: { at: { x: 517, y: 432 }, target: { x: 517, y: 374 }, anchor: 'middle' },
+    bare: { x: 24, y: 44 },
+    wrapped: { x: 24, y: 254 },
+    channels: { dx: 14, y: 214 },
+    sheath: { dx: 0, y: 254, anchor: 'middle' },
+    node: { dx: 14, y: 432 },
   },
+  pointsAt: { channels: 8, sheath: 3, node: 3, sheathSide: -1 },
 });
 
 const COMPACT = createLayout({
@@ -121,12 +149,13 @@ const COMPACT = createLayout({
   bareSites: 10,
   gap: 17,
   labels: {
-    bare: { at: { x: 6, y: 20 } },
-    wrapped: { at: { x: 6, y: 168 } },
-    channels: { at: { x: 180, y: 136 }, target: { x: 180, y: 100 }, anchor: 'middle' },
-    sheath: { at: { x: 164, y: 294 }, target: { x: 164, y: 254 }, anchor: 'end' },
-    node: { at: { x: 206, y: 294 }, target: { x: 192, y: 250 } },
+    bare: { x: 6, y: 20 },
+    wrapped: { x: 6, y: 168 },
+    channels: { dx: 4, y: 136 },
+    sheath: { dx: 0, y: 294, anchor: 'end' },
+    node: { dx: 8, y: 294 },
   },
+  pointsAt: { channels: 5, sheath: 3, node: 3, sheathSide: 1 },
 });
 
 const overview = phaseRange(myelin, 'overview');
@@ -136,9 +165,9 @@ const race = phaseRange(myelin, 'race');
 
 /** The myelin around one axon, seen in section: layers above and below. It never changes. */
 const Sleeves = memo(function Sleeves({ sleeves, thickness }: { sleeves: Sleeve[]; thickness: number }) {
-  const layers = [1, 0.66, 0.33].map((share) => thickness + thickness * 0.95 * share);
+  const layers = [1, 0.66, 0.33].map((share) => thickness + thickness * (2 * MYELIN_REACH - 1) * share);
   return sleeves.map(({ centre, length, angle }) => (
-    <g key={centre.x} transform={`translate(${centre.x} ${centre.y}) rotate(${angle})`} className={styles.myelinBlock}>
+    <g key={centre.x} transform={`translate(${centre.x} ${centre.y}) rotate(${angle})`} className={styles.myelinBlock} data-part="sheath">
       {layers.map((height, index) => (
         <rect
           key={height}
@@ -217,8 +246,9 @@ function Site({ at, thickness, age, time }: { at: Point; thickness: number; age:
     const wander = drift(at.x + side, time, thickness * 0.07 * (1 - pulse(entry, 0, 1, 0.1)));
     return (
     <g key={side}>
-      <Channel x={at.x} y={at.y + side * half} height={thickness * 0.55} width={thickness * 0.2} open={open} tone="sodium" />
+      <Channel x={at.x} y={at.y + side * half} {...channelSize(thickness)} open={open} tone="sodium" part="channels" />
       <circle
+        data-part="sodium"
         className={styles.sodiumDot}
         cx={at.x + wander.x}
         cy={at.y + wander.y + side * mix(half + thickness * 0.5, half * 0.25, entry < 1 ? entry : 0)}
@@ -256,8 +286,20 @@ function Scene({ time, compact }: SceneProps) {
         const goal = arrived(kind, time);
         return (
           <g key={kind} opacity={focus[kind]}>
+            {kind === 'wrapped' &&
+              sites.map(({ place, at }) => (
+                <rect
+                  key={place}
+                  className={styles.region}
+                  data-part="node"
+                  x={at.x - layout.gap / 2}
+                  y={at.y - thickness * MYELIN_REACH}
+                  width={layout.gap}
+                  height={thickness * MYELIN_REACH * 2}
+                />
+              ))}
             <Sleeves sleeves={sleeves} thickness={thickness} />
-            <Cell outlines={outlines} light={{ x: 440, y: bulb.y }} lightRadius={620} />
+            <Cell outlines={outlines} light={{ x: 440, y: bulb.y }} lightRadius={620} part="axon" />
             {kind === 'bare' ? (
               <SteadySignal layout={layout} axon={axon} time={time} />
             ) : (
@@ -279,7 +321,7 @@ function Scene({ time, compact }: SceneProps) {
         );
       })}
       {(Object.keys(labels) as LabelId[]).map((id) => (
-        <Label key={id} {...labels[id]} text={pick(texts[id])} strength={strengths[id]} />
+        <Label key={id} part={id} {...labels[id]} text={pick(texts[id])} strength={strengths[id]} />
       ))}
     </>
   );

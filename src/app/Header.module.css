@@ -1,4 +1,5 @@
-/* Styles for Header. Phones first; the wide layout starts where all five full labels fit. */
+/* Styles for Header. Phones first; the wide layout starts where all five full labels fit. Phones held sideways have the
+   tabs in the header as well, with short labels. */
 
 /* No transform, filter or backdrop-filter here: the fixed tab bar inside must stay relative to the screen. */
 .header {
@@ -96,7 +97,7 @@
   display: none;
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -121,17 +122,13 @@
   }
 
   .tab {
+    min-width: var(--tap-target);
     padding-inline: var(--space-3);
     font-size: var(--text-md);
   }
 
-  .tab svg,
-  .shortLabel {
+  .tab svg {
     display: none;
-  }
-
-  .fullLabel {
-    display: inline;
   }
 
   .tab[aria-current]::before,
@@ -150,5 +147,49 @@
     bottom: 10px;
     left: auto;
     margin: 0;
+  }
+}
+
+@media (width >= 56rem) {
+  .shortLabel {
+    display: none;
+  }
+
+  .fullLabel {
+    display: inline;
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .brand {
+    font-size: var(--text-md);
+  }
+
+  .tab {
+    font-size: var(--text-sm);
+  }
+
+  .tab[aria-current]::before {
+    bottom: 7px;
+  }
+
+  .tab[aria-current]::after {
+    bottom: 5px;
+  }
+}
+
+/* Beside the tabs there is no room for the name; the first tab leads to the same page. */
+@media (height <= 500px) and (35rem <= width < 40rem) {
+  .brand {
+    display: none;
+  }
+
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    justify-self: start;
+    margin-left: calc(-1 * var(--space-3));
   }
 }

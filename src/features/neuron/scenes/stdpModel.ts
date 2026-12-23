@@ -51,11 +51,11 @@ function pair(sender: number): Pair {
 
 /** Every pair of spikes, in order. */
 export const PAIRS: readonly Pair[] = [
-  hebb.start + 1.2, hebb.start + 3.8,
-  before.start + 0.7, before.start + 2.9, before.start + 5.1,
+  hebb.start + 1.2, hebb.start + 3.6, hebb.start + 6,
+  before.start + 0.7, before.start + 2.9, before.start + 5.1, before.start + 7.3,
   after.start + 1.4, after.start + 3.6, after.start + 5.8,
   windowPhase.start + 2.8, windowPhase.start + 5.6,
-  variety.start + 1.5, variety.start + 4.2,
+  variety.start + 1.5, variety.start + 4.2, variety.start + 6.2,
 ].map(pair);
 
 /** Strength of the synapse, 1 at the start. Each pair moves it a step; it starts afresh for the window phase. */

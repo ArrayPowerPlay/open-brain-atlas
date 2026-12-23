@@ -14,11 +14,14 @@ import {
   option,
   PLACES,
   prompt,
+  result,
+  skipToLastAnswer,
   verdict,
+  waitForStillPage,
   writtenQuestion,
 } from './support/quiz.ts';
-import { largestDifference } from './support/pixels.ts';
-import { waitForStillScene } from './support/scene.ts';
+import { largestDifference, measureBrain, readPixelStats } from './support/pixels.ts';
+import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 import { REGION_NAMES } from '../../src/data/regions/names.ts';
 import { FIGURES, figureOf } from '../../src/features/quiz/engine/hiddenLabels.ts';
 
@@ -403,5 +406,178 @@ for (const locale of ['en-US', 'vi-VN']) {
       );
       expect(overflow).toBeLessThanOrEqual(0);
     });
+  });
+}
+
+for (const height of [844, 664]) {
+  test.describe(`a phone 390px wide and ${height}px high`, () => {
+    test.use({ viewport: { width: 390, height } });
+
+    test('name the region: picture, verdict and the way on are seen together', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await page.goto('./#/quiz/name-region');
+      for (let turn = 0; turn < 2; turn += 1) {
+        await waitForStillScene(page);
+        await option(page, turn).click();
+        await waitForStillPage(page);
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+        await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+        await expect(result(page)).toBeInViewport({ ratio: 1 });
+        await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+        const [line, button] = [await result(page).boundingBox(), await nextButton(page).boundingBox()];
+        expect((line?.y ?? 0) + (line?.height ?? 0)).toBeLessThanOrEqual(button?.y ?? 0);
+        await nextButton(page).click();
+      }
+    });
+
+    test('guess by function: the header never cuts through a line after an answer', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await page.goto('./#/quiz/by-function');
+      await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
+      const edge = (await page.getByRole('banner').boundingBox())?.height ?? 0;
+      for (let turn = 0; turn < 9; turn += 1) {
+        await answerWritten(page, turn % 2 === 0);
+        await waitForStillPage(page);
+        const blocks = [page.getByRole('heading', { level: 1 }), page.getByText(/^Câu \d/), prompt(page), ...(await page.locator('main ol button').all()), result(page)];
+        for (const block of blocks) {
+          const box = await block.boundingBox();
+          if (!box) throw new Error('A part of the question is missing');
+          expect(box.y >= edge || box.y + box.height <= edge, `question ${turn + 1}`).toBe(true);
+        }
+        const [line, button] = [await result(page).boundingBox(), await nextButton(page).boundingBox()];
+        expect(line?.y ?? 0).toBeGreaterThanOrEqual(edge);
+        expect((line?.y ?? 0) + (line?.height ?? 0)).toBeLessThanOrEqual(button?.y ?? 0);
+        await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+        await nextButton(page).click();
+      }
+    });
+  });
+}
+
+for (const mode of ['name-region', 'find-region', 'hidden-labels', 'by-function']) {
+  test(`the result of "${mode}" opens at its top, with the way back in view`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Only small screens have to scroll');
+    await page.setViewportSize({ width: 390, height: 560 });
+    await page.goto(`./#/quiz/${mode}`);
+    await skipToLastAnswer(page, mode);
+    await page.evaluate(() => window.scrollTo(0, 60));
+    await expect(async () => expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(20)).toPass();
+    await nextButton(page).press('Enter');
+    await expect(prompt(page)).toContainText('0 of 10');
+    await waitForStillPage(page);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.getByRole('link', { name: 'All quiz modes' })).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('find the region: the controls stay readable in front of an enlarged brain', async ({ page }) => {
+  await openFindRegion(page, 'cerebellum');
+  await waitForStillScene(page);
+  const canvas = await page.locator('canvas').boundingBox();
+  if (!canvas) throw new Error('The brain is not on the page');
+  await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 3);
+  for (let step = 0; step < 6; step += 1) await page.mouse.wheel(0, -400);
+  await waitForStillScene(page);
+  const box = await page.getByText('Peel layers:').boundingBox();
+  if (!box) throw new Error('The slider has no label');
+  // Text on its plain surface has few colours; the folds of a brain behind it would add many.
+  const clip = { x: box.x, y: box.y - 2, width: box.width, height: 3 };
+  expect((await readPixelStats(page, await page.screenshot({ clip }))).distinctColours).toBeLessThanOrEqual(2);
+});
+
+for (const [width, height] of LOW_SCREENS) {
+  test.describe(`a phone held sideways, ${width} by ${height}`, () => {
+    test.use({ locale: 'vi-VN', viewport: { width, height } });
+
+    /** Checks that the brain is large and that the given controls stand beside it, all on one screen. */
+    const checkSides = async (page: Page, controls: ReturnType<Page['locator']>[], smallest = 260) => {
+      const brain = await measureBrain(page);
+      expect(brain.width).toBeGreaterThan(smallest);
+      for (const control of controls) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+        const box = await control.boundingBox();
+        if (!box) throw new Error('A control is missing');
+        expect(overlap(brain, box).width).toBe(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(height);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+    };
+
+    test('name the region: all four answers beside the brain, then the verdict', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await page.goto('./#/quiz/name-region');
+      await waitForStillScene(page);
+      await checkSides(page, [prompt(page), ...[0, 1, 2, 3].map((index) => option(page, index))]);
+      for (let index = 0; index < 4; index += 1) expect((await option(page, index).boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      await option(page, 0).click();
+      await waitForStillPage(page);
+      await waitForStillScene(page);
+      for (const part of [result(page), nextButton(page)]) await expect(part).toBeInViewport({ ratio: 1 });
+    });
+
+    test('find the region: mark on the left, confirm on the right', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await openFindRegion(page, 'somatosensory-cortex');
+      await waitForStillScene(page);
+      await checkSides(page, [prompt(page), page.getByRole('slider'), confirmButton(page)]);
+      const brain = await measureBrain(page);
+      await page.mouse.click(brain.x + brain.width / 2, brain.y + brain.height / 2);
+      await expect(confirmButton(page)).toBeEnabled();
+      await confirmButton(page).click();
+      await waitForStillPage(page);
+      for (const part of [result(page), nextButton(page)]) await expect(part).toBeInViewport({ ratio: 1 });
+    });
+
+    test('hidden labels: uncover, judge and go on beside the brain', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await openHiddenLabels(page, 'somatosensory-cortex');
+      // The labels need room above and below.
+      await checkSides(page, [prompt(page), flipButton(page)], 185);
+      await expect(label(page, 'somatosensory-cortex')).toBeInViewport({ ratio: 1 });
+      await flipButton(page).click();
+      const knew = page.getByRole('button', { name: 'Mình nhớ đúng' });
+      await expect(knew).toBeInViewport({ ratio: 1 });
+      await knew.click();
+      await waitForStillPage(page);
+      for (const part of [result(page), nextButton(page)]) await expect(part).toBeInViewport({ ratio: 1 });
+      await expect(label(page, 'somatosensory-cortex')).toBeInViewport({ ratio: 1 });
+    });
+
+    test('guess by function: the verdict and the way on are in view', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await page.goto('./#/quiz/by-function');
+      await expect(option(page, 3)).toBeInViewport({ ratio: 1 });
+      await answerWritten(page, false);
+      await waitForStillPage(page);
+      for (const part of [result(page), nextButton(page)]) await expect(part).toBeInViewport({ ratio: 1 });
+    });
+  });
+}
+
+for (const [width, height] of [[568, 320], [740, 360]] as const) {
+  test.describe(`the question card on a small sideways phone, ${width} by ${height}`, () => {
+    test.use({ locale: 'en-US', viewport: { width, height } });
+
+    for (const mode of ['name-region', 'find-region', 'hidden-labels']) {
+      test(`${mode}: nothing is cut at the side and the progress takes one line`, async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await page.goto(`./#/quiz/${mode}`);
+        await expect(prompt(page)).toBeVisible();
+        // The card is the closest box around the question that scrolls.
+        const hidden = await prompt(page).evaluate((heading) => {
+          const card = heading.parentElement;
+          return card ? card.scrollWidth - card.clientWidth : Infinity;
+        });
+        expect(hidden).toBeLessThanOrEqual(0);
+        expect((await page.getByText(/^Question 1 of 10/).boundingBox())?.height).toBeLessThan(30);
+        // The marks of the round may shrink, but all ten stay visible.
+        const marks = await page.locator('main [data-state]').evaluateAll((all) => all.map((mark) => mark.getBoundingClientRect()));
+        expect(marks).toHaveLength(10);
+        for (const mark of marks) {
+          expect(mark.width).toBeGreaterThanOrEqual(8);
+          expect(Math.abs(mark.width - mark.height)).toBeLessThan(1);
+        }
+      });
+    }
   });
 }

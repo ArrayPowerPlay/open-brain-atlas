@@ -16,6 +16,16 @@ export const between = (from: Point, to: Point, share: number): Point => ({
   y: from.y + (to.y - from.y) * share,
 });
 
+/**
+ * Returns a spot on the wall of a channel protein, where a label can point to it. The pore in the middle opens and lets
+ * ions through; the wall is always there. `side` is -1 for the left and 1 for the right half, `level` goes from -1 (upper
+ * end) to 1 (lower end).
+ */
+export const channelWall = ({ x, y }: Point, size: { width: number; height: number }, side: -1 | 1, level: number): Point => ({
+  x: x + side * size.width * 0.74,
+  y: y + (level * size.height) / 2,
+});
+
 /** Samples a smooth curve (Catmull-Rom) through all points, with `steps` pieces between each pair. */
 export function curve(points: readonly Point[], steps = 16): Point[] {
   const result: Point[] = [];

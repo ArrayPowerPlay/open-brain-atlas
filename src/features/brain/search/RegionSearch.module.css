@@ -47,7 +47,11 @@
   box-shadow: var(--shadow-overlay);
 }
 
+/* Not longer than the stage around it. */
 .results {
+  max-height: calc(100cqh - 4.75rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
 }
 

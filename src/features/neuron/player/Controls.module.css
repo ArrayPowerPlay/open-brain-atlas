@@ -116,54 +116,52 @@
   transform: translateX(-50%);
 }
 
-@media (width >= 56rem) {
+/* One row where there is room. The name, value and lower limit of the speed keep both sliders well apart. */
+@media (width >= 44rem) {
   .speed {
-    flex: 0 0 19rem;
+    flex: 0 0 17rem;
+    margin-left: var(--space-3);
   }
 }
 
-/* In low windows a second row would cost the picture too much. */
-@media (width >= 44rem) and (height < 54rem) {
+/* In low windows the explanation stands beside the picture, which leaves less room here. */
+@media (width >= 44rem) and (500px < height < 54rem) {
   .controls {
     padding-block: var(--space-1);
   }
 
   .speed {
     flex: 0 1 15rem;
+    margin-left: 0;
   }
 }
 
 /* On phones every line counts: the picture above should stay as large as possible. */
-@media (width < 44rem) {
+@media (width < 35rem), (width < 44rem) and (height > 500px) {
   .controls {
     row-gap: 0;
     padding-block: var(--space-2) 0;
   }
 }
 
-/* Low phones: everything in one row. The speed is still named for screen readers, and "1×" speaks for itself. */
-@media (width < 44rem) and (height < 47rem) {
+@media (width < 35rem) and (height < 47rem), (width < 44rem) and (500px < height < 47rem) {
   .controls {
-    flex-wrap: nowrap;
-    column-gap: var(--space-2);
-    padding-block: var(--space-1);
+    padding-top: var(--space-1);
   }
+}
 
-  .controls > button:first-child {
-    flex: none;
-    padding-inline: var(--space-3);
-  }
-
-  .timeline {
-    flex: 1 1 5rem;
+/* Phones held sideways: two rows in the column beside the picture. */
+@media (height <= 500px) and (width >= 35rem) {
+  .controls {
+    grid-area: 2 / 2;
+    row-gap: 0;
+    padding: var(--space-1) var(--space-3) 0;
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
 
   .speed {
-    flex: 0 0 8rem;
-  }
-
-  .speedName,
-  .limit {
-    display: none;
+    flex: 1 1 100%;
+    margin-left: 0;
   }
 }

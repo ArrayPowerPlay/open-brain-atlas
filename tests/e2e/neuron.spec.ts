@@ -2,7 +2,7 @@
  * End-to-end tests for the neuron scenes: playing, slow motion, dragging the timeline and moving between scenes.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { neuronScenes } from '../../src/data/neuron/index.ts';
+import { dopaminePredictionError, hebbianStdp, neuronScenes, phaseRange, synapse, type NeuronScene } from '../../src/data/neuron/index.ts';
 import { MAX_FRAME_SECONDS } from '../../src/features/neuron/clock/clock.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
@@ -20,6 +20,62 @@ async function sceneAddresses(page: Page): Promise<string[]> {
   const links = page.getByRole('navigation', { name: 'Scenes' }).getByRole('link');
   await expect(links).toHaveCount(neuronScenes.length);
   return links.evaluateAll((all) => all.map((link) => link.getAttribute('href')!));
+}
+
+/** Helpers that the measurements below use inside the page. */
+interface Probe {
+  /** Returns how visible an element is, from its own and all outer opacities. */
+  visibility: (element: Element) => number;
+  /**
+   * Moves the timeline and waits until React has put that moment into the page. It does not wait for the screen:
+   * reading positions makes the browser compute the layout anyway, and painting hundreds of moments in software
+   * is what takes long on a busy machine.
+   */
+  seek: (time: number) => Promise<void>;
+}
+
+/** The browser's window, with the helpers that `openScene` adds. */
+type ProbedWindow = Window & { probe: Probe };
+
+/** Opens a scene, waits for its fonts, pauses it, and adds the helpers for measuring its picture to the page. */
+async function openScene(page: Page, { id, title }: NeuronScene, vietnamese = false) {
+  await page.goto(`./#/neuron/${id}`);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(vietnamese ? title.vi : title.en);
+  // Pressed inside the page: a real click first scrolls the button into view, and some tests check that nothing scrolls.
+  await page
+    .getByRole('button', { name: vietnamese ? 'Tạm dừng' : 'Pause', exact: true })
+    .evaluate((button: HTMLButtonElement) => button.click());
+  await page.evaluate(async () => {
+    const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
+    const value = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!;
+    (window as unknown as ProbedWindow).probe = {
+      visibility: (element) => {
+        let result = 1;
+        for (let node: Element | null = element; node && node.tagName !== 'BUTTON'; node = node.parentElement) {
+          result *= Number(getComputedStyle(node).opacity);
+        }
+        return result;
+      },
+      seek: async (time) => {
+        value.set!.call(slider, String(time));
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((done) => setTimeout(done));
+      },
+    };
+    await document.fonts.ready;
+  });
+}
+
+/** Whether a screen is one of a phone, upright or sideways. */
+const isPhone = ({ width, height }: { width: number; height: number }) => Math.min(width, height) < 500;
+
+/**
+ * Sets the screen size for the tests of a group. As they bring their own size, they run in one project only:
+ * phone sizes on the emulated phone, all others on the desktop.
+ */
+function useScreen(viewport: { width: number; height: number }) {
+  test.use({ viewport });
+  test.skip(({ isMobile }) => isMobile !== isPhone(viewport), 'runs in the other project');
 }
 
 test('a scene plays by itself, stands still while paused, and starts over on request', async ({ page }) => {
@@ -106,7 +162,7 @@ test('links and the back button move between scenes, keeping the speed', async (
   expect(await now(page)).toBeLessThan(5);
   await expect(speed(page)).toHaveValue('0.5');
 
-  await page.getByRole('navigation', { name: 'Scenes' }).getByRole('link', { name: /synapse/i }).click();
+  await page.getByRole('navigation', { name: 'Scenes' }).getByRole('link', { name: /crossing a synapse/i }).click();
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Crossing a synapse');
   await page.goBack();
   await expect(page.getByRole('heading', { level: 2 })).toHaveText('Action potential');
@@ -117,11 +173,12 @@ test('links and the back button move between scenes, keeping the speed', async (
 test('switching the language keeps the scene, the moment and the pause', async ({ page }) => {
   await page.goto('./#/neuron/synapse');
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
-  await timeline(page).fill('12');
+  const moment = String(phaseRange(synapse, 'release').start + 1);
+  await timeline(page).fill(moment);
   await expect(page.getByRole('heading', { level: 3, name: 'Vesicles release' })).toBeVisible();
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
   await expect(page.getByRole('heading', { level: 3, name: 'Các túi thả chất dẫn truyền' })).toBeVisible();
-  await expect(page.getByRole('slider', { name: 'Tiến trình' })).toHaveValue('12');
+  await expect(page.getByRole('slider', { name: 'Tiến trình' })).toHaveValue(moment);
   await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
 });
 
@@ -142,7 +199,7 @@ test('every scene fits the screen and stops at its end', async ({ page }) => {
 });
 
 test.describe('on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  useScreen({ width: 390, height: 844 });
 
   test('picture, controls and the start of the explanation are visible without scrolling', async ({ page }) => {
     for (const address of await sceneAddresses(page)) {
@@ -170,6 +227,15 @@ const FIRST_SCREENS = [
   { width: 1024, height: 600 },
   { width: 1366, height: 650 },
   { width: 1440, height: 900 },
+  // Tablets, and a small laptop.
+  { width: 768, height: 900 },
+  { width: 768, height: 1024 },
+  { width: 820, height: 1180 },
+  { width: 1024, height: 768 },
+  // Phones held sideways.
+  { width: 740, height: 360 },
+  { width: 844, height: 390 },
+  { width: 932, height: 430 },
 ];
 
 /** Moments that are measured, spread over the whole scene. */
@@ -181,25 +247,15 @@ const MOMENTS = 30;
  */
 async function findUnreadable(page: Page): Promise<string[]> {
   return page.evaluate(async (count) => {
+    const { visibility, seek } = (window as unknown as ProbedWindow).probe;
     const problems = new Set<string>();
     const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
-    /** Returns how visible an element is, from its own and all outer opacities. */
-    const visibility = (element: Element) => {
-      let result = 1;
-      for (let node: Element | null = element; node && node.tagName !== 'BUTTON'; node = node.parentElement) {
-        result *= Number(getComputedStyle(node).opacity);
-      }
-      return result;
-    };
-    await document.fonts.ready;
     for (let step = 0; step <= count; step += 1) {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(slider, String((Number(slider.max) * step) / count));
-      slider.dispatchEvent(new Event('input', { bubbles: true }));
-      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      await seek((Number(slider.max) * step) / count);
       const picture = document.querySelector('main button svg')!;
       const frame = picture.getBoundingClientRect();
       const texts = [...picture.querySelectorAll('text')].filter((text) => visibility(text) > 0.25);
-      const words: { name: string; box: DOMRect }[] = [];
+      const words: { name: string; box: DOMRect; label: Element }[] = [];
       for (const text of texts) {
         const name = text.textContent;
         const scale = text.getScreenCTM()!.a;
@@ -213,6 +269,13 @@ async function findUnreadable(page: Page): Promise<string[]> {
           const reach = Math.max(Math.hypot(first.x, first.y), Math.hypot(last.x, last.y - chargeSize * 0.62));
           if (reach > ball.r.baseVal.value - 0.5) problems.add(`${name} leaves its ball: ${reach.toFixed(1)}`);
           if (chargeSize * scale < 8.25) problems.add(`${name} has a charge of ${(chargeSize * scale).toFixed(1)}px`);
+          const { left, right, top, bottom } = text.getBoundingClientRect();
+          const covered = [0.1, 0.5, 0.9].some((share) =>
+            document
+              .elementFromPoint(left + (right - left) * share, (top + bottom) / 2)
+              ?.matches('[data-part=glutamate], [data-part=transmitter]'),
+          );
+          if (covered) problems.add(`${name} is covered by a molecule`);
           continue;
         }
         if (size < 11.95) problems.add(`"${name}" is ${size.toFixed(1)}px`);
@@ -220,7 +283,7 @@ async function findUnreadable(page: Page): Promise<string[]> {
         if (box.left < frame.left || box.right > frame.right || box.top < frame.top - 4 || box.bottom > frame.bottom + 4) {
           problems.add(`"${name}" leaves the picture`);
         }
-        words.push({ name, box });
+        words.push({ name, box, label: text.parentElement! });
       }
       words.forEach(({ name, box }, index) => {
         for (const other of words.slice(index + 1)) {
@@ -228,8 +291,25 @@ async function findUnreadable(page: Page): Promise<string[]> {
           const across = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
           const down = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
           if (across > 0.5 && down > box.height * 0.3) problems.add(`"${name}" covers "${other.name}"`);
+          else if (across > -5 && down > box.height * 0.5) problems.add(`"${name}" touches "${other.name}"`);
         }
       });
+      // A leader line keeps clear of the words that do not belong to it.
+      for (const line of picture.querySelectorAll<SVGLineElement>('line[class*=leader]')) {
+        if (visibility(line) <= 0.25) continue;
+        const matrix = line.getScreenCTM()!;
+        const [from, to] = [new DOMPoint(line.x1.baseVal.value, line.y1.baseVal.value), new DOMPoint(line.x2.baseVal.value, line.y2.baseVal.value)].map(
+          (point) => point.matrixTransform(matrix),
+        );
+        for (const { name, box, label } of words) {
+          if (label === line.parentElement) continue;
+          const near = Array.from({ length: 101 }, (_, index) => index / 100).some((share) => {
+            const [x, y] = [from!.x + (to!.x - from!.x) * share, from!.y + (to!.y - from!.y) * share];
+            return x > box.left - 6 && x < box.right + 6 && y > box.top && y < box.bottom;
+          });
+          if (near) problems.add(`the line of "${line.parentElement!.textContent}" runs along "${name}"`);
+        }
+      }
     }
     return [...problems];
   }, MOMENTS);
@@ -238,19 +318,18 @@ async function findUnreadable(page: Page): Promise<string[]> {
 for (const size of FIRST_SCREENS) {
   for (const locale of ['en-US', 'vi-VN']) {
     test.describe(`first screen at ${size.width}×${size.height}, ${locale}`, () => {
-      test.use({ viewport: size, locale });
+      useScreen(size);
+      test.use({ locale });
 
-      test('shows picture, controls and the longest explanation, all readable', async ({ page }) => {
-        await page.goto('./#/neuron');
-        for (const { id, title } of neuronScenes) {
-          await page.evaluate((hash) => (window.location.hash = hash), `#/neuron/${id}`);
-          await expect(page.getByRole('heading', { level: 2 })).toHaveText(locale === 'vi-VN' ? title.vi : title.en);
+      for (const scene of neuronScenes) {
+        test(`${scene.id} shows picture, controls and the longest explanation, all readable`, async ({ page }) => {
+          await openScene(page, scene, locale === 'vi-VN');
           const { hidden, scrolled } = await page.evaluate(() => {
             const nav = document.querySelector('header nav')!;
             const bar = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : window.innerHeight;
             const top = document.querySelector('header')!.getBoundingClientRect().height;
             // The explanations of all steps lie on top of each other, so this includes the longest one.
-            const parts = document.querySelectorAll('main button svg, main input[type=range], main h3 ~ p, main article h3');
+            const parts = document.querySelectorAll('main button, main input[type=range], main h3 ~ p, main article h3');
             const outside = [...parts]
               .filter((part) => !part.closest('section'))
               .map((part) => ({ part: part.textContent || part.tagName, box: part.getBoundingClientRect() }))
@@ -258,32 +337,93 @@ for (const size of FIRST_SCREENS) {
               .map(({ part, box }) => `${part.slice(0, 30)}: ${Math.round(box.top)}–${Math.round(box.bottom)} of ${Math.round(bar)}`);
             return { hidden: outside, scrolled: window.scrollY };
           });
-          expect.soft(hidden, id).toEqual([]);
+          expect.soft(hidden).toEqual([]);
           // In a row that scrolls sideways, the open scene has to be in sight as well.
           const current = page.locator('main ol a[aria-current]');
           const [link, row] = [(await current.boundingBox())!, (await page.locator('main ol').boundingBox())!];
-          expect.soft(link.x, id).toBeGreaterThanOrEqual(row.x - 1);
-          expect.soft(link.x + link.width, id).toBeLessThanOrEqual(Math.min(size.width, row.x + row.width) + 1);
+          expect.soft(link.x).toBeGreaterThanOrEqual(row.x - 1);
+          expect.soft(link.x + link.width).toBeLessThanOrEqual(Math.min(size.width, row.x + row.width) + 1);
           expect(scrolled).toBe(0);
-          expect.soft(await findUnreadable(page), id).toEqual([]);
-        }
-      });
+          expect.soft(await findUnreadable(page)).toEqual([]);
+        });
+      }
     });
   }
 }
 
-test('no line or branch runs through the words of the charts and of the learning scene', async ({ page }) => {
-  for (const id of ['hebbian-stdp', 'dopamine-prediction-error']) {
-    await page.goto(`./#/neuron/${id}`);
-    await expect(timeline(page)).toBeVisible();
+/** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
+const withoutLeaders = ({ id }: NeuronScene, { width }: { width: number }) =>
+  ['dopamine-prediction-error', 'network-firing'].includes(id) || (id === 'action-potential' && width < 500);
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`labels at ${viewport.width}×${viewport.height}`, () => {
+    useScreen(viewport);
+
+    for (const scene of neuronScenes) {
+      test(`${scene.id}: every leader line ends on the thing that its label names, at every moment`, async ({ page }) => {
+        await openScene(page, scene);
+        const { wrong, seen } = await page.evaluate(async (count) => {
+          const { visibility, seek } = (window as unknown as ProbedWindow).probe;
+          const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
+          const problems = new Set<string>();
+          let labels = 0;
+          for (let step = 0; step <= count; step += 1) {
+            const time = (Number(slider.max) * step) / count;
+            await seek(time);
+            for (const tip of document.querySelectorAll('main button svg [class*=leaderEnd]')) {
+              if (visibility(tip) < 0.2) continue;
+              labels += 1;
+              const label = tip.parentElement!;
+              const { left, right, top, bottom } = tip.getBoundingClientRect();
+              // The topmost thing at the tip. Light effects are not things, so they carry no name.
+              const thing = document
+                .elementsFromPoint((left + right) / 2, (top + bottom) / 2)
+                .map((element) => element.closest('[data-part]'))
+                .find((element) => element && visibility(element) > 0.2)
+                ?.getAttribute('data-part');
+              const name = label.getAttribute('data-names');
+              if (!name || thing !== name) problems.add(`"${label.textContent}" (${name}) ends on ${thing} at ${time.toFixed(1)} s`);
+            }
+          }
+          return { wrong: [...problems], seen: labels };
+        }, 90);
+        expect(wrong).toEqual([]);
+        // If no lines were found where there are some, the check itself would be broken.
+        if (withoutLeaders(scene, viewport)) expect(seen).toBe(0);
+        else expect(seen).toBeGreaterThan(30);
+      });
+    }
+  });
+}
+
+for (const viewport of FIRST_SCREENS) {
+  test.describe(`sliders at ${viewport.width}×${viewport.height}`, () => {
+    useScreen(viewport);
+
+    test('the two sliders cannot be mixed up', async ({ page }) => {
+      await page.goto('./#/neuron');
+      await expect(page.getByText('Speed', { exact: true })).toBeVisible();
+      const [time, rate] = [(await timeline(page).boundingBox())!, (await speed(page).boundingBox())!];
+      const stacked = rate.y >= time.y + time.height;
+      // Side by side, the name and value of the speed stand between them.
+      expect(stacked || rate.x - (time.x + time.width) > 80).toBe(true);
+      for (const { width, height } of [time, rate]) {
+        expect(height).toBeGreaterThanOrEqual(44);
+        expect(width).toBeGreaterThan(75);
+      }
+    });
+  });
+}
+
+for (const scene of [hebbianStdp, dopaminePredictionError]) {
+  test(`${scene.id}: no line or branch runs through the words`, async ({ page }) => {
+    await openScene(page, scene);
     const crossed = await page.evaluate(async (count) => {
+      const { seek } = (window as unknown as ProbedWindow).probe;
       const found = new Set<string>();
       const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
-        await document.fonts.ready;
       for (let step = 0; step <= count; step += 1) {
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(slider, String((Number(slider.max) * step) / count));
-        slider.dispatchEvent(new Event('input', { bubbles: true }));
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await seek((Number(slider.max) * step) / count);
         const picture = document.querySelector('main button svg')!;
         const lines = [...picture.querySelectorAll<SVGGeometryElement>('[class*=guide], [class*=playhead], [class*=cellEdge]')];
         const words = [...picture.querySelectorAll<SVGTextElement>('[class*=chartTitle], [class*=_label], [class*=verdict]')];
@@ -307,9 +447,9 @@ test('no line or branch runs through the words of the charts and of the learning
       }
       return [...found];
     }, MOMENTS);
-    expect(crossed, id).toEqual([]);
-  }
-});
+    expect(crossed).toEqual([]);
+  });
+}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {

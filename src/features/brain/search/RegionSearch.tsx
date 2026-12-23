@@ -44,7 +44,11 @@ export function RegionSearch({ onSelect }: { onSelect: (id: RegionId) => void })
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       setOpen(true);
-      if (open) setActive((active + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length);
+      if (!open) return;
+      const next = (active + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+      setActive(next);
+      // On low screens not all results fit into the list.
+      document.getElementById(`${listId}-${next}`)?.scrollIntoView?.({ block: 'nearest' });
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const id = results[active];

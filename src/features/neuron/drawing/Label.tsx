@@ -11,6 +11,11 @@ interface LabelProps {
   anchor?: 'start' | 'middle' | 'end';
   /** The spot the label talks about. */
   target?: Point;
+  /**
+   * Name of the thing at that spot. Whatever is drawn there carries the same name in `data-part`, so that a test can
+   * follow every leader line and see whether it ends on the right thing.
+   */
+  part?: string;
   /** 0 hides the label, 1 shows it fully. */
   strength?: number;
 }
@@ -25,11 +30,11 @@ function leaderStart({ x, y }: Point, target: Point, anchor: LabelProps['anchor'
 }
 
 /** Renders the label with a halo, so it stays readable on top of the drawing. */
-export function Label({ text, at, anchor = 'start', target, strength = 1 }: LabelProps) {
+export function Label({ text, at, anchor = 'start', target, part, strength = 1 }: LabelProps) {
   if (strength <= 0) return null;
   const start = target && leaderStart(at, target, anchor);
   return (
-    <g opacity={strength}>
+    <g opacity={strength} data-names={start && part}>
       {start && (
         <>
           <line className={styles.leader} x1={start.x} y1={start.y} x2={target.x} y2={target.y} />

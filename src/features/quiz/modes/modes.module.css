@@ -149,14 +149,14 @@
   color: var(--color-correct);
 }
 
-@media (width < 56rem) {
+@media (width < 35rem), (width < 56rem) and (height > 500px) {
   /* The explanation needs the room. */
   [data-answered='true'] .scene {
     height: clamp(11rem, 26dvh, 24rem);
   }
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .scene {
     position: absolute;
     inset: 0;
@@ -183,5 +183,41 @@
     bottom: var(--space-5);
     left: var(--page-gutter);
     display: block;
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .scene {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1 / -1 / 2;
+    margin: calc(-1 * var(--space-1)) 0 calc(-1 * var(--space-3)) calc(-1 * var(--page-gutter));
+  }
+
+  .answerBar {
+    position: static;
+    grid-area: 3 / 2;
+    width: auto;
+    margin: 0;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+
+  .viewControls {
+    display: none;
+  }
+
+  .findAnswers {
+    gap: 0;
+  }
+
+  /* The way to answer without the brain must be seen without scrolling, the hint need not. */
+  .findAnswers > .hint {
+    order: 1;
+    margin-bottom: var(--space-2);
+  }
+
+  .findAnswers > :not(.hint, .toggle) {
+    order: 2;
+    margin-bottom: var(--space-2);
   }
 }

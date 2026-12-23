@@ -3,6 +3,7 @@
  */
 import { expect, type Page } from '@playwright/test';
 import { REGION_STRUCTURE } from '../../../src/data/regions/structure.ts';
+import type { Round } from '../../../src/features/quiz/engine/round.ts';
 import { waitForStillScene } from './scene.ts';
 import { functionQuestions, type FunctionQuestion } from '../../../src/data/quiz/index.ts';
 
@@ -116,4 +117,33 @@ export async function pointAtBrain(page: Page, x: number, y: number) {
   const height = Math.min(canvas.height, bar.y - canvas.y);
   const unit = Math.min(canvas.width, height);
   await page.mouse.click(canvas.x + canvas.width / 2 + x * unit, canvas.y + height / 2 + y * unit);
+}
+
+/** Turns the question on screen into the answered last one of a round, and loads the page again. */
+export async function skipToLastAnswer(page: Page, mode: string) {
+  const key = `oba-quiz-round-${mode}`;
+  await page.waitForFunction((name) => sessionStorage.getItem(name) !== null, key);
+  await page.evaluate((name) => {
+    const round = JSON.parse(sessionStorage.getItem(name) ?? '{}') as Pick<Round, 'question' | 'chosen' | 'results'>;
+    round.chosen = round.question.options.find((id) => id !== round.question.answer) ?? null;
+    const earlier = Array.from({ length: 9 }, () => ({ regionId: 'pons' as const, correct: false }));
+    round.results = [...earlier, { regionId: round.question.regionId, correct: false }];
+    sessionStorage.setItem(name, JSON.stringify(round));
+  }, key);
+  await page.reload();
+  await expect(nextButton(page)).toHaveText(/See your result|Xem kết quả/);
+}
+
+/** Returns the line that says right or wrong. */
+export const result = (page: Page) => verdict(page).locator('[data-correct]').first();
+
+/** Waits until neither the page nor a panel in it scrolls any more. */
+export async function waitForStillPage(page: Page) {
+  await page.waitForFunction(async () => {
+    /** Returns how far the page and all its parts are scrolled. */
+    const read = () => window.scrollY + [...document.querySelectorAll('main *')].reduce((sum, { scrollTop }) => sum + scrollTop, 0);
+    const before = read();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return read() === before;
+  });
 }

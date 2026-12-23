@@ -1,4 +1,4 @@
-/* Styles for RoundPage. Phones first: stage above, question below; side by side on wide screens. */
+/* Styles for RoundPage. Phones first: stage above, question below; side by side on wide and on low screens. */
 
 .page {
   display: grid;
@@ -86,8 +86,6 @@
 .feedback {
   display: grid;
   gap: var(--space-3);
-  /* Clear of the bars and of the button that sticks to the bottom. */
-  scroll-margin: calc(var(--header-height) + var(--space-3)) 0 calc(var(--tabbar-height) + var(--space-3));
 }
 
 /* Still empty: out of the grid, so that it adds no gap, but there for screen readers. */
@@ -141,8 +139,9 @@
   bottom: var(--tabbar-height);
   display: grid;
   margin-inline: calc(-1 * var(--page-gutter));
-  padding: var(--space-2) var(--page-gutter) var(--space-3);
-  background: linear-gradient(transparent, var(--color-bg) var(--space-3));
+  margin-top: calc(-1 * var(--space-2));
+  padding: var(--space-4) var(--page-gutter) var(--space-3);
+  background: linear-gradient(transparent, var(--color-bg) var(--space-4));
 }
 
 .no3D {
@@ -158,7 +157,7 @@
   justify-self: center;
 }
 
-@media (width < 56rem) {
+@media (width < 35rem), (width < 56rem) and (height > 500px) {
   /* The question goes above the stage that answers it, and the stage takes the height it needs. */
   .staged[data-answers-on-stage] > .panel {
     display: contents;
@@ -179,15 +178,9 @@
     order: 2;
   }
 
-  /* The explanation should appear without pushing the brain off the screen. So the brain gets smaller, and only the
-     answers that still matter stay. */
+  /* The explanation should appear without pushing the brain off the screen. So the brain gets smaller. */
   .staged[data-answered='true'] .stage {
     height: clamp(11rem, 26dvh, 24rem);
-  }
-
-  .staged[data-answered='true'] [data-outcome='other'],
-  .staged[data-answered='true'] .prompt {
-    display: none;
   }
 
   /* Labels need the room, also while the explanation is read. */
@@ -196,7 +189,12 @@
     height: auto;
     mask-image: none;
   }
+}
 
+/* Narrow or low: only what still matters stays after the answer. */
+@media (width < 56rem), (height <= 500px) {
+  .staged[data-answered='true'] [data-outcome='other'],
+  .staged[data-answered='true'] .prompt,
   .staged[data-revealed='true'] .prompt {
     display: none;
   }
@@ -228,7 +226,7 @@
   }
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .page {
     gap: var(--space-5);
     padding-top: var(--space-6);
@@ -245,11 +243,13 @@
   }
 
   .actions {
-    position: static;
     justify-content: start;
-    margin: 0;
-    padding: var(--space-2) 0 0;
-    background: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .staged .actions {
+    background: linear-gradient(transparent, var(--color-surface) var(--space-4));
   }
 
   .staged {
@@ -293,5 +293,111 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-overlay);
     overflow-y: auto;
+  }
+}
+
+/* A phone held sideways: the same two sides, with every part a little smaller. */
+@media (height <= 500px) and (width >= 35rem) {
+  .page {
+    gap: var(--space-2);
+    max-width: 60rem;
+    padding-block: var(--space-1) var(--space-4);
+  }
+
+  .page .panel {
+    gap: var(--space-2);
+  }
+
+  .page .prompt,
+  .staged .prompt {
+    font-size: var(--text-md);
+  }
+
+  /* Two answers in a row, so that all four fit below the question. */
+  .page ol {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page ol button {
+    height: 100%;
+  }
+
+  .staged {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) clamp(17rem, 42vw, 23rem);
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-1) var(--space-3);
+  }
+
+  /* Only the way back: the name of the mode would cover the brain or its labels. It stays for screen readers. */
+  .staged .heading {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .staged .heading h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .staged .stage {
+    grid-area: 1 / 1 / -1 / 2;
+    margin-block: calc(-1 * var(--space-1)) calc(-1 * var(--space-3));
+  }
+
+  .staged .panel {
+    grid-area: 1 / 2 / -1 / 3;
+    /* Never wider than the card: the round marks shrink instead. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-3) 0;
+  }
+
+  .progress p {
+    flex: none;
+  }
+
+  .staged .panel::after {
+    /* The free space at the end, which must not push up what sticks to the bottom. */
+    height: var(--space-1);
+    order: 9;
+    content: '';
+  }
+
+  /* The controls of the brain leave it and stand below the question. */
+  .staged[data-answers-on-stage] .stage {
+    display: contents;
+  }
+
+  .staged[data-answers-on-stage][data-answered='false'] .panel {
+    grid-row-end: 3;
+    /* A shade at the lower edge for as long as there is more to scroll to. */
+    background:
+      linear-gradient(transparent, var(--color-surface) 50%) bottom / 100% 2rem no-repeat local,
+      linear-gradient(transparent, var(--color-border)) bottom / 100% 0.75rem no-repeat scroll,
+      var(--color-surface);
+  }
+
+  /* Whoever answers in words does not need them, and four descriptions need the room. */
+  .staged[data-answers-on-stage]:has(ol) .panel {
+    grid-row-end: -1;
+  }
+
+  .staged[data-answers-on-stage]:has(ol) .stage > :has(input[type='range']) {
+    display: none;
+  }
+
+  .result {
+    margin-top: 0;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .actions {
+    justify-content: stretch;
   }
 }

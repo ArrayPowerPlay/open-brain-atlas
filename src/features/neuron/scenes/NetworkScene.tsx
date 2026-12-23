@@ -116,7 +116,7 @@ const COMPACT = createLayout({
   step: { x: 51, y: 54 },
   upright: true,
   radius: 10.5,
-  legend: { x: 0, y: 299, step: 118 },
+  legend: { x: 0, y: 299, step: 121 },
   chart: { x: 230, width: 146, title: 14, top: 40, row: 8.6, sumTitle: 240, sumTop: 248, floor: 298 },
 });
 
@@ -221,11 +221,11 @@ function Scene({ time, compact }: SceneProps) {
       <Signals layout={layout} time={time} />
       <g className={styles.legend}>
         <circle className={styles.spark} cx={legend.x + 5} cy={legend.y - 4.5} r={5} />
-        <text x={legend.x + 17} y={legend.y}>
+        <text x={legend.x + 14} y={legend.y}>
           {pick(texts.excitatory)}
         </text>
         <circle className={styles.sparkInhibiting} cx={legend.x + legend.step + 5} cy={legend.y - 4.5} r={5} />
-        <text x={legend.x + legend.step + 17} y={legend.y}>
+        <text x={legend.x + legend.step + 14} y={legend.y}>
           {pick(texts.inhibitory)}
         </text>
       </g>

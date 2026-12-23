@@ -38,7 +38,7 @@ interface Layout {
   /** Radius of the synapse at its first strength. */
   bulb: number;
   panel: Panel;
-  labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
+  labels: Record<LabelId, { at: Point; anchor?: 'start' | 'middle' | 'end' }>;
   verdict: Point;
 }
 
@@ -51,7 +51,7 @@ const WIDE: Layout = {
   labels: {
     sender: { at: { x: 142, y: 40 }, anchor: 'middle' },
     receiver: { at: { x: 410, y: 440 }, anchor: 'middle' },
-    synapse: { at: { x: 160, y: 356 }, target: { x: 312, y: 284 }, anchor: 'middle' },
+    synapse: { at: { x: 160, y: 356 }, anchor: 'middle' },
   },
   verdict: { x: 312, y: 140 },
 };
@@ -65,7 +65,7 @@ const COMPACT: Layout = {
   labels: {
     sender: { at: { x: 220, y: 20 }, anchor: 'end' },
     receiver: { at: { x: 4, y: 290 } },
-    synapse: { at: { x: 222, y: 98 }, target: { x: 158, y: 120 }, anchor: 'end' },
+    synapse: { at: { x: 222, y: 98 }, anchor: 'end' },
   },
   verdict: { x: 42, y: 188 },
 };
@@ -127,7 +127,7 @@ const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; te
         {texts.weaker}
       </text>
       {/* On a narrow graph the unit has its own line, and the zero is left out: the vertical line already marks it. */}
-      {(narrow ? [-50, -20, 20, 50] : [-50, -20, 0, 20, 50]).map((gap) => (
+      {(narrow ? [-60, -20, 20, 60] : [-50, -20, 0, 20, 50]).map((gap) => (
         <text key={gap} className={styles.axisText} x={along(panel, gap)} y={floor + 18} textAnchor="middle">
           {gap === 0 ? '0' : `${gap < 0 ? '−' : '+'}${Math.abs(gap)}`}
           {gap === 50 && !narrow ? ' ms' : ''}
@@ -138,10 +138,10 @@ const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; te
           ms
         </text>
       )}
-      <text className={styles.axisText} x={along(panel, -35)} y={floor + 38} textAnchor="middle">
+      <text className={styles.axisText} x={narrow ? x : along(panel, -35)} y={floor + 38} textAnchor={narrow ? 'start' : 'middle'}>
         ← {texts.receiverFirst}
       </text>
-      <text className={styles.axisText} x={along(panel, 35)} y={floor + 38} textAnchor="middle">
+      <text className={styles.axisText} x={narrow ? x + width : along(panel, 35)} y={floor + 38} textAnchor={narrow ? 'end' : 'middle'}>
         {texts.senderFirst} →
       </text>
     </>
@@ -157,7 +157,7 @@ function Neuron({ shape, letter, glow, spikes, travel, time }: { shape: NeuronSh
   const { body, scale } = shape;
   return (
     <>
-      <Cell outlines={shape.outlines} light={body} lightRadius={130 * scale} />
+      <Cell outlines={shape.outlines} light={body} lightRadius={130 * scale} part={`neuron${letter}`} />
       <Glow at={body} radius={135 * scale} strength={glow} />
       {spikes.map((spike) => (
         <Signal key={spike} path={shape.axonLine} progress={clamp01((time - spike) / travel)} width={6 * scale} length={0.4} />
@@ -192,12 +192,12 @@ function Scene({ time, compact }: SceneProps) {
         radius={bulb * 3.2}
         strength={Math.max(0, ...PAIRS.map((pair) => pulse(time, pair.sender + TRAVEL - 0.15, pair.sender + TRAVEL + 0.8, 0.2)))}
       />
-      <circle className={styles.synapseBulb} cx={synapse.x} cy={synapse.y} r={bulb * now} />
+      <circle className={styles.synapseBulb} data-part="synapse" cx={synapse.x} cy={synapse.y} r={bulb * now} />
       <circle className={now > 1 ? styles.synapseRingInside : styles.synapseRing} cx={synapse.x} cy={synapse.y} r={bulb} opacity={ramp(Math.abs(now - 1), 0.04, 0.12)} />
 
       <Label {...labels.sender} text={pick(texts.sender)} />
       <Label {...labels.receiver} text={pick(texts.receiver)} />
-      <Label {...labels.synapse} text={pick(texts.synapse)} strength={1 - 0.5 * ramp(time, hebb.end, hebb.end + 0.5)} />
+      <Label {...labels.synapse} target={synapse} part="synapse" text={pick(texts.synapse)} strength={1 - 0.5 * ramp(time, hebb.end, hebb.end + 0.5)} />
       {([['stronger', before], ['weaker', after]] as const).map(([word, phase]) => (
         <text
           key={word}

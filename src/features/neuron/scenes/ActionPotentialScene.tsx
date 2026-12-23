@@ -12,7 +12,7 @@ import { Label } from '../drawing/Label.tsx';
 import { clamp01, pulse, ramp } from '../drawing/motion.ts';
 import { Glow } from '../drawing/Signal.tsx';
 import { VoltageGraph } from '../drawing/VoltageGraph.tsx';
-import { CHANNEL_WIDTH, COMPACT, ionPosition, membraneAt, WIDE, type Layout } from './actionPotentialLayout.ts';
+import { CHANNEL_WIDTH, channelHeight, COMPACT, ionPosition, membraneAt, WIDE, type Layout } from './actionPotentialLayout.ts';
 import { potassiumGate, sodiumGate, sodiumPlug, voltage } from './actionPotentialModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
@@ -70,7 +70,7 @@ function Scene({ time, compact }: SceneProps) {
   const layout = compact ? COMPACT : WIDE;
   const { labels } = actionPotential;
   const { half, graph } = layout;
-  const height = half * 2 + 34;
+  const height = channelHeight(half);
   const stimulusGlow = pulse(time, stimulus.start + 0.2, depolarization.start + 1, 1);
   const channelLabels = {
     sodium: 1 - 0.55 * ramp(time, peak.end, peak.end + 1),
@@ -110,20 +110,23 @@ function Scene({ time, compact }: SceneProps) {
               open={kind === 'sodium' ? sodiumGate(time) : potassiumGate(time)}
               plug={kind === 'sodium' ? sodiumPlug(time) : undefined}
               tone={kind}
+              part={`${kind}Channel`}
             />
           </g>
         );
       })}
+      {layout.ions.map((ion, index) => (
+        <Ion key={index} kind={ion.kind} at={ionPosition(ion, index, time, layout.wander)} />
+      ))}
+      {/* In front of the ions: on small screens they pass the names of the channels. */}
       {(['sodium', 'potassium'] as const).map((kind) => (
         <Label
           key={kind}
+          part={`${kind}Channel`}
           {...layout.labels[kind]}
           text={pick(kind === 'sodium' ? labels.sodiumChannel : labels.potassiumChannel)}
           strength={channelLabels[kind]}
         />
-      ))}
-      {layout.ions.map((ion, index) => (
-        <Ion key={index} kind={ion.kind} at={ionPosition(ion, index, time, layout.wander)} />
       ))}
       <Label
         text={pick(labels.stimulus)}

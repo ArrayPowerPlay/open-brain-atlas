@@ -76,11 +76,24 @@
   --region-20: #b4abff;
 }
 
-/* Wide enough for the five full tab labels in the header; Header.module.css uses the same limit. */
+/* The site has three layouts. Style sheets repeat these conditions, because CSS cannot give them a name:
+   - narrow, for phones and tablets: (width < 35rem), (width < 56rem) and (height > 500px)
+   - wide, with room for the five full tab labels in the header: (width >= 56rem)
+   - low, for phones held sideways: (height <= 500px) and (width >= 35rem). It has the tabs in a slim header and puts
+     things side by side like the wide one, so most rules apply to `(width >= 56rem), (height <= 500px) and (width >= 35rem)`. */
 @media (width >= 56rem) {
   :root {
     --page-gutter: 2rem;
     --header-height: 4rem;
+    --tabbar-height: 0px;
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  :root {
+    /* Clear of a camera notch, which is at the side here. */
+    --page-gutter: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --header-height: 3rem;
     --tabbar-height: 0px;
   }
 }

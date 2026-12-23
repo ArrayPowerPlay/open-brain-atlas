@@ -208,7 +208,7 @@
   margin-top: var(--space-1);
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .panel {
     position: static;
     height: auto;
@@ -227,5 +227,51 @@
 
   .header {
     padding-top: var(--space-5);
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .panel {
+    height: 100%;
+  }
+
+  .panel[data-expanded='true'] {
+    height: 100%;
+  }
+
+  .header {
+    padding: var(--space-2) var(--space-1) var(--space-2) var(--space-4);
+  }
+
+  .header h2 {
+    padding-top: var(--space-1);
+    font-size: var(--text-lg);
+    text-wrap: wrap;
+  }
+
+  .english {
+    display: inline;
+    font-size: var(--text-sm);
+  }
+
+  .body {
+    gap: var(--space-3);
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  /* On one line with the link. */
+  .partOf {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .partOf .regionLink {
+    padding-inline: var(--space-2);
+    white-space: normal;
+  }
+
+  .summary {
+    font-size: var(--text-md);
   }
 }

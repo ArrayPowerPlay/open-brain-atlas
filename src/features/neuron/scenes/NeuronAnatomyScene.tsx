@@ -6,10 +6,10 @@ import { neuronAnatomy, phaseRange } from '../../../data/neuron/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
 import styles from '../drawing/drawing.module.css';
-import { slice, smoothPath, type Point } from '../drawing/geometry.ts';
+import { between, pointAt, slice, smoothPath, type Point } from '../drawing/geometry.ts';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, mix, pulse, ramp } from '../drawing/motion.ts';
-import { buildNeuron, type NeuronShape } from '../drawing/neuronShape.ts';
+import { buildNeuron, disc, type NeuronShape } from '../drawing/neuronShape.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
@@ -20,13 +20,40 @@ interface Layout {
   /** Centre lines of the myelin segments, and how thick they are. */
   sleeves: string[];
   sleeveWidth: number;
+  /** Area of the gap that is labelled. */
+  node: string;
   labels: Record<LabelId, { at: Point; target: Point; anchor?: 'start' | 'middle' | 'end' }>;
 }
 
-/** Adds myelin and labels to a neuron. */
-function createLayout(neuron: NeuronShape, sleeveWidth: number, spans: [number, number][], labels: Layout['labels']): Layout {
-  const sleeves = spans.map(([from, to]) => smoothPath(slice(neuron.axonPoints, from, to)));
-  return { neuron, sleeves, sleeveWidth, labels };
+/** Where a layout writes each label; what it points at follows from the neuron itself. */
+type LabelPlaces = Record<LabelId, { at: Point; anchor?: 'start' | 'middle' | 'end' }>;
+
+/** Adds myelin and labels to a neuron. `spans` are the myelin segments as shares (0–1) of the axon, with gaps in between. */
+function createLayout(neuron: NeuronShape, sleeveWidth: number, spans: [number, number][], places: LabelPlaces): Layout {
+  const { body, scale, axonPoints } = neuron;
+  const sleeves = spans.map(([from, to]) => smoothPath(slice(axonPoints, from, to)));
+  const [first, second, last] = spans as [[number, number], [number, number], [number, number]];
+  /** Returns the point halfway between two shares of the axon. */
+  const onAxon = (from: number, to: number) => pointAt(axonPoints, (from + to) / 2);
+  const node = onAxon(first[1], second[0]);
+  // The round ends of the last segment reach half its width further.
+  const axonEnd = pointAt(axonPoints, 1);
+  const lastEnd = pointAt(axonPoints, last[1]);
+  const covered = (sleeveWidth / 2 + 2) / Math.hypot(axonEnd.x - lastEnd.x, axonEnd.y - lastEnd.y);
+  const targets: Record<LabelId, Point> = {
+    dendrites: pointAt(neuron.dendritePoints[0]!, 0.3),
+    soma: { x: body.x + 4 * scale, y: body.y + 33 * scale },
+    nucleus: { x: body.x + 6 * scale, y: body.y - 7 * scale },
+    hillock: { x: body.x + 70 * scale, y: body.y - 4 * scale },
+    axon: between(lastEnd, axonEnd, (covered + 1) / 2),
+    myelin: onAxon(...second),
+    node,
+    terminals: neuron.terminalTips[0]!,
+  };
+  const labels = Object.fromEntries(
+    (Object.keys(places) as LabelId[]).map((id) => [id, { ...places[id], target: targets[id] }]),
+  ) as Layout['labels'];
+  return { neuron, sleeves, sleeveWidth, node: disc(node, sleeveWidth * 0.4), labels };
 }
 
 const WIDE = createLayout(
@@ -39,14 +66,14 @@ const WIDE = createLayout(
   27,
   [[0.12, 0.3], [0.42, 0.6], [0.72, 0.9]],
   {
-    dendrites: { at: { x: 28, y: 36 }, target: { x: 133, y: 97 } },
-    soma: { at: { x: 392, y: 396 }, target: { x: 303, y: 275 } },
-    nucleus: { at: { x: 392, y: 140 }, target: { x: 281, y: 238 } },
-    hillock: { at: { x: 400, y: 178 }, target: { x: 346, y: 240 } },
-    axon: { at: { x: 716, y: 178 }, target: { x: 746, y: 250 }, anchor: 'middle' },
-    myelin: { at: { x: 582, y: 178 }, target: { x: 582, y: 240 }, anchor: 'middle' },
-    node: { at: { x: 512, y: 326 }, target: { x: 512, y: 266 }, anchor: 'middle' },
-    terminals: { at: { x: 800, y: 84 }, target: { x: 866, y: 138 }, anchor: 'middle' },
+    dendrites: { at: { x: 28, y: 36 } },
+    soma: { at: { x: 392, y: 396 } },
+    nucleus: { at: { x: 392, y: 140 } },
+    hillock: { at: { x: 400, y: 178 } },
+    axon: { at: { x: 716, y: 178 }, anchor: 'middle' },
+    myelin: { at: { x: 582, y: 178 }, anchor: 'middle' },
+    node: { at: { x: 512, y: 326 }, anchor: 'middle' },
+    terminals: { at: { x: 800, y: 84 }, anchor: 'middle' },
   },
 );
 
@@ -58,16 +85,16 @@ const COMPACT = createLayout(
     terminals: [{ x: 342, y: 94 }, { x: 362, y: 136 }, { x: 360, y: 184 }, { x: 338, y: 224 }],
   }),
   16,
-  [[0.1, 0.3], [0.42, 0.62], [0.74, 0.94]],
+  [[0.08, 0.24], [0.41, 0.57], [0.74, 0.87]],
   {
-    dendrites: { at: { x: 4, y: 22 }, target: { x: 51, y: 81 } },
-    soma: { at: { x: 176, y: 288 }, target: { x: 130, y: 164 } },
-    nucleus: { at: { x: 190, y: 38 }, target: { x: 121, y: 147 } },
-    hillock: { at: { x: 176, y: 84 }, target: { x: 151, y: 148 } },
-    axon: { at: { x: 292, y: 262 }, target: { x: 293, y: 158 }, anchor: 'middle' },
-    myelin: { at: { x: 246, y: 116 }, target: { x: 246, y: 147 }, anchor: 'middle' },
-    node: { at: { x: 232, y: 212 }, target: { x: 217, y: 166 }, anchor: 'middle' },
-    terminals: { at: { x: 376, y: 62 }, target: { x: 342, y: 86 }, anchor: 'end' },
+    dendrites: { at: { x: 4, y: 22 } },
+    soma: { at: { x: 176, y: 288 } },
+    nucleus: { at: { x: 190, y: 38 } },
+    hillock: { at: { x: 176, y: 84 } },
+    axon: { at: { x: 300, y: 262 }, anchor: 'middle' },
+    myelin: { at: { x: 246, y: 116 }, anchor: 'middle' },
+    node: { at: { x: 222, y: 212 }, anchor: 'middle' },
+    terminals: { at: { x: 376, y: 62 }, anchor: 'end' },
   },
 );
 
@@ -79,7 +106,9 @@ const signal = phaseRange(neuronAnatomy, 'signal');
 /** Returns how strongly a part is highlighted (0–1). The part and its phase share one name. */
 function highlight(part: 'dendrites' | 'soma' | 'hillock' | 'axon' | 'myelin' | 'terminals', time: number): number {
   const { start, end } = phaseRange(neuronAnatomy, part);
-  return pulse(time, start, end + 0.3, 0.6);
+  // The light breathes slowly, so that the picture stays alive while the text is read.
+  const breath = 0.88 + 0.12 * Math.cos((time - start) * 2.2);
+  return pulse(time, start, end + 0.3, 0.6) * breath;
 }
 
 /** Returns the visibility of a label (0–1): full during its phase, faint afterwards. */
@@ -121,7 +150,7 @@ function Highlight({ outlines, strength, fadeAt, fadeRadius = 0 }: HighlightProp
 function Scene({ time, compact }: SceneProps) {
   const { pick } = useI18n();
   const clip = useId();
-  const { neuron, sleeves, sleeveWidth, labels } = compact ? COMPACT : WIDE;
+  const { neuron, sleeves, sleeveWidth, node, labels } = compact ? COMPACT : WIDE;
   const { body, scale, parts } = neuron;
 
   // The trip: along the dendrites, into the cell body, along the axon, into the terminals.
@@ -141,7 +170,7 @@ function Scene({ time, compact }: SceneProps) {
         <circle cx={body.x} cy={body.y} r={mix(30, 720, reveal) * scale} />
       </clipPath>
       <g clipPath={reveal < 1 ? `url(#${clip})` : undefined}>
-        <Cell outlines={neuron.outlines} light={body} lightRadius={130 * scale} />
+        <Cell outlines={neuron.outlines} light={body} lightRadius={130 * scale} part={neuron.outlineParts} />
         <Highlight outlines={parts.dendrites} strength={highlight('dendrites', time)} fadeAt={body} fadeRadius={66 * scale} />
         <Highlight outlines={[parts.hillock]} strength={highlight('hillock', time)} fadeAt={body} fadeRadius={58 * scale} />
         <Highlight outlines={[parts.axon]} strength={highlight('axon', time)} />
@@ -154,11 +183,12 @@ function Scene({ time, compact }: SceneProps) {
         ))}
         <Highlight outlines={[parts.body]} strength={highlight('soma', time)} />
         <Glow at={body} radius={105 * scale} strength={pulse(trip, 1.2, 3.2, 0.7)} />
-        <circle className={styles.nucleus} cx={body.x} cy={body.y} r={19 * scale} />
+        <circle className={styles.nucleus} data-part="nucleus" cx={body.x} cy={body.y} r={19 * scale} />
         <circle className={styles.nucleolus} cx={body.x + 5 * scale} cy={body.y - 4 * scale} r={6 * scale} />
         <Signal path={neuron.axonLine} progress={alongAxon} width={5 * Math.sqrt(scale)} length={0.2} />
+        <path className={styles.region} data-part="node" d={node} />
         {sleeves.map((line) => (
-          <g key={line}>
+          <g key={line} data-part="myelin">
             <path className={styles.myelinEdge} d={line} strokeWidth={sleeveWidth + 4} />
             <path className={styles.myelin} d={line} strokeWidth={sleeveWidth} />
             <path className={styles.myelinLit} d={line} strokeWidth={sleeveWidth} opacity={highlight('myelin', time) * 0.8} />
@@ -176,7 +206,7 @@ function Scene({ time, compact }: SceneProps) {
         <Highlight outlines={parts.terminals} strength={0.9 * ramp(trip, 5.1, 5.8)} />
       </g>
       {(Object.keys(labels) as LabelId[]).map((id) => (
-        <Label key={id} {...labels[id]} text={pick(neuronAnatomy.labels[id])} strength={labelStrength(id, time)} />
+        <Label key={id} part={id} {...labels[id]} text={pick(neuronAnatomy.labels[id])} strength={labelStrength(id, time)} />
       ))}
     </>
   );

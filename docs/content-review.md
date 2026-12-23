@@ -119,6 +119,49 @@ UTH a.bb là Neuroscience Online phần a, chương bb; BF là BrainFacts; QBI l
 | 99 | `medulla-blood-pressure` | 2 | Đạt | UTH 4.03, UTH 2.01 |
 | 100 | `medulla-odd-pattern` | 3 | Đạt | UTH 2.05 |
 
+### Thay đáp án nhiễu quá lộ (soát thiết kế vòng 2)
+
+Đã đọc lại 100 câu để tìm đáp án sai nhìn là loại được. 19 câu có đáp án viết tay được đổi, tổng cộng 28 đáp án.
+Đáp án mới là hiểu nhầm nghe hợp lý nhưng sai, đối chiếu với lời giải và nội dung vùng đã kiểm nguồn trước đó. Lần này
+không mở lại nguồn.
+Không đổi đề, đáp án đúng, độ khó hay nguồn. 64 câu có đáp án là tên vùng thì giữ nguyên.
+
+| Câu | Đáp án sai cũ | Đáp án sai mới |
+|---|---|---|
+| `prefrontal-phineas-gage` | Hành vi của ông vẫn y như trước tai nạn, không thay đổi chút nào | Hành vi của ông không hề thay đổi, người đời sau dựng chuyện |
+| `prefrontal-phineas-gage` | Thanh sắt chỉ làm hỏng những vùng xử lý hình ảnh | Những lời kể nổi tiếng về ông đều đã được xác nhận là đúng |
+| `prefrontal-broca-networks` | Hoá ra nó hoàn toàn không tham gia vào ngôn ngữ | Nó điều khiển miệng chứ không tham gia vào ngôn ngữ |
+| `prefrontal-broca-networks` | Nó chủ yếu là một phần của hệ thống thị giác | Nó gồm nhiều phần, nhưng phần nào cũng chỉ lo ngôn ngữ |
+| `motor-opposite-side` | Chỉ ở các cơ vùng cổ | Ở cả hai chân, còn hai tay thì không |
+| `motor-large-hand-area` | Chúng mất nhiệt nhiều hơn phần còn lại của cơ thể | Chúng cần nhiều sức hơn thân mình và chân |
+| `somatosensory-not-pain-centre` | Phần vỏ não bị tổn thương mọc lại sau vài giờ | Vùng tương ứng ở nửa não bên kia làm thay hoàn toàn |
+| `somatosensory-clumsy-fingers` | Cơ bàn tay teo đi ngay khi tổn thương xảy ra | Chính vùng này gửi phần lớn mệnh lệnh tới các cơ bàn tay |
+| `somatosensory-clumsy-fingers` | Người đó không còn nhìn thấy bàn tay mình đang làm gì | Mệnh lệnh từ vùng vận động nay đi nhầm sang ngón khác |
+| `insula-disgust-evidence` | Mọi người được nghiên cứu đều mất hẳn cảm giác ghê tởm, không trừ ai | Mọi người được nghiên cứu đều mất cảm giác ghê tởm |
+| `insula-hard-to-study` | Chỉ một nửa số người có thuỳ đảo | Nó có quá ít liên kết với các vùng khác |
+| `insula-hard-to-study` | Tổn thương ở đó không bao giờ gây thay đổi gì | Tổn thương ở đó không gây ra thay đổi nào nhận thấy được |
+| `cingulate-no-single-job` | Nó không liên kết với bất kỳ vùng não nào khác | Nó chỉ nhận tín hiệu chứ không gửi đi đâu |
+| `cingulate-no-single-job` | Nó chỉ hoạt động khi người ta đang ngủ | Vị trí của nó ở mỗi người một khác |
+| `cingulate-no-single-job` | Nó chỉ có ở nửa não bên trái | Thật ra nó là một phần của thể chai |
+| `cingulate-back-part-partners` | Cầu não và đầu dưới của tuỷ sống | Cầu não và tuỷ sống |
+| `callosum-made-of` | Mô tuyến chuyên tiết ra hormone | Một mạng mạch máu dày đặc |
+| `callosum-epilepsy-surgery` | Tạo thêm chỗ để não lưu ký ức mới | Lấy đi chỗ mà cơn động kinh bắt đầu |
+| `thalamus-more-than-relay` | Là trạm chuyển chỉ phục vụ riêng khứu giác | Là trạm chuyển một chiều, vỏ não không gửi gì ngược lại |
+| `thalamus-more-than-relay` | Là phần sót lại mà người lớn không còn dùng tới | Là trạm chuyển cho cử động, không liên quan tới giác quan |
+| `amygdala-not-fear-centre` | Nó ngừng hoạt động khi hết tuổi thơ | Nó chỉ phản ứng khi ta đã biết rõ là mình đang sợ |
+| `basal-ganglia-huntington` | Khó cử động, nhưng chỉ xảy ra khi đang mơ | Cử động trở nên chậm và khó bắt đầu |
+| `ventricles-what-fills-them` | Không khí từ mũi | Không chứa gì cả |
+| `ventricles-what-fills-them` | Mô mỡ mềm | Chất trắng dày đặc |
+| `ventricles-hydrocephalus` | Chúng có thể được lấp đầy bằng neuron mới | Thành của chúng dày lên và lòng bị hẹp lại |
+| `ventricles-fluid-renewed` | Dịch chắc chắn chỉ được tạo ra vào ban đêm | Mỗi ngày chỉ khoảng một phần ba lượng dịch được thay |
+| `medulla-odd-pattern` | Đường dẫn thần kinh ở mỗi người được sắp xếp ngẫu nhiên | Đường dẫn từ mặt và từ thân đều bắt chéo ở cùng một chỗ |
+| `medulla-odd-pattern` | Da ở mặt và ở thân đã bị tổn thương cùng một lúc | Hành não chỉ phụ trách mặt bên trái và nửa thân bên phải |
+
+Câu `callosum-made-of`: lời giải bỏ ý “tiết hormone” (đáp án đó không còn), thay bằng “đưa máu nuôi não”.
+
+Câu `prefrontal-uncontrollable-stress`: lời giải tiếng Việt “thậm chí còn có thể tạm lấn át” thiếu tân ngữ, đổi thành
+“thậm chí có thể tạm thời lấn át lối suy nghĩ đó”. Bản tiếng Anh sửa theo cho cùng ý.
+
 ## Nội dung vùng não
 
 Đã đối chiếu các ý chính của 20 vùng, ưu tiên con số, tên bệnh và kết luận nghiên cứu. Không sửa gì ở `src/data/regions/content/`.

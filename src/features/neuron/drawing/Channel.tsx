@@ -15,6 +15,8 @@ interface ChannelProps {
   /** Position of the second gate, a ball on a chain (0 away, 1 in the pore). Left out for channels without one. */
   plug?: number;
   tone: 'sodium' | 'potassium' | 'calcium' | 'receptor' | 'transporter';
+  /** What this protein is, as `Label` calls it. */
+  part: string;
 }
 
 /** Outline of the right half, with its waist in the middle of the membrane; the left half is its mirror image. */
@@ -32,14 +34,14 @@ function halfOutline(width: number, height: number): string {
 }
 
 /** Renders the channel. An open pore is wide enough for an ion. */
-export function Channel({ x, y, height, width = 28, open, plug, tone }: ChannelProps) {
+export function Channel({ x, y, height, width = 28, open, plug, tone, part }: ChannelProps) {
   const gap = 1 + open * width * 0.44;
   const outline = halfOutline(width - gap, height);
   const bottom = height / 2;
   const plugX = plug === undefined ? 0 : (1 - plug) * (width + 12);
   const plugY = plug === undefined ? 0 : bottom + 20 - plug * 18;
   return (
-    <g className={styles[tone]} transform={`translate(${x} ${y})`}>
+    <g className={styles[tone]} data-part={part} transform={`translate(${x} ${y})`}>
       <path className={styles.protein} d={outline} transform={`translate(${gap} 0)`} />
       <path className={styles.protein} d={outline} transform={`translate(${-gap} 0) scale(-1 1)`} />
       {plug !== undefined && (

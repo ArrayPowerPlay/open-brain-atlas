@@ -14,28 +14,28 @@ export const myelin = defineScene({
   phases: [
     {
       id: 'overview',
-      seconds: 5,
+      seconds: 8,
       title: { en: 'Two axons', vi: 'Hai sợi trục' },
       text: {
-        en: 'These axons are equally thick. The upper one is bare. The lower one is wrapped in myelin, an insulating layer with small gaps called nodes of Ranvier.',
-        vi: 'Hai sợi trục này to bằng nhau. Sợi trên để trần, còn sợi dưới được bọc myelin, một lớp cách điện có các khe hở nhỏ gọi là eo Ranvier.',
+        en: 'Of two equally thick axons, the upper is bare and the lower wrapped in insulating myelin. The gaps are called nodes of Ranvier.',
+        vi: 'Hai sợi trục to bằng nhau. Sợi trên để trần, sợi dưới bọc myelin, một lớp cách điện có các khe hở gọi là eo Ranvier.',
       },
     },
     {
       id: 'bare',
-      seconds: 7,
+      seconds: 8,
       title: { en: 'Without myelin: step by step', vi: 'Không có myelin: đi từng bước' },
       text: {
-        en: 'Na⁺ channels sit all along the bare axon. Each stretch has to fire its own action potential before the next one can, like a fuse burning along its whole length.',
-        vi: 'Kênh Na⁺ nằm dọc khắp sợi trục trần. Mỗi đoạn phải tự phát điện thế hoạt động rồi mới tới đoạn kế tiếp, giống dây cháy chậm cháy dần từ đầu tới cuối.',
+        en: 'Sodium (Na⁺) channels sit all along the bare axon. Each stretch must fire before the next one can, like a slowly burning fuse.',
+        vi: 'Kênh natri (Na⁺) nằm dọc khắp sợi trục trần. Mỗi đoạn phải phát xung rồi mới tới đoạn kế tiếp, giống dây cháy chậm cháy dần.',
       },
     },
     {
       id: 'jumping',
-      seconds: 7.5,
+      seconds: 8.5,
       title: { en: 'With myelin: from node to node', vi: 'Có myelin: từ eo này sang eo kia' },
       text: {
-        en: 'Under the myelin, the voltage change spreads ahead by itself but gets weaker. The next node fires and makes it strong again, so the signal seems to jump. This is called saltatory conduction.',
+        en: 'Under the myelin, the voltage change spreads ahead but weakens. The next node fires and renews it, so the signal seems to jump (saltatory conduction).',
         vi: 'Dưới lớp myelin, thay đổi điện thế tự lan tới trước nhưng yếu dần. Eo Ranvier kế tiếp phát xung, làm tín hiệu mạnh trở lại, nên trông như nó nhảy cóc.',
       },
     },
@@ -50,11 +50,11 @@ export const myelin = defineScene({
     },
     {
       id: 'speeds',
-      seconds: 7.5,
+      seconds: 9,
       title: { en: 'How fast is it?', vi: 'Nhanh tới mức nào?' },
       text: {
-        en: 'Across all nerves, signals travel at less than 0.1 up to about 100 meters per second. Myelin is one way to be fast. A thicker axon is another, but doubling the speed takes four times the width.',
-        vi: 'Tính chung các dây thần kinh, tín hiệu chạy từ dưới 0,1 tới khoảng 100 mét mỗi giây. Myelin là một cách để chạy nhanh. Sợi trục to hơn cũng nhanh hơn, nhưng muốn nhanh gấp đôi thì phải to gấp bốn.',
+        en: 'Nerve signals travel at under 0.1 to about 100 metres per second. Thicker axons are faster too, but doubling the speed takes four times the width.',
+        vi: 'Tín hiệu thần kinh chạy từ dưới 0,1 tới khoảng 100 mét mỗi giây. Sợi trục to hơn cũng nhanh hơn, nhưng muốn nhanh gấp đôi thì phải to gấp bốn.',
       },
     },
   ],

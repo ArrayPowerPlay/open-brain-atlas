@@ -84,3 +84,11 @@
   color: var(--color-surface);
   background: var(--color-wrong);
 }
+
+@media (height <= 500px) and (width >= 35rem) {
+  .list button {
+    min-height: var(--tap-target);
+    padding-block: var(--space-1);
+    font-size: var(--text-sm);
+  }
+}

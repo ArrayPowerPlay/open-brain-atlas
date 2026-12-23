@@ -6,7 +6,7 @@ import { excitationInhibition, phaseRange, sceneDuration } from '../../../data/n
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
 import styles from '../drawing/drawing.module.css';
-import { curve, smoothPath, type Point } from '../drawing/geometry.ts';
+import { curve, pointAt, smoothPath, type Point } from '../drawing/geometry.ts';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, pulse, ramp } from '../drawing/motion.ts';
 import { buildNeuron, type NeuronShape } from '../drawing/neuronShape.ts';
@@ -19,6 +19,7 @@ import type { SceneDrawing, SceneProps } from './types.ts';
 interface Input {
   kind: 'excitatory' | 'inhibitory';
   end: Point;
+  points: Point[];
   path: string;
 }
 
@@ -33,13 +34,34 @@ interface Layout {
   labels: Record<LabelId, { at: Point; target?: Point; anchor?: 'start' | 'middle' | 'end' }>;
 }
 
+interface LayoutOptions extends Omit<Layout, 'labels'> {
+  labels: Record<LabelId, { at: Point; anchor?: 'start' | 'middle' | 'end' }>;
+  /** Which input the labels point at, and how far along its fibre (0–1). */
+  pointsAt: Record<Input['kind'], { input: number; share: number }>;
+}
+
+/** Lets the labels point at the parts themselves, wherever those are. */
+function createLayout({ labels, pointsAt, ...base }: LayoutOptions): Layout {
+  /** Returns the spot on the fibre of the input that stands for its kind. */
+  const onFibre = (kind: Input['kind']) => pointAt(base.inputs[pointsAt[kind].input]!.points, pointsAt[kind].share);
+  return {
+    ...base,
+    labels: {
+      excitatory: { ...labels.excitatory, target: onFibre('excitatory') },
+      inhibitory: { ...labels.inhibitory, target: onFibre('inhibitory') },
+      trigger: { ...labels.trigger, target: pointAt(base.neuron.axonPoints, 0.08) },
+      verdict: labels.verdict,
+    },
+  };
+}
+
 /** Builds an input from the points its fibre passes. */
 function createInput(kind: Input['kind'], ...points: [number, number][]): Input {
   const line = curve(points.map(([x, y]) => ({ x, y })));
-  return { kind, end: line.at(-1)!, path: smoothPath(line) };
+  return { kind, end: line.at(-1)!, points: line, path: smoothPath(line) };
 }
 
-const WIDE: Layout = {
+const WIDE = createLayout({
   neuron: buildNeuron({ body: { x: 300, y: 236 }, scale: 0.9, axon: [{ x: 450, y: 244 }, { x: 522, y: 236 }], terminals: [{ x: 576, y: 180 }, { x: 596, y: 238 }, { x: 574, y: 294 }] }),
   inputs: [
     createInput('excitatory', [-10, 60], [60, 78], [112, 96], [168, 128]),
@@ -50,14 +72,15 @@ const WIDE: Layout = {
   bulb: 15,
   graph: { x: 626, y: 60, width: 318, height: 350 },
   labels: {
-    excitatory: { at: { x: 16, y: 160 }, target: { x: 137, y: 224 } },
-    inhibitory: { at: { x: 440, y: 372 }, target: { x: 364, y: 300 } },
-    trigger: { at: { x: 372, y: 132 }, target: { x: 368, y: 228 } },
+    excitatory: { at: { x: 16, y: 160 } },
+    inhibitory: { at: { x: 440, y: 372 } },
+    trigger: { at: { x: 372, y: 132 } },
     verdict: { at: { x: 462, y: 208 }, anchor: 'middle' },
   },
-};
+  pointsAt: { excitatory: { input: 1, share: 0.75 }, inhibitory: { input: 3, share: 0.5 } },
+});
 
-const COMPACT: Layout = {
+const COMPACT = createLayout({
   neuron: buildNeuron({ body: { x: 100, y: 130 }, scale: 0.42, angle: 90, axon: [{ x: 100, y: 198 }, { x: 98, y: 222 }], terminals: [{ x: 66, y: 256 }, { x: 98, y: 264 }, { x: 132, y: 256 }] }),
   inputs: [
     createInput('excitatory', [222, 14], [200, 30], [176, 46], [150, 68]),
@@ -68,13 +91,15 @@ const COMPACT: Layout = {
   bulb: 12,
   graph: { x: 230, y: 4, width: 146, height: 294 },
   labels: {
-    excitatory: { at: { x: 4, y: 18 }, target: { x: 62, y: 80 } },
-    inhibitory: { at: { x: 4, y: 216 }, target: { x: 38, y: 174 } },
-    trigger: { at: { x: 218, y: 206 }, target: { x: 104, y: 170 }, anchor: 'end' },
+    excitatory: { at: { x: 4, y: 18 } },
+    inhibitory: { at: { x: 4, y: 216 } },
+    trigger: { at: { x: 218, y: 206 }, anchor: 'end' },
     verdict: { at: { x: 100, y: 294 }, anchor: 'middle' },
   },
-};
+  pointsAt: { excitatory: { input: 2, share: 0.45 }, inhibitory: { input: 3, share: 0.45 } },
+});
 
+const rest = phaseRange(excitationInhibition, 'rest');
 const summation = phaseRange(excitationInhibition, 'summation');
 const spike = phaseRange(excitationInhibition, 'spike');
 const inhibition = phaseRange(excitationInhibition, 'inhibition');
@@ -84,7 +109,7 @@ const duration = sceneDuration(excitationInhibition);
 /** The fibres and bulbs of all inputs. They never change while the scene plays. */
 const Inputs = memo(function Inputs({ inputs, bulb }: Pick<Layout, 'inputs' | 'bulb'>) {
   return inputs.map(({ kind, end, path }) => (
-    <g key={path} className={styles[kind]}>
+    <g key={path} className={styles[kind]} data-part={kind}>
       <path className={styles.inputFibre} d={path} strokeWidth={bulb * 0.45} />
       <circle className={styles.bouton} cx={end.x} cy={end.y} r={bulb} />
       <text className={styles.sign} x={end.x} y={end.y + 6}>
@@ -108,7 +133,7 @@ function Scene({ time, compact }: SceneProps) {
   return (
     <>
       {/* Green like every receiving neuron: blue and orange mean inhibition and excitation here. */}
-      <Cell outlines={neuron.outlines} light={neuron.body} lightRadius={130 * neuron.scale} tone="target" />
+      <Cell outlines={neuron.outlines} light={neuron.body} lightRadius={130 * neuron.scale} tone="target" part={neuron.outlineParts} />
       <Glow
         at={neuron.body}
         radius={125 * neuron.scale}
@@ -141,16 +166,19 @@ function Scene({ time, compact }: SceneProps) {
 
       <Label
         {...labels.excitatory}
+        part="excitatory"
         text={pick(texts.excitatory)}
         strength={1 - 0.6 * pulse(time, inhibition.start, balance.start, 0.5)}
       />
       <Label
         {...labels.inhibitory}
+        part="inhibitory"
         text={pick(texts.inhibitory)}
-        strength={0.4 + 0.6 * Math.max(1 - ramp(time, 4, 4.5), ramp(time, inhibition.start, inhibition.start + 0.5))}
+        strength={0.4 + 0.6 * Math.max(1 - ramp(time, rest.end - 0.5, rest.end), ramp(time, inhibition.start, inhibition.start + 0.5))}
       />
       <Label
         {...labels.trigger}
+        part="axon"
         text={pick(texts.trigger)}
         strength={pulse(time, summation.start + 0.3, spike.start + 0.4, 0.5) + pulse(time, balance.start + 0.3, verdictTime, 0.5)}
       />

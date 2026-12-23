@@ -2,7 +2,7 @@
  * End-to-end tests for the site frame: tabs, history, language, theme and small screens.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { waitForStillScene } from './support/scene.ts';
+import { LOW_SCREENS, waitForStillScene } from './support/scene.ts';
 
 /** Every tab in navigation order: its hash, and something that is only there once its content has loaded. */
 const TAB_CONTENTS = {
@@ -158,3 +158,42 @@ test('the 3D canvas fills the space left by the bars, without page scrolling', a
   }).toPass();
   expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
 });
+
+for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`a phone held sideways, ${width} by ${height} in ${locale}`, () => {
+      test.use({ locale, viewport: { width, height } });
+      test('has all five tabs in a slim header and leaves the rest to the page', async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await page.goto('./#/facts');
+        const header = page.getByRole('banner');
+        await expect(page.locator(TAB_CONTENTS['#/facts']).first()).toBeAttached();
+        await page.evaluate(() => document.fonts.ready);
+        expect((await header.boundingBox())?.height).toBeLessThanOrEqual(48);
+        const links = mainNavigation(page).getByRole('link');
+        await expect(links).toHaveCount(5);
+        const controls = [...(await links.all()), ...(await header.getByRole('button').all())];
+        let edge = 0;
+        for (const control of controls) {
+          const box = await control.boundingBox();
+          if (!box) throw new Error('A control is missing');
+          expect(box.height).toBeGreaterThanOrEqual(44);
+          expect(box.width).toBeGreaterThanOrEqual(44);
+          expect(box.x).toBeGreaterThanOrEqual(edge - 0.5);
+          expect(box.y + box.height).toBeLessThanOrEqual(48);
+          edge = box.x + box.width;
+        }
+        expect(edge).toBeLessThanOrEqual(width);
+        // The smallest phones have no room for the name of the site.
+        const name = header.getByRole('link', { name: 'Open Brain Atlas' });
+        const brand = (await name.isVisible()) ? await name.boundingBox() : null;
+        const first = await links.first().boundingBox();
+        if (brand && first) expect(brand.x + brand.width).toBeLessThanOrEqual(first.x);
+        expect(await links.evaluateAll((all) => all.some((link) => link.scrollWidth > link.clientWidth))).toBe(false);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await links.nth(2).click();
+        await expect(page).toHaveURL(/#\/quiz$/);
+      });
+    });
+  }
+}

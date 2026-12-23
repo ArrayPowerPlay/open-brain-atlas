@@ -77,7 +77,7 @@
   font-weight: var(--weight-semibold);
 }
 
-@media (width >= 56rem) {
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .card {
     right: auto;
     left: var(--page-gutter);
@@ -91,5 +91,14 @@
 
   .label {
     display: inline;
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  /* Beside the search box, which stands above this card at the left. */
+  .card {
+    right: var(--page-gutter);
+    left: auto;
+    max-width: min(26rem, 60%);
   }
 }

@@ -9,7 +9,7 @@
 }
 
 /* Phones: from edge to edge, so that the picture and its words are as large as possible. */
-@media (width < 44rem) {
+@media (width < 35rem), (width < 44rem) and (height > 500px) {
   .player {
     margin-inline: calc(-1 * var(--page-gutter));
     border-radius: 0;
@@ -17,7 +17,7 @@
 }
 
 /* Low windows: the explanation stands beside the picture instead of below it. */
-@media (width >= 44rem) and (height < 54rem) {
+@media (width >= 44rem) and (500px < height < 54rem) {
   .player {
     display: grid;
     grid-template: 1fr auto / 1fr clamp(15rem, 34%, 20rem);
@@ -25,5 +25,12 @@
 
   .player > :last-child {
     grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* Phones held sideways: the parts stand in the grid of the page, see NeuronPage.module.css. */
+@media (height <= 500px) and (width >= 35rem) {
+  .player {
+    display: contents;
   }
 }

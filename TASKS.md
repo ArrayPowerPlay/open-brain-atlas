@@ -78,10 +78,10 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Sửa E2E chập chờn trên GitHub Actions: tìm nguyên nhân từng test (xem `docs/decisions.md`), chia E2E ra 4 máy
 - [~] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
 - [~] Sửa lỗi, soát lại
-- [ ] Kiểm tra tốc độ tải và độ mượt
+- [~] Kiểm tra tốc độ tải và độ mượt. Tải lần đầu 3,4 MB; giả lập 4G 9 Mbit/s: giao diện 0,8 giây, não hiện xong 4,4 giây (đo trên bản đã đăng). Chưa đo được độ mượt trên card đồ hoạ thật
 - [ ] Toàn bộ test, lint, build đều qua
 - [ ] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
-- [ ] README có ảnh chụp thật và link web
+- [x] README có ảnh chụp thật và link web
 
 ## Để sau (không làm ở bản đầu)
 - "Khi bạn sợ / đọc / ngủ": các vùng liên quan sáng lên

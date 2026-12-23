@@ -251,3 +251,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Màn rộng có cột danh sách, chỉ mở chương hiện tại.** Màn khác dùng một thanh chọn gọn. Nút trước/sau đi qua cả ranh giới chương.
 - **Ở trang cảnh, tên cảnh là tiêu đề cấp 1, tên bước là cấp 2.** Quay về tổng quan thì focus vào cảnh vừa xem.
 - **Chỗ chừa cho lộ trình cá nhân**: nút bắt đầu thành "Học tiếp", nút tròn trên sợi thành dấu đã xem, dòng "Chương N" thêm tiến độ, cuối danh sách đặt quiz.
+
+## Cảnh "Điện thế hoạt động" 3D (2026-12-23)
+
+- **Sợi trục cắt mở nửa trước, mỗi kênh có 3 thuỳ**, để thấy lỗ kênh và ion đi qua. Phần cắt bỏ được ghi trong mục "đã đơn giản hoá".
+- **Đồ thị là bảng kính HTML/SVG đặt trên hình 3D**, cập nhật trong cùng một khung vẽ nên luôn khớp với ion và kênh.
+- **Mặt kính của bảng nằm ở lớp vẽ riêng**, vì chung lớp với đồ thị thì viền bo góc bị vẽ hơi khác nhau mỗi lần.
+- **Ion mờ dần trước khi tới gần bảng hoặc tên**, không bị cắt ngang.
+- Thời điểm, cổng và điện thế vẫn lấy từ `actionPotentialModel.ts`, chung với bản SVG dự phòng.
+- Đo được 12 lệnh vẽ mỗi khung; 157.579 tam giác, bản nhẹ 52.503. Chưa đo trên card đồ hoạ thật.

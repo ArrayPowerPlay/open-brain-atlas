@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 2: channels in a piece of membrane, beside the voltage they produce.
+ * Drawing of scene 2: channels in a piece of membrane, beside the voltage they produce. This flat drawing is shown where
+ * the browser has no 3D graphics; otherwise ActionPotentialStage.tsx takes its place.
  */
-import { memo } from 'react';
+import { lazy, memo } from 'react';
 import { actionPotential, phaseRange, sceneDuration } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Channel } from '../drawing/Channel.tsx';
@@ -152,4 +153,5 @@ export const actionPotentialDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./ActionPotentialStage.tsx')),
 };

@@ -8,8 +8,8 @@ export const actionPotential = defineScene({
   id: 'action-potential',
   title: { en: 'Action potential', vi: 'Điện thế hoạt động' },
   description: {
-    en: 'A piece of cell membrane with sodium and potassium channels, next to a graph of the membrane voltage. As channels open and close, ions cross the membrane and the voltage rises, falls and recovers.',
-    vi: 'Một đoạn màng tế bào có kênh natri và kênh kali, bên cạnh là đồ thị điện thế màng. Kênh đóng mở, ion đi qua màng, còn điện thế tăng vọt, hạ xuống rồi trở lại như cũ.',
+    en: 'The membrane of a piece of axon, with sodium and potassium channels, next to a graph of the membrane voltage. As channels open and close, ions cross the membrane and the voltage rises, falls and recovers.',
+    vi: 'Màng của một đoạn sợi trục, có kênh natri và kênh kali, bên cạnh là đồ thị điện thế màng. Kênh đóng mở, ion đi qua màng, còn điện thế tăng vọt, hạ xuống rồi trở lại như cũ.',
   },
   phases: [
     {
@@ -90,6 +90,10 @@ export const actionPotential = defineScene({
     {
       en: 'A real action potential takes about 1 millisecond. Here it is stretched out thousands of times, some parts more than others.',
       vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 1\u00a0mili giây. Ở đây nó được kéo dài ra hàng nghìn lần, có đoạn kéo nhiều hơn đoạn khác.',
+    },
+    {
+      en: 'The 3D picture leaves out the front of the axon and of each channel, so that you can look inside. The warm light stands for the voltage; a real axon does not glow.',
+      vi: 'Hình 3D bỏ đi mặt trước của sợi trục và của từng kênh để nhìn được vào trong. Ánh sáng ấm tượng trưng cho điện thế; sợi trục thật không phát sáng.',
     },
     {
       en: 'Only a few ions and channels are drawn. Leak channels, the Na⁺/K⁺ pump and other ions are left out.',

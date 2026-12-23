@@ -495,7 +495,7 @@ for (const size of FIRST_SCREENS) {
 }
 
 /** Scenes shown on a 3D stage. */
-const stages3D: readonly string[] = ['neuron-anatomy'];
+const stages3D: readonly string[] = ['neuron-anatomy', 'action-potential'];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
 const withoutLeaders = ({ id }: LessonScene, { width }: { width: number }) =>

@@ -1,0 +1,27 @@
+/* Styles for ActionPotentialStage. */
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The names of both sides of the membrane, at the left edge of the picture. */
+.place {
+  position: absolute;
+  top: 0;
+  left: var(--space-3);
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.compact .place {
+  left: var(--space-1);
+  font-size: var(--text-xs);
+}

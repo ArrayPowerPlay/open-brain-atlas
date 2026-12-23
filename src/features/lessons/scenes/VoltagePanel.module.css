@@ -1,0 +1,124 @@
+/* Styles for VoltagePanel: a sheet of frosted glass over the right side of the picture. */
+
+.panel {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: calc(33% - var(--space-4));
+  /* The buttons of the stage stand below. */
+  height: min(100% - 2 * var(--space-3) - 3.25rem, 21rem);
+  padding: calc(var(--space-3) + 1px) calc(var(--space-4) + 1px) calc(var(--space-2) + 1px);
+  /* A drag that starts here still turns the scene. */
+  pointer-events: none;
+}
+
+/* The glass has a layer of its own. In one layer with the curve the browser would paint its round corners anew in every
+   picture, which costs time and never gives quite the same edge. */
+.panel::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  will-change: transform;
+  border: 1px solid color-mix(in srgb, var(--glass-rim) 26%, transparent);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--glass-rim) 12%, transparent), transparent 42%),
+    color-mix(in srgb, var(--color-surface) 66%, transparent);
+  box-shadow: var(--shadow-overlay);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.compact {
+  top: var(--space-2);
+  right: var(--space-2);
+  width: calc(37% - var(--space-2));
+  height: calc(100% - 2 * var(--space-2) - 3.25rem);
+  padding: calc(var(--space-2) + 1px) calc(var(--space-2) + 1px) calc(var(--space-1) + 1px);
+}
+
+.compact::before {
+  /* Blurring what lies behind is slow on phones, so the glass is thicker there. */
+  background: color-mix(in srgb, var(--color-surface) 93%, transparent);
+  backdrop-filter: none;
+}
+
+.chart {
+  position: relative;
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  fill: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.compact .text {
+  font-size: 0.75rem;
+}
+
+.reading {
+  fill: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.compact .reading {
+  font-size: 1.375rem;
+}
+
+.grid {
+  stroke: var(--color-text-muted);
+  opacity: 0.2;
+}
+
+.threshold {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.5;
+}
+
+.preview {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.75;
+  opacity: 0.32;
+}
+
+.area {
+  fill: var(--scene-signal);
+  opacity: 0.13;
+}
+
+.glow,
+.trace {
+  fill: none;
+  stroke: var(--scene-signal);
+  stroke-linejoin: round;
+  stroke-width: 2.75;
+}
+
+.glow {
+  stroke-width: 9;
+  opacity: 0.18;
+}
+
+.now {
+  stroke: var(--scene-signal);
+  opacity: 0.35;
+}
+
+.halo {
+  fill: var(--scene-signal);
+  opacity: 0.25;
+}
+
+.dot {
+  fill: var(--scene-signal-core);
+  stroke: var(--scene-signal);
+  stroke-width: 2.5;
+}

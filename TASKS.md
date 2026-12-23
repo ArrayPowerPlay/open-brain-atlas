@@ -83,9 +83,87 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
 - [x] README có ảnh chụp thật và link web
 
-## Để sau (không làm ở bản đầu)
-- "Khi bạn sợ / đọc / ngủ": các vùng liên quan sáng lên
-- Lộ trình học có đánh dấu tiến độ
+# Bản 2: đẹp hơn, đủ nền tảng hơn (phiên sau làm)
+
+Chủ dự án đã duyệt hướng này ngày 23/12/2026. Chỗ nào khác với `CLAUDE.md` thì theo phần này, và mục 9 cập nhật lại
+`CLAUDE.md` cho khớp. Mục có ghi **(chờ chủ dự án chốt)**: làm xong, tự kiểm tra xong thì báo kèm ảnh; để `[~]` tới khi
+chủ dự án duyệt.
+
+## 9. Chốt kế hoạch và nền móng
+- [ ] Một agent (Opus 5.6, medium) soát lại danh sách chương ở mục 11: có phù hợp với người mới, đủ nền tảng, đúng thứ tự
+      không. Được thêm, bớt, gộp, đổi thứ tự. Ghi danh sách cuối cùng và lý do vào `docs/decisions.md`, sửa lại mục 11
+- [ ] Cập nhật `CLAUDE.md`: 6 tab, "Neuron" thành "Bài học", tab "Thí nghiệm", nền tối mặc định, phong cách phát sáng
+- [ ] Mở web lần đầu là **nền tối**, không theo hệ thống nữa. Vẫn có nút đổi, có ghi nhớ, không chớp màu
+      (sửa cả `index.html` và `src/theme/theme.ts`). Ai đã tự chọn nền sáng thì giữ nguyên
+- [ ] Đổi tab "Neuron" thành "Bài học" (Lessons). Link cũ tới từng cảnh vẫn phải mở được
+
+## 10. Phong cách hình ảnh
+Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc sợi trục. Tự dựng hình, không dùng lại
+ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp và đọc được.
+
+- [ ] Não 3D **(chờ chủ dự án chốt)**. Giữ mô hình gốc vì nếp nhăn vỏ não đã tốt, chỉnh:
+  - [ ] Màu và chất liệu: đang giống đất nặn. Màu hài hoà hơn, bề mặt hơi bóng ẩm, có ánh sáng viền
+  - [ ] Tiểu não: đang giống cục đá, cần nếp mảnh và đều hơn
+  - [ ] Ranh giới giữa các vùng: còn răng cưa, làm mượt
+  - [ ] Chất trắng: mép sắc và góc cạnh như giấy nhàu, làm mềm
+  - [ ] Đốm nhỏ ở mặt dưới não (còn lại từ bản đầu)
+  - [ ] Nền tối, lúc chọn vùng: phần não còn lại quá chìm, làm thành não thuỷ tinh phát sáng
+  - [ ] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định
+- [ ] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được **(chờ chủ dự án chốt)**
+- [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
+- [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, synapse, kích thích/ức chế, LTP/LTD, STDP, dopamine):
+      vẫn nhìn thẳng cho dễ đọc, nhưng có khối, ánh sáng, nền sâu
+- [ ] Bản nhẹ cho máy yếu và điện thoại. Đo tốc độ khung hình và dung lượng, ghi số thật
+
+## 11. Tab "Bài học": 4 chương, 24 cảnh (đề xuất, mục 9 sẽ chốt)
+Mỗi cảnh theo đủ yêu cầu của cảnh neuron trong `CLAUDE.md`: phát/dừng, thanh tốc độ, giải thích ngắn, ghi chỗ đơn giản hoá,
+nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soát lại nội dung khoa học.
+
+| Chương | Đã có | Làm mới |
+|---|---|---|
+| 1. Tế bào não | Cấu tạo neuron, điện thế hoạt động, myelin | Các loại neuron; tế bào thần kinh đệm |
+| 2. Kết nối và học | Synapse, kích thích/ức chế, LTP/LTD, Hebb/STDP, dopamine, mạng neuron | Các chất dẫn truyền chính |
+| 3. Cảm nhận và cử động | | Bản đồ não và các đường nối; nhìn; nghe và hiểu lời nói; chạm và đau; cử động tay; tiểu não và học động tác |
+| 4. Não trong đời sống | | Trí nhớ; cảm xúc và nỗi sợ; chú ý và ra quyết định; giấc ngủ; não thay đổi theo tuổi; khi não gặp trục trặc (đột quỵ, Alzheimer, Parkinson) |
+
+- [ ] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2
+- [ ] Các cảnh mới của chương 1 và 2
+- [ ] Chương 3, diễn trên não 3D
+- [ ] Chương 4, diễn trên não 3D. Phần bệnh chỉ để hiểu biết, không chẩn đoán hay khuyên chữa trị
+- [ ] Vài câu quiz cuối mỗi chương
+
+## 12. Lộ trình cá nhân (nằm trong tab "Bài học", không làm tab riêng)
+Không tài khoản, không máy chủ. Tiến độ lưu bằng `localStorage` trên trình duyệt của từng người, như quiz đang làm.
+**Không dùng `sessionStorage`** vì đóng tab là mất.
+
+- [ ] Đánh dấu cảnh đã xem, tiến độ từng chương, nút "Học tiếp" về đúng chỗ đang dở
+- [ ] Lần đầu hỏi 1–2 câu, bỏ qua được (muốn tìm hiểu gì, đã biết tới đâu), để gợi ý nên bắt đầu ở đâu
+- [ ] Gợi ý ôn lại theo vùng và chủ đề hay trả lời sai ở quiz, kèm lý do vì sao gợi ý
+- [ ] Mọi cảnh luôn mở tự do, lộ trình chỉ gợi ý chứ không khoá
+- [ ] Tự lưu tiến độ vào `localStorage`, người dùng không phải bấm gì. Có nút xoá tiến độ, nói rõ tiến độ chỉ nằm trên máy này.
+      **Không làm** xuất/nhập tiến độ bằng file (chủ dự án đã quyết)
+- [ ] Dữ liệu lưu có số phiên bản; dữ liệu hỏng hoặc trình duyệt chặn lưu thì web vẫn chạy. Không làm mất tiến độ quiz đang có
+
+## 13. Tab "Thí nghiệm" (Lab)
+Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **được tự thiết kế và thêm thí nghiệm theo ý mình** nếu hợp lý,
+đúng khoa học và có nguồn. Trước khi code, ghi thiết kế ngắn vào `docs/decisions.md`.
+
+- [ ] Danh sách gốc:
+  - [ ] **Khi bạn...** sợ, đọc, ngủ, nhớ lại, chơi đàn: các vùng sáng lần lượt trên não 3D. Ghi rõ đây là hình minh hoạ,
+        cả não vẫn luôn hoạt động
+  - [ ] **Kích thích neuron:** kéo độ mạnh, xem khi nào nó phát tín hiệu
+  - [ ] **Bỏ myelin:** xem tín hiệu chậm lại hoặc tắt
+  - [ ] **Dạy hai neuron:** đổi thứ tự phát tín hiệu, xem kết nối mạnh lên hay yếu đi
+- [ ] Thí nghiệm agent tự đề xuất thêm
+- [ ] Tăng tính tuỳ biến để thu hút người dùng. Gợi ý, agent chọn cái hợp lý: chỉnh nhiều thông số cùng lúc, tự nối một
+      mạng neuron nhỏ, so sánh hai thiết lập cạnh nhau, thử thách nhỏ, có mẫu sẵn và nút đặt lại, chia sẻ thiết lập bằng link
+- [ ] Mỗi thí nghiệm có câu "Thử xem", giải thích điều vừa xảy ra, và link tới bài học liên quan
+
+## 14. Hoàn thiện bản 2
+- [ ] Soát thiết kế đủ 6 tab, sửa hết lỗi nặng và vừa
+- [ ] Toàn bộ test, lint, build đều qua; đo lại tốc độ tải
+- [ ] Cập nhật README, ảnh chụp, `CREDITS.md`
+- [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
@@ -109,3 +187,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 12:28: Đã sửa xong lỗi soát vòng 2 (1 nặng, 5 vừa, 11 nhẹ), trừ hai điểm phải dựng lại mô hình. 1216 unit và 452 E2E qua, không trượt. Đang làm: soát vòng 3. Tiếp theo: sửa nếu còn lỗi nặng/vừa, chụp lại ảnh README, tự xem bản trên web, báo cáo cuối. Script phụ trợ lưu ở .work/tools/.
 - 23/12 13:37: Soát vòng 3: không còn lỗi nặng, "đăng được". Đã sửa 3 lỗi vừa và hầu hết lỗi nhẹ. 1314 unit và 486 E2E qua, không trượt. Còn lại: xem bản đã đăng, báo cáo cuối.
 - 23/12 13:51: GitHub Actions xanh, đã đăng. Đã mở bản trên web xem cả 5 tab, sáng/tối, Anh/Việt, máy tính và điện thoại. Xong bản đầu. Chưa kiểm được: độ mượt trên card đồ hoạ thật, điện thoại thật, Safari/Firefox.
+- 23/12: Đã bàn và ghi kế hoạch bản 2 (mục 9–14). Chưa sửa code. Phiên sau bắt đầu từ mục 9.

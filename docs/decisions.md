@@ -272,3 +272,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Chuyển động theo thời gian thật**; chuyến bay camera mới nối tiếp vận tốc của chuyến cũ.
 - **E2E đo màu hoặc so hai ảnh thì tắt chế độ phát sáng trước**, vì chỉ não màu mới đứng yên. Ngưỡng đo giữ nguyên.
 - Đo được khoảng 44 lệnh vẽ và 800 nghìn tam giác mỗi khung (tính cả các lượt vẽ lặp). Chưa đo trên card đồ hoạ thật và điện thoại thật.
+
+## Cảnh "Truyền tin qua synapse" 3D (2026-12-23)
+
+- **Hai tế bào được cắt đôi khi camera vào gần**, để thấy túi synapse, kênh và thụ thể ở hai bên khe. Tín hiệu luôn chạy từ trái sang phải.
+- **Túi hoà màng là một cung tròn mở dần vào màng**, tính thẳng từ thời điểm. Thời điểm dùng chung `synapseModel.ts` với bản SVG dự phòng.
+- **Ion là hạt thuỷ tinh có ký hiệu**, cùng kiểu với cảnh "Điện thế hoạt động". Hạt chờ thưa ra để không che nhau và không che ký hiệu.
+- Phần dùng lại được cho LTP/LTD và STDP: `Beads.tsx`, `glassShapes.ts`, `membraneCut.ts` trong `stage3d/`.
+- Đo được 24–25 lệnh vẽ; 177 nghìn tam giác, bản nhẹ 90 nghìn; dựng hình khoảng 0,3 giây lúc máy bận. Chưa đo trên card đồ hoạ thật.

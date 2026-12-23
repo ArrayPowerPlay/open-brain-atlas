@@ -1,6 +1,8 @@
 /**
- * Drawing of scene 3: a signal crossing from an axon terminal to the next neuron.
+ * Drawing of scene 3: a signal crossing from an axon terminal to the next neuron. Browsers with 3D graphics show
+ * SynapseStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
+import { lazy } from 'react';
 import { phaseRange, synapse } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -443,4 +445,5 @@ export const synapseDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./SynapseStage.tsx')),
 };

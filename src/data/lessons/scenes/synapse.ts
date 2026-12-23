@@ -8,8 +8,8 @@ export const synapse = defineScene({
   id: 'synapse',
   title: { en: 'Crossing a synapse', vi: 'Truyền tin qua synapse' },
   description: {
-    en: 'The bulb at the end of an axon sits above the dendrite of the next neuron, with a narrow gap between them. An impulse arrives, calcium enters, and vesicles release neurotransmitter that opens channels on the other side.',
-    vi: 'Đầu tận cùng của một sợi trục nằm trên sợi nhánh của neuron kế tiếp, giữa chúng là một khe hẹp. Xung điện tới, canxi đi vào, các túi thả chất dẫn truyền và chất này mở kênh ở phía bên kia.',
+    en: 'The bulb at the end of an axon faces a small bump on a dendrite of the next neuron, with a narrow gap between them. An impulse arrives, calcium enters, and vesicles release neurotransmitter that opens channels on the other side.',
+    vi: 'Đầu tận cùng của một sợi trục nằm sát một chỗ lồi nhỏ trên sợi nhánh của neuron kế tiếp, giữa chúng là một khe hẹp. Xung điện tới, canxi đi vào, các túi thả chất dẫn truyền và chất này mở kênh ở phía bên kia.',
   },
   phases: [
     {
@@ -84,8 +84,8 @@ export const synapse = defineScene({
       vi: 'Đây là một synapse kích thích, có thụ thể cũng chính là kênh. Có loại thụ thể tác động gián tiếp, và có synapse lại làm tế bào kế tiếp khó phát xung hơn.',
     },
     {
-      en: 'Sizes, distances and numbers are not to scale, and everything is slowed down a great deal.',
-      vi: 'Kích thước, khoảng cách và số lượng không đúng tỉ lệ, và mọi thứ được làm chậm đi rất nhiều.',
+      en: 'Sizes, distances and numbers are not to scale, the colours are invented, and everything is slowed down a great deal. The front of the cells is left out to show what is inside.',
+      vi: 'Kích thước, khoảng cách và số lượng không đúng tỉ lệ, màu sắc là tự chọn, và mọi thứ được làm chậm đi rất nhiều. Mặt trước của các tế bào được bỏ đi để nhìn thấy bên trong.',
     },
     {
       en: 'How the gap is cleared depends on the neurotransmitter. Some are broken down by enzymes, which is not shown.',

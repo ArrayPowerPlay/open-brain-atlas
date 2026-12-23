@@ -34,6 +34,8 @@ export interface StageScript {
   camera: (time: number, aspect: number) => CameraPose;
   /** Place in the scene that a label names. */
   anchors: Readonly<Record<string, Spot>>;
+  /** Returns the place that a label names at a moment, for scenes in which such things move. Takes the place of `anchors`. */
+  locate?: (id: string, time: number) => Spot;
   /** Returns how visible a label is at a moment (0–1). */
   labelStrength: (id: string, time: number) => number;
 }
@@ -67,7 +69,7 @@ function Director({ clock, script, view, labels, connect, onShow }: DirectorProp
     placeCamera(camera as PerspectiveCamera, pose, aspect);
     labels.current?.place(
       { width: size.width, height: size.height, reserved: TOOLS_HEIGHT },
-      (id) => project(script.anchors[id]!, camera as PerspectiveCamera, size),
+      (id) => project(script.locate?.(id, time) ?? script.anchors[id]!, camera as PerspectiveCamera, size),
       (id) => script.labelStrength(id, time),
     );
     if (moving) invalidate();

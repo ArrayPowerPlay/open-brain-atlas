@@ -117,6 +117,7 @@ uniform vec3 tintColor;
 uniform vec3 signalColor;
 uniform vec3 coreColor;
 uniform float density;
+uniform float gloss;
 uniform bool glowing;
 
 float hash(vec3 p) {
@@ -151,6 +152,7 @@ void main() {
   edge = mix(edge, tintColor, 0.6 * smoothstep(1.8, 5.2, -vAlong));
   float shine = pow(max(dot(normal, halfway), 0.0), 70.0) * 0.75 + pow(max(dot(normal, halfway), 0.0), 9.0) * 0.12;
   if (layered) shine *= 0.6 * smoothstep(0.9, 1.0, vLane);
+  shine *= gloss;
   float level = levelHere();
   float heat = heatHere();
   float hot = heat * (0.45 + 0.55 * facing) * (layered ? 0.45 : 1.0);
@@ -213,6 +215,8 @@ export interface GlassLook {
   tint: Color;
   /** How much matter is inside: 0.1 is a clear bubble, 0.9 almost solid. */
   density: number;
+  /** Strength of the reflections, 1 if left out. */
+  gloss?: number;
 }
 
 /** Creates living glass. Draw it after `createDepthMaterial` so that only its nearest surface shows. */
@@ -228,6 +232,7 @@ export function createGlass(lights: Lights, palette: StagePalette, look: GlassLo
       rimColor: { value: look.rim },
       tintColor: { value: look.tint },
       density: { value: look.density },
+      gloss: { value: look.gloss ?? 1 },
       signalColor: { value: palette.signal },
       coreColor: { value: palette.signalCore },
       glowing: { value: palette.glowing },

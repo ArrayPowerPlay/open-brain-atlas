@@ -10,6 +10,7 @@ import type { CameraPose } from '../../src/features/lessons/stage3d/cameraPath.t
 import { createCamera, placeCamera } from '../../src/features/lessons/stage3d/projection.ts';
 import { chooseTheme } from './support/theme.ts';
 import { largestDifference } from './support/pixels.ts';
+import { withoutWebGL } from './support/webgl.ts';
 
 const stage = (page: Page) => page.locator('[data-stage="3d"]');
 const surface = (page: Page) => page.getByRole('button', { name: /the animation/ });
@@ -192,14 +193,7 @@ test('the colours follow the theme at once', async ({ page }) => {
 });
 
 test('without 3D graphics the flat drawing teaches the same steps, and Three.js is not loaded', async ({ page }) => {
-  await page.addInitScript(() => {
-    const getContext = Reflect.get(HTMLCanvasElement.prototype, 'getContext') as (...all: unknown[]) => unknown;
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-      value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith('webgl') ? null : getContext.call(this, type, ...rest);
-      },
-    });
-  });
+  await withoutWebGL(page);
   const loadsThree = watchForThree(page);
   await openPaused(page);
   await expect(page.locator('main button svg [data-part="nucleus"]')).toBeVisible();
@@ -209,7 +203,7 @@ test('without 3D graphics the flat drawing teaches the same steps, and Three.js 
 
 test('Three.js is loaded for a 3D stage, and not for a flat scene', async ({ page }) => {
   const loadsThree = watchForThree(page);
-  await page.goto('./#/lessons/synapse');
+  await page.goto('./#/lessons/ltp-ltd');
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   expect(await loadsThree()).toBe(false);
   // The same check must notice Three.js where it is needed, or it would prove nothing.

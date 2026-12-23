@@ -10,6 +10,7 @@ import { COMPACT, thingAt, WIDE } from '../../src/features/lessons/scenes/action
 import type { CameraPose } from '../../src/features/lessons/stage3d/cameraPath.ts';
 import { createCamera, placeCamera } from '../../src/features/lessons/stage3d/projection.ts';
 import { largestDifference } from './support/pixels.ts';
+import { withoutWebGL } from './support/webgl.ts';
 
 const stage = (page: Page) => page.locator('[data-stage="3d"]');
 const panel = (page: Page) => page.locator('[data-panel="voltage"]');
@@ -141,14 +142,7 @@ test('the same moment gives the same picture, however it was reached', async ({ 
 });
 
 test('without 3D graphics the flat drawing teaches the same steps', async ({ page }) => {
-  await page.addInitScript(() => {
-    const getContext = Reflect.get(HTMLCanvasElement.prototype, 'getContext') as (...all: unknown[]) => unknown;
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-      value(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith('webgl') ? null : getContext.call(this, type, ...rest);
-      },
-    });
-  });
+  await withoutWebGL(page);
   await openPaused(page);
   await expect(page.locator('main button svg [data-part="sodiumChannel"]').first()).toBeVisible();
   await expect(stage(page)).toHaveCount(0);

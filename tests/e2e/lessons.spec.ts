@@ -7,6 +7,7 @@ import { MAX_FRAME_SECONDS } from '../../src/features/lessons/clock/clock.ts';
 import { CROSSING, TESTS } from '../../src/features/lessons/scenes/plasticityModel.ts';
 import { CALCIUM_DEPARTURES, CALCIUM_SECONDS } from '../../src/features/lessons/scenes/synapseModel.ts';
 import { chooseTheme } from './support/theme.ts';
+import { withoutWebGL } from './support/webgl.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
 const speed = (page: Page) => page.getByRole('slider', { name: 'Speed' });
@@ -495,7 +496,7 @@ for (const size of FIRST_SCREENS) {
 }
 
 /** Scenes shown on a 3D stage. */
-const stages3D: readonly string[] = ['neuron-anatomy', 'action-potential'];
+const stages3D: readonly string[] = ['neuron-anatomy', 'action-potential', 'synapse'];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
 const withoutLeaders = ({ id }: LessonScene, { width }: { width: number }) =>
@@ -580,7 +581,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         { moments, label, ion, least },
       );
 
-    test('the calcium channel keeps its name while Ca²⁺ passes', async ({ page }) => {
+    // The 3D stage has a test of its own; this one is about the flat drawing that takes its place without 3D graphics.
+    test('in the flat drawing, the calcium channel keeps its name while Ca²⁺ passes', async ({ page }) => {
+      await withoutWebGL(page);
       await openScene(page, synapse);
       const moments = CALCIUM_DEPARTURES.flatMap((departure) => [0.3, 0.5, 0.7].map((share) => departure + CALCIUM_SECONDS * share));
       expect(await check(page, moments, 'calciumChannel', 'calcium', 6)).toEqual([]);

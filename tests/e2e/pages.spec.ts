@@ -34,6 +34,23 @@ test('resource filters combine, can end empty, and clear again', async ({ page }
   await expect(page.getByRole('article')).toHaveCount(48);
 });
 
+test('the content of every reading page lies in the same centred column', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones use the full width');
+  for (const [hash, content] of [['#/facts', 'main article'], ['#/quiz', 'main li:has(> a)'], ['#/resources', 'main section']] as const) {
+    for (const width of [1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`./${hash}`);
+      const heading = await page.getByRole('heading', { level: 1 }).boundingBox();
+      const box = await page.locator(content).first().boundingBox();
+      if (!heading || !box) throw new Error(`No content on ${hash}`);
+      const right = width - box.x - box.width;
+      expect(Math.abs(box.x - right), hash).toBeLessThanOrEqual(2);
+      expect(box.x, hash).toBeCloseTo(heading.x, 0);
+      expect(box.width, hash).toBeCloseTo(1024, 0);
+    }
+  }
+});
+
 test('the first resource is already on screen below the filters', async ({ page }) => {
   await page.goto('./#/resources');
   await expect(page.getByRole('article').first().getByRole('link')).toBeInViewport({ ratio: 1 });

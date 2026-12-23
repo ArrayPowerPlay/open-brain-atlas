@@ -2,7 +2,7 @@
  * Tests for the places of labels around the brain: no overlaps, nothing cut off, no crossing lines.
  */
 import { describe, expect, it } from 'vitest';
-import { arrangementFor, placeLabels, type LabelBox, type PlacedLabel, type Rect } from './markerLayout.ts';
+import { arrangementFor, placeLabels, placePins, type LabelBox, type PlacedLabel, type Rect } from './markerLayout.ts';
 
 const WIDE: Rect = { left: 0, top: 0, right: 960, bottom: 830 };
 const WIDE_CONTENT: Rect = { left: 200, top: 130, right: 760, bottom: 650 };
@@ -37,6 +37,35 @@ const joined = (labels: LabelBox[], placed: PlacedLabel[]) =>
     if (!place) throw new Error('A label was lost');
     return { ...label, ...place };
   });
+
+describe('placePins', () => {
+  const size = { width: 28, height: 28 };
+
+  it('keeps two pins apart, inside the frame and near their points, however close the points are', () => {
+    for (const [x, y] of [[200, 200], [10, 10], [385, 20], [200, 375]] as const) {
+      for (const gap of [0, 4, 60]) {
+        const labels = [{ id: 'wrong', x: x + gap, y, ...size }, { id: 'right', x, y, ...size }];
+        const [a, b] = joined(labels, placePins(labels, NARROW));
+        if (!a || !b) throw new Error('A pin was lost');
+        expect(overlap(a, b)).toBe(false);
+        for (const pin of [a, b]) {
+          expect(pin.centerX).toBeGreaterThanOrEqual(14);
+          expect(pin.centerX).toBeLessThanOrEqual(NARROW.right - 14);
+          expect(pin.centerY).toBeGreaterThanOrEqual(14);
+          expect(pin.centerY).toBeLessThanOrEqual(NARROW.bottom - 14);
+          expect(Math.hypot(pin.centerX - pin.x, pin.centerY - pin.y)).toBeLessThan(90);
+        }
+      }
+    }
+  });
+
+  it('never covers the point it stands on', () => {
+    for (const y of [5, 200, 375]) {
+      const [pin] = placePins([{ id: 'a', x: 200, y, ...size }], NARROW);
+      expect(Math.abs((pin?.centerY ?? 0) - y)).toBeGreaterThan(14);
+    }
+  });
+});
 
 describe('placeLabels', () => {
   it('puts labels beside a wide picture and above and below a narrow one', () => {

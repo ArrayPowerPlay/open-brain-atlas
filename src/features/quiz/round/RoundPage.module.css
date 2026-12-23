@@ -53,6 +53,11 @@
   mask-image: linear-gradient(#000 80%, transparent);
 }
 
+/* Without the model its controls do nothing. */
+.stage:has([role='alert']) > :not([role='alert'], :has([role='alert'])) {
+  display: none;
+}
+
 .panel {
   display: grid;
   align-content: start;
@@ -195,6 +200,32 @@
   .staged[data-revealed='true'] .prompt {
     display: none;
   }
+
+  /* The picture with the uncovered name stays in view without scrolling: the verdict comes first, right below it, and
+     the way on sticks to the bottom of the whole panel while the explanation goes on behind it. */
+  .staged[data-large-stage][data-answered='true'] .feedback {
+    display: contents;
+  }
+
+  .staged[data-large-stage][data-answered='true'] .verdict {
+    order: 1;
+  }
+
+  .staged[data-large-stage][data-answered='true'] .verdict .result {
+    margin-top: 0;
+  }
+
+  .staged[data-large-stage][data-answered='true'] .progress ~ :not(.feedback) {
+    order: 2;
+  }
+
+  .staged[data-large-stage][data-answered='true'] .regionLink {
+    order: 3;
+  }
+
+  .staged[data-large-stage][data-answered='true'] .actions {
+    order: 4;
+  }
 }
 
 @media (width >= 56rem) {
@@ -234,6 +265,10 @@
     z-index: var(--layer-raised);
     grid-area: 1 / 1;
     justify-self: start;
+    padding-right: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
   }
 
   .staged .stage {

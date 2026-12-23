@@ -9,6 +9,11 @@ import { checkId, checkText, checkUrl, findDuplicates, normalizeUrl } from './ch
 const HEADLINE = { minLength: 15, maxLength: 170, minSentences: 1, maxSentences: 2 };
 
 describe('facts', () => {
+  it('does not rest the crossed wiring on a single page', () => {
+    const crossed = facts.find(({ id }) => id === 'crossed-wiring');
+    expect(crossed && getFactSources(crossed).length).toBeGreaterThanOrEqual(2);
+  });
+
   it('has 12 to 16 entries with unique ids', () => {
     expect(facts.length).toBeGreaterThanOrEqual(12);
     expect(facts.length).toBeLessThanOrEqual(16);

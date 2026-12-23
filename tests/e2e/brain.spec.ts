@@ -2,7 +2,7 @@
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { largestDifference } from './support/pixels.ts';
+import { largestDifference, readPixelStats } from './support/pixels.ts';
 import { waitForStillScene } from './support/scene.ts';
 
 test.describe.configure({ timeout: 90_000 });
@@ -58,7 +58,8 @@ test('pointing at a region shows its name, and that region opens on a click', as
   const label = page.getByTestId('hover-label');
   await page.mouse.move(point.x, point.y);
   await expect(label).not.toBeEmpty();
-  const name = (await label.textContent()) ?? '';
+  // A part of a lobe has a second line that names the lobe.
+  const name = await label.locator('span').evaluate((element) => element.firstChild?.textContent ?? '');
   await page.mouse.click(point.x, point.y);
   await expect(title(page)).toHaveText(name);
 
@@ -210,6 +211,84 @@ test('the zoom buttons change the picture, and the camera returns to the first v
   await expect(async () => {
     expect(await largestDifference(page, await canvas.screenshot(), first)).toBeLessThanOrEqual(2);
   }).toPass({ timeout: 20_000 });
+});
+
+test('the whole brain stays in view beside the panel of a region', async ({ page, isMobile }) => {
+  for (const region of ['medulla', 'pons', 'hippocampus', 'cerebellum']) {
+    await open(page, `#/region/${region}`);
+    await expect(title(page)).toBeVisible();
+    await waitForStillScene(page);
+    const stage = await page.getByRole('main').boundingBox();
+    const beside = await panel(page).boundingBox();
+    const search = await page.getByRole('combobox').boundingBox();
+    if (!stage || !beside || !search) throw new Error('Missing stage, panel or search box');
+    // Just below the header; on phones just below the search box, which spans the whole width.
+    const strip = isMobile
+      ? { x: 0, y: search.y + search.height + 16, width: stage.width, height: 4 }
+      : { x: search.x + search.width + 90, y: stage.y + 4, width: beside.x - search.x - search.width - 110, height: 10 };
+    const stats = await readPixelStats(page, await page.screenshot({ clip: strip }));
+    expect(stats.distinctColours, region).toBeLessThanOrEqual(3);
+  }
+});
+
+for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
+  test(`the hint keeps clear of the brain in a window of ${width} by ${height}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'The size is set here, so one project is enough');
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const hint = page.getByText('Drag to rotate');
+    const clip = await hint.boundingBox();
+    if (!clip) throw new Error('There is no hint');
+    await hint.evaluate((element) => (element.style.color = 'transparent'));
+    const stats = await readPixelStats(page, await page.screenshot({ clip }));
+    // Only the grey shadow of the brain may reach this far.
+    expect(stats.vividness).toBeLessThan(40);
+  });
+}
+
+test('the controls stay readable in front of an enlarged brain', async ({ page }) => {
+  await open(page);
+  for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Zoom in' }).click();
+  await waitForStillScene(page);
+  for (const control of [page.getByText('Peel layers:'), page.getByRole('button', { name: 'About the model' })]) {
+    const box = await control.boundingBox();
+    if (!box) throw new Error('A control is missing');
+    // Without the rounded corners.
+    const clip = { x: box.x + 6, y: box.y + 6, width: box.width - 12, height: box.height - 12 };
+    expect((await readPixelStats(page, await page.screenshot({ clip }))).vividness).toBeLessThan(40);
+  }
+});
+
+test('the handle of the sheet is large enough for a finger', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Only phones have the sheet');
+  await open(page, '#/region/thalamus');
+  const handle = page.getByRole('button', { name: 'Show more of this panel' });
+  await panel(page).evaluate((sheet) => Promise.all(sheet.parentElement?.getAnimations().map(({ finished }) => finished) ?? []));
+  const box = await handle.boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  expect(box?.width).toBeGreaterThanOrEqual(44);
+  await page.touchscreen.tap((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 42);
+  await expect(panel(page)).toHaveAttribute('data-expanded', 'true');
+  // It must not take presses from the button beside it.
+  await panel(page).getByRole('button', { name: 'Close' }).tap({ position: { x: 4, y: 4 } });
+  await expect(panel(page)).toHaveCount(0);
+});
+
+test('without the model file the page says so, hides the 3D controls and still opens regions', async ({ page }) => {
+  await page.route('**/brain.glb', (route) => route.abort());
+  await page.goto('./');
+  const alert = page.getByRole('alert');
+  await expect(alert.getByRole('heading', { name: 'The 3D brain didn’t load' })).toBeVisible();
+  await expect(page.getByRole('slider')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toHaveCount(0);
+  await expect(page.getByText('Drag to rotate')).toHaveCount(0);
+  await search(page).fill('pons');
+  await page.keyboard.press('Enter');
+  await expect(title(page)).toHaveText('Pons');
+  await page.unroute('**/brain.glb');
+  await alert.getByRole('button', { name: 'Reload page' }).click();
+  await waitForStillScene(page);
+  await expect(alert).toHaveCount(0);
 });
 
 test('nothing is requested from another site', async ({ page }) => {

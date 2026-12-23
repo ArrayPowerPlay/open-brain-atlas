@@ -15,7 +15,8 @@
   border: 0;
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
-  background: none;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
@@ -85,7 +86,7 @@
 
 @media (width >= 75rem) {
   .button {
-    padding-inline: var(--space-2) var(--space-3);
+    padding-inline: var(--space-3) var(--space-4);
   }
 
   .label {

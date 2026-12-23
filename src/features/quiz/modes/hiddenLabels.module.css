@@ -192,6 +192,8 @@
   }
 
   .showAll {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
     pointer-events: auto;
   }
 

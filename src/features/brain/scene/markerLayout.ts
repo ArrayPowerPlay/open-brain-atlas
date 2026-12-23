@@ -48,6 +48,9 @@ const COST = { crossing: 10_000, touching: 300, switching: 200 };
 /** Two points this close can be mistaken for each other. */
 const TOUCHING = 14;
 
+/** How far pins stand apart, half of it to each side, and how far above their points, in pixels. */
+const PIN = { across: 20, up: 30 };
+
 /** Tells how labels are arranged at a width. */
 export function arrangementFor(width: number): 'columns' | 'rows' {
   return width >= COLUMNS_FROM ? 'columns' : 'rows';
@@ -62,6 +65,30 @@ export function reserveForLabels(size: Size, inset: Inset): Inset {
     bottom: inset.bottom + extra.bottom,
     left: inset.left + extra.left,
   };
+}
+
+/** Returns a value inside a range, or the middle of a range that is too small. */
+const within = (value: number, from: number, to: number) => (from > to ? (from + to) / 2 : Math.min(Math.max(value, from), to));
+
+/**
+ * Places small labels right at their points instead of beside the brain, like pins on a map: a little above, or below
+ * at the upper edge. Neighbours lean away from each other, so two points close together keep separate pins.
+ */
+export function placePins(labels: readonly LabelBox[], frame: Rect): PlacedLabel[] {
+  const pins = [...labels].sort((a, b) => a.x - b.x || a.id.localeCompare(b.id));
+  const spacing = 2 * PIN.across;
+  let edge = -Infinity;
+  return pins.map(({ id, x, y, width, height }, index) => {
+    // Every pin to the right of this one still needs its place.
+    const last = frame.right - width / 2 - (pins.length - 1 - index) * spacing;
+    const wanted = x + (index - (pins.length - 1) / 2) * spacing;
+    const centerX = Math.max(within(wanted, frame.left + width / 2, last), edge);
+    edge = centerX + spacing;
+    const above = y - PIN.up;
+    const beside = above - height / 2 >= frame.top ? above : y + PIN.up;
+    const centerY = within(beside, frame.top + height / 2, frame.bottom - height / 2);
+    return { id, side: 'start', centerX, centerY, lineX: centerX, lineY: centerY };
+  });
 }
 
 /** A label in directions that suit both arrangements: `along` the column or row, and `across` from side to side. */

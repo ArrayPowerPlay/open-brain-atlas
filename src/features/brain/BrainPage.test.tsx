@@ -10,20 +10,27 @@ import { BrainPage } from './BrainPage.tsx';
 import type { BrainCanvasProps } from './scene/BrainCanvas.tsx';
 import { supportsWebGL } from './scene/webgl.ts';
 
-const written = vi.hoisted((): { content: unknown } => ({ content: undefined }));
+const written = vi.hoisted((): { content: unknown; sceneFails: boolean } => ({ content: undefined, sceneFails: false }));
 
 vi.mock('./scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
 
 vi.mock('./scene/BrainCanvas.tsx', () => ({
-  default: ({ highlighted, focus, visibleLayers, onRegionClick }: BrainCanvasProps) => (
-    <button
-      data-testid="scene"
-      data-highlighted={highlighted?.join()}
-      data-focus={focus ?? ''}
-      data-layers={visibleLayers.join()}
-      onClick={() => onRegionClick?.('motor-cortex')}
-    />
-  ),
+  default: ({ highlighted, focus, visibleLayers, onRegionClick, getHoverLabel }: BrainCanvasProps) => {
+    if (written.sceneFails) throw new Error('The model did not load');
+    return (
+      <>
+        <button
+          data-testid="scene"
+          data-highlighted={highlighted?.join()}
+          data-focus={focus ?? ''}
+          data-layers={visibleLayers.join()}
+          onClick={() => onRegionClick?.('motor-cortex')}
+        />
+        <span data-testid="hover-part">{getHoverLabel?.('prefrontal-cortex')}</span>
+        <span data-testid="hover-lobe">{getHoverLabel?.('frontal-lobe')}</span>
+      </>
+    );
+  },
 }));
 
 vi.mock('../../data/regions/index.ts', async (importOriginal) => ({
@@ -82,6 +89,7 @@ beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('oba-language', 'en');
   written.content = undefined;
+  written.sceneFails = false;
   vi.mocked(supportsWebGL).mockReturnValue(true);
 });
 
@@ -114,6 +122,20 @@ describe('choosing a region', () => {
   });
 });
 
+describe('pointing at the model', () => {
+  it('tells which lobe a part belongs to', async () => {
+    await open();
+    expect(screen.getByTestId('hover-part')).toHaveTextContent('Prefrontal cortex Part of Frontal lobe');
+    expect(screen.getByTestId('hover-lobe')).toHaveTextContent(/^Frontal lobe$/);
+  });
+
+  it('does the same in Vietnamese', async () => {
+    localStorage.setItem('oba-language', 'vi');
+    await open();
+    expect(screen.getByTestId('hover-part')).toHaveTextContent('Vỏ não trước trán (Prefrontal cortex) Thuộc Thuỳ trán');
+  });
+});
+
 describe('information panel', () => {
   it('still names a region nobody has written about, and links a part to its lobe', async () => {
     await open('#/region/motor-cortex');
@@ -143,8 +165,11 @@ describe('information panel', () => {
     expect(more).toHaveAttribute('aria-expanded', 'true');
     expect(within(aside).getByText('First paragraph')).toBeInTheDocument();
     expect(within(aside).getByText('Test note')).toBeInTheDocument();
-    expect(within(aside).getByRole('link', { name: 'Test source' })).toHaveAttribute('href', 'https://example.org/source');
-    expect(within(aside).getByRole('link', { name: 'Test reading' })).toBeInTheDocument();
+    for (const [name, url] of [['Test source', 'https://example.org/source'], ['Test reading', 'https://example.org/reading']] as const) {
+      const link = within(aside).getByRole('link', { name: `${name} (opens in a new tab)` });
+      expect(link).toHaveAttribute('href', url);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
     expect(within(aside).getByText('Reading summary')).toBeInTheDocument();
   });
 
@@ -221,6 +246,7 @@ describe('layers', () => {
     const scene = await open();
     const slider = screen.getByRole('slider', { name: 'Peel layers' });
     expect(slider).toHaveAttribute('aria-valuetext', 'Cortex');
+    expect(slider.closest('label')).toHaveTextContent('Peel layers: Cortex');
     // jsdom does not move sliders with the arrow keys, so set the value directly.
     fireEvent.change(slider, { target: { value: '3' } });
     expect(slider).toHaveAttribute('aria-valuetext', 'Brainstem & cerebellum');
@@ -234,6 +260,25 @@ describe('layers', () => {
     goTo(window.location.hash);
     expect(window.location.hash).toBe('#/');
     expect(slider).toHaveAttribute('aria-valuetext', 'Brainstem & cerebellum');
+  });
+});
+
+describe('when the model does not load', () => {
+  it('says so, offers another try, hides what only works with the model, and keeps the rest', async () => {
+    written.sceneFails = true;
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    window.location.hash = '#/';
+    render(<BrainPage />);
+    const alert = await screen.findByRole('alert');
+    expect(within(alert).getByRole('heading', { name: 'The 3D brain didn’t load' })).toBeInTheDocument();
+    expect(alert).toHaveTextContent(/search for one or open the list/);
+    expect(within(alert).getByRole('button', { name: 'Reload page' })).toBeInTheDocument();
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Drag to rotate/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Zoom in' })).not.toBeInTheDocument();
+    await userEvent.type(searchBox(), 'pons{Enter}');
+    goTo(window.location.hash);
+    expect(await panel('Pons')).toBeInTheDocument();
   });
 });
 

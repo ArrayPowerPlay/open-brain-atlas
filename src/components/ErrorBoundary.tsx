@@ -6,12 +6,12 @@ import { useI18n } from '../i18n/index.ts';
 import { Button } from './Button.tsx';
 import styles from './ErrorBoundary.module.css';
 
-/** Explains the problem and offers a full reload, because browsers do not retry a failed module download. */
-function ErrorMessage() {
+/** Explains the problem, in the page's own words if it has any, and offers a full reload, because browsers do not retry a failed module download. */
+function ErrorMessage({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
   return (
     <div role="alert" className={styles.error}>
-      <p>{t('site.loadError')}</p>
+      {children ?? <p>{t('site.loadError')}</p>}
       <Button variant="primary" onClick={() => window.location.reload()}>
         {t('site.reload')}
       </Button>
@@ -19,11 +19,19 @@ function ErrorMessage() {
   );
 }
 
+interface ErrorBoundaryProps {
+  children: ReactNode;
+  /** Replaces the general text above the reload button, to say what exactly is missing. */
+  message?: ReactNode;
+  /** Called once a child has failed, so that the page can hide what depends on it. */
+  onFail?: () => void;
+}
+
 /**
  * Shows an error message in place of its children when one of them fails to load or render.
  * Give it a `key` that changes with the content to try again. React logs the error to the console.
  */
-export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class ErrorBoundary extends Component<ErrorBoundaryProps, { failed: boolean }> {
   override state = { failed: false };
 
   /** Switches to the error message after a child has failed. */
@@ -31,8 +39,13 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
     return { failed: true };
   }
 
+  /** Tells the page about the failure. */
+  override componentDidCatch() {
+    this.props.onFail?.();
+  }
+
   /** Renders the children, or the error message after a failure. */
   override render() {
-    return this.state.failed ? <ErrorMessage /> : this.props.children;
+    return this.state.failed ? <ErrorMessage>{this.props.message}</ErrorMessage> : this.props.children;
   }
 }

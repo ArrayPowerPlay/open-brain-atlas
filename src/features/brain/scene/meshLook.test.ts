@@ -97,6 +97,36 @@ describe('getMeshLook', () => {
     expect(getMeshLook('parietal-lobe', view({ highlighted: ['parietal-lobe'] })).accented).toBe(false);
   });
 
+  describe('beside a region that was chosen by mistake', () => {
+    it('marks the mistake lightly, and never the right region or a part of it', () => {
+      const compared = view({ highlighted: ['motor-cortex'], missed: 'frontal-lobe' });
+      expect(getMeshLook('frontal-lobe', compared)).toMatchObject({ visible: true, solid: true, missed: true, lit: 'none' });
+      expect(getMeshLook('motor-cortex', compared)).toMatchObject({ solid: true, missed: false, lit: 'selected' });
+      expect(getMeshLook('temporal-lobe', compared)).toMatchObject({ muted: true, missed: false });
+    });
+
+    it('lets the right region show through an outer one', () => {
+      const compared = view({ highlighted: ['hippocampus'], missed: 'temporal-lobe' });
+      expect(getMeshLook('hippocampus', compared).solid).toBe(true);
+      expect(getMeshLook('temporal-lobe', compared)).toMatchObject({ visible: true, solid: false, missed: true });
+    });
+
+    it('lets a deep mistake show through the right region', () => {
+      const compared = view({ highlighted: ['temporal-lobe'], missed: 'hippocampus' });
+      expect(getMeshLook('hippocampus', compared)).toMatchObject({ visible: true, solid: true, missed: true });
+      expect(getMeshLook('temporal-lobe', compared)).toMatchObject({ solid: false, lit: 'selected', muted: false });
+      expect(getMeshLook('white-matter', compared).visible).toBe(false);
+      expect(getMeshLook('thalamus', view({ highlighted: ['thalamus'], missed: 'hippocampus' })).solid).toBe(true);
+    });
+
+    it('keeps a mistake inside the brain apart from the clear shell around it', () => {
+      const inside = { visible: true, solid: false, missed: true, tier: 1 };
+      expect(getMeshLook('insula', view({ highlighted: ['pons'], missed: 'insula' }))).toMatchObject(inside);
+      expect(getMeshLook('hypothalamus', view({ highlighted: ['thalamus'], missed: 'hypothalamus' }))).toMatchObject(inside);
+      expect(getMeshLook('temporal-lobe', view({ highlighted: ['pons'], missed: 'temporal-lobe' })).tier).toBe(0);
+    });
+  });
+
   it('keeps the other regions as they are when dimming is off', () => {
     const plain = view({ highlighted: ['hippocampus'], dimOthers: false });
     expect(getMeshLook('temporal-lobe', plain)).toMatchObject({ solid: true, muted: false });

@@ -10,12 +10,19 @@ import type { BrainCanvasProps } from './BrainCanvas.tsx';
 import styles from './BrainView.module.css';
 import { supportsWebGL } from './webgl.ts';
 
-export type { BrainCanvasHandle, BrainMarker } from './BrainCanvas.tsx';
+export type { BrainCanvasHandle, BrainMarker, HomeView } from './BrainCanvas.tsx';
 
 const BrainCanvas = lazy(() => import('./BrainCanvas.tsx'));
 
+interface BrainViewProps extends BrainCanvasProps {
+  /** Added to the message when the model cannot be loaded: what still works on this page. */
+  failureHint?: string;
+  /** Called when the model cannot be loaded or drawn, so that the page can hide its controls. */
+  onFail?: () => void;
+}
+
 /** Renders the brain over the whole parent, which must be positioned and have a size. */
-export function BrainView(props: BrainCanvasProps) {
+export function BrainView({ failureHint, onFail, ...props }: BrainViewProps) {
   const { t } = useI18n();
   if (!supportsWebGL()) {
     return (
@@ -26,7 +33,17 @@ export function BrainView(props: BrainCanvasProps) {
     );
   }
   return (
-    <ErrorBoundary>
+    <ErrorBoundary
+      onFail={onFail}
+      message={
+        <>
+          <h2>{t('brain.loadError.title')}</h2>
+          <p>
+            {t('brain.loadError.text')} {failureHint}
+          </p>
+        </>
+      }
+    >
       <Suspense fallback={<Loading message={t('brain.loading')} />}>
         <BrainCanvas {...props} />
       </Suspense>

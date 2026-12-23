@@ -7,19 +7,19 @@ import type { Resource } from './schema.ts';
 export const resources: readonly Resource[] = [
   // Quick overview
   {
-    id: 'deepmind-ai-neuroscience',
-    url: 'https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/',
-    title: 'AI and Neuroscience: A virtuous circle',
-    publisher: 'Google DeepMind',
-    year: 2017,
+    id: 'ninds-know-your-brain',
+    url: 'https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain',
+    title: 'Brain Basics: Know Your Brain',
+    publisher: 'National Institute of Neurological Disorders and Stroke (NINDS)',
+    year: 2025,
     topic: 'overview',
     type: 'article',
     level: 1,
     language: 'en',
     access: 'free',
     summary: {
-      en: 'A short essay on how brain science and artificial intelligence help each other. One example is replay: resting brains re-run recent activity, and a similar trick helped a program learn Atari games. In return, reinforcement learning theory helped explain how dopamine neurons fire. It presents the view of one AI company, so read it as an opinion piece.',
-      vi: 'Bài viết ngắn về việc khoa học não bộ và trí tuệ nhân tạo hỗ trợ lẫn nhau. Một ví dụ là “phát lại”: khi nghỉ, não chạy lại hoạt động vừa diễn ra, và một mẹo tương tự đã giúp máy học chơi game Atari. Ngược lại, lý thuyết học tăng cường giúp giải thích cách neuron dopamine phát xung. Đây là góc nhìn của một công ty AI, nên hãy đọc như một bài nêu quan điểm.',
+      en: 'A friendly fact sheet from a US health institute, and a good first stop. It tours the lobes, the structures hidden beneath them, the brainstem and the cerebellum, then explains neurons and common chemical messengers. To stay simple it often gives each part one or two main jobs, so remember that real tasks involve many regions at once.',
+      vi: 'Trang kiến thức dễ đọc của một viện y tế Mỹ, rất hợp để bắt đầu. Bài dẫn bạn qua các thuỳ não, những cấu trúc nằm sâu bên dưới, thân não và tiểu não, rồi nói về neuron và các chất truyền tin thường gặp. Để đơn giản, bài hay gán cho mỗi phần một hai việc chính, nên hãy nhớ rằng việc thật luôn cần nhiều vùng cùng làm.',
     },
     lastChecked: '2026-12-23',
   },
@@ -243,6 +243,23 @@ export const resources: readonly Resource[] = [
     lastChecked: '2026-12-23',
   },
   {
+    id: 'deepmind-ai-neuroscience',
+    url: 'https://deepmind.google/blog/ai-and-neuroscience-a-virtuous-circle/',
+    title: 'AI and Neuroscience: A virtuous circle',
+    publisher: 'Google DeepMind',
+    year: 2017,
+    topic: 'plasticity',
+    type: 'article',
+    level: 1,
+    language: 'en',
+    access: 'free',
+    summary: {
+      en: 'A short essay on how brain science and artificial intelligence help each other. One example is replay: resting brains re-run recent activity, and a similar trick helped a program learn Atari games. In return, reinforcement learning theory helped explain how dopamine neurons fire. It presents the view of one AI company, so read it as an opinion piece.',
+      vi: 'Bài viết ngắn về việc khoa học não bộ và trí tuệ nhân tạo hỗ trợ lẫn nhau. Một ví dụ là “phát lại”: khi nghỉ, não chạy lại hoạt động vừa diễn ra, và một mẹo tương tự đã giúp máy học chơi game Atari. Ngược lại, lý thuyết học tăng cường giúp giải thích cách neuron dopamine phát xung. Đây là góc nhìn của một công ty AI, nên hãy đọc như một bài nêu quan điểm.',
+    },
+    lastChecked: '2026-12-23',
+  },
+  {
     id: 'wikipedia-hebbian-theory',
     url: 'https://en.wikipedia.org/wiki/Hebbian_theory',
     title: 'Hebbian theory',
@@ -386,23 +403,6 @@ export const resources: readonly Resource[] = [
   },
 
   // Brain regions and networks
-  {
-    id: 'ninds-know-your-brain',
-    url: 'https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain',
-    title: 'Brain Basics: Know Your Brain',
-    publisher: 'National Institute of Neurological Disorders and Stroke (NINDS)',
-    year: 2025,
-    topic: 'anatomy',
-    type: 'article',
-    level: 1,
-    language: 'en',
-    access: 'free',
-    summary: {
-      en: 'A friendly fact sheet from a US health institute, and a good first stop. It tours the lobes, the structures hidden beneath them, the brainstem and the cerebellum, then explains neurons and common chemical messengers. To stay simple it often gives each part one or two main jobs, so remember that real tasks involve many regions at once.',
-      vi: 'Trang kiến thức dễ đọc của một viện y tế Mỹ, rất hợp để bắt đầu. Bài dẫn bạn qua các thuỳ não, những cấu trúc nằm sâu bên dưới, thân não và tiểu não, rồi nói về neuron và các chất truyền tin thường gặp. Để đơn giản, bài hay gán cho mỗi phần một hai việc chính, nên hãy nhớ rằng việc thật luôn cần nhiều vùng cùng làm.',
-    },
-    lastChecked: '2026-12-23',
-  },
   {
     id: 'brainfacts-brain-landmarks',
     url: 'https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822',

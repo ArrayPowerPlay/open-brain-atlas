@@ -4,11 +4,13 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 import type { Inset } from './scene/cameraMath.ts';
 
-/** Space taken by the search bar and the bottom controls on narrow and wide stages, in pixels. */
+/** Space taken by the search bar, the bottom controls and the hint above them on narrow and wide stages, in pixels. */
 const CONTROLS: Record<'narrow' | 'wide', Inset> = {
-  narrow: { top: 64, right: 0, bottom: 110, left: 0 },
-  wide: { top: 0, right: 0, bottom: 104, left: 0 },
+  narrow: { top: 64, right: 0, bottom: 118, left: 0 },
+  wide: { top: 0, right: 0, bottom: 126, left: 0 },
 };
+/** Space taken by the bottom controls beside an open panel, where the hint is not shown. */
+const BESIDE_PANEL = 96;
 /** Space kept for the search bar above an open sheet. */
 const ABOVE_SHEET = 60;
 
@@ -31,7 +33,7 @@ export function useStageInset(
       const isSheet = offsetWidth >= clientWidth;
       if (!isOpen) setInset(isSheet ? CONTROLS.narrow : CONTROLS.wide);
       else if (isSheet) setInset({ top: ABOVE_SHEET, right: 0, bottom: clientHeight - offsetTop, left: 0 });
-      else setInset({ ...CONTROLS.wide, right: clientWidth - offsetLeft });
+      else setInset({ top: 0, left: 0, bottom: BESIDE_PANEL, right: clientWidth - offsetLeft });
     };
     measure();
     window.addEventListener('resize', measure);

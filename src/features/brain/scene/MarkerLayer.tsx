@@ -2,10 +2,10 @@
  * Draws labels over the 3D brain, each tied to its region by a line. The scene tells it in every frame where the
  * regions are; positions are written straight to the page, because rendering again on every frame would be wasteful.
  */
-import { useEffect, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type ReactNode, type Ref } from 'react';
 import type { RegionId } from '../../../data/regions/index.ts';
 import styles from './MarkerLayer.module.css';
-import { placeLabels, type PlacedLabel } from './markerLayout.ts';
+import { placeLabels, placePins, type PlacedLabel } from './markerLayout.ts';
 import type { TrackedFrame } from './markerTracker.ts';
 
 /** How quickly labels move to a new place, per second. */
@@ -21,6 +21,8 @@ export interface BrainMarker {
   content: ReactNode;
   /** Gives the line and its end point the accent colour, above all others. */
   active?: boolean;
+  /** Puts a small label right at its region instead of beside the brain. */
+  pinned?: boolean;
 }
 
 /** What the scene calls. */
@@ -31,8 +33,8 @@ export interface MarkerLayerHandle {
 
 interface MarkerLayerProps {
   markers: readonly BrainMarker[];
-  /** Called when a label changed its size, so that the scene sends a new frame. Must be stable. */
-  onResize: () => void;
+  /** Called when labels or their sizes changed, so that the scene sends new frames until they rest. Must be stable. */
+  onChange: () => void;
   ref?: Ref<MarkerLayerHandle>;
 }
 
@@ -51,7 +53,7 @@ function drawLine(group: Element, from: { x: number; y: number }, to: { x: numbe
  * Renders the labels. They stay invisible until the scene has found their regions. A label whose region is hidden
  * has `data-covered="true"`.
  */
-export function MarkerLayer({ markers, onResize, ref }: MarkerLayerProps) {
+export function MarkerLayer({ markers, onChange, ref }: MarkerLayerProps) {
   const layer = useRef<HTMLDivElement>(null);
   const places = useRef<PlacedLabel[]>([]);
 
@@ -65,7 +67,11 @@ export function MarkerLayer({ markers, onResize, ref }: MarkerLayerProps) {
         return label instanceof HTMLElement ? [{ id, x, y, width: label.offsetWidth, height: label.offsetHeight }] : [];
       });
       const frame = { left: EDGE.x, top: EDGE.y, right: size.width - EDGE.x, bottom: size.height - EDGE.y };
-      const goals = placeLabels(boxes, frame, content, places.current);
+      const isPin = ({ id }: { id: string }) => markers.some(({ regionId, pinned }) => pinned && regionId === id);
+      const goals = [
+        ...placeLabels(boxes.filter((box) => !isPin(box)), frame, content, places.current),
+        ...placePins(boxes.filter(isPin), frame),
+      ];
       const share = 1 - Math.exp(-delta * GLIDE_SPEED);
       let moving = false;
 
@@ -99,14 +105,18 @@ export function MarkerLayer({ markers, onResize, ref }: MarkerLayerProps) {
     },
   }), [markers]);
 
-  // Runs again when the labels change, because some of them may be new.
+  // At once, together with the new labels: until the scene has placed them, the picture must not count as finished.
+  useLayoutEffect(onChange, [markers, onChange]);
+
+  // A label can also change its size by itself, for example when its font arrives. Runs again when the labels change,
+  // because some of them may be new.
   useEffect(() => {
     const root = layer.current;
     if (!root) return;
-    const observer = new ResizeObserver(onResize);
+    const observer = new ResizeObserver(onChange);
     for (const label of root.querySelectorAll('[data-label]')) observer.observe(label);
     return () => observer.disconnect();
-  }, [markers, onResize]);
+  }, [markers, onChange]);
 
   return (
     <div ref={layer} className={styles.layer} data-testid="markers">

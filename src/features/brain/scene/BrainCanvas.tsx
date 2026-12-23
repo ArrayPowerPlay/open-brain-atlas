@@ -14,10 +14,11 @@ import {
   useRef,
   useState,
   type PointerEvent,
+  type ReactNode,
   type Ref,
   type RefObject,
 } from 'react';
-import { CanvasTexture, Matrix4, Raycaster, Vector2, type Group, type PerspectiveCamera } from 'three';
+import { CanvasTexture, Matrix4, Raycaster, Vector2, Vector3, type Group, type PerspectiveCamera } from 'three';
 import { Loading } from '../../../components/Loading.tsx';
 import type { Layer, RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
@@ -41,10 +42,8 @@ const FIELD_OF_VIEW = 28;
 const HOME_RADIUS = 1.06;
 /** For other opening views: how much of the box around the regions to fit. Its corners are always empty. */
 const HOME_FIT = 0.74;
-/** Smallest and largest sphere to fit around one region, so small regions keep some surroundings. */
-const REGION_RADIUS = { min: 0.84, max: 1, margin: 1.4 };
-/** How far the camera aims from the centre of the brain towards the region: 1 centres the region itself. */
-const REGION_AIM = 0.6;
+/** Nearer than this to the right edge, in pixels, the name of the hovered region hangs to the left of the pointer. */
+const TOOLTIP_ROOM = 380;
 /** How far, in pixels, a pointer may move between press and release and still count as a click. */
 const CLICK_TOLERANCE = { mouse: 5, touch: 12 };
 /**
@@ -66,10 +65,10 @@ export interface BrainCanvasHandle {
   resetView: () => void;
 }
 
-/** An opening view that is closer to some regions than the usual one. */
+/** An opening view chosen by the page. */
 export interface HomeView {
-  /** Regions to fit into the picture. */
-  regions: readonly RegionId[];
+  /** Regions to fit into the picture, or null for the whole brain. */
+  regions: readonly RegionId[] | null;
   direction: Direction;
 }
 
@@ -90,14 +89,16 @@ export interface BrainCanvasProps {
   wholeRegions?: readonly RegionId[];
   /** Labels tied to regions by a line. They follow the brain, keep apart, and fade when their region is hidden. */
   markers?: readonly BrainMarker[];
-  /** The camera flies to this region. With null it moves back to show the whole brain. */
+  /** A region chosen by mistake. It gets a light mark, and the camera turns so that it is in view beside `focus`. */
+  missed?: RegionId | null;
+  /** The camera flies to the best side for this region. With null it moves back to the opening distance. */
   focus?: RegionId | null;
   /** Replaces the opening view. The camera flies there whenever another one is passed. Pass a stable object. */
   home?: HomeView | null;
   /** Edges of the canvas covered by panels, in pixels; the brain stays centred in the rest. */
   inset?: Partial<Inset>;
-  /** Text next to the mouse pointer for the region under it. Return null to give nothing away. */
-  getHoverLabel?: (region: RegionId) => string | null;
+  /** Text next to the mouse pointer for the region under it. Without it, nothing is given away. */
+  getHoverLabel?: (region: RegionId) => ReactNode;
   /** Called on a click or tap on a region. Dragging does not count. Without it, regions do not react. */
   onRegionClick?: (region: RegionId) => void;
   /** Called every time the visitor starts to rotate, zoom, pan or click. */
@@ -165,10 +166,13 @@ interface SceneProps {
   view: SceneView;
   wholeRegions: readonly RegionId[];
   focus: RegionId | null;
+  missed: RegionId | null;
   home: HomeView | null;
   inset: Inset;
   /** The marked regions, and the layer that draws their labels. */
   marked: readonly RegionId[];
+  /** Keep room beside the brain for the labels. */
+  reserveLabels: boolean;
   markerLayer: RefObject<MarkerLayerHandle | null>;
   /** Told before every frame whether the picture is still changing. Must be stable. */
   onMotion: (moving: boolean) => void;
@@ -182,9 +186,11 @@ function Scene({
   view,
   wholeRegions,
   focus,
+  missed,
   home,
   inset,
   marked,
+  reserveLabels,
   markerLayer,
   onMotion,
   onInteract,
@@ -197,6 +203,7 @@ function Scene({
   // The first view is only the starting point; later ones arrive through setView.
   const [model] = useState(() => new BrainModel(scene, view));
   const [bounds] = useState(() => model.getBounds(null));
+  const [outline] = useState(() => model.getOutline({ whole: true }));
   const rig = useRef<CameraRig | null>(null);
   const wasMoving = useRef(false);
   const [tracker] = useState(() => new MarkerTracker(model));
@@ -246,28 +253,32 @@ function Scene({
   }, [tracker, marked, view.visibleLayers, wake]);
 
   useLayoutEffect(() => {
-    rig.current?.setFrame(size, hasMarkers ? reserveForLabels(size, inset) : inset);
+    rig.current?.setFrame(size, reserveLabels ? reserveForLabels(size, inset) : inset);
     wake();
-  }, [size, inset, hasMarkers, wake]);
+  }, [size, inset, reserveLabels, wake]);
 
   /** Flies to the opening view that the page asked for. */
   const showHome = useCallback(
     ({ regions, direction }: HomeView) => {
-      const { center, radius } = model.getBounds(regions);
-      rig.current?.show({ center, radius: radius * HOME_FIT, direction });
+      const { center, radius } = regions ? model.getBounds(regions) : bounds;
+      rig.current?.show({ center, radius: regions ? radius * HOME_FIT : HOME_RADIUS, direction });
     },
-    [model],
+    [model, bounds],
   );
 
   // After setFrame, so that the flight already knows how much room there is.
   useLayoutEffect(() => {
     if (focus) {
-      const { center, radius } = model.getBounds([focus]);
-      const { min, max, margin } = REGION_RADIUS;
+      const shown = missed ? [focus, missed] : [focus];
+      // Every region is seen from the brain's left, so the way between two such sides shows both.
+      const direction = shown.reduce(
+        (sum, id) => sum.add(new Vector3(...REGION_VIEWS[id].direction).normalize()),
+        new Vector3(),
+      );
       rig.current?.show({
-        center: center.lerp(bounds.center, 1 - REGION_AIM),
-        radius: Math.min(Math.max(radius * margin, min), max),
-        direction: REGION_VIEWS[focus].direction,
+        points: outline,
+        lean: model.getBounds(shown).center,
+        direction: [direction.x, direction.y, direction.z],
       });
     } else if (home) {
       showHome(home);
@@ -276,7 +287,7 @@ function Scene({
       rig.current?.show({ center: bounds.center, radius: HOME_RADIUS, direction: null });
     }
     wake();
-  }, [focus, home, showHome, model, bounds, wake]);
+  }, [focus, missed, home, showHome, model, bounds, outline, wake]);
 
   useImperativeHandle(ref, () => {
     const raycaster = new Raycaster();
@@ -290,8 +301,7 @@ function Scene({
         wake();
       },
       resetView: () => {
-        if (home) showHome(home);
-        else rig.current?.show({ center: bounds.center, radius: HOME_RADIUS, direction: HOME_DIRECTION });
+        showHome(home ?? { regions: null, direction: HOME_DIRECTION });
         wake();
       },
       refresh: wake,
@@ -301,7 +311,7 @@ function Scene({
         return model.pick(raycaster);
       },
     };
-  }, [bounds, camera, gl, home, showHome, model, wake]);
+  }, [camera, gl, home, showHome, model, wake]);
 
   /**
    * Moves the labels to where their regions are in this frame. New places on the brain are looked for only when the
@@ -364,6 +374,7 @@ export default function BrainCanvas({
   palette = 'regions',
   wholeRegions = NO_REGIONS,
   markers = NO_MARKERS,
+  missed = null,
   focus = null,
   home = null,
   inset,
@@ -383,8 +394,8 @@ export default function BrainCanvas({
   const { top = 0, right = 0, bottom = 0, left = 0 } = inset ?? {};
   const fullInset = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
   const view = useMemo(
-    () => ({ visibleLayers, kept: keptRegions, highlighted, hovered, dimOthers, palette }),
-    [visibleLayers, keptRegions, highlighted, hovered, dimOthers, palette],
+    () => ({ visibleLayers, kept: keptRegions, highlighted, hovered, missed, dimOthers, palette }),
+    [visibleLayers, keptRegions, highlighted, hovered, missed, dimOthers, palette],
   );
 
   // The labels change far more often than the regions they mark; only the latter concern the scene.
@@ -439,7 +450,7 @@ export default function BrainCanvas({
     const { x, y, width } = locate(event);
     if (tooltip.current) {
       tooltip.current.style.translate = `${x}px ${y}px`;
-      tooltip.current.dataset.side = x > width - 260 ? 'left' : 'right';
+      tooltip.current.dataset.side = x > width - TOOLTIP_ROOM ? 'left' : 'right';
     }
     if (pendingHover.current) cancelAnimationFrame(pendingHover.current);
     pendingHover.current = requestAnimationFrame(() => {
@@ -481,8 +492,10 @@ export default function BrainCanvas({
               view={view}
               wholeRegions={wholeRegions}
               focus={focus}
+              missed={missed}
               home={home}
               marked={marked}
+              reserveLabels={markers.some(({ pinned }) => !pinned)}
               markerLayer={markerLayer}
               inset={fullInset}
               onMotion={reportMotion}
@@ -497,7 +510,7 @@ export default function BrainCanvas({
           <Loading message={t('brain.loading')} />
         </div>
       )}
-      {markers.length > 0 && <MarkerLayer ref={markerLayer} markers={markers} onResize={refresh} />}
+      {markers.length > 0 && <MarkerLayer ref={markerLayer} markers={markers} onChange={refresh} />}
       <div ref={tooltip} className={styles.tooltip} aria-hidden="true" data-testid="hover-label">
         {hoverLabel && <span>{hoverLabel}</span>}
       </div>

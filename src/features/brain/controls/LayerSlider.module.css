@@ -9,9 +9,7 @@
 }
 
 .text {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
+  display: block;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }

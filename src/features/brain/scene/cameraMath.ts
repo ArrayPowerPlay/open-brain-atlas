@@ -24,6 +24,12 @@ export interface Inset {
   left: number;
 }
 
+/** Room between the brain and the edges of the free area: a share of its smaller side, and the most in pixels. */
+const FRAME_MARGIN = { share: 0.045, most: 32 };
+
+/** How far the picture follows the wanted point, from 0 (stay centred) to 1 (as far as there is room). */
+const LEAN = 0.7;
+
 /** Closest zoom. Together with the target limit it keeps the camera outside the brain. */
 export const MIN_DISTANCE = 1.6;
 
@@ -43,6 +49,56 @@ export function fitDistance(radius: number, fovDegrees: number, size: Size, inse
     (Math.tan(MathUtils.degToRad(fovDegrees / 2)) * Math.min(freeWidth, freeHeight)) / Math.max(size.height, 1),
   );
   return Math.max(radius / Math.sin(halfAngle), MIN_DISTANCE);
+}
+
+/**
+ * Returns the closest pose from which all points fit into the free part of the screen, seen from `direction`. Points
+ * near the camera appear larger, so this is exact where a sphere around them would waste room or cut something off.
+ * Where room is left over, the picture moves so that `lean` comes nearer to the middle.
+ */
+export function fitPoints(
+  points: readonly Vector3[],
+  lean: Vector3,
+  direction: readonly [number, number, number],
+  fovDegrees: number,
+  size: Size,
+  inset: Inset,
+): CameraPose {
+  const back = new Vector3(...direction).normalize();
+  const right = new Vector3(0, 1, 0).cross(back).normalize();
+  const up = new Vector3().crossVectors(back, right);
+  const free = {
+    width: Math.max(size.width - inset.left - inset.right, 1),
+    height: Math.max(size.height - inset.top - inset.bottom, 1),
+  };
+  const margin = Math.min(Math.min(free.width, free.height) * FRAME_MARGIN.share, FRAME_MARGIN.most);
+  const pixel = Math.tan(MathUtils.degToRad(fovDegrees / 2)) / (Math.max(size.height, 1) / 2);
+
+  /** Finds the limits along one axis of the screen. `slope` is half the free angle on that axis. */
+  const measure = (axis: Vector3, slope: number) => {
+    let low = Infinity;
+    let high = -Infinity;
+    for (const point of points) {
+      const along = point.dot(axis);
+      const depth = point.dot(back) * slope;
+      low = Math.min(low, along - depth);
+      high = Math.max(high, along + depth);
+    }
+    return { axis, slope, low, high, distance: (high - low) / (2 * slope) };
+  };
+  const horizontal = measure(right, (free.width / 2 - margin) * pixel);
+  const vertical = measure(up, (free.height / 2 - margin) * pixel);
+  const distance = Math.max(horizontal.distance, vertical.distance, MIN_DISTANCE);
+
+  const target = new Vector3();
+  for (const { axis, slope, low, high } of [horizontal, vertical]) {
+    const middle = (low + high) / 2;
+    // From this distance the camera may move this far to either side before something is cut off.
+    const room = Math.max(distance * slope - (high - low) / 2, 0);
+    target.addScaledVector(axis, middle + MathUtils.clamp((lean.dot(axis) - middle) * LEAN, -room, room));
+  }
+  clampTarget(target);
+  return { target, position: target.clone().addScaledVector(back, distance) };
 }
 
 /**

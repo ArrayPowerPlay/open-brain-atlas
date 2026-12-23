@@ -1,7 +1,6 @@
 /* Styles for ModeMenu. */
 
 .modes {
-  max-width: 46rem;
   margin: var(--space-7) 0 0;
   padding: 0;
   border-bottom: 1px solid var(--color-border);
@@ -32,6 +31,7 @@
 }
 
 .mode p {
+  max-width: var(--measure);
   margin-top: var(--space-1);
   color: var(--color-text-muted);
 }

@@ -11,6 +11,8 @@ export interface PixelStats {
   blackShare: number;
   /** Share (0–1) of pixels that have the single most common colour. */
   dominantShare: number;
+  /** Largest difference (0–255) between the colour channels of one pixel: near 0 for greys, high for vivid colours. */
+  vividness: number;
 }
 
 /**
@@ -53,9 +55,11 @@ export async function readPixelStats(page: Page, png: Buffer): Promise<PixelStat
 
     const counts = new Map<number, number>();
     let black = 0;
+    let vividness = 0;
     for (let i = 0; i < data.length; i += 4) {
       const [r = 0, g = 0, b = 0] = data.subarray(i, i + 3);
       if (r < 8 && g < 8 && b < 8) black += 1;
+      vividness = Math.max(vividness, Math.max(r, g, b) - Math.min(r, g, b));
       const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
@@ -64,6 +68,7 @@ export async function readPixelStats(page: Page, png: Buffer): Promise<PixelStat
       distinctColours: counts.size,
       blackShare: black / total,
       dominantShare: Math.max(...counts.values()) / total,
+      vividness,
     };
   }, png.toString('base64'));
 }

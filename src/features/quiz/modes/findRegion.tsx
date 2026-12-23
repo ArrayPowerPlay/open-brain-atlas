@@ -1,7 +1,7 @@
 /**
  * Mode "Find the region": a name is given, mark the right place on the 3D brain and confirm it.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { CheckIcon, CloseIcon, PointedBrainIcon } from '../../../components/icons.tsx';
 import {
@@ -15,7 +15,8 @@ import {
 import { useI18n } from '../../../i18n/index.ts';
 import { LayerSlider } from '../../brain/controls/LayerSlider.tsx';
 import { ViewControls } from '../../brain/controls/ViewControls.tsx';
-import { BrainView, type BrainCanvasHandle } from '../../brain/scene/BrainView.tsx';
+import { BrainView, type BrainCanvasHandle, type BrainMarker, type HomeView } from '../../brain/scene/BrainView.tsx';
+import { HOME_DIRECTION } from '../../brain/scene/regionViews.ts';
 import { answerForPick, describedRegions, findRegion } from '../engine/findRegion.ts';
 import type { Question } from '../engine/round.ts';
 import { ChoiceList } from './ChoiceList.tsx';
@@ -36,10 +37,46 @@ const keptAt = (level: number) => (level === 1 ? HIDDEN_CORTEX : NOTHING);
 const isShown = (id: RegionId, level: number) =>
   LAYERS.indexOf(getRegion(id).layer) >= level || keptAt(level).includes(id);
 
+/** Returns the opening view as a new object, which makes the camera fly there. */
+const createHome = (): HomeView => ({ regions: null, direction: HOME_DIRECTION });
+
+/** Returns the region chosen by mistake, or null when the answer is right or still open. */
+const mistakeOf = ({ regionId }: Question, chosen: string | null): RegionId | null =>
+  chosen !== null && isRegionId(chosen) && chosen !== regionId ? chosen : null;
+
+/** The sign of the right or the wrong region on the brain. The explanation uses the same signs beside the names. */
+function OutcomePin({ outcome }: { outcome: 'right' | 'wrong' }) {
+  return (
+    <span className={styles.pin} data-outcome={outcome} aria-hidden="true">
+      {outcome === 'right' ? <CheckIcon /> : <CloseIcon />}
+    </span>
+  );
+}
+
+/** Returns how much of the lower part of the scene is covered by the controls. On phones they stand below it. */
+function useCoveredHeight(isOpen: boolean) {
+  const scene = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
+  const [bottom, setBottom] = useState(0);
+  useLayoutEffect(() => {
+    /** Compares both places on the page. */
+    const measure = () => {
+      const edge = controls.current?.getBoundingClientRect().top;
+      const end = scene.current?.getBoundingClientRect().bottom;
+      setBottom(edge === undefined || end === undefined ? 0 : Math.max(end - edge, 0));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [isOpen]);
+  return { scene, controls, inset: useMemo(() => ({ bottom }), [bottom]) };
+}
+
 /**
  * The brain with the layer slider and the button that confirms the marked region. Marking and confirming are two
  * steps, because a finger covers small regions and a tap meant to turn the brain must not cost a question.
- * After the answer the right region gets its own colour and the camera flies to it.
+ * After the answer the right region gets its own colour and the camera flies to it. A region chosen by mistake stays
+ * marked beside it.
  */
 function Stage({ question, chosen, onAnswer }: QuestionProps) {
   const { t } = useI18n();
@@ -47,19 +84,32 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
   const [level, setLevel] = useState(0);
   const [marked, setMarked] = useState<RegionId | null>(null);
   const [cardId, setCardId] = useState(question.cardId);
+  const [home, setHome] = useState(createHome);
   const isOpen = chosen === null;
+  const missed = mistakeOf(question, chosen);
+  const { scene, controls, inset } = useCoveredHeight(isOpen);
 
-  // The same brain serves the whole round; every question starts with it closed.
+  // The same brain serves the whole round; every question starts with it closed and seen from the first side.
   if (cardId !== question.cardId) {
     setCardId(question.cardId);
     setLevel(0);
     setMarked(null);
+    setHome(createHome());
   }
-  useEffect(() => canvas.current?.resetView(), [cardId]);
 
   const visibleLayers = useMemo(() => LAYERS.slice(isOpen ? level : 0), [isOpen, level]);
   const lit = isOpen ? marked : question.regionId;
   const highlighted = useMemo(() => (lit ? [lit] : []), [lit]);
+  const markers = useMemo(
+    (): BrainMarker[] =>
+      missed
+        ? [
+            { regionId: missed, pinned: true, content: <OutcomePin outcome="wrong" /> },
+            { regionId: question.regionId, pinned: true, active: true, content: <OutcomePin outcome="right" /> },
+          ]
+        : [],
+    [missed, question.regionId],
+  );
 
   /** Peels to a level and drops a mark on a region that is no longer there. */
   const changeLevel = (next: number) => {
@@ -69,7 +119,7 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
 
   return (
     <>
-      <div className={styles.scene}>
+      <div ref={scene} className={styles.scene}>
         <BrainView
           ref={canvas}
           label={t('quiz.mode.find-region.stage')}
@@ -78,12 +128,16 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
           highlighted={highlighted}
           dimOthers={!isOpen}
           focus={isOpen ? null : question.regionId}
+          missed={missed}
+          markers={markers}
+          home={home}
+          inset={inset}
           palette={isOpen ? 'neutral' : 'regions'}
           onRegionClick={isOpen ? setMarked : undefined}
         />
       </div>
       {isOpen && (
-        <div className={styles.answerBar}>
+        <div ref={controls} className={styles.answerBar}>
           <LayerSlider level={level} onChange={changeLevel} />
           <Button
             variant="primary"
@@ -149,10 +203,11 @@ function Answers(props: QuestionProps) {
 }
 
 /** Tells a wrong choice from the right region, each with its own mark, then says where the right one is. */
-function Explanation({ question: { regionId }, chosen }: { question: Question; chosen: string }) {
+function Explanation({ question, chosen }: { question: Question; chosen: string }) {
   const { t, pick, language } = useI18n();
+  const { regionId } = question;
   const content = getRegionContent(regionId);
-  const wrong = isRegionId(chosen) && chosen !== regionId ? chosen : null;
+  const wrong = mistakeOf(question, chosen);
   const isWhole = wrong !== null && getRegion(regionId).parent === wrong;
   return (
     <>

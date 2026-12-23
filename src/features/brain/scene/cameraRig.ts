@@ -4,7 +4,7 @@
  */
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { clampTarget, fitDistance, interpolatePose, MIN_DISTANCE, type CameraPose, type Inset, type Size } from './cameraMath.ts';
+import { clampTarget, fitDistance, fitPoints, interpolatePose, MIN_DISTANCE, type CameraPose, type Inset, type Size } from './cameraMath.ts';
 import type { Direction } from './regionViews.ts';
 
 const FLIGHT_SECONDS = 1.1;
@@ -13,12 +13,22 @@ const ZOOM_STEP = 0.75;
 /** Share of the speed that the glide after a drag loses in one sixtieth of a second. */
 const DAMPING = 0.09;
 
-/** What the camera should show: a sphere, seen from a direction (or from where the camera already is). */
-export interface Shot {
+/** Shows a sphere, seen from a direction or from where the camera already is. It stays in view however it is turned. */
+export interface SphereShot {
   center: Vector3;
   radius: number;
   direction: Direction | null;
 }
+
+/** Shows all points as large as possible, with `lean` as near to the middle as they allow. */
+export interface PointsShot {
+  points: readonly Vector3[];
+  lean: Vector3;
+  direction: Direction;
+}
+
+/** What the camera should show. */
+export type Shot = SphereShot | PointsShot;
 
 /** A movement in progress. */
 interface Flight {
@@ -84,15 +94,21 @@ export class CameraRig {
   /** Flies to a shot. The very first one appears at once. */
   show(shot: Shot) {
     this.shot = shot;
-    const target = clampTarget(shot.center.clone());
-    const direction = shot.direction
-      ? new Vector3(...shot.direction)
-      : new Vector3().subVectors(this.camera.position, this.controls.target);
-    const distance = fitDistance(shot.radius, this.camera.fov, this.size, this.inset);
+    const to = 'points' in shot
+      ? fitPoints(shot.points, shot.lean, shot.direction, this.camera.fov, this.size, this.inset)
+      : this.poseFor(shot);
+    const distance = to.position.distanceTo(to.target);
     this.controls.maxDistance = Math.max(this.controls.maxDistance === Infinity ? 0 : this.controls.maxDistance, distance * 1.5);
-    const to = { target, position: direction.setLength(distance).add(target) };
     this.fly(to, this.started ? FLIGHT_SECONDS : 0);
     this.started = true;
+  }
+
+  /** Returns the pose that fits a sphere into the free part of the screen. */
+  private poseFor({ center, radius, direction }: SphereShot): CameraPose {
+    const target = clampTarget(center.clone());
+    const back = direction ? new Vector3(...direction) : new Vector3().subVectors(this.camera.position, this.controls.target);
+    const distance = fitDistance(radius, this.camera.fov, this.size, this.inset);
+    return { target, position: back.setLength(distance).add(target) };
   }
 
   /** Moves one step closer (`in`) or further away (`out`). */

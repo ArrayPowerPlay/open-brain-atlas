@@ -25,6 +25,8 @@ export interface SceneView {
   /** Regions to emphasise. Their child regions are included. */
   highlighted: readonly RegionId[];
   hovered: RegionId | null;
+  /** A region chosen by mistake: lightly marked, and shown together with the highlighted ones. */
+  missed?: RegionId | null;
   /** Mute everything that is not highlighted, and turn what covers a highlighted region to glass. */
   dimOthers: boolean;
   palette: Palette;
@@ -40,6 +42,8 @@ export interface MeshLook {
   /** True replaces the region colour with the accent colour that all regions share. */
   accented: boolean;
   lit: 'none' | 'hovered' | 'selected';
+  /** True tints the mesh with the colour of wrong answers. Add a sign to the page: colour alone is not enough. */
+  missed: boolean;
   /** Glass meshes of tier 1 lie inside those of tier 0, so they are drawn first. */
   tier: 0 | 1;
   /** Cortical meshes are open sheets; their back must be drawn when it can be seen. */
@@ -67,24 +71,39 @@ const UNCOVER: Readonly<Record<Cover, { glass: readonly Layer[]; hidden: readonl
   stem: { glass: ['cortex', 'deep'], hidden: ['white-matter'] },
 };
 
-/** Returns the look of one mesh. A highlighted region is always visible, even on a layer that was peeled off. */
+/** Returns what has to move out of the way of one region. */
+const uncoverOf = (id: RegionId) => UNCOVER[REGION_VIEWS[id].cover];
+
+/**
+ * Returns the look of one mesh. A highlighted or missed region is always visible, even on a layer that was peeled off.
+ * Of the two, the highlighted one matters more: a missed one in front of it becomes glass. An outer region in front of
+ * a deep missed one becomes glass as well, but keeps its colour.
+ */
 export function getMeshLook(mesh: string, view: SceneView): MeshLook {
   const { layer } = MESHES.get(mesh) ?? { layer: 'cortex' as const };
-  const { visibleLayers, kept = [], highlighted, hovered, dimOthers, palette } = view;
+  const { visibleLayers, kept = [], highlighted, hovered, missed = null, dimOthers, palette } = view;
   const isNeutral = palette === 'neutral';
   const isHighlighted = highlighted.some((id) => getRegionMeshes(id).includes(mesh));
   const isKept = kept.some((id) => getRegionMeshes(id).includes(mesh));
   const isHovered = hovered !== null && getRegionMeshes(hovered).includes(mesh);
-  const uncover = dimOthers ? highlighted.map((id) => UNCOVER[REGION_VIEWS[id].cover]) : [];
+  const isMissed = !isHighlighted && missed !== null && getRegionMeshes(missed).includes(mesh);
+  const forHighlighted = dimOthers ? highlighted.map(uncoverOf) : [];
+  const forMissed = dimOthers && missed !== null ? [uncoverOf(missed)] : [];
+  const uncover = [...forHighlighted, ...forMissed];
+  const isGlassFor = (covers: typeof uncover) => covers.some(({ glass }) => glass.includes(layer));
+  let solid = !isGlassFor(uncover);
+  if (isHighlighted) solid = isGlassFor(forHighlighted) || layer !== 'cortex' || !isGlassFor(forMissed);
+  else if (isMissed) solid = !isGlassFor(forHighlighted);
   const cortexOpened = !visibleLayers.includes('cortex') || uncover.some(({ glass }) => glass.includes('cortex'));
 
   return {
-    visible: isHighlighted || isKept || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
-    solid: isHighlighted || !uncover.some(({ glass }) => glass.includes(layer)),
+    visible: isHighlighted || isMissed || isKept || (visibleLayers.includes(layer) && !uncover.some(({ hidden }) => hidden.includes(layer))),
+    solid,
     muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
     accented: isNeutral,
     lit: isHighlighted ? 'selected' : isHovered ? 'hovered' : 'none',
-    tier: layer === 'deep' ? 1 : 0,
-    doubleSided: layer === 'cortex' && (isHighlighted || isKept) && cortexOpened,
+    missed: isMissed,
+    tier: layer === 'deep' || (isMissed && REGION_VIEWS[missed].cover !== 'surface') ? 1 : 0,
+    doubleSided: layer === 'cortex' && (isHighlighted || isMissed || isKept) && cortexOpened,
   };
 }

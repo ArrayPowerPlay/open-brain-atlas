@@ -17,6 +17,15 @@ import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
 
 vi.mock('../brain/scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
 
+/** Numbers the opening views in the order they appear; the camera flies there whenever another one is passed. */
+const homeNumber = vi.hoisted(() => {
+  const seen: object[] = [];
+  return (home: object) => {
+    if (!seen.includes(home)) seen.push(home);
+    return seen.indexOf(home);
+  };
+});
+
 vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
   default: ({
     highlighted,
@@ -28,6 +37,8 @@ vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
     getHoverLabel,
     onRegionClick,
     markers,
+    missed,
+    home,
   }: BrainCanvasProps) => (
     <div
       data-testid="scene"
@@ -38,6 +49,8 @@ vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
       data-tells-names={getHoverLabel !== undefined}
       data-layers={visibleLayers.join()}
       data-kept={keptRegions?.join()}
+      data-missed={missed ?? ''}
+      data-home={home ? homeNumber(home) : ''}
     >
       {onRegionClick &&
         REGIONS.map(({ id }) => <button key={id} data-testid={`click-${id}`} onClick={() => onRegionClick(id)} />)}
@@ -147,6 +160,8 @@ describe('guess by function', () => {
     expect(status).toHaveTextContent(question.explanation.en);
     expect(screen.getByRole('link', { name: /^Explore/ })).toHaveAttribute('href', `#/region/${question.regionId}`);
     expect(screen.getByRole('heading', { name: 'Sources' })).toBeInTheDocument();
+    const [source] = screen.getAllByRole('link', { name: /\(opens in a new tab\)$/ });
+    expect(source).toHaveAttribute('target', '_blank');
     for (const option of screen.getAllByRole('listitem').flatMap((item) => within(item).queryAllByRole('button'))) {
       expect(option).toBeDisabled();
     }
@@ -267,6 +282,8 @@ describe('find the region', () => {
     expect(scene).toHaveAttribute('data-highlighted', 'frontal-lobe');
     expect(scene).toHaveAttribute('data-focus', 'frontal-lobe');
     expect(scene).toHaveAttribute('data-palette', 'regions');
+    expect(scene).toHaveAttribute('data-missed', '');
+    expect(within(scene).queryByTestId(/^marker-/)).not.toBeInTheDocument();
     expect(screen.queryByTestId('click-insula')).not.toBeInTheDocument();
   });
 
@@ -277,7 +294,19 @@ describe('find the region', () => {
     expect(verdict()).toHaveTextContent('Not quite');
     expect(verdict()).toHaveTextContent('You chose: Frontal lobe. The region asked for is only one part of it.');
     expect(verdict()).toHaveTextContent('Asked for: Motor cortex.');
+    // Both places stay marked on the brain, each with its own sign.
+    expect(scene).toHaveAttribute('data-highlighted', 'motor-cortex');
+    expect(scene).toHaveAttribute('data-missed', 'frontal-lobe');
+    expect(screen.getByTestId('marker-motor-cortex').querySelector('[data-outcome="right"] svg')).toBeInTheDocument();
+    expect(screen.getByTestId('marker-frontal-lobe').querySelector('[data-outcome="wrong"] svg')).toBeInTheDocument();
+    const firstHome = scene.dataset.home;
     await userEvent.click(nextButton());
+    // Another opening view: the camera flies back to the first side.
+    expect(firstHome).not.toBe('');
+    expect(scene.dataset.home).not.toBe('');
+    expect(scene.dataset.home).not.toBe(firstHome);
+    expect(scene).toHaveAttribute('data-missed', '');
+    expect(within(scene).queryByTestId(/^marker-/)).not.toBeInTheDocument();
     expect(scene).toHaveAttribute('data-highlighted', '');
     expect(scene).toHaveAttribute('data-layers', LAYERS.join());
     expect(screen.getByRole('slider')).toHaveValue('0');

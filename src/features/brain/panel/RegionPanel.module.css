@@ -22,12 +22,16 @@
   height: calc(var(--full-height) - var(--drag));
 }
 
+/* As high as a finger needs; its lower part lies over the free space beside the title. */
 .handle {
   position: relative;
   /* Above the header, which would otherwise cover the lower part of the area to press. */
   z-index: 1;
   flex: none;
-  height: var(--space-6);
+  align-self: center;
+  width: 50%;
+  height: var(--tap-target);
+  margin-bottom: calc(var(--space-6) - var(--tap-target));
   padding: 0;
   border: 0;
   background: none;
@@ -35,7 +39,7 @@
   touch-action: none;
 }
 
-/* The visible bar; the pseudo-element below makes the area to press larger. */
+/* The visible bar. */
 .handle::before {
   position: absolute;
   top: var(--space-2);
@@ -47,9 +51,11 @@
   content: '';
 }
 
+/* The strip above the header reacts from edge to edge. */
 .handle::after {
   position: absolute;
-  inset: 0 25% calc(-1 * var(--space-5));
+  inset: 0 -50% auto;
+  height: var(--space-6);
   content: '';
 }
 

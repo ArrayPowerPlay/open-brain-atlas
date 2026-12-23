@@ -88,12 +88,15 @@ export const flipButton = (page: Page) => page.getByRole('button', { name: /^(Un
 export const confirmButton = (page: Page) =>
   page.getByRole('button', { name: /^(Mark a region on the brain|Choose this region|Đánh dấu một vùng trên não|Chọn vùng này)$/ });
 
-/** Places on the opening view of the brain, as shares of the canvas, with the slider level that uncovers them. */
+/**
+ * Places on the opening view of the brain, with the slider level that uncovers them. They count from the middle of the
+ * free part of the canvas, in shares of its shorter side, just as the camera fits the brain into it.
+ */
 export const PLACES = {
-  temporal: { x: 0.54, y: 0.68, level: 0 },
-  cerebellum: { x: 0.74, y: 0.74, level: 0 },
-  insula: { x: 0.52, y: 0.61, level: 1 },
-  basalGanglia: { x: 0.5, y: 0.525, level: 2 },
+  temporal: { x: 0.045, y: 0.18, level: 0 },
+  cerebellum: { x: 0.27, y: 0.24, level: 0 },
+  insula: { x: 0.022, y: 0.11, level: 1 },
+  basalGanglia: { x: 0, y: 0.025, level: 2 },
 } as const;
 
 /** Peels to a place in the mode "Find the region" and marks what is there. */
@@ -104,9 +107,13 @@ export async function markPlace(page: Page, { x, y, level }: { x: number; y: num
   await expect(confirmButton(page)).toBeEnabled();
 }
 
-/** Clicks or taps the canvas at a place given as shares of its width and height. */
+/** Clicks or taps a place on the opening view, given like the ones in PLACES. */
 export async function pointAtBrain(page: Page, x: number, y: number) {
-  const box = await page.locator('canvas').boundingBox();
-  if (!box) throw new Error('The brain is not on the page');
-  await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
+  const canvas = await page.locator('canvas').boundingBox();
+  // On wide screens the bar with the slider lies over the lower part of the canvas.
+  const bar = await page.getByRole('slider').locator('xpath=ancestor::div[1]').boundingBox();
+  if (!canvas || !bar) throw new Error('The brain or its controls are not on the page');
+  const height = Math.min(canvas.height, bar.y - canvas.y);
+  const unit = Math.min(canvas.width, height);
+  await page.mouse.click(canvas.x + canvas.width / 2 + x * unit, canvas.y + height / 2 + y * unit);
 }

@@ -286,6 +286,13 @@ export const facts: readonly Fact[] = [
       en: 'Most signals between the cerebral cortex and the body cross over on the way. That is why a stroke in the right half of the brain can weaken or paralyse the left arm and leg. Why the wiring crosses at all is still not known.',
       vi: 'Phần lớn tín hiệu giữa vỏ đại não và cơ thể bắt chéo trên đường đi. Vì vậy, đột quỵ ở nửa não phải có thể làm yếu hoặc liệt tay chân bên trái. Còn vì sao đường dây lại bắt chéo thì đến nay vẫn chưa rõ.',
     },
-    sources: ['ninds-know-your-brain'],
+    sources: [
+      'ninds-know-your-brain',
+      {
+        title: 'Spinal Reflexes and Descending Motor Pathways',
+        publisher: 'Neuroscience Online, UTHealth Houston',
+        url: 'https://nba.uth.tmc.edu/neuroscience/m/s3/chapter02.html',
+      },
+    ],
   },
 ];

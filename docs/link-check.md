@@ -91,6 +91,7 @@ Kiểm tra lại tự động: `npm run check:links`. Lệnh này chỉ cho bi�
 | Schultz 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4826767/> | Tóm tắt, mở đầu, phần đáp ứng dopamine, kết luận |
 | MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Gần trọn bài |
 | BrainFacts 2021, nociceptors | <https://www.brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321> | Trọn bài |
+| UTHealth, Descending Motor Pathways | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter02.html> | Tải bằng curl ngày 2026-12-23; đọc các đoạn về đường đi xuống tuỷ sống: khoảng 90% sợi của bó vỏ–tuỷ bắt chéo ở hành não, phần còn lại bắt chéo ở tuỷ sống. Dùng cho ý “phần lớn tín hiệu bắt chéo” của mục `crossed-wiring`; trang này không nói về đột quỵ hay lý do bắt chéo |
 
 ## Nguồn thêm cho nội dung 20 vùng não
 

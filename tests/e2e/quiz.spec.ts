@@ -17,11 +17,15 @@ import {
   verdict,
   writtenQuestion,
 } from './support/quiz.ts';
+import { largestDifference } from './support/pixels.ts';
 import { waitForStillScene } from './support/scene.ts';
 import { REGION_NAMES } from '../../src/data/regions/names.ts';
 import { FIGURES, figureOf } from '../../src/features/quiz/engine/hiddenLabels.ts';
 
 test.describe.configure({ timeout: 90_000 });
+
+/** Returns the label or sign of a region on the brain. */
+const label = (page: Page, id: string) => page.locator(`[data-label="${id}"]`);
 
 const optionTexts = (page: Page) => page.locator('main ol button').allTextContents();
 
@@ -203,6 +207,37 @@ test('find the region: a wrong choice is named, and the right region opens', asy
   await expect(page).toHaveURL(/#\/region\/hippocampus$/);
 });
 
+test('find the region: both places keep a sign after a wrong choice, and the next question starts from the first side', async ({ page }) => {
+  await openFindRegion(page, 'cerebellum');
+  await waitForStillScene(page);
+  await markPlace(page, PLACES.temporal);
+  await confirmButton(page).click();
+  await waitForStillScene(page);
+  const canvas = await page.locator('canvas').boundingBox();
+  const pins = [];
+  for (const id of ['temporal-lobe', 'cerebellum']) {
+    await expect(label(page, id)).toHaveAttribute('data-placed', 'true');
+    await expect(label(page, id)).toHaveAttribute('data-covered', 'false');
+    const box = await label(page, id).boundingBox();
+    if (!box || !canvas) throw new Error(`No sign for ${id}`);
+    expect(box.y).toBeGreaterThanOrEqual(canvas.y);
+    expect(box.x + box.width).toBeLessThanOrEqual(canvas.x + canvas.width);
+    pins.push(box);
+  }
+  expect(Math.abs((pins[0]?.x ?? 0) - (pins[1]?.x ?? 0))).toBeGreaterThanOrEqual(28);
+
+  await nextButton(page).click();
+  // Away from the brain, so that nothing is hovered in either picture.
+  await page.mouse.move(3, 3);
+  await expect(label(page, 'cerebellum')).toHaveCount(0);
+  // Longer names may take another line and move the brain on phones, so compare with the same question asked afresh.
+  await waitForStillScene(page);
+  const second = await page.locator('canvas').screenshot();
+  await page.reload();
+  await waitForStillScene(page);
+  expect(await largestDifference(page, second, await page.locator('canvas').screenshot())).toBeLessThanOrEqual(3);
+});
+
 for (const [region, place] of [['insula', PLACES.insula], ['basal-ganglia', PLACES.basalGanglia]] as const) {
   test(`find the region: ${region} is reached by peeling`, async ({ page }) => {
     await openFindRegion(page, region);
@@ -233,9 +268,6 @@ test('find the region: answered from the descriptions with the keyboard alone', 
   await expect(verdict(page)).toContainText('That’s right');
   await expect(nextButton(page)).toBeFocused();
 });
-
-/** Returns the label of a region on the brain in the mode "Hidden labels". */
-const label = (page: Page, id: string) => page.locator(`[data-label="${id}"]`);
 
 for (const figure of FIGURES) {
   test(`hidden labels: the picture "${figure.id}" shows every label apart from the others and tells no name`, async ({ page }) => {
@@ -300,6 +332,20 @@ test('hidden labels: uncover on the brain, judge, go on, and keep the progress a
   const mode = page.getByRole('link', { name: /Hidden labels/ });
   await expect(mode).toContainText('1 of 20 regions learned');
   await expect(mode).toContainText('2 of 10 answered');
+});
+
+test('hidden labels: the uncovered name stays in view beside the way on, also after scrolling', async ({ page }) => {
+  await openHiddenLabels(page, 'somatosensory-cortex');
+  await flipButton(page).click();
+  await page.mouse.wheel(0, 400);
+  await page.getByRole('button', { name: 'I knew it' }).click();
+  await expect(verdict(page)).toContainText('You remembered it');
+  await expect(async () => expect(await page.evaluate(() => window.scrollY)).toBe(0)).toPass();
+  await waitForStillScene(page);
+  await expect(label(page, 'somatosensory-cortex')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('canvas')).toBeInViewport({ ratio: 0.95 });
+  await expect(page.getByText('You remembered it')).toBeInViewport({ ratio: 1 });
+  await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
 });
 
 test('hidden labels: played with the keyboard alone', async ({ page }) => {

@@ -7,7 +7,7 @@ import { ErrorBoundary } from '../../components/ErrorBoundary.tsx';
 import { IconButton } from '../../components/IconButton.tsx';
 import { CloseIcon, ListIcon } from '../../components/icons.tsx';
 import { usePageTitle } from '../../components/usePageTitle.ts';
-import { displayName, getRegion, isRegionId, LAYERS, type RegionId } from '../../data/regions/index.ts';
+import { displayName, getRegion, isRegionId, LAYERS, REGION_NAMES, type RegionId } from '../../data/regions/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { createPreference } from '../../lib/preference.ts';
 import { navigate, useRoute } from '../../router/useRoute.ts';
@@ -49,7 +49,8 @@ export function BrainPage() {
   const canvas = useRef<BrainCanvasHandle>(null);
   const inset = useStageInset(stage, slot, selected !== null);
   const hint = hintPreference.use();
-  const [has3D] = useState(supportsWebGL);
+  const [has3D, setHas3D] = useState(supportsWebGL);
+  const [reportFailure] = useState(() => () => setHas3D(false));
   const [listOpen, setListOpen] = useState(false);
   const [notice, setNotice] = useState(false);
 
@@ -113,6 +114,21 @@ export function BrainPage() {
     navigate({ tab: 'brain', region: id });
   };
 
+  /** Names the region under the pointer, and the lobe it is a part of. */
+  const describeRegion = (id: RegionId) => {
+    const { parent } = getRegion(id);
+    return (
+      <>
+        {displayName(id, language)}{' '}
+        {parent && (
+          <small>
+            {t('brain.panel.partOf')} {REGION_NAMES[parent].name[language]}
+          </small>
+        )}
+      </>
+    );
+  };
+
   /** Peels to a level. Peeling past the open region closes it. */
   const changeLevel = (next: number) => {
     setLevel(next);
@@ -145,7 +161,9 @@ export function BrainPage() {
           highlighted={highlighted}
           focus={selected}
           inset={inset}
-          getHoverLabel={(id) => displayName(id, language)}
+          getHoverLabel={describeRegion}
+          failureHint={t('brain.loadError.hint')}
+          onFail={reportFailure}
           onRegionClick={openFromModel}
           onInteract={() => {
             if (hint === 'show') hintPreference.set('done');
@@ -161,8 +179,12 @@ export function BrainPage() {
 
       {has3D && (
         <div className={styles.controls}>
-          {hint === 'show' && !selected && !notice && <p className={styles.hint}>{t('brain.hint')}</p>}
-          <LayerSlider level={shownLevel} onChange={changeLevel} />
+          <div className={styles.peel}>
+            {hint === 'show' && !selected && !notice && <p className={styles.hint}>{t('brain.hint')}</p>}
+            <div className={styles.slider}>
+              <LayerSlider level={shownLevel} onChange={changeLevel} />
+            </div>
+          </div>
           <ModelInfo />
           <ViewControls canvas={canvas} />
         </div>

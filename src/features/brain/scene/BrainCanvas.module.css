@@ -56,7 +56,16 @@
   box-shadow: var(--shadow-raised);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  line-height: 1.4;
   white-space: nowrap;
+}
+
+/* What the page adds to the name, such as the lobe around it. */
+.tooltip small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
 }
 
 .tooltip[data-side='left'] span {

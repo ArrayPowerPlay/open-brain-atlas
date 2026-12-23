@@ -11,7 +11,7 @@ interface LayerSliderProps {
   onChange: (level: number) => void;
 }
 
-/** Renders the slider with one dot per layer and the name of the layer now on the outside. */
+/** Renders the slider with one dot per layer, and above it the name of the layer now on the outside. */
 export function LayerSlider({ level, onChange }: LayerSliderProps) {
   const { t } = useI18n();
   const layer = LAYERS[level] ?? LAYERS[0];
@@ -19,10 +19,7 @@ export function LayerSlider({ level, onChange }: LayerSliderProps) {
   return (
     <label className={styles.slider}>
       <span className={styles.text}>
-        <span>{t('brain.layers.label')}</span>
-        <span className={styles.current} aria-hidden="true">
-          {name}
-        </span>
+        {t('brain.layers.label')}: <span className={styles.current}>{name}</span>
       </span>
       <span className={styles.track}>
         <span className={styles.dots} aria-hidden="true">

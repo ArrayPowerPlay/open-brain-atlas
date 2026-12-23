@@ -146,3 +146,10 @@
     margin: var(--space-1) 0 0 var(--label-width);
   }
 }
+
+/* The same two columns as on the resources page. */
+@media (width >= 56rem) {
+  .entry {
+    --label-width: calc(15rem + var(--space-7));
+  }
+}

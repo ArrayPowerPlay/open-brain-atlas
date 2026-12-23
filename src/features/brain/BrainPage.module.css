@@ -51,30 +51,43 @@
   grid-template-rows: 1fr auto auto;
   align-items: end;
   justify-items: end;
-  padding: 0 var(--space-3) var(--space-1) var(--page-gutter);
+  padding: 0 var(--space-3) var(--space-2);
   pointer-events: none;
 }
 
-/* Zoom buttons above, information button in the corner, slider beside it. */
+/* Zoom buttons above, information button in the corner, slider beside it. Each lies on a surface of its own, because
+   the enlarged brain fills everything behind them. */
 .controls > [role='group'] {
   grid-area: 2 / 2;
   margin-bottom: var(--space-2);
 }
 
-.controls > label {
-  grid-area: 3 / 1;
-  justify-self: start;
-  width: calc(100% - var(--space-4));
+.peel {
+  display: grid;
+  grid-area: 2 / 1 / span 2;
+  justify-items: center;
+  gap: var(--space-2);
+  justify-self: stretch;
+  padding-right: var(--space-2);
 }
 
-.controls > :not([role='group'], label, p) {
+.slider {
+  width: 100%;
+  padding: var(--space-2) var(--space-4) 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.controls > :not([role='group'], .peel) {
   grid-area: 3 / 2;
 }
 
 .hint {
-  grid-area: 2 / 1;
-  justify-self: center;
-  padding-bottom: var(--space-4);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  /* Looks like the page behind it, and only shows when the enlarged brain reaches this far. */
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   text-align: center;
@@ -127,6 +140,11 @@
   .stage[data-region-open='true'] .finder > section {
     display: none;
   }
+
+  /* A message instead of the brain moves into the part above the sheet. */
+  .stage[data-region-open='true'] .scene:has([role='alert'], [role='note']) {
+    bottom: 48%;
+  }
 }
 
 @media (width >= 56rem) {
@@ -146,27 +164,23 @@
   .controls {
     grid-template-columns: 1fr minmax(0, 21rem) 1fr;
     grid-template-rows: 1fr auto auto;
-    padding: 0 var(--page-gutter) var(--space-3);
+    padding: 0 var(--page-gutter) var(--space-4);
     transition: right var(--duration-slow) var(--ease);
   }
 
   .controls > [role='group'] {
     grid-area: 3 / 3;
-    margin-bottom: var(--space-2);
+    margin-bottom: 0;
   }
 
-  .controls > label {
+  .peel {
     grid-area: 3 / 2;
-    width: 100%;
+    padding-right: 0;
   }
 
-  .controls > :not([role='group'], label, p) {
+  .controls > :not([role='group'], .peel) {
     grid-area: 3 / 1;
     justify-self: start;
-  }
-
-  .hint {
-    grid-area: 2 / 1 / auto / span 3;
   }
 
   .slot {

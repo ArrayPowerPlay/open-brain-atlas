@@ -1,6 +1,7 @@
 /**
  * The part of the information panel behind "Learn more": basics, model note, further reading and sources.
  */
+import { ExternalLink } from '../../../components/ExternalLink.tsx';
 import type { RegionContent } from '../../../data/regions/index.ts';
 import { getResource, RESOURCE_LEVELS, RESOURCE_TYPES } from '../../../data/resources/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
@@ -10,14 +11,12 @@ import styles from './RegionPanel.module.css';
 /** Renders one entry of the reading list with its summary. */
 function Reading({ id }: { id: string }) {
   const { pick } = useI18n();
-  const { url, title, publisher, type, level, summary } = getResource(id);
+  const { url, title, language, publisher, type, level, summary } = getResource(id);
   const typeLabel = RESOURCE_TYPES.find((option) => option.id === type)?.label;
   const levelLabel = RESOURCE_LEVELS.find((option) => option.id === level)?.label;
   return (
     <li>
-      <a href={url} lang="en">
-        {title}
-      </a>
+      <ExternalLink url={url} title={title} language={language} />
       <p className={styles.meta}>
         {[publisher, typeLabel && pick(typeLabel), levelLabel && pick(levelLabel)].filter(Boolean).join(' · ')}
       </p>
@@ -58,9 +57,7 @@ export function LearnMore({ content }: { content: RegionContent }) {
         <ul className={styles.sources}>
           {content.sources.map(resolveSource).map(({ title, publisher, url }) => (
             <li key={url}>
-              <a href={url} lang="en">
-                {title}
-              </a>{' '}
+              <ExternalLink url={url} title={title} />{' '}
               <span className={styles.meta}>{publisher}</span>
             </li>
           ))}

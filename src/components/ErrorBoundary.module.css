@@ -9,3 +9,8 @@
   padding: var(--space-6) var(--page-gutter);
   text-align: center;
 }
+
+.error h2 + p {
+  margin-top: calc(-1 * var(--space-3));
+  color: var(--color-text-muted);
+}

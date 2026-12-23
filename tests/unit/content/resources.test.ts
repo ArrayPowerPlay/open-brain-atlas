@@ -47,6 +47,12 @@ describe('resources', () => {
     expect(keys).toEqual([...keys].sort((a, b) => a - b));
   });
 
+  it('starts with an introduction to the brain, not with an opinion piece', () => {
+    const [first] = resources;
+    expect(first).toMatchObject({ id: 'ninds-know-your-brain', topic: 'overview', type: 'article', level: 1 });
+    expect(getResource('deepmind-ai-neuroscience').topic).not.toBe('overview');
+  });
+
   it('uses every topic, and labels every filter option in both languages', () => {
     expect(new Set(resources.map((resource) => resource.topic))).toEqual(new Set(topicIds));
     const options = [...RESOURCE_TOPICS, ...RESOURCE_TYPES, ...RESOURCE_LEVELS, ...RESOURCE_ACCESS];

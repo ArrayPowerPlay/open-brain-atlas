@@ -90,7 +90,10 @@ export class MarkerTracker {
       const y = top + (Math.floor(index / GRID) + 0.5) * cellHeight;
       this.raycaster.setFromCamera(new Vector2((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
       const hit = this.model.hit(this.raycaster);
-      const isOwn = hit?.region && (hit.region === region || getRegion(hit.region).parent === region);
+      // A part counts for its lobe, unless it has a marker of its own.
+      const isOwn =
+        hit?.region &&
+        (hit.region === region || (getRegion(hit.region).parent === region && !this.regions.includes(hit.region)));
       return isOwn ? hit.point : null;
     });
     const cell = deepestCell(points.map((point) => point !== null), GRID, cellHeight / cellWidth);

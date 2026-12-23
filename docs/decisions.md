@@ -166,3 +166,11 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Chỉ có hai bản vẽ mỗi cảnh** (rộng và gọn), không thêm bản thứ ba cho màn thấp.
 - **Ion ở cảnh điện thế hoạt động:** Na⁺ luôn nhiều ở ngoài, K⁺ luôn nhiều ở trong, có unit test. Có ghi rằng thực tế tỉ lệ ion đi qua nhỏ hơn hình vẽ nhiều.
 - **Cam là kích thích, xanh dương là ức chế** ở mọi cảnh, luôn kèm dấu +/−.
+
+## Sửa não 3D, quiz và tab đọc sau soát thiết kế vòng 1 (2026-12-23)
+
+- **Chọn vùng thì khung hình lấy trọn cả não, lệch về vùng đó**, để luôn biết vùng nằm ở đâu. Vùng nhỏ ở sâu trông nhỏ hơn trước nhưng vẫn rõ, ai muốn xem gần thì phóng to.
+- **Nhãn khi trỏ vào vùng con ghi thêm vùng cha** ("Thuộc Thuỳ trán"). Trỏ vào thuỳ thì cả thuỳ sáng lên.
+- **"Tìm vùng" trả lời sai thì hiện cả vùng đã chọn (✕) và đáp án (✓)**, không chỉ dựa vào màu.
+- **Mô hình 3D tải lỗi thì vẫn đọc được từng vùng** qua tìm kiếm và danh sách.
+- **Tab Tài liệu mở đầu bằng bài nhập môn về não**; bài quan điểm về AI chuyển sang nhóm tính dẻo.

@@ -76,8 +76,8 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 
 ## 8. Soát và hoàn thiện
 - [x] Sửa E2E chập chờn trên GitHub Actions: tìm nguyên nhân từng test (xem `docs/decisions.md`), chia E2E ra 4 máy
-- [ ] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
-- [ ] Sửa lỗi, soát lại
+- [~] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
+- [~] Sửa lỗi, soát lại
 - [ ] Kiểm tra tốc độ tải và độ mượt
 - [ ] Toàn bộ test, lint, build đều qua
 - [ ] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
@@ -105,3 +105,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
   3. Soát thiết kế (agent mới, high), kèm các lỗi nhỏ đã biết: hai mục ghi ở dòng 02:59; link trong bảng thông tin não (`LearnMore.tsx`) chưa mở tab mới như các tab khác.
   4. Kiểm tra tốc độ tải, README có ảnh thật, xem bản đã đăng, chạy lại toàn bộ kiểm tra.
 - 23/12 06:36: Xong quiz chế độ 3 và sửa E2E chập chờn. 1158 unit qua; E2E 136 qua, 1 trượt: hình "areas" của "Vùng bị che" trên điện thoại đo vị trí khi nhãn còn đang dời (lặp lại 2/8 lần), đang sửa. Soát thiết kế vòng 1: 0 nặng, 8 vừa, 14 nhẹ. Đang làm (chưa commit): một agent sửa tab Neuron, một agent sửa não 3D, quiz và hai tab đọc. Tiếp theo: soát vòng 2, README, xem bản trên web.
+- 23/12 07:24: Đã sửa xong lỗi soát vòng 1 (trừ đốm nhỏ ở mặt dưới não, cần dựng lại mô hình). 1195 unit và 179 E2E qua, không trượt. GitHub Actions xanh từ 06:38. Đang làm: soát vòng 2. README đã viết lại nhưng chưa commit, còn chờ ảnh ở docs/images. Tiếp theo: sửa lỗi vòng 2, đo tốc độ tải, chụp ảnh README, xem bản trên web.

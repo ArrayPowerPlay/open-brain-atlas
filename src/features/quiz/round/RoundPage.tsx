@@ -52,7 +52,7 @@ function No3D({ mode }: { mode: QuizMode }) {
 function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNext: () => void }) {
   const { t, language } = useI18n();
   const { question, chosen } = round;
-  const { Explanation, Sources, selfGraded } = mode;
+  const { Explanation, Sources, selfGraded, largeStage } = mode;
   const box = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const correct = chosen === question.answer;
@@ -64,8 +64,10 @@ function Feedback({ mode, round, onNext }: { mode: QuizMode; round: Round; onNex
     if (chosen === null) return;
     // Enter then goes on, without a search for the button.
     next.current?.focus({ preventScroll: true });
-    box.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
-  }, [chosen]);
+    // The verdict appears right below a large picture, so the top of the page shows both.
+    if (largeStage) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else box.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [chosen, largeStage]);
 
   useEffect(() => {
     if (chosen === null) return;

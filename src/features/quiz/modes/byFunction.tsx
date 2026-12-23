@@ -1,6 +1,7 @@
 /**
  * Mode "Guess by function": a written question with four answers and its sources. Works without 3D graphics.
  */
+import { ExternalLink } from '../../../components/ExternalLink.tsx';
 import { ChoicesIcon } from '../../../components/icons.tsx';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
@@ -47,9 +48,7 @@ function Sources({ question }: { question: Question }) {
       <ul>
         {sources.map(({ title, publisher, url }) => (
           <li key={url}>
-            <a href={url} lang="en">
-              {title}
-            </a>{' '}
+            <ExternalLink url={url} title={title} />{' '}
             <span>{publisher}</span>
           </li>
         ))}

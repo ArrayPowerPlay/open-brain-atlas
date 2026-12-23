@@ -1,7 +1,7 @@
 /**
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { largestDifference, measureBrain, measureGrid, readPixelStats } from './support/pixels.ts';
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 import { chooseTheme } from './support/theme.ts';
@@ -131,6 +131,119 @@ test('turned off, the brain shows its colours, comes to rest, and stays like tha
   await toggle.click();
   await expect(page.getByText('The signal paths are an illustration')).toBeVisible();
 });
+
+/** Windows of a computer, of a phone held sideways and of a phone held upright: width and height. */
+const GLOW_SCREENS = [[1440, 900], [1024, 600], [844, 390], [390, 844]] as const;
+
+for (const language of ['en-US', 'vi-VN']) {
+  for (const [width, height] of GLOW_SCREENS) {
+    test.describe(`the glow button in ${language} in a window of ${width} by ${height}`, () => {
+      test.use({ locale: language, viewport: { width, height } });
+      test.beforeEach(({ isMobile }) => {
+        test.skip(isMobile !== (width < 1000), 'The size is set here, so one project is enough');
+      });
+      const toggle = (page: Page) => page.getByRole('button', { name: /^(Glowing brain|Não phát sáng)$/ });
+      const note = (page: Page) => page.getByText(/^(The signal paths are|Đường tín hiệu là)/);
+
+      /** Returns the place of an element, which must be there. */
+      const place = async (element: Locator) => {
+        const box = await element.boundingBox();
+        if (!box) throw new Error('An element is missing');
+        return box;
+      };
+
+      test('lies below the search box, in line with it and clear of everything else', async ({ page }) => {
+        // An unknown address, so that the notice shows as well. It hides the hint, which is checked once it is gone.
+        await page.goto('./#/region/nowhere');
+        const notice = page.getByText(/^(That region isn’t in|Atlas này không có)/);
+        await expect(notice).toBeVisible();
+        const message = await place(notice);
+        await waitForStillScene(page);
+        await expect(page.getByText(/^(Drag to rotate|Kéo để xoay)/)).toBeVisible();
+
+        const bar = await place(page.getByRole('combobox').locator('xpath=ancestor::div[2]'));
+        const button = await place(toggle(page));
+        const remark = await place(note(page));
+        expect(Math.abs(button.x - bar.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(remark.x - bar.x)).toBeLessThanOrEqual(1);
+        expect(button.y - bar.y - bar.height).toBeGreaterThanOrEqual(8);
+        expect(button.y - bar.y - bar.height).toBeLessThanOrEqual(16);
+        expect(remark.y).toBeGreaterThanOrEqual(button.y + button.height);
+        await expect(note(page)).toHaveCSS('text-align', /start|left/);
+
+        const others = {
+          notice: message,
+          hint: await place(page.getByText(/^(Drag to rotate|Kéo để xoay)/)),
+          slider: await place(page.getByRole('slider').locator('xpath=ancestor::div[1]')),
+          zoom: await place(page.getByRole('button', { name: /^(Zoom in|Phóng to)$/ }).locator('xpath=..')),
+          information: await place(page.getByRole('button', { name: /^(About the model|Về mô hình)/ })),
+        };
+        for (const [name, other] of Object.entries(others)) {
+          for (const own of [button, remark]) {
+            const shared = overlap(own, other);
+            expect(Math.min(shared.width, shared.height), name).toBe(0);
+          }
+        }
+      });
+
+      test('covers no part of the brain, and stays in place beside an open panel', async ({ page }) => {
+        await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
+        await open(page);
+        const boxes = [await place(toggle(page)), await place(note(page))];
+        await toggle(page).click(); // Only the colours of the regions can be measured.
+        /** Expects nothing but ground, or the grey shadow of the brain, where button and remark lie. */
+        const expectNoBrain = async (when: string) => {
+          await waitForStillScene(page);
+          await toggle(page).evaluate((element) => (element.style.opacity = '0'));
+          for (const clip of boxes) {
+            expect((await readPixelStats(page, await page.screenshot({ clip }))).vividness, when).toBeLessThan(40);
+          }
+          await toggle(page).evaluate((element) => (element.style.opacity = ''));
+        };
+        await expectNoBrain('whole brain');
+        await page.goto('./#/region/cerebellum');
+        await expect(title(page)).toBeVisible();
+        if (width < 1000) {
+          // Small screens give the room to the panel.
+          await expect(toggle(page)).toBeHidden();
+          return;
+        }
+        await expect(async () => expect(await place(toggle(page))).toEqual(boxes[0])).toPass();
+        await expectNoBrain('open panel');
+      });
+
+      test('disappears behind the list and the search results', async ({ page }) => {
+        await open(page);
+        const own = [await place(toggle(page)), await place(note(page))];
+        /** Expects the finder to be what a press on the middle or the left end of button and remark reaches. */
+        const expectCovered = async () => {
+          for (const { x, y, width: across, height: down } of own) {
+            for (const part of [0.1, 0.5]) {
+              const covered = await page.evaluate(
+                ([left, top]) => !!document.elementFromPoint(left, top)?.closest('section, [role="listbox"]'),
+                [x + across * part, y + down / 2] as const,
+              );
+              expect(covered).toBe(true);
+            }
+          }
+        };
+        await page.getByRole('button', { name: /^(Show all regions|Mở danh sách vùng)$/ }).click();
+        await expectCovered();
+        await page.keyboard.press('Enter'); // Closes the list again.
+        await page.getByRole('combobox').fill('a');
+        await expect(page.getByRole('listbox')).toBeVisible();
+        await expectCovered();
+        // One short result, or none, does not reach below the remark and must not cut through it.
+        for (const words of ['pons', 'xyzxyz']) {
+          await page.getByRole('combobox').fill(words);
+          await expect(note(page)).toBeHidden();
+        }
+        await page.getByRole('combobox').fill('');
+        await expect(toggle(page)).toBeVisible();
+      });
+    });
+  }
+}
 
 test('without the glowing mode, regions can be pointed at, opened and peeled as well', async ({ page, isMobile }) => {
   await showColours(page);

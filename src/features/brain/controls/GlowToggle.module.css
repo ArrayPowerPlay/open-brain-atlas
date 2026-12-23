@@ -78,7 +78,8 @@
 }
 
 .note {
-  max-width: 16rem;
+  /* Never wider than the search box above it. */
+  max-width: 15rem;
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   /* Looks like the page behind it, and only shows when the enlarged brain reaches this far. */
@@ -87,20 +88,4 @@
   font-size: var(--text-xs);
   line-height: 1.45;
   text-wrap: balance;
-}
-
-@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
-  .glow {
-    justify-items: end;
-  }
-
-  .note {
-    text-align: right;
-  }
-}
-
-@media (height <= 500px) and (width >= 35rem) {
-  .note {
-    max-width: 11rem;
-  }
 }

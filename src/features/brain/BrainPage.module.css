@@ -2,6 +2,7 @@
 
 /* Fills exactly the space between the bars; the soft light behind the model gives it depth. */
 .stage {
+  --finder-top: var(--space-1);
   position: relative;
   height: calc(100dvh - var(--header-height) - var(--tabbar-height));
   overflow: hidden;
@@ -29,14 +30,14 @@
 
 .finder {
   position: absolute;
-  top: var(--space-1);
+  top: var(--finder-top);
   right: var(--space-3);
   left: var(--space-3);
   z-index: calc(var(--layer-raised) + 1);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-height: calc(100% - var(--space-1) - var(--space-3));
+  max-height: calc(100% - var(--finder-top) - var(--space-3));
   pointer-events: none;
 }
 
@@ -73,12 +74,18 @@
   margin-bottom: var(--space-2);
 }
 
-/* Below the search box. */
+/* Below the search box, in line with its left edge. */
 .glow {
   grid-area: 1 / 1 / span 1 / span 2;
   align-self: start;
   justify-self: start;
-  margin-top: 4.25rem;
+  margin-top: calc(var(--finder-top) + 4rem);
+}
+
+/* An open list, or the message that nothing was found, takes this place. Otherwise its light would show around the list,
+   and a short list would cut through the remark. */
+.finder:has([aria-expanded='true'], [role='status']) ~ .controls .glow {
+  visibility: hidden;
 }
 
 .peel {
@@ -115,7 +122,8 @@
 
 .notice {
   position: absolute;
-  top: 4.5rem;
+  /* Below the search box, the glow button and its remark. */
+  top: 11rem;
   right: var(--page-gutter);
   left: var(--page-gutter);
   z-index: var(--layer-raised);
@@ -169,6 +177,8 @@
 
 @media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .stage {
+    --finder-top: var(--space-4);
+    --finder-width: clamp(15rem, 22vw, 20rem);
     --panel-width: clamp(20rem, 28vw, 25rem);
   }
 
@@ -177,16 +187,15 @@
   }
 
   .stage[data-region-open='true'] .free {
-    inset: 0 calc(var(--panel-width) + var(--page-gutter)) 6rem 0;
+    inset: 0 calc(var(--panel-width) + var(--page-gutter)) 6rem calc(var(--page-gutter) + var(--finder-width));
   }
 
   .finder {
-    top: var(--space-4);
     right: auto;
     left: var(--page-gutter);
-    width: clamp(15rem, 22vw, 20rem);
+    width: var(--finder-width);
     /* Ends above the layer slider and the information button. */
-    max-height: calc(100% - var(--space-4) - 6.5rem);
+    max-height: calc(100% - var(--finder-top) - 6.5rem);
   }
 
   .controls {
@@ -201,13 +210,6 @@
     margin-bottom: 0;
   }
 
-  /* In the corner across from the search box. */
-  .glow {
-    grid-area: 1 / 1 / span 1 / span 3;
-    justify-self: end;
-    margin-top: var(--space-4);
-  }
-
   .peel {
     grid-area: 3 / 2;
     padding-right: 0;
@@ -216,6 +218,13 @@
   .controls > :not([role='group'], .peel, .glow) {
     grid-area: 3 / 1;
     justify-self: start;
+  }
+
+  /* In the middle, between the column of the search box and an equal margin on the other side. */
+  .notice {
+    top: 4.5rem;
+    right: calc(var(--page-gutter) + var(--finder-width) + var(--space-3));
+    left: calc(var(--page-gutter) + var(--finder-width) + var(--space-3));
   }
 
   .slot {
@@ -235,16 +244,17 @@
   }
 }
 
-/* A phone held sideways: search and slider in a column at the left, buttons at the right, the brain in between with the
-   whole height. An open panel takes the place of slider and buttons. */
+/* A phone held sideways: search, glow button and slider in a column at the left, buttons at the right, the brain in
+   between with the whole height. An open panel takes the place of slider and buttons. */
 @media (height <= 500px) and (width >= 35rem) {
   .stage {
+    --finder-top: var(--space-1);
+    --finder-width: clamp(12.5rem, 29vw, 16rem);
     --panel-width: clamp(16rem, 38vw, 21rem);
-    --column-width: clamp(12.5rem, 29vw, 16rem);
   }
 
   .free {
-    inset: 0 calc(var(--page-gutter) + var(--tap-target)) 0 calc(var(--page-gutter) + var(--column-width));
+    inset: 0 calc(var(--page-gutter) + var(--tap-target)) 0 calc(var(--page-gutter) + var(--finder-width));
   }
 
   .stage[data-region-open='true'] .free {
@@ -252,13 +262,11 @@
   }
 
   .finder {
-    top: var(--space-1);
-    width: var(--column-width);
-    max-height: calc(100% - var(--space-1) - var(--space-3));
+    max-height: calc(100% - var(--finder-top) - var(--space-3));
   }
 
   .controls {
-    grid-template-columns: var(--column-width) 1fr;
+    grid-template-columns: var(--finder-width) 1fr;
     grid-template-rows: 1fr auto auto;
     padding-bottom: var(--space-3);
   }
@@ -271,11 +279,6 @@
   .controls > :not([role='group'], .peel, .glow) {
     grid-area: 3 / 2;
     justify-self: end;
-  }
-
-  .glow {
-    grid-area: 1 / 2;
-    margin-top: var(--space-1);
   }
 
   .peel {

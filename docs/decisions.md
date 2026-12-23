@@ -316,3 +316,9 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Nhiều xung cùng lúc được gộp thành một dải 256 điểm dọc sợi trục**, nên chi phí vẽ không tăng theo số xung.
 - **Khi dựng neuron chỉ xét những phần đủ gần để hoà vào nhau**, nhanh hơn 20–25%. Hình của các cảnh khác lệch tối đa 0,00006 đơn vị.
 - Đo được 22 lệnh vẽ; 196 nghìn tam giác, bản nhẹ 93 nghìn. Chưa đo trên card đồ hoạ thật.
+
+## Nút "Não phát sáng" nằm bên trái (2026-12-24)
+
+- **Ở mọi cỡ màn hình, nút nằm ngay dưới ô tìm kiếm, thẳng mép trái với ô đó**, theo yêu cầu của chủ dự án.
+- **Nút ẩn khi danh sách vùng hay kết quả tìm kiếm đang mở**, vì quầng sáng của nút lem ra ngoài mép danh sách.
+- **Trên màn rộng, khi mở bảng thông tin, não nằm giữa cột tìm kiếm và bảng** để nút không đè lên não.

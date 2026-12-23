@@ -78,9 +78,9 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - [x] Sửa E2E chập chờn trên GitHub Actions: tìm nguyên nhân từng test (xem `docs/decisions.md`), chia E2E ra 4 máy
 - [x] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
 - [x] Sửa lỗi, soát lại
-- [~] Kiểm tra tốc độ tải và độ mượt. Tải lần đầu 3,4 MB; giả lập 4G 9 Mbit/s: giao diện 0,8 giây, não hiện xong 4,4 giây (đo trên bản đã đăng). Chưa đo được độ mượt trên card đồ hoạ thật
+- [!] Kiểm tra tốc độ tải và độ mượt. Tải lần đầu 3,4 MB; giả lập 4G 9 Mbit/s: giao diện 0,8 giây, não hiện xong 4,4 giây (đo trên bản đã đăng). Chưa đo được độ mượt trên card đồ hoạ thật
 - [x] Toàn bộ test, lint, build đều qua
-- [ ] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
+- [x] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
 - [x] README có ảnh chụp thật và link web
 
 ## Để sau (không làm ở bản đầu)
@@ -108,3 +108,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 07:24: Đã sửa xong lỗi soát vòng 1 (trừ đốm nhỏ ở mặt dưới não, cần dựng lại mô hình). 1195 unit và 179 E2E qua, không trượt. GitHub Actions xanh từ 06:38. Đang làm: soát vòng 2. README đã viết lại nhưng chưa commit, còn chờ ảnh ở docs/images. Tiếp theo: sửa lỗi vòng 2, đo tốc độ tải, chụp ảnh README, xem bản trên web.
 - 23/12 12:28: Đã sửa xong lỗi soát vòng 2 (1 nặng, 5 vừa, 11 nhẹ), trừ hai điểm phải dựng lại mô hình. 1216 unit và 452 E2E qua, không trượt. Đang làm: soát vòng 3. Tiếp theo: sửa nếu còn lỗi nặng/vừa, chụp lại ảnh README, tự xem bản trên web, báo cáo cuối. Script phụ trợ lưu ở .work/tools/.
 - 23/12 13:37: Soát vòng 3: không còn lỗi nặng, "đăng được". Đã sửa 3 lỗi vừa và hầu hết lỗi nhẹ. 1314 unit và 486 E2E qua, không trượt. Còn lại: xem bản đã đăng, báo cáo cuối.
+- 23/12 13:51: GitHub Actions xanh, đã đăng. Đã mở bản trên web xem cả 5 tab, sáng/tối, Anh/Việt, máy tính và điện thoại. Xong bản đầu. Chưa kiểm được: độ mượt trên card đồ hoạ thật, điện thoại thật, Safari/Firefox.

@@ -2,7 +2,7 @@
  * Draws a grown neuron as living glass: nucleus, cell with a soft halo, and myelin around the axon.
  */
 import { useEffect, useMemo } from 'react';
-import { BufferAttribute, BufferGeometry, SphereGeometry } from 'three';
+import { BufferAttribute, BufferGeometry, SphereGeometry, type ShaderMaterial } from 'three';
 import { createDepthMaterial, createGlass, createHalo, type Lights } from './glowMaterials.ts';
 import { NUCLEOLUS, NUCLEUS, ZONES, type NeuronModel } from './neuronModel.ts';
 import type { StagePalette } from './palette.ts';
@@ -24,10 +24,12 @@ interface NeuronCellProps {
   /** Lights of the nucleus, which may shine on its own. */
   nucleusLights: Lights;
   palette: StagePalette;
+  /** Changes the materials of the cell and its halo before they are first used. Must be stable. */
+  adapt?: (material: ShaderMaterial) => void;
 }
 
 /** Renders the neuron at the origin. All changes over time come from the lights. */
-export function NeuronCell({ model, lights, nucleusLights, palette }: NeuronCellProps) {
+export function NeuronCell({ model, lights, nucleusLights, palette, adapt }: NeuronCellProps) {
   const shapes = useMemo(() => {
     // The halo shares the vertices of the cell and leaves out the spines.
     const halo = new BufferGeometry();
@@ -41,7 +43,7 @@ export function NeuronCell({ model, lights, nucleusLights, palette }: NeuronCell
     const { body, rim, primary, secondary, signalCore, glowing } = palette;
     const violet = secondary.clone().lerp(body, 0.3);
     const milk = rim.clone().lerp(secondary, 0.5);
-    return {
+    const made = {
       depth: createDepthMaterial(),
       cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: glowing ? 0.34 : 0.5 }),
       halo: createHalo(lights, palette, { color: primary, swell: 0.24, strength: glowing ? 0.1 : 0.075 }),
@@ -50,7 +52,10 @@ export function NeuronCell({ model, lights, nucleusLights, palette }: NeuronCell
       myelin: createGlass(lights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.15 : 0.26 }),
       myelinHalo: createHalo(lights, palette, { color: secondary, swell: 0.16, strength: glowing ? 0.045 : 0.04 }),
     };
-  }, [palette, lights, nucleusLights]);
+    adapt?.(made.cell);
+    adapt?.(made.halo);
+    return made;
+  }, [palette, lights, nucleusLights, adapt]);
 
   useEffect(() => () => Object.values(shapes).forEach((shape) => shape.dispose()), [shapes]);
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials]);

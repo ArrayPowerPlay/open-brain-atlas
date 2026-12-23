@@ -23,7 +23,7 @@ export interface StagePalette {
 }
 
 /** Reads a colour token without turning it into Three.js's linear colours. */
-const read = (name: `--${string}`) => new Color(readToken(name) || '#808080').convertLinearToSRGB();
+export const read = (name: `--${string}`) => new Color(readToken(name) || '#808080').convertLinearToSRGB();
 
 /** Returns the colours for the current theme. The object changes only when the theme does. */
 export function useStagePalette(): StagePalette {

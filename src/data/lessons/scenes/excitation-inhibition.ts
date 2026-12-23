@@ -90,6 +90,14 @@ export const excitationInhibition = defineScene({
       en: 'Whether an input excites or inhibits also depends on the receptors of the receiving cell. Acetylcholine, for example, can do either.',
       vi: 'Một đầu vào là kích thích hay ức chế còn tuỳ thụ thể ở tế bào nhận. Chẳng hạn, acetylcholine có thể gây ra cả hai tác động.',
     },
+    {
+      en: 'The inputs differ in colour and shape only to tell them apart. The glow stands for the change in voltage; real cells do not light up.',
+      vi: 'Các đầu vào khác màu và khác dáng chỉ để dễ phân biệt. Ánh sáng tượng trưng cho thay đổi điện thế, neuron thật không phát sáng.',
+    },
+    {
+      en: 'In the 3D view, the graph enlarges the small voltage changes below the threshold. On an even scale, the impulse would dwarf them.',
+      vi: 'Trong hình 3D, đồ thị phóng to các thay đổi điện thế nhỏ dưới ngưỡng. Nếu vẽ đều tỉ lệ, chúng sẽ rất bé so với xung.',
+    },
   ],
   sources: [UTH_CENTRAL_SYNAPSES, UTH_CELL_TYPES, UTH_ACETYLCHOLINE, MEASURING_POTENTIALS],
 });

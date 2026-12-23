@@ -297,3 +297,13 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Kênh Na⁺ của sợi có myelin chỉ vẽ ở eo.** Ở eo, cứ hai kênh mới vẽ một ion để không che mất eo.
 - **Tế bào ít nhánh chỉ quấn một đoạn myelin của sợi này**, vì các đoạn kề nhau là của những tế bào khác nhau. Có ghi ở "đã đơn giản hoá".
 - Đo được khoảng 19 lệnh vẽ; 205 nghìn tam giác, bản nhẹ 109 nghìn. Chưa đo trên card đồ hoạ thật.
+
+## Cảnh "Kích thích và ức chế" 3D (2026-12-23)
+
+- **Đồ thị phóng to phần dưới −50 mV** (62% chiều cao, có dấu `//` ở chỗ đổi thang), vì vẽ đều tỉ lệ thì tác động của một tín hiệu gần như
+  không thấy. Có ghi ở "đã đơn giản hoá".
+- **Kích thích là đầu tròn mang dấu +, ức chế là đầu dẹt mang dấu −.** Trên đồ thị, hai loại dấu nằm ở hai hàng riêng.
+- **Độ sáng thân tế bào tính từ chính điện thế của đồ thị**, nên hình và số luôn khớp. Đoạn tụt dưới mức nghỉ sau xung không tô xanh trên
+  neuron, vì đó không phải ức chế.
+- **Trên điện thoại cả cảnh xoay 90°** cho sợi trục chỉ xuống; đồ thị chiếm 38% bên phải (máy tính 33%).
+- Đo được 19 lệnh vẽ; 205 nghìn tam giác, bản nhẹ 108 nghìn. Chưa đo trên card đồ hoạ thật.

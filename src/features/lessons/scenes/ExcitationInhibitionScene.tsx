@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 4: four inputs acting on one neuron, beside the voltage at the start of its axon.
+ * Drawing of scene 4: four inputs acting on one neuron, beside the voltage at the start of its axon. Browsers
+ * with 3D graphics show ExcitationStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { memo } from 'react';
+import { lazy, memo } from 'react';
 import { excitationInhibition, phaseRange, sceneDuration } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -211,4 +212,5 @@ export const excitationInhibitionDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./ExcitationStage.tsx')),
 };

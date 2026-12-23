@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 1: a whole neuron whose parts light up in turn, then a signal passing through it.
+ * Drawing of scene 1: a whole neuron whose parts light up in turn, then a signal passing through it. Browsers with 3D
+ * graphics show AnatomyStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { useId } from 'react';
+import { lazy, useId } from 'react';
 import { neuronAnatomy, phaseRange } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -217,4 +218,5 @@ export const neuronAnatomyDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./AnatomyStage.tsx')),
 };

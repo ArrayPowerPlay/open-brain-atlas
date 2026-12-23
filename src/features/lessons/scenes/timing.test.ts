@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import {
   dopaminePredictionError, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, phaseRange, synapse,
 } from '../../../data/lessons/index.ts';
-import { INCOMING, TRIP } from './anatomyModel.ts';
+import { ARRIVALS, DELIVERY, IGNITION, INCOMING, PASSAGE, TRIP } from './anatomyModel.ts';
+import { RELEASE_SECONDS } from './anatomyStage.ts';
 import * as dopamine from './dopamineModel.ts';
 import { RUNS } from './myelinModel.ts';
 import * as network from './networkModel.ts';
@@ -50,6 +51,9 @@ const response = (test: plasticity.Test) => [plasticity.TESTS[test], plasticity.
 const ROWS: Row[] = [
   ['incoming signals', phaseRange(neuronAnatomy, 'dendrites'), INCOMING.start, INCOMING.end],
   ['trip through the neuron', phaseRange(neuronAnatomy, 'signal'), TRIP.dendrites.start, TRIP.terminals.end],
+  ['start at the axon hillock', phaseRange(neuronAnatomy, 'hillock'), IGNITION.start, IGNITION.end],
+  ['passage along the axon', phaseRange(neuronAnatomy, 'axon'), PASSAGE.start, PASSAGE.end],
+  ['release from the terminals', phaseRange(neuronAnatomy, 'terminals'), DELIVERY.start, ARRIVALS[0] + RELEASE_SECONDS],
   ['impulse', phaseRange(synapse, 'arrival'), synapseModel.IMPULSE.start, phaseRange(synapse, 'arrival').end],
   ['Ca²⁺', phaseRange(synapse, 'calcium'), synapseModel.CALCIUM_OPENS, synapseModel.CALCIUM_DEPARTURES.at(-1)! + synapseModel.CALCIUM_SECONDS],
   ['vesicles', phaseRange(synapse, 'release'), Math.min(...synapseModel.RELEASE_TIMES), Math.max(...synapseModel.RELEASE_TIMES) + 2.5],

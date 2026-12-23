@@ -109,7 +109,7 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
   - [ ] Đốm nhỏ ở mặt dưới não (còn lại từ bản đầu)
   - [ ] Nền tối, lúc chọn vùng: phần não còn lại quá chìm, làm thành não thuỷ tinh phát sáng
   - [ ] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định
-- [ ] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được **(chờ chủ dự án chốt)**
+- [x] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được. **Chủ dự án đã duyệt ngày 23/12/2026**, dùng làm phong cách chung
 - [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
 - [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, synapse, kích thích/ức chế, LTP/LTD, STDP, dopamine):
       vẫn nhìn thẳng cho dễ đọc, nhưng có khối, ánh sáng, nền sâu
@@ -191,3 +191,4 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 - 23/12: Đã bàn và ghi kế hoạch bản 2 (mục 9–14). Chưa sửa code. Phiên sau bắt đầu từ mục 9.
 - 23/12 14:40: Chốt 4 chương, 25 cảnh (`docs/lessons-plan.md`), cập nhật `CLAUDE.md`. Đang làm: nền tối và đổi tên tab. Tiếp theo: não 3D và cảnh mẫu "Cấu tạo neuron".
 - 23/12 15:05: Xong mục 9 (nền tối, tab "Bài học", danh sách chương). Hình khối não 3D mới đã làm xong, chưa đưa vào web. Đang làm: chất liệu và chế độ não phát sáng; cảnh mẫu "Cấu tạo neuron" 3D. Tiếp theo: gửi ảnh chủ dự án chốt.
+- 23/12: Chủ dự án duyệt cảnh mẫu "Cấu tạo neuron" 3D. Đang làm: chất liệu não 3D và não phát sáng; khung chia chương. Tiếp theo: tab Thí nghiệm, "Myelin" và "Mạng neuron" 3D.

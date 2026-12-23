@@ -101,8 +101,12 @@ export const neuronAnatomy = defineScene({
       vi: 'Đây là một hình mẫu trong sách. Neuron thật rất đa dạng, và không phải sợi trục nào cũng có myelin.',
     },
     {
-      en: 'Nothing is to scale: a real axon is far thinner and longer compared with the cell body.',
-      vi: 'Hình không theo tỉ lệ: so với thân tế bào, sợi trục thật mảnh và dài hơn nhiều.',
+      en: 'Nothing is to scale: a real axon is far thinner and longer compared with the cell body, and messengers are far too small to be seen as dots.',
+      vi: 'Hình không theo tỉ lệ: so với thân tế bào, sợi trục thật mảnh và dài hơn nhiều, còn chất dẫn truyền nhỏ tới mức không thể thấy thành từng chấm.',
+    },
+    {
+      en: 'Real neurons do not glow: colours and light only help to tell the parts apart.',
+      vi: 'Neuron thật không phát sáng: màu sắc và ánh sáng chỉ để dễ phân biệt các phần.',
     },
     {
       en: 'The signal is slowed down and drawn as one smooth glow. How it differs between dendrites, bare axon and myelin is left out.',

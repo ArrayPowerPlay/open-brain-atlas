@@ -32,7 +32,7 @@ interface Probe {
   /**
    * Moves the timeline and waits until React has put that moment into the page. It does not wait for the screen:
    * reading positions makes the browser compute the layout anyway, and painting hundreds of moments in software
-   * is what takes long on a busy machine.
+   * is what takes long on a busy machine. A 3D stage places its labels while it draws, so there it waits for the drawing.
    */
   seek: (time: number) => Promise<void>;
 }
@@ -63,6 +63,8 @@ async function openScene(page: Page, { id, title }: LessonScene, vietnamese = fa
         value.set!.call(slider, String(time));
         slider.dispatchEvent(new Event('input', { bubbles: true }));
         await new Promise((done) => setTimeout(done));
+        const stage = document.querySelector<HTMLElement>('[data-stage="3d"]');
+        while (stage && Math.abs(Number(stage.dataset.shown) - Number(slider.value)) > 0.002) await new Promise(requestAnimationFrame);
       },
     };
     await document.fonts.ready;
@@ -121,7 +123,8 @@ test('changing the speed while playing neither jumps nor restarts', async ({ pag
 
 test('a slow device shows fewer frames, but the scene still takes its normal time', async ({ page }) => {
   await page.goto('./#/lessons');
-  await expect(timeline(page)).toBeVisible();
+  // The scene starts with its first picture.
+  await reach(page, 0);
   const { played, frames } = await page.evaluate(async () => {
     const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
     /** Keeps the page busy, so that it reaches only about three frames per second. */
@@ -255,9 +258,11 @@ async function findUnreadable(page: Page): Promise<string[]> {
     const slider = document.querySelector<HTMLInputElement>('input[type=range]')!;
     for (let step = 0; step <= count; step += 1) {
       await seek((Number(slider.max) * step) / count);
-      const picture = document.querySelector('main button svg')!;
+      const picture = document.querySelector('[data-stage="3d"], main button svg')!;
       const frame = picture.getBoundingClientRect();
       const texts = [...picture.querySelectorAll('text')].filter((text) => visibility(text) > 0.25);
+      // On a 3D stage the words are page text on top of the picture.
+      const pageTexts = [...picture.querySelectorAll<HTMLElement>('[data-label]')].filter((text) => visibility(text) > 0.25);
       const words: { name: string; box: DOMRect; label: Element }[] = [];
       for (const text of texts) {
         const name = text.textContent;
@@ -288,6 +293,21 @@ async function findUnreadable(page: Page): Promise<string[]> {
         }
         words.push({ name, box, label: text.parentElement! });
       }
+      for (const text of pageTexts) {
+        const box = text.getBoundingClientRect();
+        const size = parseFloat(getComputedStyle(text).fontSize);
+        if (size < 11.95) problems.add(`"${text.textContent}" is ${size}px`);
+        if (box.left < frame.left || box.right > frame.right || box.top < frame.top || box.bottom > frame.bottom) {
+          problems.add(`"${text.textContent}" leaves the picture`);
+        }
+        for (const tool of picture.querySelectorAll('[role=group] button')) {
+          const other = tool.getBoundingClientRect();
+          if (box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top) {
+            problems.add(`"${text.textContent}" lies under a button`);
+          }
+        }
+        words.push({ name: text.textContent, box, label: picture.querySelector(`[data-names="${text.dataset.label}"]`)! });
+      }
       words.forEach(({ name, box }, index) => {
         for (const other of words.slice(index + 1)) {
           // Line boxes are taller than letters, so a small vertical overlap is not visible.
@@ -310,7 +330,7 @@ async function findUnreadable(page: Page): Promise<string[]> {
             const [x, y] = [from!.x + (to!.x - from!.x) * share, from!.y + (to!.y - from!.y) * share];
             return x > box.left - 6 && x < box.right + 6 && y > box.top && y < box.bottom;
           });
-          if (near) problems.add(`the line of "${line.parentElement!.textContent}" runs along "${name}"`);
+          if (near) problems.add(`the line of "${line.parentElement!.textContent || line.parentElement!.getAttribute('data-names')}" runs along "${name}"`);
         }
       }
     }
@@ -354,6 +374,9 @@ for (const size of FIRST_SCREENS) {
   }
 }
 
+/** Scenes shown on a 3D stage. */
+const stages3D: readonly string[] = ['neuron-anatomy'];
+
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
 const withoutLeaders = ({ id }: LessonScene, { width }: { width: number }) =>
   ['dopamine-prediction-error', 'network-firing'].includes(id) || (id === 'action-potential' && width < 500);
@@ -363,6 +386,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     useScreen(viewport);
 
     for (const scene of lessonScenes) {
+      // On a 3D stage the thing at the end of a line is found by geometry, see lessons-3d.spec.ts.
+      if (stages3D.includes(scene.id)) continue;
       test(`${scene.id}: every leader line ends on the thing that its label names, at every moment`, async ({ page }) => {
         await openScene(page, scene);
         const { wrong, seen } = await page.evaluate(async (count) => {
@@ -462,7 +487,7 @@ test.describe('on a very small phone', () => {
           const hidden = await page.evaluate(() => {
             const top = document.querySelector('header')!.getBoundingClientRect().bottom;
             const bottom = document.querySelector('header nav')!.getBoundingClientRect().top;
-            return [document.querySelector('main button svg')!, ...document.querySelectorAll('main article h3, main article h3 + p')]
+            return [document.querySelector('[data-stage="3d"], main button svg')!, ...document.querySelectorAll('main article h3, main article h3 + p')]
               .filter((part) => !part.closest('section'))
               .map((part) => ({ name: part.textContent.slice(0, 30), box: part.getBoundingClientRect() }))
               .filter(({ box }) => box.top < top || box.bottom > bottom)

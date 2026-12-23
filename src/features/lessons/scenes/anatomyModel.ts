@@ -4,7 +4,7 @@
 import { neuronAnatomy, phaseRange } from '../../../data/lessons/index.ts';
 
 /** A stretch of time from its first to its last moment. */
-interface Stretch {
+export interface Stretch {
   start: number;
   end: number;
 }
@@ -25,3 +25,17 @@ export const INCOMING: Stretch = (() => {
   const phase = phaseRange(neuronAnatomy, 'dendrites');
   return { start: phase.start + 1.5, end: phase.start + 3.9 };
 })();
+
+/** Returns a stretch of a phase, given in seconds from its start. */
+function within(id: 'hillock' | 'axon' | 'terminals', from: number, to: number): Stretch {
+  const phase = phaseRange(neuronAnatomy, id);
+  return { start: phase.start + from, end: phase.start + to };
+}
+
+/** The 3D view shows a signal in three more steps: it starts at the axon hillock, runs along the axon, reaches the terminals. */
+export const IGNITION = within('hillock', 2.1, 3.9);
+export const PASSAGE = within('axon', 1.8, 5);
+export const DELIVERY = within('terminals', 1.8, 3.4);
+
+/** Moments at which a signal reaches the bulbs, which then release messengers. */
+export const ARRIVALS = [DELIVERY.end - 0.5, TRIP.arrival.start] as const;

@@ -18,6 +18,9 @@ async function openPaused(page: Page, scene: LessonScene) {
 async function goTo(page: Page, time: number) {
   await page.getByRole('slider').first().fill(String(time));
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  // A 3D stage tells which moment it shows.
+  const stage = page.locator('[data-stage="3d"]');
+  if (await stage.count()) await expect.poll(async () => Math.abs(Number(await stage.getAttribute('data-shown')) - time)).toBeLessThan(0.006);
 }
 
 for (const scene of lessonScenes as readonly LessonScene[]) {

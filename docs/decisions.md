@@ -53,7 +53,7 @@ Giấy phép đọc tại trang gốc hoặc trong tệp mô tả đi kèm dữ 
 | Midnight Scan Club, người MSC01 (OpenNeuro ds000224, bản xử lý FreeSurfer) | CC0 | Bề mặt vỏ não thật của một người, mịn dưới mức voxel, rãnh sâu rõ. Có sẵn nhãn vùng | **Chọn làm nền** |
 | Allen Human Reference Atlas 3D 2020 | CC BY 4.0 | Đủ 141 cấu trúc, nhưng vẽ trên não trung bình nên hồi não phồng, rãnh nông, nhìn gần thấy vân voxel | Chỉ lấy vùng dưới đồi và ranh giới thân não |
 | BodyParts3D 4.0 | CC BY 4.0 | Hồi não to, phẳng, ít chi tiết, giống mô hình nhựa | Loại |
-| MRI não hiến tặng 100 micron (OpenNeuro ds002179) | CC0 | Thấy từng nếp tiểu não | Lấy nếp tiểu não |
+| MRI não hiến tặng 100 micron (OpenNeuro ds002179) | CC0 | Thấy từng nếp tiểu não | Dùng ở bản 1 cho nếp tiểu não; bản 2 bỏ vì nhiễu (xem "Dựng lại hình khối não") |
 | OrganUI | Trang giới thiệu ghi CC BY 4.0 | Không tìm được nguồn gốc mô hình | Loại |
 | NIH 3D, mục 3DPX-021161 | CC BY | Không nêu rõ dữ liệu gốc và các vùng | Loại, chưa dựng thử |
 
@@ -219,3 +219,26 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Địa chỉ mới `#/lessons/<id>`**, link cũ `#/neuron/<id>` vẫn mở đúng cảnh. Thanh địa chỉ giữ nguyên link cũ, không tự đổi.
 - **E2E đo não bằng "màu rực" chạy ở nền sáng**, vì nền xanh đậm cũng bị tính là màu rực. Ngưỡng đo giữ nguyên.
 - **`App.test.tsx` nạp sẵn trang Bài học trước khi test**: khi máy bận, riêng việc biên dịch trang mất hơn 2 giây, quá mức chờ 1 giây.
+
+## Dựng lại hình khối não (2026-12-23)
+
+- **Mô hình chỉ còn hai nguồn** (MSC01 và atlas Allen). Nếp tiểu não lấy từ bản quét ds002179 bị nhiễu nên trông như cục đá.
+- **Nếp tiểu não vẽ theo quy tắc.** Dáng ngoài và vị trí vẫn đo từ MRI của MSC01. Hướng và kiểu xếp nếp theo giải phẫu chung; số lượng, độ rộng,
+  độ sâu và vị trí từng nếp không phải số đo. Cách xếp chưa đối chiếu với nguồn đã mở đọc, nên không đặt tên cho từng khe trên web.
+- **Ranh giới vùng**: làm mượt cả nhãn lẫn đường biên, hai vùng dùng chung điểm biên nên không hở. Điểm bị gập trên 45° giảm từ 8,4% xuống 0,33%.
+- **Chất trắng** lấp đặc, làm mờ 1,6 mm rồi dựng lại để gờ tròn mềm.
+- **Đốm ở mặt dưới não** do các mặt gần trùng nhau và do nhãn lan nhầm: chừa khe 1,6 mm quanh não giữa và vùng dưới đồi, cắt phần não thất ba
+  chọc ra ngoài, chuyển dải nhãn thuỳ đảo lạc ở đường giữa sang vỏ não trước trán.
+- Dung lượng 3,48 lên 3,61 MB, tam giác 463.341 lên 487.746 (giới hạn của test là 500.000).
+
+## Cảnh mẫu 3D "Cấu tạo neuron" (2026-12-23)
+
+- **Sân khấu 3D dùng chung** ở `src/features/lessons/stage3d/`: ánh sáng, chất liệu kính phát sáng, sinh neuron theo seed cố định, camera theo bước,
+  nhãn HTML có đường chỉ. Cảnh vẫn là hàm thuần của thời gian; khi dừng thì không vẽ lại.
+- **Camera tự bay theo bước**, người xem đã tự xoay thì camera đứng yên cho tới khi bấm "Về góc nhìn của cảnh".
+- **Lăn chuột vẫn cuộn trang**, chỉ thu phóng khi người xem đã tự chỉnh góc hoặc giữ Ctrl. Trên điện thoại vuốt dọc vẫn cuộn trang.
+- **Đồng hồ bắt đầu khi hình đầu tiên hiện ra**, để không mất đoạn mở đầu lúc đang tải.
+- **Không có WebGL thì dùng bản SVG cũ.** Cảnh SVG khác không phải tải Three.js.
+- **Quầng sáng làm bằng fresnel và sprite cộng màu**, không dùng bloom toàn màn hình và không thêm thư viện, để điện thoại chạy được.
+- Đo bằng SwiftShader (không có GPU): khoảng 13 lệnh vẽ mỗi khung, 212 nghìn tam giác ở bản đầy đủ và 108 nghìn ở bản nhẹ. Chưa đo trên thiết bị thật.
+- **Chủ dự án đã duyệt phong cách này**; các cảnh sau làm theo, lấy `stage3d/` làm nền.

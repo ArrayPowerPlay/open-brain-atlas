@@ -18,6 +18,14 @@
   outline-offset: -3px;
 }
 
+/* A 3D scene fills the stage from edge to edge and has buttons of its own. */
+.stage.deep {
+  overflow: hidden;
+  padding: 0;
+  cursor: auto;
+  touch-action: auto;
+}
+
 .picture {
   /* The picture takes what the rest of the first screen leaves over: everything but the header, the tab bar and
      `--others`. Very low screens scroll instead of shrinking the words in the picture too much. */
@@ -27,6 +35,17 @@
   width: 100%;
   max-height: max(17rem, min(100svh - var(--header-height) - var(--tabbar-height) - var(--others), 30rem));
   user-select: none;
+}
+
+.space {
+  position: relative;
+  aspect-ratio: var(--shape);
+}
+
+.loading {
+  display: grid;
+  height: 100%;
+  place-items: center;
 }
 
 /* The list of scenes stands beside the picture. */

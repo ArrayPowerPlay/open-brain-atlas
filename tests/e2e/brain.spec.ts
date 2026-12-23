@@ -167,6 +167,9 @@ test('a device that draws slowly gets a lighter picture', async ({ page }) => {
   // The tests draw in software, which is always slow. Under the name of a real card that is only found out by measuring.
   // The glowing brain draws all the time, so there is enough to measure.
   await page.addInitScript(() => {
+    // A strong device on paper, wherever the test runs: a phone with few cores would start with the lightest picture.
+    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
+    Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 });
     const getParameter = Object.getOwnPropertyDescriptor(WebGL2RenderingContext.prototype, 'getParameter')?.value as (key: number) => unknown;
     WebGL2RenderingContext.prototype.getParameter = function (key: number) {
       const value = getParameter.call(this, key);

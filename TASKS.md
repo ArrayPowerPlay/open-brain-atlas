@@ -111,7 +111,7 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
   - [x] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. **Bật sẵn khi mở lần đầu** (chủ dự án chốt 23/12)
 - [x] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được. **Chủ dự án đã duyệt ngày 23/12/2026**, dùng làm phong cách chung
 - [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
-- [ ] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
+- [x] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
 - [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
       vẫn dễ đọc, nhưng phải đẹp ngang cảnh "Cấu tạo neuron": có khối, ánh sáng, nền sâu (chủ dự án chốt: chuẩn chung cho mọi bài học)
 - [ ] Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đo trên card đồ hoạ thật, sửa chỗ giật
@@ -211,3 +211,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 23/12 19:20: Chủ dự án duyệt thiết kế não 3D và chốt "Não phát sáng" bật sẵn khi mở lần đầu. Đã đăng bản sửa đốm sáng (1618e73). Đang làm: não 3D, synapse, điện thế hoạt động, soát nội dung tab Lịch sử.
 - 23/12 20:08: Đã đăng "Điện thế hoạt động" 3D (bc9af78), CI xanh, đã mở bản trên web. Tạm dừng vì hạn mức phiên 98%, hẹn 00:05 chạy tiếp. Đang dở (xem progress trong `.work/`): não 3D với "Não phát sáng" bật sẵn, synapse 3D, soát nội dung tab Lịch sử. Tiếp theo: ghép các phần đó, rồi myelin, mạng neuron, kích thích/ức chế, dopamine (mỗi lúc 2–3 agent), sau đó giao diện tab Lịch sử.
 - 23/12 22:15: Tài khoản khác tiếp quản. Não 3D bản 2 đã qua đủ kiểm tra (1495 unit, E2E brain/quiz/shell/webgl cả hai cỡ), đã đăng. Synapse 3D xong, đang ghép. Tab Lịch sử: dữ liệu đã soát, chưa có giao diện.
+- 23/12 22:40: Synapse 3D xong (f2f15f3). CI trượt một test não 3D trên điện thoại vì máy GitHub có 4 nhân nên bắt đầu ngay ở mức nhẹ; đã tái hiện và cho test giả lập máy mạnh. Đang làm: myelin, mạng neuron, kích thích/ức chế. Tiếp theo: dopamine, giao diện tab Lịch sử.

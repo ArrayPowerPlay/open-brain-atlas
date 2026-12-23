@@ -64,6 +64,7 @@ export const myelin = defineScene({
     channels: { en: 'Na⁺ channels', vi: 'Kênh Na⁺' },
     sheath: { en: 'Myelin', vi: 'Bao myelin' },
     node: { en: 'Node of Ranvier', vi: 'Eo Ranvier' },
+    glia: { en: 'Oligodendrocyte', vi: 'Tế bào ít nhánh' },
     arrived: { en: 'Arrived', vi: 'Tới đích' },
   },
   simplified: [
@@ -78,6 +79,10 @@ export const myelin = defineScene({
     {
       en: 'Only Na⁺ channels are drawn, and far too few of them. Real stretches of myelin are much longer than the gaps between them.',
       vi: 'Hình chỉ vẽ kênh Na⁺ và vẽ ít hơn thực tế rất nhiều. Các đoạn myelin thật dài hơn hẳn so với khe hở giữa chúng.',
+    },
+    {
+      en: 'Only one oligodendrocyte, the kind of cell that makes myelin in the brain, is drawn. Neighbouring stretches of myelin on an axon belong to different cells, and one cell can wrap several axons.',
+      vi: 'Hình chỉ vẽ một tế bào ít nhánh, loại tế bào tạo ra myelin trong não. Các đoạn myelin kề nhau trên một sợi trục là của những tế bào khác nhau, và một tế bào có thể bọc nhiều sợi trục.',
     },
   ],
   sources: [UTH_PROPAGATION, MYELINATED_AXONS, SALTATORY_CONDUCTION, WHITE_MATTER],

@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 5: one signal in a bare axon and one in a myelinated axon, cut open lengthwise.
+ * Drawing of scene 5: one signal in a bare axon and one in a myelinated axon, cut open lengthwise. Browsers with 3D
+ * graphics show MyelinStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { memo, useId } from 'react';
+import { lazy, memo, useId } from 'react';
 import { myelin, phaseRange } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -32,7 +33,8 @@ interface AxonLayout {
   bulb: Point;
 }
 
-type LabelId = Exclude<keyof typeof myelin.labels, 'arrived'>;
+/** The cell that makes the myelin is only part of the 3D view. */
+type LabelId = Exclude<keyof typeof myelin.labels, 'arrived' | 'glia'>;
 
 interface Layout {
   /** Where the signal starts and where it arrives. */
@@ -331,4 +333,5 @@ export const myelinDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 470 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./MyelinStage.tsx')),
 };

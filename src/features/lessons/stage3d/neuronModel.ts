@@ -56,7 +56,7 @@ const DETAIL = {
 } as const;
 
 /** Half axes of the cell body. */
-const BODY = new Vector3(1.08, 0.94, 0.92);
+export const BODY = new Vector3(1.08, 0.94, 0.92);
 /** How far apart two surfaces may be to melt together: two limbs, and a limb and the cell body. */
 const MELT = 0.16;
 const BODY_MELT = 0.5;
@@ -73,7 +73,7 @@ function aroundBody(point: Vector3): { zone: number; along: number } {
 }
 
 /** A tapering tube: middle line, radius at each point, and what a signal sees there. */
-interface Limb {
+export interface Limb {
   points: Vector3[];
   radii: number[];
   along: number[];
@@ -147,7 +147,7 @@ export function smoothLine(places: readonly Vector3[], step: number): Vector3[] 
 }
 
 /** Returns the distance along a line up to each of its points, starting from `start`. */
-function distances(points: readonly Vector3[], start: number): number[] {
+export function distances(points: readonly Vector3[], start: number): number[] {
   let total = start;
   return points.map((point, index) => {
     if (index > 0) total += point.distanceTo(points[index - 1]!);
@@ -170,7 +170,7 @@ interface Shoot {
 }
 
 /** Grows a dendrite and everything that branches off it. Adds the limbs to `limbs`; the first one is the main stem. */
-function growDendrite(random: Random, { start, heading, direction, level, radius, along }: Shoot, lane: number, forks: number, step: number, limbs: Limb[]) {
+export function growDendrite(random: Random, { start, heading, direction, level, radius, along }: Shoot, lane: number, forks: number, step: number, limbs: Limb[]) {
   const last = level >= forks;
   const length = LENGTHS[Math.min(level, 3)]! * random.between(0.8, 1.2);
   const bend = random.direction().multiplyScalar(0.16);
@@ -226,7 +226,7 @@ const DENDRITE_DIRECTIONS: readonly Spot[] = [
 ];
 
 /** The smooth common surface of the cell body, all limbs and all bulbs, given as a distance to it. */
-class Surface {
+export class Surface {
   /** Straight pieces of all limbs. */
   private readonly pieces: { from: Vector3; to: Vector3; start: number; end: number; limb: number; middle: Vector3; size: number }[];
 
@@ -325,7 +325,7 @@ export function settle(measure: (point: Vector3) => number, point: Vector3, outw
 }
 
 /** Adds a limb with a round tip. */
-function addLimb(mesh: Mesh, limb: Limb, sides: number, surface: Surface) {
+export function addLimb(mesh: Mesh, limb: Limb, sides: number, surface: Surface) {
   const { points, radii } = limb;
   let previous: number | undefined;
   let axis: Vector3 | undefined;
@@ -361,7 +361,7 @@ function addLimb(mesh: Mesh, limb: Limb, sides: number, surface: Surface) {
 }
 
 /** Adds a ball whose surface melts into the limbs around it. */
-function addBall(mesh: Mesh, centre: Vector3, size: Vector3, [across, down]: readonly [number, number], surface: Surface, zone: (point: Vector3) => number, along: (point: Vector3) => number) {
+export function addBall(mesh: Mesh, centre: Vector3, size: Vector3, [across, down]: readonly [number, number], surface: Surface, zone: (point: Vector3) => number, along: (point: Vector3) => number) {
   const ball = new SphereGeometry(1, across, down);
   const source = ball.getAttribute('position');
   const start = mesh.zone.length;
@@ -417,7 +417,7 @@ function addSpines(mesh: Mesh, random: Random, limb: Limb, spacing: number) {
 }
 
 /** Grows the branches at the end of the axon. Each forks once more, and each twig ends in a bulb. */
-function growTerminals(random: Random, end: Vector3, heading: Vector3, count: number, radius: number, along: number, step: number): { limbs: Limb[]; bulbs: Bulb[] } {
+export function growTerminals(random: Random, end: Vector3, heading: Vector3, count: number, radius: number, along: number, step: number): { limbs: Limb[]; bulbs: Bulb[] } {
   const limbs: Limb[] = [];
   const bulbs: Bulb[] = [];
   const [side, up] = crossAxes(heading);

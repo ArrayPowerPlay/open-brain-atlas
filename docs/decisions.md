@@ -288,3 +288,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Trên điện thoại bảng xung là cửa sổ 18 giây trượt theo thời gian**; máy tính hiện cả cảnh.
 - **Mỗi kết nối vẽ một sợi riêng** để dễ theo dõi; mục "đã đơn giản hoá" ghi rõ sợi trục thật chia nhánh.
 - Đo được 9 lệnh vẽ; 196 nghìn tam giác, bản nhẹ 107 nghìn. Chưa đo trên card đồ hoạ thật.
+
+## Cảnh "Myelin và dẫn truyền nhảy cóc" 3D (2026-12-23)
+
+- **Tín hiệu chạy trong lòng sợi, yếu dần dưới myelin rồi bừng sáng lại ở eo Ranvier**, để không ai hiểu là nó "nhảy qua không khí".
+  Lớp myelin chỉ bắt 10% ánh sáng, vì nhiều lớp chồng nhau sẽ cộng thành trắng.
+- **Cuộc đua nhìn ngang, camera gần như đứng yên**, tên hai sợi hiện ngay sau khi xuất phát.
+- **Kênh Na⁺ của sợi có myelin chỉ vẽ ở eo.** Ở eo, cứ hai kênh mới vẽ một ion để không che mất eo.
+- **Tế bào ít nhánh chỉ quấn một đoạn myelin của sợi này**, vì các đoạn kề nhau là của những tế bào khác nhau. Có ghi ở "đã đơn giản hoá".
+- Đo được khoảng 19 lệnh vẽ; 205 nghìn tam giác, bản nhẹ 109 nghìn. Chưa đo trên card đồ hoạ thật.

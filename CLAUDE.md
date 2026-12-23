@@ -69,6 +69,9 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 - Tối giản, thoáng, thân thiện. Não 3D là nhân vật chính, giao diện lùi lại phía sau.
 - **Hình ảnh là thứ quan trọng nhất.** Phong cách: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc
   sợi trục. Tự dựng hình, không dùng lại ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp.
+- **Chuẩn hình ảnh cho mọi bài học, thí nghiệm và animation là cảnh "Cấu tạo neuron" 3D** (chủ dự án rất ưng). Cảnh nào cũng phải đẹp ngang
+  cảnh đó, dùng chung `src/features/lessons/stage3d/`. Cảnh có đồ thị hay nhãn vẫn phải dễ đọc, nhưng không được là hình phẳng.
+- **Animation phải mượt**: vị trí và tốc độ liên tục, tăng giảm tốc êm, không khựng, vòng lặp không lộ chỗ nối. Chủ dự án tự duyệt chuyển động.
 - Ánh sáng mềm, một màu nhấn. Màu các vùng phân biệt được ở cả nền sáng lẫn tối.
 - Vài animation bắt mắt là tốt, nhưng mỗi cái phải giúp hiểu hoặc định hướng. Không loè loẹt, không nhồi nhét.
 - Khai báo màu, cỡ chữ, khoảng cách bằng token chung, không viết giá trị rải rác.

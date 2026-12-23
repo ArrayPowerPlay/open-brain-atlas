@@ -1,5 +1,5 @@
 /**
- * Tests for the application shell. The 3D scene is mocked because jsdom has no WebGL;
+ * Tests for the application shell. The 3D scenes are mocked because jsdom has no WebGL;
  * real rendering is covered by the end-to-end tests.
  */
 import { render, screen, waitFor, within } from '@testing-library/react';
@@ -11,6 +11,10 @@ vi.mock('../features/brain/scene/webgl.ts', () => ({ supportsWebGL: () => true }
 
 vi.mock('../features/brain/scene/BrainCanvas.tsx', () => ({
   default: () => <div data-testid="scene" />,
+}));
+
+vi.mock('../features/lessons/scenes/AnatomyStage.tsx', () => ({
+  default: () => <div data-testid="stage" />,
 }));
 
 vi.mock('../features/facts/FactsPage.tsx', () => ({

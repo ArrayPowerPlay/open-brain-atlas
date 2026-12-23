@@ -111,8 +111,10 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
   - [ ] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định
 - [x] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được. **Chủ dự án đã duyệt ngày 23/12/2026**, dùng làm phong cách chung
 - [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
-- [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, synapse, kích thích/ức chế, LTP/LTD, STDP, dopamine):
-      vẫn nhìn thẳng cho dễ đọc, nhưng có khối, ánh sáng, nền sâu
+- [ ] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
+- [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
+      vẫn dễ đọc, nhưng phải đẹp ngang cảnh "Cấu tạo neuron": có khối, ánh sáng, nền sâu (chủ dự án chốt: chuẩn chung cho mọi bài học)
+- [ ] Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đo trên card đồ hoạ thật, sửa chỗ giật
 - [ ] Bản nhẹ cho máy yếu và điện thoại. Đo tốc độ khung hình và dung lượng, ghi số thật
 
 ## 11. Tab "Bài học": 4 chương, 25 cảnh (đã chốt, chi tiết ở `docs/lessons-plan.md`)

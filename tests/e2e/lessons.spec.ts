@@ -503,6 +503,7 @@ const stages3D: readonly string[] = [
   'network-firing',
   'myelin',
   'excitation-inhibition',
+  'dopamine-prediction-error',
 ];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */

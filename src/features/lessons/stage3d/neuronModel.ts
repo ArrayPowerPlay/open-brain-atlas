@@ -32,7 +32,24 @@ export interface NeuronOptions {
   sleeves?: readonly (readonly [from: number, to: number])[];
   /** Number of terminal branches. Each ends in two bulbs. */
   terminals?: number;
+  /** Grows the end of the axon in place of the usual terminals, see axonArbor.ts. */
+  ending?: GrowEnding;
+  /** Leaves out the spines of the dendrites. */
+  smooth?: boolean;
 }
+
+/** Where the end of the axon starts, how thick the axon is there, and how far a signal has come. */
+export interface AxonEnd {
+  random: Random;
+  at: Vector3;
+  heading: Vector3;
+  radius: number;
+  along: number;
+  /** Distance between two rings of a limb. */
+  step: number;
+}
+
+export type GrowEnding = (end: AxonEnd) => { limbs: Limb[]; bulbs: Bulb[] };
 
 export interface NeuronModel {
   /** The cell itself. Its first `limbs` indices leave out the spines, which are too small for a halo. */
@@ -45,6 +62,8 @@ export interface NeuronModel {
   axonAt: (distance: number) => Vector3;
   /** Centres of the bulbs at the ends of the axon. */
   bulbs: Vector3[];
+  /** How far a signal has travelled when it reaches each bulb. */
+  bulbWays: number[];
   /** How far signals can travel: to the farthest dendrite tip, the end of the axon, and the farthest bulb. */
   reach: { dendrites: number; axon: number; terminals: number };
 }
@@ -82,7 +101,7 @@ export interface Limb {
 }
 
 /** A ball at the end of a terminal. */
-interface Bulb {
+export interface Bulb {
   centre: Vector3;
   radius: number;
   along: number;
@@ -247,7 +266,7 @@ export class Surface {
   depthInLimb(place: Vector3): number {
     const way = new Vector3();
     return this.pieces.reduce((deepest, { from, to, start, end, middle, size }) => {
-      if (middle.distanceTo(place) > size) return deepest;
+      if (middle.distanceToSquared(place) > size * size) return deepest;
       way.subVectors(to, from);
       const share = clamp01(way.dot(new Vector3().subVectors(place, from)) / way.lengthSq());
       return Math.max(deepest, mix(start, end, share) - way.multiplyScalar(share).add(from).distanceTo(place));
@@ -256,9 +275,11 @@ export class Surface {
 
   /** Returns a function that measures distances near a place, where `size` is the size of the neighbourhood. */
   near(place: Vector3, size: number): (point: Vector3) => number {
-    const pieces = this.pieces.filter((piece) => piece.middle.distanceTo(place) < piece.size + size + BODY_MELT);
-    const bulbs = this.bulbs.filter(({ centre, radius }) => centre.distanceTo(place) < radius + size + MELT);
     const withBody = place.length() < 1.1 + size + BODY_MELT;
+    // Away from the cell body only what is closer than MELT can matter, with a little to spare.
+    const reach = size + (withBody ? BODY_MELT : MELT + 0.16);
+    const pieces = this.pieces.filter((piece) => piece.middle.distanceToSquared(place) < (piece.size + reach) ** 2);
+    const bulbs = this.bulbs.filter(({ centre, radius }) => centre.distanceTo(place) < radius + size + MELT);
     return (point) => {
       // This runs a million times while a neuron grows, so it makes no objects and avoids the slow Math.hypot.
       let result = Infinity;
@@ -494,7 +515,7 @@ function addSleeve(mesh: Mesh, axonAt: (distance: number) => Vector3, [from, to]
 }
 
 /** Grows a neuron. This takes a noticeable moment, so do it once and keep the result. */
-export function growNeuron({ seed, detail, axon, sleeves = [], terminals = 4 }: NeuronOptions): NeuronModel {
+export function growNeuron({ seed, detail, axon, sleeves = [], terminals = 4, ending, smooth = false }: NeuronOptions): NeuronModel {
   const { sides, stemSides, step, body, bulb, spines, forks, myelin: myelinDetail } = DETAIL[detail];
   const random = createRandom(seed);
 
@@ -521,7 +542,8 @@ export function growNeuron({ seed, detail, axon, sleeves = [], terminals = 4 }: 
     zones: ways.map(axonZone),
     lane: 0.5,
   });
-  const end = growTerminals(random, axonLine.at(-1)!, tangentAt(axonLine, axonLine.length - 1), terminals, 0.15, axonEnd, step);
+  const tip = { at: axonLine.at(-1)!, heading: tangentAt(axonLine, axonLine.length - 1), radius: 0.15, along: axonEnd };
+  const end = ending ? ending({ random, ...tip, step }) : growTerminals(random, tip.at, tip.heading, terminals, tip.radius, tip.along, step);
   limbs.push(...end.limbs);
 
   const surface = new Surface(limbs, end.bulbs);
@@ -533,7 +555,7 @@ export function growNeuron({ seed, detail, axon, sleeves = [], terminals = 4 }: 
     addBall(cell, centre, new Vector3(radius, radius, radius), bulb, surface, () => ZONES.terminals, () => along),
   );
   const limbIndices = cell.index.length;
-  if (spines > 0) limbs.slice(0, dendriteCount).forEach((limb) => addSpines(cell, random, limb, spines));
+  if (spines > 0 && !smooth) limbs.slice(0, dendriteCount).forEach((limb) => addSpines(cell, random, limb, spines));
 
   /** Finds the place at a distance along the axon. */
   const axonAt = (distance: number) => {
@@ -551,6 +573,7 @@ export function growNeuron({ seed, detail, axon, sleeves = [], terminals = 4 }: 
     dendrites: mainLines,
     axonAt,
     bulbs: end.bulbs.map(({ centre }) => centre),
+    bulbWays: end.bulbs.map((bulb) => bulb.along),
     reach: {
       dendrites: Math.min(...limbs.slice(0, dendriteCount).flatMap(({ along }) => along)),
       axon: axonEnd,

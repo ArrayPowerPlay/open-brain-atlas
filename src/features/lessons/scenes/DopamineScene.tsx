@@ -1,7 +1,8 @@
 /**
- * Drawing of scene 8: a dopamine neuron, its spikes in several trials (raster) and its firing rate below.
+ * Drawing of scene 8: a dopamine neuron, its spikes in several trials (raster) and its firing rate below. Browsers with
+ * 3D graphics show DopamineStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { memo, useMemo } from 'react';
+import { lazy, memo, useMemo } from 'react';
 import { dopaminePredictionError, phaseRange } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -318,4 +319,5 @@ export const dopamineDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./DopamineStage.tsx')),
 };

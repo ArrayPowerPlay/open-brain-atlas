@@ -307,3 +307,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
   neuron, vì đó không phải ức chế.
 - **Trên điện thoại cả cảnh xoay 90°** cho sợi trục chỉ xuống; đồ thị chiếm 38% bên phải (máy tính 33%).
 - Đo được 19 lệnh vẽ; 205 nghìn tam giác, bản nhẹ 108 nghìn. Chưa đo trên card đồ hoạ thật.
+
+## Cảnh "Dopamine và sai số dự đoán" 3D (2026-12-23)
+
+- **Mỗi vạch của hàng được tô nền là một xung chạy thật trên neuron 3D.** Bước cuối, neuron diễn lại ba kết quả.
+- **Bảng gọi tên phản ứng bằng ký hiệu và chữ** (↑ tăng vọt, = không đổi, ↓ lặng đi), không chỉ bằng màu. Chữ chỉ hiện sau lúc nước quả đáng lẽ tới.
+- **Bóng đèn và giọt nước là ký hiệu đặt cạnh neuron**, không chạm vào neuron. Có ghi ở "đã đơn giản hoá".
+- **Nhiều xung cùng lúc được gộp thành một dải 256 điểm dọc sợi trục**, nên chi phí vẽ không tăng theo số xung.
+- **Khi dựng neuron chỉ xét những phần đủ gần để hoà vào nhau**, nhanh hơn 20–25%. Hình của các cảnh khác lệch tối đa 0,00006 đơn vị.
+- Đo được 22 lệnh vẽ; 196 nghìn tam giác, bản nhẹ 93 nghìn. Chưa đo trên card đồ hoạ thật.

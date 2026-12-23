@@ -6,7 +6,7 @@
  * Colours leave the shaders premultiplied. On dark ground most of the light is added to what lies behind; on light
  * ground the same shapes are drawn as tinted glass that covers it, because adding light to white shows nothing.
  */
-import { CustomBlending, FrontSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector4, type Color, type IUniform } from 'three';
+import { CustomBlending, FrontSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector4, type Color, type IUniform, type Texture } from 'three';
 import type { StagePalette } from './palette.ts';
 
 /** Most signals that can be under way at once. */
@@ -20,6 +20,9 @@ export interface Lights {
   signals: IUniform<Vector4[]>;
   /** How far the light has spread from the cell body when the scene opens. */
   reveal: IUniform<number>;
+  /** Heat along the whole axon in one strip, for any number of signals at once; see pulseTrain.ts. `waveReach` is where it ends. */
+  wave?: IUniform<Texture>;
+  waveReach?: IUniform<number>;
 }
 
 /** Creates lights that show everything at normal brightness, without a signal. */
@@ -82,6 +85,10 @@ const SHARED = /* glsl */ `
 uniform float levels[6];
 uniform vec4 signals[${SIGNALS}];
 uniform float reveal;
+#ifdef WAVE
+uniform sampler2D wave;
+uniform float waveReach;
+#endif
 varying vec3 vNormal;
 varying vec3 vToEye;
 varying vec3 vPlace;
@@ -106,6 +113,9 @@ float heatHere() {
     float reaches = signal.w > 0.0 ? 1.0 - smoothstep(-0.9, -0.2, vAlong) : 1.0;
     heat += reaches * signal.z * (behind < 0.0 ? exp(-behind * behind * 14.0) : exp(-behind / signal.y));
   }
+  #ifdef WAVE
+    heat += smoothstep(0.2, 1.0, vAlong) * texture2D(wave, vec2(vAlong / waveReach, 0.5)).r;
+  #endif
   return min(heat, 1.0);
 }`;
 
@@ -219,12 +229,16 @@ export interface GlassLook {
   gloss?: number;
 }
 
+/** Turns on the strip of heat in the shaders of lights that have one. */
+const definesFor = ({ wave }: Lights) => (wave ? { WAVE: '' } : {});
+
 /** Creates living glass. Draw it after `createDepthMaterial` so that only its nearest surface shows. */
 export function createGlass(lights: Lights, palette: StagePalette, look: GlassLook): ShaderMaterial {
   return new ShaderMaterial({
     ...PREMULTIPLIED,
     vertexShader: VERTEX,
     fragmentShader: GLASS_FRAGMENT,
+    defines: definesFor(lights),
     uniforms: {
       ...lights,
       swell: { value: 0 },
@@ -246,6 +260,7 @@ export function createHalo(lights: Lights, palette: StagePalette, { color, swell
     ...PREMULTIPLIED,
     vertexShader: VERTEX,
     fragmentShader: HALO_FRAGMENT,
+    defines: definesFor(lights),
     uniforms: {
       ...lights,
       swell: { value: swell },

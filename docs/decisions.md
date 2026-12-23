@@ -192,3 +192,20 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Quiz "Tìm vùng" báo khi bấm vào chất trắng**; mọi vùng bấm được ở lớp này sẫm hơn cùng một mức nên không lộ đáp án.
 - **Tìm kiếm cả theo chức năng và vị trí**, khớp tên xếp trước, có dòng cho biết vì sao khớp. Có một danh sách từ đồng nghĩa ngắn.
 - **Để nguyên màn hình rất rộng (2560px)**: cột chữ hẹp ở giữa dễ đọc hơn dòng chữ kéo dài.
+
+# Bản 2
+
+## Chốt danh sách bài học (2026-12-23)
+
+Một agent riêng đối chiếu với Core Concepts và sách Brain Facts của SfN, cùng Neuroscience Online của UTHealth. Bản đầy đủ ở `docs/lessons-plan.md`.
+
+- **4 chương, 25 cảnh**: giữ 9 cảnh cũ và id của chúng, làm mới 16 cảnh. Giữ khung 4 chương vì khớp với các giáo trình.
+- **Thêm "Phản xạ"**: mạch đơn giản nhất, nối "hai neuron" với "cả bộ não", và giới thiệu tuỷ sống.
+- **Mạng neuron lên trước LTP/LTD; các chất dẫn truyền ngay sau kích thích/ức chế**: để cảnh sau chỉ dùng khái niệm đã gặp.
+- **Chạm và đau lên trước nhìn và nghe**: nối tiếp cảnh phản xạ, và việc bắt chéo trái/phải ở xúc giác dễ hiểu hơn.
+- **"Cảm xúc và nỗi sợ" thu hẹp thành "Khi ta sợ"**, vì một cảnh không gánh nổi mọi cảm xúc.
+- **LTP/LTD và Hebb/STDP gắn nhãn "Đi sâu hơn"**, vì khó hơn hẳn phần còn lại.
+- **Phần bệnh kể ba kiểu hỏng khác nhau**, không liệt kê triệu chứng. Có một câu trung tính "Đột quỵ là tình huống khẩn cấp" kèm link
+  cơ quan y tế; đây là thông tin an toàn, không phải lời khuyên chữa trị.
+- **Cảnh trên não 3D tính hình thẳng từ thời điểm**, không dùng phần chuyển dần của trang Não 3D, để kéo thanh thời gian không bị lệch.
+  Ánh sáng có tham số bên trái/phải và "đốm" nhỏ trong vùng, làm bằng shader, không dựng lại mô hình.

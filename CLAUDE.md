@@ -8,7 +8,8 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 | Tab | Nội dung |
 |---|---|
 | **Não 3D** (trang chính) | Xoay, thu/phóng, hover, bấm từng vùng, thanh trượt bóc lớp, tìm kiếm |
-| **Neuron** | Các animation về cách neuron hoạt động và liên kết, có thanh chỉnh tốc độ |
+| **Bài học** | 4 chương, 25 cảnh animation từ tế bào tới não trong đời sống, có thanh chỉnh tốc độ và lộ trình cá nhân |
+| **Thí nghiệm** | Người xem tự chỉnh thông số và thấy kết quả ngay |
 | **Quiz** | Tab riêng, 4 chế độ đoán vùng não |
 | **Sự thật & hiểu nhầm** | Sự thật thú vị và những điều hay bị hiểu nhầm về não |
 | **Tài liệu** | Link, blog, video, paper cho người mới, mỗi link có tóm tắt |
@@ -20,16 +21,27 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 - Bóc lớp theo thứ tự: vỏ não, chất trắng, vùng sâu, thân não và tiểu não. **Không có hộp sọ.**
 - Mỗi vùng có URL riêng để chia sẻ.
 - Mô hình phải đẹp và chi tiết: thấy rõ nếp nhăn vỏ não, bề mặt mịn, không rỗ bậc thang.
-- Bản đầu có khoảng 15–20 vùng được viết kỹ, không chạy theo số lượng.
+- Có 20 vùng được viết kỹ, không chạy theo số lượng.
+- Có thêm chế độ "não phát sáng": trong suốt, tín hiệu chạy bên trong. Màu từng vùng vẫn là mặc định.
 
-### Neuron
-- Các cảnh: cấu tạo neuron, điện thế hoạt động, truyền tin qua synapse, kích thích và ức chế,
-  myelin và dẫn truyền nhảy cóc, LTP/LTD, Hebbian/STDP, dopamine và sai số dự đoán phần thưởng,
-  mạng neuron cùng phát tín hiệu.
+### Bài học
+- 4 chương: Tế bào não; Kết nối và học; Cảm nhận và cử động; Não trong đời sống. Danh sách cảnh, mục tiêu, thứ tự và
+  nguồn gợi ý nằm ở `docs/lessons-plan.md`. Id của cảnh không đổi; link cũ `#/neuron/<id>` vẫn phải mở được.
+- Chương 3 và 4 diễn trên não 3D bằng một khung chung. Trạng thái hình là hàm thuần của thời gian.
+  Luôn ghi rõ: cả não vẫn luôn hoạt động, ánh sáng chỉ đánh dấu phần đang nói tới, đường nối là minh hoạ.
+- Phần bệnh chỉ để hiểu biết: không chẩn đoán, không danh sách triệu chứng để tự kiểm tra, không khuyên chữa trị.
+- Cuối mỗi chương có vài câu quiz.
+- **Lộ trình cá nhân** nằm trong tab này: đánh dấu đã xem, "Học tiếp", gợi ý ôn lại. Chỉ gợi ý, không khoá cảnh nào.
+  Tự lưu ở `localStorage` (không dùng `sessionStorage`), có nút xoá, không xuất/nhập file.
 - Mỗi cảnh có phát/tạm dừng, phát lại và **thanh tốc độ slow motion** từ 0.1× đến 1× (mặc định 1×).
   Thanh này đổi tốc độ ngay khi đang chạy, không làm cảnh nhảy hay chạy lại từ đầu.
 - Mỗi cảnh có 1–3 câu giải thích điều đang diễn ra và ghi rõ chỗ nào đã đơn giản hoá.
 - Chủ dự án đã quyết **không làm** chế độ "giảm chuyển động".
+
+### Thí nghiệm
+- Danh sách gốc: "Khi bạn..." (sợ, đọc, ngủ, nhớ lại, chơi đàn), kích thích neuron, bỏ myelin, dạy hai neuron.
+- Mỗi thí nghiệm có câu "Thử xem", giải thích điều vừa xảy ra và link tới bài học liên quan.
+- Ưu tiên tính tuỳ biến: nhiều thông số, mẫu sẵn, nút đặt lại.
 
 ### Quiz
 1. **Vùng này là gì?** Một vùng sáng lên, chọn 1 trong 4 tên.
@@ -44,7 +56,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 ### Ngôn ngữ và màu
 - Lần đầu vào: theo ngôn ngữ trình duyệt, không phải tiếng Việt thì hiện tiếng Anh. Có nút đổi, có ghi nhớ.
 - Tên vùng ở bản tiếng Việt kèm tên tiếng Anh: "Hồi hải mã (Hippocampus)".
-- Sáng/tối: lần đầu theo hệ thống. Có nút đổi, có ghi nhớ, không chớp màu khi tải trang.
+- Sáng/tối: lần đầu luôn là **nền tối**, không theo hệ thống. Có nút đổi, có ghi nhớ, không chớp màu khi tải trang.
 
 ## Công nghệ
 - React + TypeScript (strict) + Vite. Three.js qua React Three Fiber và drei.
@@ -55,7 +67,9 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 
 ## Thiết kế
 - Tối giản, thoáng, thân thiện. Não 3D là nhân vật chính, giao diện lùi lại phía sau.
-- Màu dịu, ánh sáng mềm, một màu nhấn. Màu các vùng phân biệt được ở cả nền sáng lẫn tối.
+- **Hình ảnh là thứ quan trọng nhất.** Phong cách: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc
+  sợi trục. Tự dựng hình, không dùng lại ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp.
+- Ánh sáng mềm, một màu nhấn. Màu các vùng phân biệt được ở cả nền sáng lẫn tối.
 - Vài animation bắt mắt là tốt, nhưng mỗi cái phải giúp hiểu hoặc định hướng. Không loè loẹt, không nhồi nhét.
 - Khai báo màu, cỡ chữ, khoảng cách bằng token chung, không viết giá trị rải rác.
 - Dùng tốt trên điện thoại và bàn phím. Chữ đủ tương phản. Màu không phải tín hiệu duy nhất.

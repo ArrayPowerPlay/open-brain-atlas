@@ -90,9 +90,9 @@ Chủ dự án đã duyệt hướng này ngày 23/12/2026. Chỗ nào khác v�
 chủ dự án duyệt.
 
 ## 9. Chốt kế hoạch và nền móng
-- [ ] Một agent (Opus 5.6, medium) soát lại danh sách chương ở mục 11: có phù hợp với người mới, đủ nền tảng, đúng thứ tự
+- [x] Một agent (Opus 5.6, medium) soát lại danh sách chương ở mục 11: có phù hợp với người mới, đủ nền tảng, đúng thứ tự
       không. Được thêm, bớt, gộp, đổi thứ tự. Ghi danh sách cuối cùng và lý do vào `docs/decisions.md`, sửa lại mục 11
-- [ ] Cập nhật `CLAUDE.md`: 6 tab, "Neuron" thành "Bài học", tab "Thí nghiệm", nền tối mặc định, phong cách phát sáng
+- [x] Cập nhật `CLAUDE.md`: 6 tab, "Neuron" thành "Bài học", tab "Thí nghiệm", nền tối mặc định, phong cách phát sáng
 - [ ] Mở web lần đầu là **nền tối**, không theo hệ thống nữa. Vẫn có nút đổi, có ghi nhớ, không chớp màu
       (sửa cả `index.html` và `src/theme/theme.ts`). Ai đã tự chọn nền sáng thì giữ nguyên
 - [ ] Đổi tab "Neuron" thành "Bài học" (Lessons). Link cũ tới từng cảnh vẫn phải mở được
@@ -115,17 +115,18 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
       vẫn nhìn thẳng cho dễ đọc, nhưng có khối, ánh sáng, nền sâu
 - [ ] Bản nhẹ cho máy yếu và điện thoại. Đo tốc độ khung hình và dung lượng, ghi số thật
 
-## 11. Tab "Bài học": 4 chương, 24 cảnh (đề xuất, mục 9 sẽ chốt)
+## 11. Tab "Bài học": 4 chương, 25 cảnh (đã chốt, chi tiết ở `docs/lessons-plan.md`)
 Mỗi cảnh theo đủ yêu cầu của cảnh neuron trong `CLAUDE.md`: phát/dừng, thanh tốc độ, giải thích ngắn, ghi chỗ đơn giản hoá,
 nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soát lại nội dung khoa học.
 
-| Chương | Đã có | Làm mới |
-|---|---|---|
-| 1. Tế bào não | Cấu tạo neuron, điện thế hoạt động, myelin | Các loại neuron; tế bào thần kinh đệm |
-| 2. Kết nối và học | Synapse, kích thích/ức chế, LTP/LTD, Hebb/STDP, dopamine, mạng neuron | Các chất dẫn truyền chính |
-| 3. Cảm nhận và cử động | | Bản đồ não và các đường nối; nhìn; nghe và hiểu lời nói; chạm và đau; cử động tay; tiểu não và học động tác |
-| 4. Não trong đời sống | | Trí nhớ; cảm xúc và nỗi sợ; chú ý và ra quyết định; giấc ngủ; não thay đổi theo tuổi; khi não gặp trục trặc (đột quỵ, Alzheimer, Parkinson) |
+| Chương | Các cảnh theo thứ tự (★ đã có) |
+|---|---|
+| 1. Tế bào não | Cấu tạo neuron★; các loại neuron; điện thế hoạt động★; myelin★; tế bào thần kinh đệm |
+| 2. Kết nối và học | Synapse★; kích thích/ức chế★; các chất dẫn truyền chính; mạng neuron★; LTP/LTD★; Hebb/STDP★; dopamine★ |
+| 3. Cảm nhận và cử động | Phản xạ; bản đồ não và các đường nối; chạm và đau; nhìn; nghe và hiểu lời nói; cử động tay; tiểu não và học động tác |
+| 4. Não trong đời sống | Trí nhớ; khi ta sợ; chú ý và quyết định; giấc ngủ; não thay đổi theo tuổi; khi não gặp trục trặc |
 
+- [ ] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
 - [ ] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2
 - [ ] Các cảnh mới của chương 1 và 2
 - [ ] Chương 3, diễn trên não 3D
@@ -188,3 +189,4 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 - 23/12 13:37: Soát vòng 3: không còn lỗi nặng, "đăng được". Đã sửa 3 lỗi vừa và hầu hết lỗi nhẹ. 1314 unit và 486 E2E qua, không trượt. Còn lại: xem bản đã đăng, báo cáo cuối.
 - 23/12 13:51: GitHub Actions xanh, đã đăng. Đã mở bản trên web xem cả 5 tab, sáng/tối, Anh/Việt, máy tính và điện thoại. Xong bản đầu. Chưa kiểm được: độ mượt trên card đồ hoạ thật, điện thoại thật, Safari/Firefox.
 - 23/12: Đã bàn và ghi kế hoạch bản 2 (mục 9–14). Chưa sửa code. Phiên sau bắt đầu từ mục 9.
+- 23/12 14:40: Chốt 4 chương, 25 cảnh (`docs/lessons-plan.md`), cập nhật `CLAUDE.md`. Đang làm: nền tối và đổi tên tab. Tiếp theo: não 3D và cảnh mẫu "Cấu tạo neuron".

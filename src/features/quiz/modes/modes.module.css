@@ -192,6 +192,10 @@
 }
 
 @media (width < 35rem), (width < 56rem) and (height > 500px) {
+  .scene {
+    background: var(--stage-depth);
+  }
+
   /* The explanation needs the room. */
   [data-answered='true'] .scene {
     height: clamp(11rem, 26dvh, 24rem);

@@ -4,6 +4,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { largestDifference, measureBrain, readPixelStats } from './support/pixels.ts';
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
+import { chooseTheme } from './support/theme.ts';
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -272,6 +273,7 @@ for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
   test(`the hint keeps clear of the brain in a window of ${width} by ${height}`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'The size is set here, so one project is enough');
     await page.setViewportSize({ width, height });
+    await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
     await open(page);
     const hint = page.getByText('Drag to rotate');
     const clip = await hint.boundingBox();
@@ -284,6 +286,7 @@ for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
 }
 
 test('the controls stay readable in front of an enlarged brain', async ({ page }) => {
+  await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
   await open(page);
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Zoom in' }).click();
   await waitForStillScene(page);
@@ -373,6 +376,7 @@ for (const [width, height] of LOW_SCREENS) {
 
     test('shows a large brain clear of its controls', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
       await open(page);
       const brain = await measureBrain(page);
       expect(brain.height).toBeGreaterThan(height * 0.55);
@@ -388,6 +392,7 @@ for (const [width, height] of LOW_SCREENS) {
 
     test('puts the panel beside the brain', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
       await open(page, '#/region/motor-cortex');
       await expect(title(page)).toBeVisible();
       await waitForStillScene(page);

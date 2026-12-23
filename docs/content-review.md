@@ -203,4 +203,4 @@ Chỉ có tóm tắt: PMC18253, 2895137, 3768102, 6577662. Không có cả tóm 
 
 Không mở được: NINDS và hai trang MSU (trả 403 cho script, không tìm đường vòng). PDF không trích được chữ: Allen & Lyons 2018, Schultz, Dayan & Montague 1997.
 
-Phần `src/data/resources` (tóm tắt link) và `src/data/neuron` không nằm trong lần soát này.
+Phần `src/data/resources` (tóm tắt link) và `src/data/lessons` không nằm trong lần soát này.

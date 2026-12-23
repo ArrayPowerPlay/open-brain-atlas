@@ -3,6 +3,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { waitForStillScene } from '../e2e/support/scene.ts';
+import { chooseTheme } from '../e2e/support/theme.ts';
 
 const REGIONS = ['frontal-lobe', 'motor-cortex', 'hippocampus', 'insula', 'cerebellum', 'corpus-callosum'];
 
@@ -30,15 +31,16 @@ test('small laptop width with the list and a panel open', async ({ page }, testI
   await page.screenshot({ path: 'screenshots/brain-900px.png' });
 });
 
-for (const [colorScheme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as const) {
-  test.describe(`${colorScheme} ${locale}`, () => {
-    test.use({ colorScheme, locale });
+for (const [theme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as const) {
+  test.describe(`${theme} ${locale}`, () => {
+    test.use({ locale });
+    test.beforeEach(({ page }) => chooseTheme(page, theme));
 
-    for (const region of colorScheme === 'light' ? [...REGIONS, ...OTHER_REGIONS] : REGIONS) {
+    for (const region of theme === 'light' ? [...REGIONS, ...OTHER_REGIONS] : REGIONS) {
       test(`region ${region}`, async ({ page }, testInfo) => {
         await open(page, `#/region/${region}`);
         await expect(page.getByRole('complementary')).toBeVisible();
-        await page.screenshot({ path: `screenshots/brain-region-${region}-${testInfo.project.name}-${colorScheme}.png` });
+        await page.screenshot({ path: `screenshots/brain-region-${region}-${testInfo.project.name}-${theme}.png` });
       });
     }
 
@@ -51,7 +53,7 @@ for (const [colorScheme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as c
       // The scene does not move here; give the sheet and the button time to finish their short transitions.
       await page.waitForTimeout(400);
       await waitForStillScene(page);
-      await page.screenshot({ path: `screenshots/brain-more-${testInfo.project.name}-${colorScheme}.png` });
+      await page.screenshot({ path: `screenshots/brain-more-${testInfo.project.name}-${theme}.png` });
     });
 
     test('layers', async ({ page }, testInfo) => {
@@ -59,13 +61,13 @@ for (const [colorScheme, locale] of [['light', 'vi-VN'], ['dark', 'en-US']] as c
       for (const level of [1, 2, 3]) {
         await page.getByRole('slider').press('ArrowRight');
         await waitForStillScene(page);
-        await page.screenshot({ path: `screenshots/brain-layer-${level}-${testInfo.project.name}-${colorScheme}.png` });
+        await page.screenshot({ path: `screenshots/brain-layer-${level}-${testInfo.project.name}-${theme}.png` });
       }
     });
 
     test('list, search, hover and model credits', async ({ page }, testInfo) => {
       const shot = (name: string) =>
-        page.screenshot({ path: `screenshots/brain-${name}-${testInfo.project.name}-${colorScheme}.png` });
+        page.screenshot({ path: `screenshots/brain-${name}-${testInfo.project.name}-${theme}.png` });
       await open(page, '#/');
       await page.getByRole('combobox').fill('thuy');
       await shot('search');

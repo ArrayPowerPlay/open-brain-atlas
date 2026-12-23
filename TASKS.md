@@ -93,9 +93,9 @@ chủ dự án duyệt.
 - [x] Một agent (Opus 5.6, medium) soát lại danh sách chương ở mục 11: có phù hợp với người mới, đủ nền tảng, đúng thứ tự
       không. Được thêm, bớt, gộp, đổi thứ tự. Ghi danh sách cuối cùng và lý do vào `docs/decisions.md`, sửa lại mục 11
 - [x] Cập nhật `CLAUDE.md`: 6 tab, "Neuron" thành "Bài học", tab "Thí nghiệm", nền tối mặc định, phong cách phát sáng
-- [ ] Mở web lần đầu là **nền tối**, không theo hệ thống nữa. Vẫn có nút đổi, có ghi nhớ, không chớp màu
+- [x] Mở web lần đầu là **nền tối**, không theo hệ thống nữa. Vẫn có nút đổi, có ghi nhớ, không chớp màu
       (sửa cả `index.html` và `src/theme/theme.ts`). Ai đã tự chọn nền sáng thì giữ nguyên
-- [ ] Đổi tab "Neuron" thành "Bài học" (Lessons). Link cũ tới từng cảnh vẫn phải mở được
+- [x] Đổi tab "Neuron" thành "Bài học" (Lessons). Link cũ tới từng cảnh vẫn phải mở được
 
 ## 10. Phong cách hình ảnh
 Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc sợi trục. Tự dựng hình, không dùng lại
@@ -190,3 +190,4 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 - 23/12 13:51: GitHub Actions xanh, đã đăng. Đã mở bản trên web xem cả 5 tab, sáng/tối, Anh/Việt, máy tính và điện thoại. Xong bản đầu. Chưa kiểm được: độ mượt trên card đồ hoạ thật, điện thoại thật, Safari/Firefox.
 - 23/12: Đã bàn và ghi kế hoạch bản 2 (mục 9–14). Chưa sửa code. Phiên sau bắt đầu từ mục 9.
 - 23/12 14:40: Chốt 4 chương, 25 cảnh (`docs/lessons-plan.md`), cập nhật `CLAUDE.md`. Đang làm: nền tối và đổi tên tab. Tiếp theo: não 3D và cảnh mẫu "Cấu tạo neuron".
+- 23/12 15:05: Xong mục 9 (nền tối, tab "Bài học", danh sách chương). Hình khối não 3D mới đã làm xong, chưa đưa vào web. Đang làm: chất liệu và chế độ não phát sáng; cảnh mẫu "Cấu tạo neuron" 3D. Tiếp theo: gửi ảnh chủ dự án chốt.

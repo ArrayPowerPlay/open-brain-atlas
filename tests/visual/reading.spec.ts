@@ -2,16 +2,18 @@
  * Captures the facts and resources pages in full for review by eye: closed, open, filtered and without results.
  */
 import { expect, test } from '@playwright/test';
+import { chooseTheme } from '../e2e/support/theme.ts';
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const theme of ['light', 'dark'] as const) {
   for (const locale of ['en-US', 'vi-VN']) {
-    test.describe(`reading ${colorScheme} ${locale}`, () => {
-      test.use({ colorScheme, locale, deviceScaleFactor: 1 });
+    test.describe(`reading ${theme} ${locale}`, () => {
+      test.use({ locale, deviceScaleFactor: 1 });
+      test.beforeEach(({ page }) => chooseTheme(page, theme));
 
       test('facts and resources', async ({ page }, testInfo) => {
         const shot = (name: string, fullPage = true) =>
           page.screenshot({
-            path: `screenshots/reading-${name}-${testInfo.project.name}-${colorScheme}-${locale.slice(0, 2)}.png`,
+            path: `screenshots/reading-${name}-${testInfo.project.name}-${theme}-${locale.slice(0, 2)}.png`,
             fullPage,
           });
         const entries = page.getByRole('article');
@@ -31,7 +33,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await shot('resources');
         // One of the two entries whose summary rests on the abstract alone.
         await page.locator('article', { has: page.locator('a[href="https://www.nature.com/articles/nrn3475"]') }).screenshot({
-          path: `screenshots/reading-abstract-${testInfo.project.name}-${colorScheme}-${locale.slice(0, 2)}.png`,
+          path: `screenshots/reading-abstract-${testInfo.project.name}-${theme}-${locale.slice(0, 2)}.png`,
         });
         await page.locator('select').nth(2).selectOption('3');
         await page.locator('select').nth(0).selectOption('methods');

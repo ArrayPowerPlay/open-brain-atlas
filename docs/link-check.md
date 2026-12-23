@@ -149,7 +149,7 @@ Mục có dấu ★ cũng nằm trong tab Tài liệu.
 
 ## Nguồn của 9 cảnh neuron (2026-12-23)
 
-Các cảnh neuron không còn dùng OpenStax. Nguồn thay thế khai báo ở `src/data/neuron/sources.ts`.
+Các cảnh neuron không còn dùng OpenStax. Nguồn thay thế khai báo ở `src/data/lessons/sources.ts`.
 Trang của UTHealth, BrainFacts và Neuronal Dynamics tải thẳng về đọc. Bài trên PMC đọc qua NCBI E-utilities,
 vì trang web của PMC yêu cầu kiểm tra trình duyệt với truy cập tự động.
 

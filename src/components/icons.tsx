@@ -35,12 +35,11 @@ export function BrainIcon() {
   );
 }
 
-/** A neuron: cell body with dendrites, an axon and its terminals. */
-export function NeuronIcon() {
+/** A graduation cap with its tassel. */
+export function LessonsIcon() {
   return (
     <Icon>
-      <circle cx="8.5" cy="8.5" r="3.2" />
-      <path d="M6.2 6.2 3.5 3.5M8.5 5.3V2.5M5.3 8.5H2.5M10.8 10.8l5.7 5.7M16.5 16.5h4.5M16.5 16.5V21" />
+      <path d="M12 4.8 2.5 9.3 12 13.8l9.5-4.5ZM6.5 11.4v4.8c1.5 1.4 3.4 2.1 5.5 2.1s4-.7 5.5-2.1v-4.8M21.5 9.3v5.7" />
     </Icon>
   );
 }

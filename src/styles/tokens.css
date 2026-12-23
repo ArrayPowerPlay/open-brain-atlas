@@ -105,7 +105,6 @@
   --color-bg: #f2f5f4;
   --color-surface: #ffffff;
   --color-surface-muted: #e4ebea;
-  --color-stage-glow: #ffffff;
   --color-text: #16262b;
   --color-text-muted: #4e6066;
   --color-border: #d3dcdb;
@@ -129,7 +128,17 @@
   --brain-white-matter: #efe8dd;
   --brain-shadow: #40555b;
 
-  /* Neuron scenes: cool cells, warm signals. Ions always carry their symbol as well. */
+  /* Things that shine, for the 3D brain, lesson scenes and experiments. The warm signal that travels through them is
+     --scene-signal with its core. Plain colours, because Three.js cannot read transparent ones: the material or drawing
+     sets how see-through a glass body is. */
+  --glow-primary: #0f9fc0;
+  --glow-secondary: #7b6fd6;
+  --glass-body: #b9d3ea;
+  --glass-rim: #3f7fb5;
+  /* Light behind the brain or a scene. It fades to nothing, so it lies on any ground: the page or a card. */
+  --stage-depth: radial-gradient(ellipse 60% 55% at 50% 48%, #ffffff, transparent);
+
+  /* Lesson scenes: cool cells, warm signals. Ions always carry their symbol as well. */
   --scene-cell: #c6cfe6;
   --scene-cell-light: #e6ebf7;
   --scene-cell-edge: #6a78a8;
@@ -157,29 +166,36 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #10191d;
-  --color-surface: #18242a;
-  --color-surface-muted: #22313a;
-  --color-stage-glow: #1d2c33;
-  --color-text: #e8efee;
-  --color-text-muted: #a3b4b8;
-  --color-border: #2c3c43;
-  --color-border-strong: #6e838a;
+  --color-bg: #0a1024;
+  --color-surface: #121a36;
+  --color-surface-muted: #1d2749;
+  --color-text: #e9eefb;
+  --color-text-muted: #a9b5d3;
+  --color-border: #344274;
+  --color-border-strong: #6f7ead;
 
-  --color-accent: #6cc7ce;
-  --color-accent-hover: #8fd8dd;
-  --color-accent-soft: #1b3a41;
-  --color-on-accent: #07272c;
-  --color-focus: #6cc7ce;
+  --color-accent: #66d0e6;
+  --color-accent-hover: #92e0f0;
+  --color-accent-soft: #143a56;
+  --color-on-accent: #052330;
+  --color-focus: #66d0e6;
 
   --color-correct: #77cc94;
-  --color-correct-soft: #1b3a2a;
+  --color-correct-soft: #14392f;
   --color-wrong: #f0948a;
-  --color-wrong-soft: #472522;
+  --color-wrong-soft: #472433;
 
   --brain-muted: #8d8a8b;
   --brain-white-matter: #d9d2c8;
-  --brain-shadow: #04090b;
+  --brain-shadow: #03060f;
+
+  --glow-primary: #5fdcff;
+  --glow-secondary: #a59bff;
+  --glass-body: #3a5fae;
+  --glass-rim: #a8dcff;
+  --stage-depth:
+    radial-gradient(ellipse 34% 30% at 66% 64%, color-mix(in srgb, var(--glow-secondary) 10%, transparent), transparent),
+    radial-gradient(ellipse 50% 50% at 50% 50%, #1f3370, transparent);
 
   --scene-cell: #3f4a73;
   --scene-cell-light: #5a679a;
@@ -199,8 +215,8 @@
   --scene-lamp: #ffd75e;
   --scene-juice: #ff7a5c;
   --scene-transmitter: #ff86bd;
-  --scene-on-ion: #10191d;
+  --scene-on-ion: #0a1024;
 
-  --shadow-raised: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 24%);
-  --shadow-overlay: 0 2px 6px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 45%);
+  --shadow-raised: 0 1px 2px rgb(2 5 16 / 30%), 0 4px 12px rgb(2 5 16 / 24%);
+  --shadow-overlay: 0 2px 6px rgb(2 5 16 / 30%), 0 16px 40px rgb(2 5 16 / 45%);
 }

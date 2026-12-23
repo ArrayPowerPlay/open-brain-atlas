@@ -15,6 +15,7 @@ import {
   PLACES,
 } from '../e2e/support/quiz.ts';
 import { waitForStillScene } from '../e2e/support/scene.ts';
+import { chooseTheme } from '../e2e/support/theme.ts';
 
 /** One outer region, a lobe with parts, a hidden sheet of cortex and two deep ones. */
 const REGIONS = ['motor-cortex', 'parietal-lobe', 'insula', 'hippocampus', 'midbrain'];
@@ -41,11 +42,12 @@ async function openRegion(page: Page, region: string) {
 /** Waits for the short transitions of the page, which the scene does not know about. */
 const settle = (page: Page) => page.waitForTimeout(900);
 
-for (const colorScheme of ['light', 'dark'] as const) {
+for (const theme of ['light', 'dark'] as const) {
   for (const locale of ['en-US', 'vi-VN']) {
-    test.describe(`${colorScheme} ${locale}`, () => {
-      test.use({ colorScheme, locale });
-      const suffix = (project: string) => `${project}-${colorScheme}-${locale.slice(0, 2)}.png`;
+    test.describe(`${theme} ${locale}`, () => {
+      test.use({ locale });
+      test.beforeEach(({ page }) => chooseTheme(page, theme));
+      const suffix = (project: string) => `${project}-${theme}-${locale.slice(0, 2)}.png`;
 
       test('list, written questions and result', async ({ page }, testInfo) => {
         const shot = async (name: string) => {
@@ -118,7 +120,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         });
       }
 
-      for (const region of colorScheme === 'light' || locale === 'en-US' ? REGIONS : ['hippocampus']) {
+      for (const region of theme === 'light' || locale === 'en-US' ? REGIONS : ['hippocampus']) {
         test(`name ${region}`, async ({ page }, testInfo) => {
           const shot = (name: string) =>
             page.screenshot({ path: `screenshots/quiz-name-${region}-${name}-${suffix(testInfo.project.name)}` });

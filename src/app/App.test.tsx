@@ -4,7 +4,7 @@
  */
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { App } from './App.tsx';
 
 vi.mock('../features/brain/scene/webgl.ts', () => ({ supportsWebGL: () => true }));
@@ -18,6 +18,11 @@ vi.mock('../features/facts/FactsPage.tsx', () => ({
     throw new Error('chunk failed');
   },
 }));
+
+/** Compiles the lazy lessons page once up front: on a busy machine that alone can outlast the wait for its heading. */
+beforeAll(async () => {
+  await import('../features/lessons/LessonsPage.tsx');
+}, 30_000);
 
 /** Stands in for window.scrollTo, which jsdom does not implement. */
 let scrollTo: MockInstance<typeof window.scrollTo>;
@@ -46,12 +51,12 @@ describe('App', () => {
     expect(within(nav).getByRole('link', { name: '3D brain' })).toHaveAttribute('aria-current', 'page');
     expect(document.body).toHaveFocus();
 
-    await userEvent.click(within(nav).getByRole('link', { name: 'Neuron' }));
+    await userEvent.click(within(nav).getByRole('link', { name: 'Lessons' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: /neuron/i })).toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: 'Neuron' })).toHaveAttribute('aria-current', 'page');
+    expect(await screen.findByRole('heading', { level: 1, name: /lessons/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Lessons' })).toHaveAttribute('aria-current', 'page');
     expect(within(nav).getByRole('link', { name: '3D brain' })).not.toHaveAttribute('aria-current');
-    expect(document.title).toMatch(/neuron.* · Open Brain Atlas/i);
+    expect(document.title).toMatch(/lessons · Open Brain Atlas/i);
     expect(screen.getByRole('main')).toHaveFocus();
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });

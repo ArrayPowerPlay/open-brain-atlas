@@ -5,7 +5,7 @@
 /** A place in the site. Optional parts open something specific inside a tab. */
 export type Route =
   | { tab: 'brain'; region?: string }
-  | { tab: 'neuron'; scene?: string }
+  | { tab: 'lessons'; scene?: string }
   | { tab: 'quiz'; mode?: string }
   | { tab: 'facts' }
   | { tab: 'resources' };
@@ -26,8 +26,9 @@ export function parseRoute(hash: string): Route | null {
   switch (section) {
     case 'region':
       return id ? { tab: 'brain', region: id } : null;
-    case 'neuron':
-      return id ? { tab: 'neuron', scene: id } : { tab: 'neuron' };
+    case 'lessons':
+    case 'neuron': // The tab's first name. Links shared back then must keep working.
+      return id ? { tab: 'lessons', scene: id } : { tab: 'lessons' };
     case 'quiz':
       return id ? { tab: 'quiz', mode: id } : { tab: 'quiz' };
     case 'facts':
@@ -43,8 +44,8 @@ export function formatRoute(route: Route): string {
   switch (route.tab) {
     case 'brain':
       return route.region ? `#/region/${route.region}` : '#/';
-    case 'neuron':
-      return route.scene ? `#/neuron/${route.scene}` : '#/neuron';
+    case 'lessons':
+      return route.scene ? `#/lessons/${route.scene}` : '#/lessons';
     case 'quiz':
       return route.mode ? `#/quiz/${route.mode}` : '#/quiz';
     default:

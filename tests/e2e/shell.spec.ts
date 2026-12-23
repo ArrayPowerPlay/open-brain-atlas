@@ -3,17 +3,18 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { LOW_SCREENS, waitForStillScene } from './support/scene.ts';
+import { chooseTheme } from './support/theme.ts';
 
 /** Every tab in navigation order: its hash, and something that is only there once its content has loaded. */
 const TAB_CONTENTS = {
   '#/': 'canvas',
-  '#/neuron': 'main nav a',
+  '#/lessons': 'main nav a',
   '#/quiz': 'main a[href^="#/quiz/"]',
   '#/facts': 'main article a[href*="mcgovern.mit.edu"]',
   '#/resources': 'main article a[href*="deepmind.google"]',
 };
 
-/** The main navigation in either language. The neuron page has a second one for its scenes. */
+/** The main navigation in either language. The lesson page has a second one for its scenes. */
 const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ });
 
 /** Returns the navigation link of a tab by its accessible name. */
@@ -23,17 +24,28 @@ test('tabs open pages and the back button returns to the previous one', async ({
   await page.goto('./#/resources');
   await expect(tab(page, 'Resources')).toHaveAttribute('aria-current', 'page');
 
-  await tab(page, 'Neuron').click();
-  await expect(page).toHaveURL(/#\/neuron$/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(/neuron/i);
+  await tab(page, 'Lessons').click();
+  await expect(page).toHaveURL(/#\/lessons$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/lessons/i);
   await tab(page, 'Quiz').click();
   await expect(page).toHaveTitle(/quiz/i);
 
   await page.goBack();
-  await expect(tab(page, 'Neuron')).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(/neuron/i);
+  await expect(tab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/lessons/i);
   await page.goBack();
   await expect(page).toHaveURL(/#\/resources$/);
+});
+
+test('an address from before the tab was called Lessons still opens its scene', async ({ page }) => {
+  await page.goto('./#/neuron/synapse');
+  await expect(tab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
+  const scenes = page.getByRole('navigation', { name: 'Scenes' });
+  await expect(scenes.locator('[aria-current]')).toHaveAttribute('href', '#/lessons/synapse');
+
+  await page.goto('./#/facts');
+  await page.goto('./#/neuron');
+  await expect(scenes.locator('[aria-current]')).toHaveAttribute('href', '#/lessons/neuron-anatomy');
 });
 
 test('an unknown address opens the 3D brain and does not trap the back button', async ({ page }) => {
@@ -80,28 +92,36 @@ for (const [locale, lang] of [['vi-VN', 'vi'], ['en-GB', 'en'], ['fr-FR', 'en']]
   });
 }
 
-test('the theme follows the system until one is chosen, then the choice is remembered', async ({ page }) => {
+test('the site starts dark whatever the system prefers, and a chosen theme is remembered', async ({ page }) => {
   const html = page.locator('html');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('./#/facts');
-  await expect(html).toHaveAttribute('data-theme', 'dark');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(html).toHaveAttribute('data-theme', 'light');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./#/facts');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+  }
 
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
 });
 
-test('the page is already dark before the application code runs', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.route('**/*.js', (route) => route.abort());
-  await page.goto('./');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 25, 29)');
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#10191d');
-});
+for (const [chosen, background, toolbar] of [
+  [undefined, 'rgb(10, 16, 36)', '#0a1024'],
+  ['light', 'rgb(242, 245, 244)', '#f2f5f4'],
+] as const) {
+  test(`the page has its colours before the application code runs, chosen theme: ${chosen ?? 'none'}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: chosen ? 'dark' : 'light' });
+    if (chosen) await chooseTheme(page, chosen);
+    await page.route('**/*.js', (route) => route.abort());
+    await page.goto('./');
+    await expect(page.locator('body')).toHaveCSS('background-color', background);
+    await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', toolbar);
+  });
+}
 
 test('a tab whose code cannot be downloaded offers a reload', async ({ page }) => {
   await page.goto('./#/facts');

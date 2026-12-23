@@ -5,7 +5,7 @@
   position: relative;
   height: calc(100dvh - var(--header-height) - var(--tabbar-height));
   overflow: hidden;
-  background: radial-gradient(ellipse 60% 55% at 50% 48%, var(--color-stage-glow), transparent);
+  background: var(--stage-depth);
   /* Lets the panel measure its height against the stage. */
   container-type: size;
 }

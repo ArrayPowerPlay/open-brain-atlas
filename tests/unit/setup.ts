@@ -6,7 +6,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-/** jsdom has no matchMedia. This stand-in never matches, which means a light system theme. */
+/** jsdom has no matchMedia. This stand-in never matches, which means a wide screen. */
 window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as unknown as MediaQueryList;
 
 afterEach(() => {

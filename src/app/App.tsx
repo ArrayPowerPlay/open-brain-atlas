@@ -15,7 +15,7 @@ import { Header } from './Header.tsx';
 /** The page of each tab. All but the home page are downloaded when first opened. */
 const PAGES = {
   brain: BrainPage,
-  neuron: lazy(() => import('../features/neuron/NeuronPage.tsx')),
+  lessons: lazy(() => import('../features/lessons/LessonsPage.tsx')),
   quiz: lazy(() => import('../features/quiz/QuizPage.tsx')),
   facts: lazy(() => import('../features/facts/FactsPage.tsx')),
   resources: lazy(() => import('../features/resources/ResourcesPage.tsx')),

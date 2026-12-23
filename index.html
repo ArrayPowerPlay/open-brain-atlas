@@ -3,21 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f2f5f4" />
+    <meta name="theme-color" content="#0a1024" />
     <!-- Sets the theme before the first paint, so the page never flashes. Keep in step with src/theme/theme.ts. -->
     <script>
       (function () {
-        var theme;
+        var theme = 'dark';
         try {
-          theme = localStorage.getItem('oba-theme');
+          if (localStorage.getItem('oba-theme') === 'light') theme = 'light';
         } catch (error) {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
         document.documentElement.dataset.theme = theme;
         document
           .querySelector('meta[name=theme-color]')
-          .setAttribute('content', theme === 'dark' ? '#10191d' : '#f2f5f4');
+          .setAttribute('content', theme === 'dark' ? '#0a1024' : '#f2f5f4');
       })();
     </script>
     <meta name="description" content="A bilingual interactive 3D brain atlas for beginners." />

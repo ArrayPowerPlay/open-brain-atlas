@@ -48,7 +48,7 @@
   height: clamp(13rem, 38dvh, 24rem);
   /* From edge to edge. */
   margin-inline: calc(-1 * var(--page-gutter));
-  background: radial-gradient(ellipse 60% 55% at 50% 48%, var(--color-stage-glow), transparent);
+  background: var(--stage-depth);
   /* The shadow under the brain fades out instead of ending at a line. */
   mask-image: linear-gradient(#000 80%, transparent);
 }
@@ -176,6 +176,8 @@
     display: block;
     order: 1;
     height: auto;
+    /* The controls stand on this stage as well; the light belongs behind the brain alone, see modes.module.css. */
+    background: none;
     mask-image: none;
   }
 

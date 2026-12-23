@@ -209,3 +209,13 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
   Không thêm câu "Đột quỵ là tình huống khẩn cấp", vì cảnh này để hiểu về não, không phải để hướng dẫn y tế.
 - **Cảnh trên não 3D tính hình thẳng từ thời điểm**, không dùng phần chuyển dần của trang Não 3D, để kéo thanh thời gian không bị lệch.
   Ánh sáng có tham số bên trái/phải và "đốm" nhỏ trong vùng, làm bằng shader, không dựng lại mô hình.
+
+## Nền tối mặc định và tab "Bài học" (2026-12-23)
+
+- **Lần đầu mở web luôn là nền tối**, không theo hệ thống, vì hình ảnh bản 2 được thiết kế cho nền xanh đậm. Ai đã chọn nền sáng thì giữ nguyên.
+- **Token cho phong cách phát sáng**: `--stage-depth` (nền sân khấu), `--glow-primary`, `--glow-secondary`, `--glass-body`, `--glass-rim`.
+  Màu kính là màu đặc, độ trong do chất liệu 3D quyết định, vì Three.js không đọc được màu trong suốt từ CSS. Tín hiệu ấm dùng lại `--scene-signal`.
+- **Tương phản chữ được test tự động** theo WCAG AA ở cả hai nền.
+- **Địa chỉ mới `#/lessons/<id>`**, link cũ `#/neuron/<id>` vẫn mở đúng cảnh. Thanh địa chỉ giữ nguyên link cũ, không tự đổi.
+- **E2E đo não bằng "màu rực" chạy ở nền sáng**, vì nền xanh đậm cũng bị tính là màu rực. Ngưỡng đo giữ nguyên.
+- **`App.test.tsx` nạp sẵn trang Bài học trước khi test**: khi máy bận, riêng việc biên dịch trang mất hơn 2 giây, quá mức chờ 1 giây.

@@ -27,6 +27,7 @@ import { brightnessAt, largestDifference, measureBrain, measureDrawing, readPixe
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 import { REGION_NAMES } from '../../src/data/regions/names.ts';
 import { FIGURES, figureOf } from '../../src/features/quiz/engine/hiddenLabels.ts';
+import { chooseTheme } from './support/theme.ts';
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -492,6 +493,9 @@ for (const [width, height] of LOW_SCREENS) {
   test.describe(`a phone held sideways, ${width} by ${height}`, () => {
     test.use({ locale: 'vi-VN', viewport: { width, height } });
 
+    // The brain is measured by its vivid colours, which needs a grey ground.
+    test.beforeEach(({ page }) => chooseTheme(page, 'light'));
+
     /** Checks that the brain is large and that the given controls stand beside it, all on one screen. */
     const checkSides = async (page: Page, controls: ReturnType<Page['locator']>[], smallest = 260) => {
       const brain = await measureBrain(page);
@@ -585,9 +589,9 @@ for (const [width, height] of [[568, 320], [740, 360]] as const) {
   });
 }
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`find the region: white matter says that it cannot be marked, and looks unlike a region, ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
+for (const theme of ['light', 'dark'] as const) {
+  test(`find the region: white matter says that it cannot be marked, and looks unlike a region, ${theme}`, async ({ page }) => {
+    await chooseTheme(page, theme);
     await openFindRegion(page, 'insula');
     await waitForStillScene(page);
     const brightness = async ({ x, y }: { x: number; y: number }) => {

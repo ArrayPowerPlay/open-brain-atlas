@@ -17,8 +17,8 @@ export const actionPotential = defineScene({
       seconds: 7,
       title: { en: 'At rest', vi: 'Trạng thái nghỉ' },
       text: {
-        en: 'Inside, a resting neuron is at about −70 mV compared with outside. Sodium (Na⁺) is plentiful outside, potassium (K⁺) inside.',
-        vi: 'Khi nghỉ, bên trong neuron ở khoảng −70 mV so với bên ngoài. Natri (Na⁺) có nhiều ở ngoài, kali (K⁺) có nhiều ở trong.',
+        en: 'Inside, a resting neuron is at about −70\u00a0mV compared with outside. Sodium (Na⁺) is plentiful outside, potassium (K⁺) inside.',
+        vi: 'Khi nghỉ, bên trong neuron ở khoảng −70\u00a0mV so với bên ngoài. Natri (Na⁺) có nhiều ở ngoài, kali (K⁺) có nhiều ở trong.',
       },
     },
     {
@@ -26,8 +26,8 @@ export const actionPotential = defineScene({
       seconds: 7,
       title: { en: 'Towards threshold', vi: 'Tiến tới ngưỡng' },
       text: {
-        en: 'A stimulus makes the inside less negative. Only at about −55 mV, the threshold, does the neuron fire an action potential.',
-        vi: 'Một kích thích làm bên trong bớt âm. Tới khoảng −55 mV, gọi là ngưỡng, neuron mới phát xung, tức là tạo ra điện thế hoạt động.',
+        en: 'A stimulus makes the inside less negative. Only at about −55\u00a0mV, the threshold, does the neuron fire an action potential.',
+        vi: 'Một kích thích làm bên trong bớt âm. Tới khoảng −55\u00a0mV, gọi là ngưỡng, neuron mới phát xung, tức là tạo ra điện thế hoạt động.',
       },
     },
     {
@@ -44,8 +44,8 @@ export const actionPotential = defineScene({
       seconds: 6,
       title: { en: 'Peak', vi: 'Đỉnh' },
       text: {
-        en: 'Near +30 mV the Na⁺ channels block themselves (drawn as a plug). The slower K⁺ channels now open.',
-        vi: 'Gần +30 mV, kênh Na⁺ tự khoá (vẽ thành nút chặn) nên Na⁺ ngừng vào. Kênh K⁺ chậm hơn, giờ mới mở.',
+        en: 'Near +30\u00a0mV the Na⁺ channels block themselves (drawn as a plug). The slower K⁺ channels now open.',
+        vi: 'Gần +30\u00a0mV, kênh Na⁺ tự khoá (vẽ thành nút chặn) nên Na⁺ ngừng vào. Kênh K⁺ chậm hơn, giờ mới mở.',
       },
     },
     {
@@ -71,8 +71,8 @@ export const actionPotential = defineScene({
       seconds: 7.5,
       title: { en: 'Back to rest', vi: 'Về trạng thái nghỉ' },
       text: {
-        en: 'The voltage settles near −70 mV. In the long run, a pump (not drawn) keeps more Na⁺ outside and more K⁺ inside.',
-        vi: 'Điện thế ổn định lại gần −70 mV. Về lâu dài, một loại bơm (không vẽ) giữ cho Na⁺ nhiều ở ngoài, K⁺ nhiều ở trong.',
+        en: 'The voltage settles near −70\u00a0mV. In the long run, a pump (not drawn) keeps more Na⁺ outside and more K⁺ inside.',
+        vi: 'Điện thế ổn định lại gần −70\u00a0mV. Về lâu dài, một loại bơm (không vẽ) giữ cho Na⁺ nhiều ở ngoài, K⁺ nhiều ở trong.',
       },
     },
   ],
@@ -89,7 +89,7 @@ export const actionPotential = defineScene({
   simplified: [
     {
       en: 'A real action potential takes about 1 millisecond. Here it is stretched out thousands of times, some parts more than others.',
-      vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 1 mili giây. Ở đây nó được kéo dài ra hàng nghìn lần, có đoạn kéo nhiều hơn đoạn khác.',
+      vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 1\u00a0mili giây. Ở đây nó được kéo dài ra hàng nghìn lần, có đoạn kéo nhiều hơn đoạn khác.',
     },
     {
       en: 'Only a few ions and channels are drawn. Leak channels, the Na⁺/K⁺ pump and other ions are left out.',

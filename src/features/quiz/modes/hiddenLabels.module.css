@@ -8,7 +8,7 @@
 
 /* The shadow under the brain fades out instead of ending at a line. Only the picture fades, never a label. */
 .scene [role='img'] {
-  mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
 }
 
 .bar {
@@ -175,12 +175,13 @@
 @media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
   .scene {
     position: absolute;
-    inset: 0;
+    /* The labels keep clear of the name of the mode. */
+    inset: 3.5rem 0 0;
     height: auto;
   }
 
   .scene [role='img'] {
-    mask-image: linear-gradient(to right, #000 90%, transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
   }
 
   .bar {
@@ -217,10 +218,13 @@
     display: grid;
   }
 
+  /* The foot of the card, as in the other modes. */
   .actions {
-    margin-inline: 0;
-    padding-inline: 0;
-    background: linear-gradient(transparent, var(--color-surface) var(--space-4));
+    bottom: calc(-1 * var(--space-5));
+    margin: var(--space-2) calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+    padding: var(--space-3) var(--space-5) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
 }
 
@@ -232,7 +236,12 @@
 
   /* The labels end above the bar, which would cover them. */
   .scene {
-    bottom: 2rem;
+    inset: 0 0 2rem 3.5rem;
+  }
+
+  .scene [role='img'] {
+    mask-image: linear-gradient(#000 calc(100% - 2rem), transparent), linear-gradient(to right, transparent, #000 1.5rem);
+    mask-composite: intersect;
   }
 
   .bar {
@@ -262,5 +271,22 @@
 
   .solutionName {
     font-size: var(--text-md);
+  }
+
+  .actions {
+    bottom: 0;
+    margin: 0 calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+}
+
+/* Small phones: a lower picture, and the bar moves into its free lower edge, so that the button is seen at once. */
+@media (width < 35rem) and (height <= 660px) {
+  .scene {
+    height: clamp(12rem, 40dvh, 17rem);
+  }
+
+  .bar {
+    margin-top: calc(-1 * var(--space-5));
   }
 }

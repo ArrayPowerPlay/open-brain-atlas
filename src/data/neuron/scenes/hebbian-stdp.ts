@@ -26,8 +26,8 @@ export const hebbianStdp = defineScene({
       seconds: 9.5,
       title: { en: 'A just before B: stronger', vi: 'A ngay trước B: mạnh lên' },
       text: {
-        en: 'That short version leaves out the order. Here A fires about 10 milliseconds (ms) before B, so A may have helped. After many repeats, the synapse is stronger.',
-        vi: 'Câu nói gọn ấy bỏ mất thứ tự. Ở đây A phát xung trước B khoảng 10 mili giây (ms), nên có thể A đã góp phần. Lặp lại nhiều lần, synapse mạnh lên.',
+        en: 'That short version leaves out the order. Here A fires about 10\u00a0milliseconds (ms) before B, so A may have helped. After many repeats, the synapse is stronger.',
+        vi: 'Câu nói gọn ấy bỏ mất thứ tự. Ở đây A phát xung trước B khoảng 10\u00a0mili giây (ms), nên có thể A đã góp phần. Lặp lại nhiều lần, synapse mạnh lên.',
       },
     },
     {
@@ -35,17 +35,17 @@ export const hebbianStdp = defineScene({
       seconds: 7.5,
       title: { en: 'A just after B: weaker', vi: 'A ngay sau B: yếu đi' },
       text: {
-        en: 'Now B fires first and A follows 10 ms later. A came too late to have helped, and the synapse gets weaker.',
-        vi: 'Giờ B phát xung trước, 10 ms sau mới tới A. A đến quá muộn nên không thể góp phần, và synapse yếu đi.',
+        en: 'Now B fires first and A follows 10\u00a0ms later. A came too late to have helped, and the synapse gets weaker.',
+        vi: 'Giờ B phát xung trước, 10\u00a0ms sau mới tới A. A đến quá muộn nên không thể góp phần, và synapse yếu đi.',
       },
     },
     {
       id: 'window',
-      seconds: 9.5,
+      seconds: 10,
       title: { en: 'A window of milliseconds', vi: 'Khung thời gian vài chục mili giây' },
       text: {
-        en: 'This rule is called spike-timing-dependent plasticity (STDP). A strengthens the link if it leads by up to about 20 ms. Weakening reaches further, to 20–100 ms.',
-        vi: 'Quy tắc này gọi là STDP: tính dẻo phụ thuộc thời điểm phát xung. Synapse mạnh lên khi A đi trước trong khoảng 20 ms. Phía yếu đi rộng hơn: 20–100 ms.',
+        en: 'This rule is called spike-timing-dependent plasticity (STDP). The link strengthens if A leads by up to about 20\u00a0ms. It weakens if B leads, sometimes even by 100\u00a0ms.',
+        vi: 'Quy tắc này gọi là STDP: tính dẻo phụ thuộc thời điểm phát xung. Synapse mạnh lên khi A đi trước tối đa khoảng 20\u00a0ms. Nó yếu đi khi B đi trước, có khi tới tận 100\u00a0ms.',
       },
     },
     {

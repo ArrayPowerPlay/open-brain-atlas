@@ -61,6 +61,12 @@ describe('neuron scenes', () => {
     expect(texts.map(({ en }) => en).filter((text) => american.test(text))).toEqual([]);
   });
 
+  it('never break a line between a number and its unit', () => {
+    const texts = neuronScenes.flatMap((scene) => [...scene.phases.map(({ text }) => text), ...scene.simplified]);
+    const breakable = /\d (ms|mV|milliseconds|metres|mili giây|mét)\b/;
+    expect(texts.flatMap(({ en, vi }) => [en, vi]).filter((text) => breakable.test(text))).toEqual([]);
+  });
+
   it('introduce every ion by name before they use its symbol', () => {
     const names = { 'Na⁺': ['sodium', 'natri'], 'K⁺': ['potassium', 'kali'], 'Ca²⁺': ['calcium', 'canxi'], 'Mg²⁺': ['magnesium', 'magiê'] };
     for (const scene of neuronScenes) {

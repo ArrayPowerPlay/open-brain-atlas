@@ -97,8 +97,10 @@ export function MarkerLayer({ markers, onChange, ref }: MarkerLayerProps) {
           element.dataset.placed = String(place !== undefined);
           element.dataset.covered = String(point?.visible === false);
         }
-        if (!place || !point || !label || !line) continue;
-        label.style.translate = `calc(${place.centerX}px - 50%) calc(${place.centerY}px - 50%)`;
+        if (!place || !point || !(label instanceof HTMLElement) || !line) continue;
+        const corner = { x: place.centerX - label.offsetWidth / 2, y: place.centerY - label.offsetHeight / 2 };
+        // At rest a label lies on whole pixels, which keeps its text sharp.
+        label.style.translate = moving ? `${corner.x}px ${corner.y}px` : `${Math.round(corner.x)}px ${Math.round(corner.y)}px`;
         drawLine(line, { x: place.lineX, y: place.lineY }, point);
       }
       return moving;

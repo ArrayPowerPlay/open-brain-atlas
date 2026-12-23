@@ -1,28 +1,50 @@
 /**
  * Search box with suggestions, following the ARIA combobox pattern: focus stays in the box while the arrow
- * keys move through the results.
+ * keys move through the results. Regions are found by name, and by what they do or where they are.
  */
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useState, type KeyboardEvent } from 'react';
 import { SearchIcon } from '../../../components/icons.tsx';
 import type { RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { RegionName } from '../panel/RegionName.tsx';
 import styles from './RegionSearch.module.css';
-import { searchRegions } from './searchRegions.ts';
+import type { searchContent } from './searchContent.ts';
+import { isRegionName, searchRegions } from './searchRegions.ts';
 
 /** Most results shown at once. */
 const MAX_RESULTS = 7;
 
+/** Downloads the search in the written content, which shares its texts with the panel. */
+const loadContentSearch = () => import('./searchContent.ts');
+
+/**
+ * Returns the regions whose name fits, then those whose text does, with the sentence that fits. The complete name of
+ * a region finds only that name: other regions mention it too, but nobody asked for them.
+ */
+function findRegions(query: string, inContent: typeof searchContent | null) {
+  const named = searchRegions(query).map((id) => ({ id, reason: null }));
+  if (!inContent || isRegionName(query)) return named;
+  return [...named, ...inContent(query).filter(({ id }) => !named.some((match) => match.id === id))];
+}
+
 /** Renders the box. Choosing a result calls `onSelect` and empties the box. */
 export function RegionSearch({ onSelect }: { onSelect: (id: RegionId) => void }) {
-  const { t } = useI18n();
+  const { t, pick } = useI18n();
   const listId = useId();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const results = searchRegions(query).slice(0, MAX_RESULTS);
+  const [inContent, setInContent] = useState<typeof searchContent | null>(null);
+  const results = findRegions(query, inContent).slice(0, MAX_RESULTS);
   const showList = open && results.length > 0;
   const showNone = open && query.trim() !== '' && results.length === 0;
+
+  useEffect(() => {
+    // Without it the names can still be found.
+    loadContentSearch()
+      .then((module) => setInContent(() => module.searchContent))
+      .catch(() => undefined);
+  }, []);
 
   /** Reports the chosen region and starts over. */
   const choose = (id: RegionId) => {
@@ -51,8 +73,8 @@ export function RegionSearch({ onSelect }: { onSelect: (id: RegionId) => void })
       document.getElementById(`${listId}-${next}`)?.scrollIntoView?.({ block: 'nearest' });
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const id = results[active];
-      if (id) choose(id);
+      const chosen = results[active];
+      if (chosen) choose(chosen.id);
     }
   };
 
@@ -83,7 +105,7 @@ export function RegionSearch({ onSelect }: { onSelect: (id: RegionId) => void })
       />
       <ul id={listId} role="listbox" aria-label={t('brain.search.results')} className={styles.results} hidden={!showList}>
         {showList &&
-          results.map((id, index) => (
+          results.map(({ id, reason }, index) => (
             // The keyboard is handled by the box, which keeps the focus.
             // eslint-disable-next-line jsx-a11y/click-events-have-key-events
             <li
@@ -97,6 +119,12 @@ export function RegionSearch({ onSelect }: { onSelect: (id: RegionId) => void })
               onClick={() => choose(id)}
             >
               <RegionName id={id} />
+              {reason && (
+                <>
+                  {' '}
+                  <small>{pick(reason)}</small>
+                </>
+              )}
             </li>
           ))}
       </ul>

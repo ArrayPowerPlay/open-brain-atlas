@@ -53,8 +53,8 @@ export const myelin = defineScene({
       seconds: 9,
       title: { en: 'How fast is it?', vi: 'Nhanh tới mức nào?' },
       text: {
-        en: 'Nerve signals travel at under 0.1 to about 100 metres per second. Thicker axons are faster too, but doubling the speed takes four times the width.',
-        vi: 'Tín hiệu thần kinh chạy từ dưới 0,1 tới khoảng 100 mét mỗi giây. Sợi trục to hơn cũng nhanh hơn, nhưng muốn nhanh gấp đôi thì phải to gấp bốn.',
+        en: 'Nerve signals travel at under 0.1 to about 100\u00a0metres per second. Thicker axons are faster too, but doubling the speed takes four times the width.',
+        vi: 'Tín hiệu thần kinh chạy từ dưới 0,1 tới khoảng 100\u00a0mét mỗi giây. Sợi trục to hơn cũng nhanh hơn, nhưng muốn nhanh gấp đôi thì phải to gấp bốn.',
       },
     },
   ],

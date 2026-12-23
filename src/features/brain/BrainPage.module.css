@@ -225,7 +225,7 @@
 @media (height <= 500px) and (width >= 35rem) {
   .stage {
     --panel-width: clamp(16rem, 38vw, 21rem);
-    --column-width: clamp(11rem, 29vw, 16rem);
+    --column-width: clamp(12.5rem, 29vw, 16rem);
   }
 
   .free {

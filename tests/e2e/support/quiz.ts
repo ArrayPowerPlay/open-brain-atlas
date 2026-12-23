@@ -68,6 +68,20 @@ export async function openFindRegion(page: Page, id: string) {
   await page.goto('./#/quiz/find-region');
 }
 
+/** Opens the mode "Which region is this?" with a chosen region as the first of its answers. */
+export async function openNameRegion(page: Page, id: string, others: readonly string[]) {
+  await page.addInitScript(
+    (question) => {
+      if (sessionStorage.length > 0) return;
+      const round = { question, chosen: null, results: [], finished: false };
+      sessionStorage.setItem('oba-quiz-round-name-region', JSON.stringify(round));
+    },
+    { cardId: id, regionId: id, options: [id, ...others], answer: id },
+  );
+  await page.goto('./#/quiz/name-region');
+  await waitForStillScene(page);
+}
+
 /** Opens the mode "Hidden labels" with a chosen region, by saving a round that asks for it. */
 export async function openHiddenLabels(page: Page, id: string) {
   await page.addInitScript(
@@ -97,6 +111,8 @@ export const PLACES = {
   temporal: { x: 0.045, y: 0.18, level: 0 },
   cerebellum: { x: 0.27, y: 0.24, level: 0 },
   insula: { x: 0.022, y: 0.11, level: 1 },
+  /** Below the cortex of the temporal lobe. It is no region, so nothing can be marked there. */
+  whiteMatter: { x: -0.2, y: -0.08, level: 1 },
   basalGanglia: { x: 0, y: 0.025, level: 2 },
 } as const;
 
@@ -108,15 +124,21 @@ export async function markPlace(page: Page, { x, y, level }: { x: number; y: num
   await expect(confirmButton(page)).toBeEnabled();
 }
 
-/** Clicks or taps a place on the opening view, given like the ones in PLACES. */
-export async function pointAtBrain(page: Page, x: number, y: number) {
+/** Returns the point of the page at a place on the opening view, given like the ones in PLACES. */
+export async function placeOnBrain(page: Page, x: number, y: number) {
   const canvas = await page.locator('canvas').boundingBox();
-  // On wide screens the bar with the slider lies over the lower part of the canvas.
+  // On wide and on small screens the bar with the slider lies over the lower part of the canvas.
   const bar = await page.getByRole('slider').locator('xpath=ancestor::div[1]').boundingBox();
   if (!canvas || !bar) throw new Error('The brain or its controls are not on the page');
   const height = Math.min(canvas.height, bar.y - canvas.y);
   const unit = Math.min(canvas.width, height);
-  await page.mouse.click(canvas.x + canvas.width / 2 + x * unit, canvas.y + height / 2 + y * unit);
+  return { x: canvas.x + canvas.width / 2 + x * unit, y: canvas.y + height / 2 + y * unit };
+}
+
+/** Clicks or taps a place on the opening view. */
+export async function pointAtBrain(page: Page, x: number, y: number) {
+  const place = await placeOnBrain(page, x, y);
+  await page.mouse.click(place.x, place.y);
 }
 
 /** Turns the question on screen into the answered last one of a round, and loads the page again. */

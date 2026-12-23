@@ -21,11 +21,11 @@ export const voltage = keyframes([
   [rest.end, REST],
   [depolarization.start, THRESHOLD],
   [depolarization.start + 2.4, -18],
-  [peak.start + 1.6, PEAK],
+  [peak.start + 1.9, PEAK],
   [repolarization.start + 2, -30],
   [repolarization.end, REST],
   [hyperpolarization.start + 2, -78],
-  [recovery.start + 3, REST],
+  [recovery.start + 4.5, REST],
 ]);
 
 /** How far the Na⁺ channel's main gate is open (0–1). It opens at the threshold and shuts late in repolarization. */
@@ -35,7 +35,7 @@ export const sodiumGate = (time: number) =>
 
 /** How far the Na⁺ channel's second gate plugs it (0–1). It lets go only after the main gate has shut. */
 export const sodiumPlug = (time: number) =>
-  ramp(time, peak.start + 1.2, peak.start + 2) *
+  ramp(time, peak.start + 1.5, peak.start + 2.3) *
   (1 - ramp(time, hyperpolarization.start + 0.5, hyperpolarization.start + 1.7));
 
 /** How far the K⁺ channel is open (0–1). It opens later than the Na⁺ channel and is slow to close. */

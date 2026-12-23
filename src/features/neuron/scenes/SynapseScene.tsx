@@ -12,6 +12,22 @@ import { Ion } from '../drawing/Ion.tsx';
 import { Label } from '../drawing/Label.tsx';
 import { clamp01, drift, ease, mix, pulse, ramp, scatter } from '../drawing/motion.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
+import {
+  CALCIUM_DEPARTURES,
+  CALCIUM_OPENS,
+  CALCIUM_SECONDS,
+  CLEARING,
+  CLEARING_SECONDS,
+  DOCKING,
+  DOCKING_SECONDS,
+  IMPULSE,
+  LETTING_GO,
+  RECEPTORS_OPEN,
+  RELEASE_TIMES,
+  SODIUM_DEPARTURES,
+  SODIUM_ROUTES,
+  SODIUM_SECONDS,
+} from './synapseModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
 type LabelId = keyof typeof synapse.labels;
@@ -42,8 +58,6 @@ const binding = phaseRange(synapse, 'binding');
 const response = phaseRange(synapse, 'response');
 const cleanup = phaseRange(synapse, 'cleanup');
 
-/** When each docked vesicle opens. */
-const RELEASE_TIMES = RELEASE_SITES.map((_, index) => release.start + 1.3 + [0.5, 0, 0.9][index]!);
 /** Molecules in one vesicle. */
 const LOAD = 7;
 
@@ -59,6 +73,8 @@ interface Layout {
   /** End of the arm that reaches into the synapse. */
   astrocyteTip: Point;
   impulse: string;
+  /** Where Ca²⁺ waits in the cleft on the right side, before it is scaled; the left side mirrors it. */
+  waiting: readonly [x: number, depth: number][];
   labels: Record<LabelId, LabelPlace>;
 }
 
@@ -66,6 +82,7 @@ interface Layout {
 function createLayout(
   { centre, scaleX, scaleY, top }: { centre: number; scaleX: number; scaleY: number; top: number },
   astrocyte: { body: Point; radius: number; arms: [number, number][][] },
+  waiting: Layout['waiting'],
   createLabels: (place: Layout['place']) => Record<LabelId, LabelPlace>,
 ): Layout {
   const place = (x: number, y: number): Point => ({ x: centre + x * scaleX, y: top + y * scaleY });
@@ -98,6 +115,7 @@ function createLayout(
     ])],
     astrocyteBody: body,
     astrocyteTip: arms[0]!.at(-1)!,
+    waiting,
     impulse: smoothPath(curve([place(0, -70), place(0, 40), place(0, 130), place(0, SENDER_EDGE - 30)])),
     labels: {
       ...labels,
@@ -121,11 +139,12 @@ const WIDE = createLayout(
       [[916, 268], [912, 316], [940, 356]],
     ],
   },
+  [[25, 44], [75, 40], [125, 44]],
   (place) => ({
     terminal: { at: { x: 180, y: 84 }, target: place(-150, 118) },
     nextNeuron: { at: { x: 470, y: 440 }, anchor: 'middle' },
     cleft: { at: { x: 212, y: 295 }, target: place(-160, 290), anchor: 'end' },
-    calciumChannel: { at: { x: 212, y: 295 }, anchor: 'end' },
+    calciumChannel: { at: { x: 212, y: 282 }, anchor: 'end' },
     vesicle: { at: { x: 596, y: 56 }, target: place(62, 116) },
     transmitter: { at: { x: 212, y: 295 }, anchor: 'end' },
     receptor: { at: { x: 660, y: 408 }, anchor: 'middle' },
@@ -145,11 +164,12 @@ const COMPACT = createLayout(
       [[386, 180], [374, 206], [382, 230]],
     ],
   },
+  [[25, 44], [120, 36], [168, 44]],
   (place) => ({
     terminal: { at: { x: 4, y: 18 }, target: place(-130, 116) },
     nextNeuron: { at: { x: 172, y: 296 }, anchor: 'middle' },
     cleft: { at: { x: 4, y: 279 }, target: place(-150, 290) },
-    calciumChannel: { at: { x: 4, y: 279 } },
+    calciumChannel: { at: { x: 54, y: 279 }, anchor: 'middle' },
     vesicle: { at: { x: 376, y: 18 }, target: place(62, 116), anchor: 'end' },
     transmitter: { at: { x: 4, y: 279 } },
     receptor: { at: { x: 376, y: 279 }, anchor: 'end' },
@@ -158,15 +178,18 @@ const COMPACT = createLayout(
   }),
 );
 
-/** When each label is visible. Those of the channels are gone before ions rush through and hide what they point at. */
+/**
+ * When each label is visible. That of the calcium channel stays while ions pass, because the one it points at is drawn in
+ * front of them. That of the receptor goes just before an ion passes the one it points at.
+ */
 const LABEL_TIMES: Record<LabelId, [start: number, end: number]> = {
   terminal: [0, calcium.start],
   nextNeuron: [0, cleanup.end + 1],
   cleft: [0, arrival.end - 2.6],
-  calciumChannel: [arrival.end - 2.2, calcium.start + 1.6],
+  calciumChannel: [arrival.end - 2.2, calcium.end - 0.2],
   vesicle: [release.start, binding.start],
-  transmitter: [release.start + 3.2, response.start],
-  receptor: [binding.start, response.start + 1.5],
+  transmitter: [release.start + 3.5, response.start],
+  receptor: [binding.start, SODIUM_DEPARTURES[4]! + 0.1],
   reuptake: [cleanup.start + 0.4, cleanup.end + 1],
   astrocyte: [cleanup.start + 0.4, cleanup.end + 1],
 };
@@ -238,14 +261,13 @@ function molecule(layout: Layout, site: number, index: number, time: number): { 
   if (index < 2) {
     const dock = place(RECEPTORS[site]! + (index === 0 ? -20 : 20), RECEIVER_EDGE - 15);
     const bound =
-      ramp(time, binding.start + 0.4 + site * 0.5 + index * 0.4, binding.start + 1.9 + site * 0.5 + index * 0.4) *
-      (1 - ramp(time, cleanup.start + 0.1, cleanup.start + 1));
+      ramp(time, DOCKING[site]![index]!, DOCKING[site]![index]! + DOCKING_SECONDS) * (1 - ramp(time, LETTING_GO, LETTING_GO + 0.9));
     at = { x: mix(at.x, dock.x, bound), y: mix(at.y, dock.y, bound) };
   }
 
   // Finally back into the terminal, or into the astrocyte on the right.
-  const leaving = cleanup.start + 0.9 + scatter(seed + 90) * 2.4;
-  const gone = ramp(time, leaving, leaving + 1.9);
+  const leaving = mix(CLEARING.start, CLEARING.end, scatter(seed + 90));
+  const gone = ramp(time, leaving, leaving + CLEARING_SECONDS);
   if (gone > 0) {
     const toAstrocyte = site === 2 && index % 2 === 0;
     const door = place(TRANSPORTERS[site === 2 ? 1 : site === 0 ? 0 : index % 2]!, SENDER_EDGE - 4);
@@ -255,7 +277,7 @@ function molecule(layout: Layout, site: number, index: number, time: number): { 
         [at, ...[32, 16, -42].map((below) => ({ x: door.x, y: door.y + below * size }))];
     at = pointAt(curve(route, 8), gone);
   }
-  return { at, opacity: 1 - ramp(time, leaving + 1.4, leaving + 1.9) };
+  return { at, opacity: 1 - ramp(time, leaving + CLEARING_SECONDS - 0.5, leaving + CLEARING_SECONDS) };
 }
 
 /** Calcium ions: from the cleft, through a channel, to the docked vesicles. */
@@ -263,11 +285,10 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
   return Array.from({ length: 6 }, (_, index) => {
     const channel = CALCIUM_CHANNELS[index % 2]!;
     const row = Math.floor(index / 2);
-    const departure = calcium.start + 2.2 + index * 0.38;
-    const share = ease(clamp01((time - departure) / 1.8));
+    const share = ease(clamp01((time - CALCIUM_DEPARTURES[index]!) / CALCIUM_SECONDS));
     const side = index % 2 === 0 ? -1 : 1;
     const route = curve([
-      layout.place(side * [25, 75, 125][row]!, SENDER_EDGE + [44, 34, 42][row]!),
+      layout.place(side * layout.waiting[row]![0], SENDER_EDGE + layout.waiting[row]![1]),
       layout.place(channel, SENDER_EDGE + 22),
       layout.place(channel, SENDER_EDGE - 26),
       layout.place(channel + [-26, 26, 0][row]! , SENDER_EDGE - [54, 54, 100][row]!),
@@ -279,7 +300,7 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
         key={index}
         kind="calcium"
         at={{ x: at.x + wander.x, y: at.y + wander.y }}
-        opacity={ramp(time, calcium.start + 1.3, calcium.start + 1.9) * (1 - ramp(time, release.end - 1.2, release.end))}
+        opacity={ramp(time, calcium.start + 0.6, calcium.start + 1.2) * (1 - ramp(time, release.end - 1.2, release.end))}
       />
     );
   });
@@ -288,16 +309,15 @@ function CalciumIons({ layout, time }: { layout: Layout; time: number }) {
 /** Sodium ions that enter the next neuron while the receptors are open. */
 function SodiumIons({ layout, time }: { layout: Layout; time: number }) {
   return Array.from({ length: 6 }, (_, index) => {
-    const receptor = RECEPTORS[index % 3]!;
-    const second = index >= 3;
-    const departure = response.start + 0.9 + index * 0.35;
+    const receptor = RECEPTORS[SODIUM_ROUTES[index]!]!;
+    const second = SODIUM_ROUTES.indexOf(SODIUM_ROUTES[index]!) < index;
     const route = curve([
       layout.place(receptor + (second ? 36 : -36), RECEIVER_EDGE - 42),
       layout.place(receptor, RECEIVER_EDGE - 24),
       layout.place(receptor, RECEIVER_EDGE + 26),
       layout.place(receptor + (second ? 26 : -26), RECEIVER_EDGE + (second ? 58 : 66)),
     ], 8);
-    const at = pointAt(route, ease(clamp01((time - departure) / 1.7)));
+    const at = pointAt(route, ease(clamp01((time - SODIUM_DEPARTURES[index]!) / SODIUM_SECONDS)));
     const wander = drift(index + 80, time, 2);
     return (
       <Ion
@@ -315,12 +335,16 @@ function Scene({ time, compact }: SceneProps) {
   const { pick } = useI18n();
   const layout = compact ? COMPACT : WIDE;
   const { place, size, labels } = layout;
-  const calciumOpen = ramp(time, calcium.start + 0.3, calcium.start + 0.9) * (1 - ramp(time, release.start, release.start + 0.8));
+  const calciumOpen = ramp(time, CALCIUM_OPENS, CALCIUM_OPENS + 0.6) * (1 - ramp(time, release.start, release.start + 0.8));
   /** Returns place and size of a protein in this layout. */
   const protein = (kind: keyof typeof proteinAt, position: number) => {
     const { x, y, width, height } = proteinAt[kind](position);
     return { ...place(x, y), width: width * size, height: height * size };
   };
+  /** Draws one of the two calcium channels. The label points at the first one. */
+  const calciumChannel = (x: number) => (
+    <Channel {...protein('calciumChannel', x)} open={calciumOpen} tone="calcium" part="calciumChannel" />
+  );
   /** Draws a label with the visibility it has now. */
   const label = (id: LabelId) => {
     const [start, end] = LABEL_TIMES[id];
@@ -336,7 +360,7 @@ function Scene({ time, compact }: SceneProps) {
       />
     );
   };
-  const reuptake = ramp(time, cleanup.start + 0.6, cleanup.start + 1.2) * (1 - ramp(time, cleanup.end - 1, cleanup.end - 0.2));
+  const reuptake = ramp(time, LETTING_GO + 0.4, LETTING_GO + 1) * (1 - ramp(time, cleanup.end - 0.7, cleanup.end));
 
   return (
     <>
@@ -354,11 +378,11 @@ function Scene({ time, compact }: SceneProps) {
         at={place(0, RECEIVER_EDGE + 40)}
         radius={210 * size}
         within={layout.receiver}
-        strength={0.75 * pulse(time, response.start + 1.3, cleanup.start + 1.6, 1.2)}
+        strength={0.75 * pulse(time, SODIUM_DEPARTURES[0]! + 0.8, cleanup.start + 2.4, 1.2)}
       />
       <Cell outlines={layout.terminal} light={place(0, 170)} lightRadius={220 * size} part="terminal" />
-      <Glow within={layout.terminal} at={place(0, 180)} radius={230 * size} strength={0.8 * pulse(time, 2.8, calcium.start + 1.4, 1)} />
-      <Signal path={layout.impulse} progress={clamp01((time - 1) / 2.8)} width={6 * size} length={0.35} />
+      <Glow within={layout.terminal} at={place(0, 180)} radius={230 * size} strength={0.8 * pulse(time, IMPULSE.end - 1, CALCIUM_OPENS + 1.2, 1)} />
+      <Signal path={layout.impulse} progress={clamp01((time - IMPULSE.start) / (IMPULSE.end - IMPULSE.start))} width={6 * size} length={0.35} />
 
       {RESERVE.map(([x, y], index) => {
         const home = place(x, y);
@@ -377,9 +401,7 @@ function Scene({ time, compact }: SceneProps) {
         );
       })}
 
-      {CALCIUM_CHANNELS.map((x) => (
-        <Channel key={x} {...protein('calciumChannel', x)} open={calciumOpen} tone="calcium" part="calciumChannel" />
-      ))}
+      {calciumChannel(CALCIUM_CHANNELS[1]!)}
       {TRANSPORTERS.map((x) => (
         <Channel key={x} {...protein('reuptake', x)} open={reuptake * 0.5} tone="transporter" part="reuptake" />
       ))}
@@ -388,8 +410,7 @@ function Scene({ time, compact }: SceneProps) {
           key={x}
           {...protein('receptor', x)}
           open={
-            ramp(time, response.start + 0.2 + index * 0.15, response.start + 0.9 + index * 0.15) *
-            (1 - ramp(time, cleanup.start + 0.4, cleanup.start + 1.2))
+            ramp(time, RECEPTORS_OPEN + index * 0.15, RECEPTORS_OPEN + 0.7 + index * 0.15) * (1 - ramp(time, LETTING_GO, LETTING_GO + 0.8))
           }
           tone="receptor"
           part="receptor"
@@ -408,9 +429,12 @@ function Scene({ time, compact }: SceneProps) {
 
       <SodiumIons layout={layout} time={time} />
 
-      {(Object.keys(labels) as LabelId[]).filter((id) => id !== 'transmitter').map(label)}
+      {(Object.keys(labels) as LabelId[]).filter((id) => id !== 'transmitter' && id !== 'calciumChannel').map(label)}
       {/* In front of the leader lines, so that none of them runs through a symbol. */}
       <CalciumIons layout={layout} time={time} />
+      {/* In front of the ions: they are wider than a channel and would hide what the label points at on their way through. */}
+      {calciumChannel(CALCIUM_CHANNELS[0]!)}
+      {label('calciumChannel')}
     </>
   );
 }

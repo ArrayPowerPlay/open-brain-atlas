@@ -27,6 +27,8 @@ const FADE_SPEED = 9;
 const CLOSE_ENOUGH = 0.004;
 /** Colour of hovered and highlighted regions in the neutral palette. */
 const ACCENT_TOKEN = '--color-accent';
+/** What makes regions a little darker than the white matter around them, and how much of it. */
+const SHADE = { token: '--brain-shadow', share: 0.45 } as const;
 /** Tint of a region chosen by mistake, and how strong it is. Of glass or behind it little is seen, so it gets all. */
 const MISSED = { token: '--color-wrong', bare: 0.5, behindGlass: 1 } as const;
 /**
@@ -43,6 +45,7 @@ interface Levels {
   solidity: number;
   mute: number;
   accent: number;
+  shade: number;
   missed: number;
   glow: number;
 }
@@ -60,6 +63,7 @@ interface Part {
   accentColor: Color;
   missedColor: Color;
   mutedColor: Color;
+  shadeColor: Color;
 }
 
 /** Translates a look into the levels that the fade moves towards. */
@@ -70,6 +74,7 @@ function levelsOf(look: MeshLook): Levels {
     // A hovered region gets part of its colour back.
     mute: !look.muted ? 0 : look.lit === 'hovered' ? 0.35 : 1,
     accent: look.accented ? 1 : 0,
+    shade: look.shaded ? SHADE.share : 0,
     missed: !look.missed ? 0 : look.solid && look.tier === 0 ? MISSED.bare : MISSED.behindGlass,
     glow: GLOW[look.lit],
   };
@@ -83,9 +88,9 @@ export interface Hit {
 
 /**
  * How many points of the surface are enough to know its outline: a few when it is measured in every frame, and many to
- * frame the whole brain, where a missed bump would stick out of the picture.
+ * frame the picture, where a missed bump would stick out of the picture.
  */
-const OUTLINE_POINTS = { moving: 1500, whole: 20_000 };
+const OUTLINE_POINTS = { moving: 1500, framing: 20_000 };
 
 /** Runs a task when the browser has nothing better to do. Returns a function that cancels it. */
 function whenIdle(task: () => void): () => void {
@@ -130,8 +135,8 @@ export class BrainModel {
     }
     mesh.name = id;
     mesh.raycast = acceleratedRaycast;
-    const [color, accentColor, missedColor, mutedColor] = [new Color(), new Color(), new Color(), new Color()];
-    return { id, mesh, depthMesh, solid, glass, look, current: levelsOf(look), color, accentColor, missedColor, mutedColor };
+    const colors = { color: new Color(), accentColor: new Color(), missedColor: new Color(), mutedColor: new Color(), shadeColor: new Color() };
+    return { id, mesh, depthMesh, solid, glass, look, current: levelsOf(look), ...colors };
   }
 
   /** Reads the colours of the current theme again. The parts of a region in `whole` get the colour of that region. */
@@ -140,6 +145,7 @@ export class BrainModel {
     const whiteMatter = readToken('--brain-white-matter');
     const accent = readToken(ACCENT_TOKEN);
     const missed = readToken(MISSED.token);
+    const shade = readToken(SHADE.token);
     for (const part of this.parts) {
       const region = regionOfMesh(part.id);
       const parent = region && getRegion(region).parent;
@@ -147,6 +153,7 @@ export class BrainModel {
       part.color.set(painted ? readToken(REGION_NAMES[painted].color) : whiteMatter);
       part.accentColor.set(region ? accent : whiteMatter);
       part.missedColor.set(missed);
+      part.shadeColor.set(shade);
       part.mutedColor.set(region ? muted : whiteMatter);
       this.draw(part);
     }
@@ -184,7 +191,8 @@ export class BrainModel {
   }
 
   /** Copies the current levels of a part to its meshes and materials. */
-  private draw({ mesh, depthMesh, solid, glass, look, current, color, accentColor, missedColor, mutedColor }: Part) {
+  private draw({ mesh, depthMesh, solid, glass, look, current, color, accentColor, missedColor, mutedColor, shadeColor }: Part) {
+    const quiet = mutedColor.clone().lerp(shadeColor, current.shade);
     const isSolid = current.opacity === 1 && current.solidity === 1;
     mesh.visible = current.opacity > 0;
     depthMesh.visible = mesh.visible && !isSolid;
@@ -192,7 +200,7 @@ export class BrainModel {
     mesh.renderOrder = isSolid ? 0 : depthMesh.renderOrder + 1;
     mesh.material.color
       .lerpColors(color, accentColor, current.accent)
-      .lerp(mutedColor, current.mute)
+      .lerp(quiet, current.mute)
       .lerp(missedColor, current.missed);
     mesh.material.emissive.copy(mesh.material.color);
     mesh.material.emissiveIntensity = current.glow;
@@ -202,14 +210,10 @@ export class BrainModel {
   }
 
   /**
-   * Returns the region under a ray. What the visitor sees as solid wins over glass, a region marked as a mistake over
-   * other glass, and inner glass over the outer shell. White matter blocks the ray, so nothing hidden behind it can be picked.
+   * Returns the region under a ray and where the ray met its surface, or null when it met nothing. What the visitor
+   * sees as solid wins over glass, a region marked as a mistake over other glass, and inner glass over the outer shell.
+   * White matter blocks the ray, so nothing hidden behind it can be picked.
    */
-  pick(raycaster: Raycaster): RegionId | null {
-    return this.hit(raycaster)?.region ?? null;
-  }
-
-  /** Like `pick`, but also tells where the ray met the surface. Returns null when it met nothing. */
   hit(raycaster: Raycaster): Hit | null {
     raycaster.firstHitOnly = true;
     const visible = this.parts.filter((part) => part.look.visible);
@@ -228,12 +232,12 @@ export class BrainModel {
 
   /**
    * Returns points spread over the surface, to measure how much room it takes up on screen: of everything visible but
-   * glass, or of the `whole` brain however it is shown.
+   * glass (`solid`), of everything visible (`visible`), or of the `whole` brain however it is shown.
    */
-  getOutline({ whole = false } = {}): Vector3[] {
-    const visible = this.parts.filter(({ look }) => whole || (look.visible && look.solid));
+  getOutline(part: 'solid' | 'visible' | 'whole'): Vector3[] {
+    const visible = this.parts.filter(({ look }) => part === 'whole' || (look.visible && (look.solid || part === 'visible')));
     const total = visible.reduce((sum, { mesh }) => sum + (mesh.geometry.getAttribute('position')?.count ?? 0), 0);
-    const step = Math.max(Math.floor(total / (whole ? OUTLINE_POINTS.whole : OUTLINE_POINTS.moving)), 1);
+    const step = Math.max(Math.floor(total / (part === 'solid' ? OUTLINE_POINTS.moving : OUTLINE_POINTS.framing)), 1);
     return visible.flatMap(({ mesh }) => {
       const position = mesh.geometry.getAttribute('position');
       const points: Vector3[] = [];

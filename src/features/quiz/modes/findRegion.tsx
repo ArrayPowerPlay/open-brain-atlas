@@ -1,7 +1,7 @@
 /**
  * Mode "Find the region": a name is given, mark the right place on the 3D brain and confirm it.
  */
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { CheckIcon, CloseIcon, PointedBrainIcon } from '../../../components/icons.tsx';
 import {
@@ -84,6 +84,8 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
   const canvas = useRef<BrainCanvasHandle>(null);
   const [level, setLevel] = useState(0);
   const [marked, setMarked] = useState<RegionId | null>(null);
+  /** Counts the clicks on white matter since the last one on a region, so that each is announced. */
+  const [tissueClicks, setTissueClicks] = useState(0);
   const [cardId, setCardId] = useState(question.cardId);
   const [home, setHome] = useState(createHome);
   const isOpen = chosen === null;
@@ -95,6 +97,7 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
     setCardId(question.cardId);
     setLevel(0);
     setMarked(null);
+    setTissueClicks(0);
     setHome(createHome());
   }
 
@@ -115,7 +118,14 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
   /** Peels to a level and drops a mark on a region that is no longer there. */
   const changeLevel = (next: number) => {
     setLevel(next);
+    setTissueClicks(0);
     if (marked && !isShown(marked, next)) setMarked(null);
+  };
+
+  /** Marks a region instead of any other. */
+  const mark = (id: RegionId) => {
+    setMarked(id);
+    setTissueClicks(0);
   };
 
   return (
@@ -134,8 +144,13 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
           home={home}
           inset={inset}
           palette={isOpen ? 'neutral' : 'regions'}
-          onRegionClick={isOpen ? setMarked : undefined}
+          onRegionClick={isOpen ? mark : undefined}
+          onTissueClick={isOpen ? () => setTissueClicks((count) => count + 1) : undefined}
         />
+        {/* Always on the page, so that screen readers announce what appears inside. */}
+        <div role="status" className={styles.tissue} style={{ bottom: inset.bottom }}>
+          {isOpen && tissueClicks > 0 && <p key={tissueClicks}>{t('quiz.mode.find-region.tissue')}</p>}
+        </div>
       </div>
       {isOpen && (
         <div ref={controls} className={styles.answerBar}>
@@ -170,7 +185,17 @@ function Answers(props: QuestionProps) {
   const { t, pick } = useI18n();
   const { question, chosen } = props;
   const [inWords, setInWords] = useState(false);
+  const intro = useRef<HTMLParagraphElement>(null);
   const described = useMemo(() => ({ ...question, options: describedRegions(question) }), [question]);
+
+  useEffect(() => {
+    if (!inWords) return;
+    // On phones the descriptions take the place of the brain, right below the question at the top of the page.
+    window.scrollTo(0, 0);
+    // Beside the brain, the card with the question may have to scroll by itself.
+    intro.current?.scrollIntoView?.({ block: 'nearest' });
+    intro.current?.focus({ preventScroll: true });
+  }, [inWords]);
 
   /** Returns the written place of a region. */
   const renderOption = (id: string) => {
@@ -187,7 +212,10 @@ function Answers(props: QuestionProps) {
             type="button"
             className={styles.toggle}
             aria-expanded={inWords}
-            onClick={() => setInWords(!inWords)}
+            onClick={() => {
+              setInWords(!inWords);
+              if (inWords) window.scrollTo(0, 0);
+            }}
           >
             {t(inWords ? 'quiz.mode.find-region.describe.hide' : 'quiz.mode.find-region.describe')}
           </button>
@@ -195,7 +223,9 @@ function Answers(props: QuestionProps) {
       )}
       {inWords && chosen === null && (
         <>
-          <p>{t('quiz.mode.find-region.describe.text')}</p>
+          <p ref={intro} tabIndex={-1} className={styles.intro}>
+            {t('quiz.mode.find-region.describe.text')}
+          </p>
           <ChoiceList {...props} question={described} renderOption={renderOption} />
         </>
       )}

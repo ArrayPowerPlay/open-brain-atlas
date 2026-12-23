@@ -1,0 +1,97 @@
+/**
+ * Tests for the pace of the scenes. A new text needs a moment to be noticed and read, so what it talks about must not
+ * happen right away, and must not be over long before the text goes.
+ */
+import { describe, expect, it } from 'vitest';
+import {
+  dopaminePredictionError, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, phaseRange, synapse,
+} from '../../../data/neuron/index.ts';
+import { INCOMING, TRIP } from './anatomyModel.ts';
+import * as dopamine from './dopamineModel.ts';
+import { RUNS } from './myelinModel.ts';
+import * as network from './networkModel.ts';
+import * as plasticity from './plasticityModel.ts';
+import * as stdp from './stdpModel.ts';
+import * as sum from './summationModel.ts';
+import * as synapseModel from './synapseModel.ts';
+
+/** Seconds a new text stands before the event starts, and the longest wait for it. */
+const READING = { least: 1.4, most: 2.6 };
+/** Longest time at the end of a phase in which nothing happens any more. */
+const LONGEST_REST = 2;
+
+/** The main event of a phase: its first and last moment in scene time. */
+type Row = [name: string, phase: { start: number; end: number }, first: number, last: number];
+
+/** Returns the signals of the summation scene that set off within a phase. */
+const inputs = (phase: { start: number; end: number }) =>
+  sum.ARRIVALS.map(({ time }) => time).filter((time) => time - sum.TRAVEL >= phase.start && time - sum.TRAVEL < phase.end);
+
+/** Builds the row of a summation phase whose inputs fire. */
+function inputRow(id: 'single' | 'summation' | 'inhibition' | 'balance'): Row {
+  const phase = phaseRange(excitationInhibition, id);
+  const arrivals = inputs(phase);
+  return [`inputs, ${id}`, phase, Math.min(...arrivals) - sum.TRAVEL, Math.max(...arrivals) + sum.EFFECT_SECONDS];
+}
+
+/** Builds the row of a phase in which one pair of spikes follows another. */
+function pairRow(id: 'hebb' | 'before' | 'after' | 'variety'): Row {
+  const phase = phaseRange(hebbianStdp, id);
+  const times = stdp.PAIRS.filter(({ sender }) => sender >= phase.start && sender < phase.end);
+  return [`STDP, ${id}`, phase, Math.min(...times.map(({ sender, receiver }) => Math.min(sender, receiver))), Math.max(...times.map(({ sender, receiver }) => Math.max(sender, receiver) + 0.8))];
+}
+
+const rhythmOf = (id: 'spread' | 'brake') => phaseRange(networkFiring, id);
+const wave = network.SPIKES.filter(({ time }) => time >= rhythmOf('spread').start && time < rhythmOf('spread').end);
+const answers = network.SPIKES.filter(({ time }) => time >= rhythmOf('brake').start && time < rhythmOf('brake').end);
+/** Returns when the response to a test signal starts and when its curve is complete. */
+const response = (test: plasticity.Test) => [plasticity.TESTS[test], plasticity.TESTS[test] + plasticity.CROSSING + plasticity.RESPONSE_SECONDS] as const;
+
+const ROWS: Row[] = [
+  ['incoming signals', phaseRange(neuronAnatomy, 'dendrites'), INCOMING.start, INCOMING.end],
+  ['trip through the neuron', phaseRange(neuronAnatomy, 'signal'), TRIP.dendrites.start, TRIP.terminals.end],
+  ['impulse', phaseRange(synapse, 'arrival'), synapseModel.IMPULSE.start, phaseRange(synapse, 'arrival').end],
+  ['Ca²⁺', phaseRange(synapse, 'calcium'), synapseModel.CALCIUM_OPENS, synapseModel.CALCIUM_DEPARTURES.at(-1)! + synapseModel.CALCIUM_SECONDS],
+  ['vesicles', phaseRange(synapse, 'release'), Math.min(...synapseModel.RELEASE_TIMES), Math.max(...synapseModel.RELEASE_TIMES) + 2.5],
+  ['docking', phaseRange(synapse, 'binding'), synapseModel.DOCKING.flat()[0]!, Math.max(...synapseModel.DOCKING.flat()) + synapseModel.DOCKING_SECONDS],
+  ['Na⁺', phaseRange(synapse, 'response'), synapseModel.RECEPTORS_OPEN, synapseModel.SODIUM_DEPARTURES.at(-1)! + synapseModel.SODIUM_SECONDS],
+  ['clearing up', phaseRange(synapse, 'cleanup'), synapseModel.LETTING_GO, synapseModel.CLEARING.end + synapseModel.CLEARING_SECONDS],
+  ...(['single', 'summation', 'inhibition', 'balance'] as const).map(inputRow),
+  ['action potential', phaseRange(excitationInhibition, 'spike'), sum.SPIKE_TIME, sum.SPIKE_TIME + sum.JOURNEY.end],
+  ['bare axon', phaseRange(myelin, 'bare'), RUNS.bare[0]!.launch, RUNS.bare[0]!.launch + RUNS.bare[0]!.seconds],
+  ['myelinated axon', phaseRange(myelin, 'jumping'), RUNS.wrapped[0]!.launch, RUNS.wrapped[0]!.launch + RUNS.wrapped[0]!.seconds],
+  ['race', phaseRange(myelin, 'race'), RUNS.bare[1]!.launch, RUNS.bare[1]!.launch + RUNS.bare[1]!.seconds],
+  ['speeds', phaseRange(myelin, 'speeds'), RUNS.bare[2]!.launch, RUNS.bare[2]!.launch + RUNS.bare[2]!.seconds],
+  ['one signal', phaseRange(ltpLtd, 'before'), ...response('before')],
+  ['burst', phaseRange(ltpLtd, 'strong'), plasticity.BURST[0]!, plasticity.CALCIUM_ENTRIES.filter((time) => time < phaseRange(ltpLtd, 'strong').end).at(-1)! + 1.3],
+  ['more receptors', phaseRange(ltpLtd, 'insertion'), plasticity.INSERTION.start, plasticity.INSERTION.end],
+  ['after LTP', phaseRange(ltpLtd, 'stronger'), ...response('potentiated')],
+  ['slow signals', phaseRange(ltpLtd, 'weak'), plasticity.SLOW[0]!, plasticity.SLOW.at(-1)! + 1],
+  ['after LTD', phaseRange(ltpLtd, 'weaker'), ...response('depressed')],
+  ...(['hebb', 'before', 'after', 'variety'] as const).map(pairRow),
+  ...(['baseline', 'surprise', 'learning', 'predicted', 'omission'] as const).map((id, index): Row => {
+    const { start, seconds, oneByOne, trials } = dopamine.BLOCKS[index]!;
+    return [`trials, ${id}`, phaseRange(dopaminePredictionError, id), start, start + seconds * (oneByOne ? trials.length : 1)];
+  }),
+  ['comparison', phaseRange(dopaminePredictionError, 'error'), dopamine.COMPARISON[0]!.start, dopamine.COMPARISON.at(-1)!.end],
+  ['wave', rhythmOf('spread'), wave[0]!.time, wave.at(-1)!.time + network.TRAVEL],
+  ['inhibition', rhythmOf('brake'), answers[0]!.time, answers.at(-1)!.time],
+];
+
+describe('pace of the scenes', () => {
+  it.each(ROWS)('%s: starts after the text could be noticed', (_, phase, first) => {
+    expect(first - phase.start).toBeGreaterThanOrEqual(READING.least);
+    expect(first - phase.start).toBeLessThanOrEqual(READING.most);
+  });
+
+  it.each(ROWS)('%s: goes on for most of its phase', (_, phase, _first, last) => {
+    expect(phase.end - last).toBeLessThanOrEqual(LONGEST_REST);
+  });
+
+  it('keeps the AMPA receptors open for at least 1.8 seconds after a single signal', () => {
+    for (const test of Object.values(plasticity.TESTS)) {
+      const open = Array.from({ length: 400 }, (_, step) => test + step / 100).filter((time) => plasticity.receptorOpening(time) > 0.8);
+      expect(open.length / 100).toBeGreaterThanOrEqual(1.8);
+    }
+  });
+});

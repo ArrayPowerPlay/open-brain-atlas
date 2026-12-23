@@ -74,6 +74,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.progress p {
+  /* The marks shrink instead of the text taking a second line. */
+  flex: none;
+}
+
 .prompt {
   font-size: var(--text-lg);
   line-height: 1.4;
@@ -178,6 +183,15 @@
     order: 2;
   }
 
+  /* Whoever answers in words gets the descriptions instead of the brain, right below the question. It stays on the page
+     with its size, so that it is back at once. */
+  .staged[data-answers-on-stage]:has(ol) .stage {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: 0;
+    visibility: hidden;
+  }
+
   /* The explanation should appear without pushing the brain off the screen. So the brain gets smaller. */
   .staged[data-answered='true'] .stage {
     height: clamp(11rem, 26dvh, 24rem);
@@ -248,8 +262,13 @@
     padding-inline: 0;
   }
 
+  /* The foot of the card: it reaches its edges, so that nothing shows below the button. */
   .staged .actions {
-    background: linear-gradient(transparent, var(--color-surface) var(--space-4));
+    bottom: calc(-1 * var(--space-5));
+    margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+    padding: var(--space-3) var(--space-5) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
 
   .staged {
@@ -275,7 +294,7 @@
     grid-area: 1 / 1 / span 2;
     height: auto;
     margin: calc(-1 * var(--space-4)) 0 calc(-1 * var(--space-4)) calc(-1 * var(--page-gutter));
-    mask-image: linear-gradient(to right, #000 90%, transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
   }
 
   /* Labels reach almost to the edge and must not fade; the mode fades its picture itself. */
@@ -293,6 +312,17 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-overlay);
     overflow-y: auto;
+  }
+}
+
+/* Laptops with little height: only what still matters stays after the answer, so that more of the explanation is seen. */
+@media (width >= 56rem) and (500px < height <= 800px) {
+  .staged[data-answered='true'] [data-outcome='other'] {
+    display: none;
+  }
+
+  .staged .panel {
+    gap: var(--space-4);
   }
 }
 
@@ -355,10 +385,6 @@
     padding: var(--space-3) var(--space-3) 0;
   }
 
-  .progress p {
-    flex: none;
-  }
-
   .staged .panel::after {
     /* The free space at the end, which must not push up what sticks to the bottom. */
     height: var(--space-1);
@@ -397,7 +423,10 @@
     width: 100%;
   }
 
-  .actions {
+  .staged .actions {
+    bottom: 0;
     justify-content: stretch;
+    margin: 0 calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-3) var(--space-3);
   }
 }

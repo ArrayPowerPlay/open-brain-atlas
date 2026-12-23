@@ -38,9 +38,9 @@ export interface PlacedLabel {
 const COLUMNS_FROM = 640;
 /** Room between neighbouring labels, and between the labels and the brain. */
 const GAP = { columns: { between: 12, brain: 28 }, rows: { between: 6, brain: 14 } };
-/** Room to keep free of the brain, so that labels rarely cover it. */
+/** Room to keep free of the brain, so that labels rarely cover it. Below it, pages may fade out the picture. */
 const RESERVED = {
-  columns: { top: 0, right: 150, bottom: 0, left: 150 },
+  columns: { top: 0, right: 150, bottom: 32, left: 150 },
   rows: { top: 40, right: 0, bottom: 40, left: 0 },
 };
 /** Costs in pixels of line length, to compare arrangements: a crossing, a line close to another point, a new side. */

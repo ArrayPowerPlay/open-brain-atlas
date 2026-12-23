@@ -11,8 +11,11 @@ import {
   nextButton,
   openFindRegion,
   openHiddenLabels,
+  openNameRegion,
   option,
+  placeOnBrain,
   PLACES,
+  pointAtBrain,
   prompt,
   result,
   skipToLastAnswer,
@@ -20,7 +23,7 @@ import {
   waitForStillPage,
   writtenQuestion,
 } from './support/quiz.ts';
-import { largestDifference, measureBrain, readPixelStats } from './support/pixels.ts';
+import { brightnessAt, largestDifference, measureBrain, measureDrawing, readPixelStats } from './support/pixels.ts';
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
 import { REGION_NAMES } from '../../src/data/regions/names.ts';
 import { FIGURES, figureOf } from '../../src/features/quiz/engine/hiddenLabels.ts';
@@ -581,3 +584,148 @@ for (const [width, height] of [[568, 320], [740, 360]] as const) {
     }
   });
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`find the region: white matter says that it cannot be marked, and looks unlike a region, ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await openFindRegion(page, 'insula');
+    await waitForStillScene(page);
+    const brightness = async ({ x, y }: { x: number; y: number }) => {
+      const place = await placeOnBrain(page, x, y);
+      return brightnessAt(page, place.x, place.y);
+    };
+    // Regions get darker when the white matter appears. That all do so alike is checked in meshLook.test.ts.
+    const closed = await brightness(PLACES.cerebellum);
+    await page.getByRole('slider').fill('1');
+    await waitForStillScene(page);
+    expect(closed - (await brightness(PLACES.cerebellum))).toBeGreaterThan(15);
+
+    const note = page.getByText(/^This is white matter/);
+    await pointAtBrain(page, PLACES.whiteMatter.x, PLACES.whiteMatter.y);
+    await expect(note).toBeInViewport({ ratio: 1 });
+    await expect(confirmButton(page)).toBeDisabled();
+    const [text, button] = [await note.boundingBox(), await confirmButton(page).boundingBox()];
+    if (!text || !button) throw new Error('The note or the button is missing');
+    expect(overlap(text, button).height).toBe(0);
+    await markPlace(page, PLACES.insula);
+    await expect(note).toHaveCount(0);
+  });
+}
+
+/** Sizes of tablets, laptops and phones, upright and sideways. */
+const SCREENS = [[768, 1024], [820, 1180], [1024, 768], [1440, 900], [390, 844], [844, 390]] as const;
+
+for (const figure of FIGURES) {
+  test(`hidden labels: the picture "${figure.id}" is never cut off, whatever the screen`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'The sizes are set here, so one project is enough');
+    const asked = figure.regions.find((id) => figureOf(id) === figure);
+    if (!asked) throw new Error('This picture asks for nothing');
+    await openHiddenLabels(page, asked);
+    for (const [width, height] of SCREENS) {
+      const size = `${width} by ${height}`;
+      await page.setViewportSize({ width, height });
+      await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+      await waitForStillScene(page);
+      const canvas = await page.locator('canvas').boundingBox();
+      if (!canvas) throw new Error('The brain is not on the page');
+      const boxes = [await measureDrawing(page)];
+      const back = page.getByRole('link', { name: 'All quiz modes' }).locator('..');
+      const heading = await back.boundingBox();
+      if (!heading) throw new Error('The name of the mode is missing');
+      for (const id of figure.regions) {
+        const box = await label(page, id).boundingBox();
+        if (!box) throw new Error(`No label for ${id}`);
+        expect(overlap(box, heading).width * overlap(box, heading).height, `${id}, ${size}`).toBe(0);
+        boxes.push(box);
+      }
+      for (const box of boxes) {
+        expect(box.x, size).toBeGreaterThan(canvas.x + 2);
+        expect(box.y, size).toBeGreaterThan(canvas.y + 2);
+        expect(box.x + box.width, size).toBeLessThan(canvas.x + canvas.width - 2);
+        expect(box.y + box.height, size).toBeLessThan(canvas.y + canvas.height - 2);
+      }
+    }
+  });
+}
+
+for (const [width, height] of [[320, 568], [360, 640], [390, 664]] as const) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`a small phone, ${width} by ${height}, in ${locale}`, () => {
+      test.use({ locale, viewport: { width, height } });
+
+      test('the main button is whole without scrolling', async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        const tabs = await page.goto('./#/quiz').then(() => page.getByRole('navigation').boundingBox());
+        if (!tabs) throw new Error('There are no tabs');
+        /** Checks that a button ends above the tabs and that nothing lies over it. */
+        const checkButton = async (button: ReturnType<Page['locator']>) => {
+          expect(await page.evaluate(() => window.scrollY)).toBe(0);
+          const box = await button.boundingBox();
+          if (!box) throw new Error('The button is missing');
+          expect(box.y + box.height).toBeLessThanOrEqual(tabs.y);
+          expect(box.height).toBeGreaterThanOrEqual(44);
+          // Its own question must not lie behind it either.
+          const question = await prompt(page).boundingBox();
+          expect((question?.y ?? 0) + (question?.height ?? 0)).toBeLessThanOrEqual(box.y);
+        };
+        // The longest name takes the most room.
+        await openFindRegion(page, 'somatosensory-cortex');
+        await waitForStillScene(page);
+        await checkButton(confirmButton(page));
+        await page.evaluate(() => sessionStorage.clear());
+        await page.goto('./#/quiz/hidden-labels');
+        await waitForStillScene(page);
+        await checkButton(flipButton(page));
+      });
+    });
+  }
+}
+
+for (const [width, height] of [[390, 844], [768, 1024], [844, 390], [1440, 900]] as const) {
+  test(`find the region: the descriptions open where they can be read, ${width} by ${height}`, async ({ page, isMobile }) => {
+    test.skip(isMobile !== width < 800, 'Small sizes belong to phones');
+    await page.setViewportSize({ width, height });
+    await openFindRegion(page, 'pons');
+    await waitForStillScene(page);
+    await page.getByRole('button', { name: 'Answer without the 3D brain' }).click();
+    await waitForStillPage(page);
+    await expect(page.getByText('Which description fits?')).toBeFocused();
+    await expect(page.getByText('Which description fits?')).toBeInViewport({ ratio: 1 });
+    await expect(option(page, 0)).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    const tabs = await page.getByRole('navigation').boundingBox();
+    if (width < 800) {
+      await expect(prompt(page)).toBeInViewport({ ratio: 1 });
+      const box = await option(page, 1).boundingBox();
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(tabs?.y ?? 0);
+    }
+    await page.getByRole('button', { name: 'Hide the descriptions' }).click();
+    await expect(confirmButton(page)).toBeInViewport({ ratio: 1 });
+    await waitForStillScene(page);
+    await markPlace(page, PLACES.cerebellum);
+  });
+}
+
+test.describe('a small laptop, 1024 by 768', () => {
+  test.use({ viewport: { width: 1024, height: 768 } });
+  for (const region of ['occipital-lobe', 'hippocampus', 'somatosensory-cortex']) {
+    test(`name the region: nothing shows below the button that leads on, ${region}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, 'The size is set here, so one project is enough');
+      await openNameRegion(page, region, ['insula', 'pons', 'basal-ganglia']);
+      await option(page, 0).click();
+      await waitForStillPage(page);
+      const button = await nextButton(page).boundingBox();
+      const card = await prompt(page).locator('..').boundingBox();
+      if (!button || !card) throw new Error('The card or its button is missing');
+      // Whatever lies at the lower edge of the card belongs to the row of the button.
+      const isFooter = await nextButton(page).evaluate(
+        (element, [x, y]) => element.parentElement?.contains(document.elementFromPoint(x, y)) ?? false,
+        [button.x + 20, card.y + card.height - 4] as const,
+      );
+      expect(isFooter).toBe(true);
+      // The verdict and the name of the region with its place are read without scrolling.
+      const place = await verdict(page).locator('p').nth(1).boundingBox();
+      expect((place?.y ?? 0) + (place?.height ?? Infinity)).toBeLessThanOrEqual(button.y);
+    });
+  }
+});

@@ -74,6 +74,19 @@
   }
 }
 
+/* Very small phones: directly below the picture, see ScenePlayer.module.css. */
+@media (width < 35rem) and (height < 37.5rem) {
+  .caption {
+    order: 1;
+    padding-block: 0 var(--space-1);
+    border-top: 0;
+  }
+
+  .text {
+    line-height: 1.4;
+  }
+}
+
 @media (height <= 500px) and (width >= 35rem) {
   .caption {
     grid-area: 3 / 2;

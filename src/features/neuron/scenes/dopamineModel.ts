@@ -56,6 +56,8 @@ export const ROWS = 8;
 
 /** One set of trials: what they are, and when the scene plays them. */
 export interface Block {
+  /** When it takes the place of the set before, and when its trials start to run. */
+  appears: number;
   start: number;
   /** Scene seconds that one trial takes on screen. */
   seconds: number;
@@ -66,7 +68,7 @@ export interface Block {
 
 /** Builds eight equal trials that are played together. */
 function together(start: number, trial: Trial): Block {
-  return { start: start + 0.7, seconds: 4.4, oneByOne: false, trials: Array.from({ length: ROWS }, () => trial) };
+  return { appears: start + 0.1, start: start + 1.5, seconds: 4.6, oneByOne: false, trials: Array.from({ length: ROWS }, () => trial) };
 }
 
 const learning = phaseRange(dopaminePredictionError, 'learning');
@@ -76,8 +78,9 @@ export const BLOCKS: readonly Block[] = [
   together(phaseRange(dopaminePredictionError, 'baseline').start, { learned: 0, light: false, juice: false }),
   together(phaseRange(dopaminePredictionError, 'surprise').start, { learned: 0, light: false, juice: true }),
   {
-    start: learning.start + 0.6,
-    seconds: 1.05,
+    appears: learning.start + 0.1,
+    start: learning.start + 1.5,
+    seconds: 0.97,
     oneByOne: true,
     trials: Array.from({ length: ROWS }, (_, row) => ({ learned: row / (ROWS - 1), light: true, juice: true })),
   },
@@ -85,9 +88,14 @@ export const BLOCKS: readonly Block[] = [
   together(phaseRange(dopaminePredictionError, 'omission').start, { learned: 1, light: true, juice: false }),
 ];
 
+const error = phaseRange(dopaminePredictionError, 'error');
+
+/** When the curves of the three outcomes are drawn at the end. */
+export const COMPARISON = [0, 1, 2].map((index) => ({ start: error.start + 1.5 + index * 1.4, end: error.start + 3.1 + index * 1.4 }));
+
 /** Returns the set of trials on screen: the latest one whose phase has begun. */
 export function blockAt(time: number): Block {
-  return BLOCKS.findLast(({ start }) => time >= start - 0.6) ?? BLOCKS[0]!;
+  return BLOCKS.findLast(({ appears }) => time >= appears) ?? BLOCKS[0]!;
 }
 
 /** Returns the row that is playing. When all rows play together it is the first one. */

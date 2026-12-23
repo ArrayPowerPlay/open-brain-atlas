@@ -16,6 +16,15 @@
   }
 }
 
+/* Very small phones, such as 320 by 568: picture, explanation and controls do not fit together, and a smaller picture
+   would make its words unreadable. The explanation belongs to the picture, so the controls move below it. A tap on the
+   picture still plays and pauses. */
+@media (width < 35rem) and (height < 37.5rem) {
+  .player > :nth-last-child(2) {
+    order: 2;
+  }
+}
+
 /* Low windows: the explanation stands beside the picture instead of below it. */
 @media (width >= 44rem) and (500px < height < 54rem) {
   .player {

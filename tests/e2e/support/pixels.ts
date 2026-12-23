@@ -104,3 +104,56 @@ export async function measureBrain(page: Page): Promise<{ x: number; y: number; 
   if (!Number.isFinite(box.width)) throw new Error('Nothing is drawn');
   return box;
 }
+
+/**
+ * Returns the box around everything with an outline that is drawn on the canvas, clear glass included, in CSS pixels
+ * of the page. The shadow under the brain has no outline, so it does not count. Everything else on the page is hidden
+ * for the moment, and so is the soft lower edge of the picture.
+ */
+export async function measureDrawing(page: Page): Promise<{ x: number; y: number; width: number; height: number }> {
+  const style = await page.addStyleTag({
+    content: `* { background: transparent !important; mask-image: none !important; }
+      body * { visibility: hidden !important; } body canvas { visibility: visible !important; }`,
+  });
+  const canvas = await page.locator('canvas').boundingBox();
+  if (!canvas) throw new Error('There is no canvas');
+  // One pixel less on each side: the shadow may end at the edge of the canvas, which is no outline.
+  const clip = { x: Math.ceil(canvas.x) + 1, y: Math.ceil(canvas.y) + 1, width: Math.floor(canvas.width) - 3, height: Math.floor(canvas.height) - 3 };
+  const png = await page.screenshot({ scale: 'css', omitBackground: true, clip });
+  await style.evaluate((element) => (element as Element).remove());
+  const box = await page.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!context) throw new Error('2D canvas is not available');
+    context.drawImage(bitmap, 0, 0);
+    const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    /** Returns how opaque a pixel is, from 0 to 255. */
+    const opacity = (x: number, y: number) => data[(y * width + x) * 4 + 3] ?? 0;
+    let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let y = 1; y < height; y += 1) {
+      for (let x = 1; x < width; x += 1) {
+        const step = Math.max(Math.abs(opacity(x, y) - opacity(x - 1, y)), Math.abs(opacity(x, y) - opacity(x, y - 1)));
+        if (step < 12) continue;
+        [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+      }
+    }
+    return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
+  }, png.toString('base64'));
+  if (!Number.isFinite(box.width)) throw new Error('Nothing is drawn');
+  return { ...box, x: box.x + clip.x, y: box.y + clip.y };
+}
+
+/** Returns the average brightness (0–255) of a small square around a point of the page. */
+export async function brightnessAt(page: Page, x: number, y: number): Promise<number> {
+  const png = await page.screenshot({ clip: { x: x - 4, y: y - 4, width: 9, height: 9 } });
+  return page.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    if (!context) throw new Error('2D canvas is not available');
+    context.drawImage(bitmap, 0, 0);
+    const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    return data.reduce((sum, value, index) => (index % 4 === 3 ? sum : sum + value), 0) / ((data.length / 4) * 3);
+  }, png.toString('base64'));
+}

@@ -13,7 +13,7 @@ import { clamp01, pulse, ramp } from '../drawing/motion.ts';
 import { LINE, TextLines, wrapText } from '../drawing/TextLines.tsx';
 import { buildNeuron, type NeuronShape } from '../drawing/neuronShape.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
-import { change, interval, LONGEST, PAIRS, strength, TRAVEL } from './stdpModel.ts';
+import { change, interval, LONGEST, PAIRS, strength, SWEEP, TRAVEL } from './stdpModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
 type LabelId = 'sender' | 'receiver' | 'synapse';
@@ -61,7 +61,7 @@ const COMPACT: Layout = {
   receiver: buildNeuron({ body: { x: 150, y: 206 }, scale: 0.3, angle: 90, axon: [{ x: 150, y: 256 }, { x: 148, y: 320 }] }),
   synapse: { x: 150, y: 124 },
   bulb: 10,
-  panel: { x: 230, width: 146, title: 14, rows: { sender: 24, receiver: 48, size: 17 }, curveTitle: 92, zero: 180, unit: 52, floor: 240 },
+  panel: { x: 230, width: 146, title: 14, rows: { sender: 24, receiver: 48, size: 17 }, curveTitle: 92, zero: 186, unit: 58, floor: 254 },
   labels: {
     sender: { at: { x: 220, y: 20 }, anchor: 'end' },
     receiver: { at: { x: 4, y: 290 } },
@@ -73,7 +73,6 @@ const COMPACT: Layout = {
 const hebb = phaseRange(hebbianStdp, 'hebb');
 const before = phaseRange(hebbianStdp, 'before');
 const after = phaseRange(hebbianStdp, 'after');
-const windowPhase = phaseRange(hebbianStdp, 'window');
 const variety = phaseRange(hebbianStdp, 'variety');
 
 /** Below this width the numbers of the graph would touch. */
@@ -126,18 +125,19 @@ const PanelFrame = memo(function PanelFrame({ panel, texts }: { panel: Panel; te
       <text className={styles.chartTitle} x={x} y={floor - 4}>
         {texts.weaker}
       </text>
-      {/* On a narrow graph the unit has its own line, and the zero is left out: the vertical line already marks it. */}
-      {(narrow ? [-60, -20, 20, 60] : [-50, -20, 0, 20, 50]).map((gap) => (
-        <text key={gap} className={styles.axisText} x={along(panel, gap)} y={floor + 18} textAnchor="middle">
-          {gap === 0 ? '0' : `${gap < 0 ? '−' : '+'}${Math.abs(gap)}`}
-          {gap === 50 && !narrow ? ' ms' : ''}
-        </text>
-      ))}
-      {narrow && (
-        <text className={styles.axisText} x={middle} y={floor + 56} textAnchor="middle">
-          ms
-        </text>
-      )}
+      {/* A narrow graph has room for the ends and the zero only. The last number, which carries the unit, ends with the graph. */}
+      {(narrow ? [-60, 0, 60] : [-50, -20, 0, 20, 50]).map((gap, index, { length }) => {
+        const last = index === length - 1;
+        const flush = narrow && last;
+        return (
+          <g key={gap}>
+            <line className={styles.axis} x1={along(panel, gap)} x2={along(panel, gap)} y1={zero - 3} y2={zero + 3} />
+            <text className={styles.axisText} x={flush ? x + width : along(panel, gap)} y={floor + 18} textAnchor={flush ? 'end' : 'middle'}>
+              {`${gap === 0 ? '' : gap < 0 ? '−' : '+'}${Math.abs(gap)}${last ? ' ms' : ''}`}
+            </text>
+          </g>
+        );
+      })}
       <text className={styles.axisText} x={narrow ? x : along(panel, -35)} y={floor + 38} textAnchor={narrow ? 'start' : 'middle'}>
         ← {texts.receiverFirst}
       </text>
@@ -180,8 +180,8 @@ function Scene({ time, compact }: SceneProps) {
   const { rows } = panel;
   const glow = { sender: firing('sender', time), receiver: firing('receiver', time) };
   const spot = { x: along(panel, gap), y: panel.zero - change(gap) * panel.unit };
-  const opposite = ramp(time, variety.start + 0.6, variety.start + 1.6);
-  const swept = pulse(time, windowPhase.start + 1.2, variety.start + 1, 0.4);
+  const opposite = ramp(time, variety.start + 1.5, variety.start + 2.5);
+  const swept = pulse(time, SWEEP.start, variety.start + 1, 0.4);
 
   return (
     <>
@@ -205,7 +205,7 @@ function Scene({ time, compact }: SceneProps) {
           x={verdict.x}
           y={verdict.y}
           textAnchor="middle"
-          opacity={pulse(time, phase.start + 2.2, phase.end + 0.2, 0.4)}
+          opacity={pulse(time, phase.start + 2.8, phase.end + 0.2, 0.4)}
         >
           {pick(texts[word])}
         </text>

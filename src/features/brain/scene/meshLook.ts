@@ -41,6 +41,8 @@ export interface MeshLook {
   muted: boolean;
   /** True replaces the region colour with the accent colour that all regions share. */
   accented: boolean;
+  /** True makes the neutral tissue colour a little darker, to tell regions from the white matter around them. */
+  shaded: boolean;
   lit: 'none' | 'hovered' | 'selected';
   /** True tints the mesh with the colour of wrong answers. Add a sign to the page: colour alone is not enough. */
   missed: boolean;
@@ -70,13 +72,16 @@ const UNCOVER: Readonly<Record<Cover, { glass: readonly Layer[]; hidden: readonl
   inside: { glass: ['cortex', 'deep', 'brainstem-cerebellum'], hidden: ['white-matter'] },
 };
 
+/** Tells whether the white matter is now on the outside. */
+const isWhiteMatterOutside = (visibleLayers: readonly Layer[]) =>
+  visibleLayers.includes('white-matter') && !visibleLayers.includes('cortex');
+
 /**
  * Tells whether a mesh lies inside the white matter that is now on the outside. Without the cortex a few deep regions
  * would stick out of it as coloured lumps. The corpus callosum is white matter itself, so it stays.
  */
 function isBuried(mesh: string, layer: Layer, visibleLayers: readonly Layer[]): boolean {
-  const isOutside = visibleLayers.includes('white-matter') && !visibleLayers.includes('cortex');
-  return isOutside && layer === 'deep' && mesh !== 'corpus-callosum';
+  return isWhiteMatterOutside(visibleLayers) && layer === 'deep' && mesh !== 'corpus-callosum';
 }
 
 /** Returns what has to move out of the way of one region. */
@@ -110,6 +115,7 @@ export function getMeshLook(mesh: string, view: SceneView): MeshLook {
     solid,
     muted: !isHighlighted && (isNeutral || (dimOthers && highlighted.length > 0)),
     accented: isNeutral,
+    shaded: isNeutral && regionOfMesh(mesh) !== null && isWhiteMatterOutside(visibleLayers),
     lit: isHighlighted ? 'selected' : isHovered ? 'hovered' : 'none',
     missed: isMissed,
     tier: layer === 'deep' || (isMissed && REGION_VIEWS[missed].cover !== 'surface') ? 1 : 0,

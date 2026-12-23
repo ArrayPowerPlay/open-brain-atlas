@@ -7,10 +7,16 @@ import { keyframes, ramp } from '../drawing/motion.ts';
 export const REST = -70;
 export const THRESHOLD = -55;
 
-/** Rise time of one input's effect in seconds; the effect has faded after about seven times as long. */
-const RISE = 0.9;
-const EXCITATION = 7;
-const INHIBITION = -10;
+/** Course of one input's effect in seconds: it rises, holds for a moment, and has faded at the end. */
+const EFFECT = { risen: 2, fading: 2.6, gone: 4.6 };
+/** Largest effect of one input in millivolts. Three excitatory ones are just enough to reach the threshold. */
+const EXCITATION = 5.15;
+const INHIBITION = -6.6;
+/** Seconds until the effect of a signal is at its peak. */
+export const EFFECT_SECONDS = EFFECT.risen;
+
+/** Seconds a signal travels along an input fibre before it arrives. */
+export const TRAVEL = 1.9;
 
 /** One signal reaching the neuron. Inputs 0–2 are excitatory, input 3 is inhibitory. */
 interface Arrival {
@@ -19,23 +25,22 @@ interface Arrival {
 }
 
 /** Three excitatory signals in quick succession. */
-const volley = (time: number): Arrival[] => [0, 1, 2].map((input) => ({ input, time: time + input * 0.35 }));
+const volley = (time: number): Arrival[] => [0, 1, 2].map((input) => ({ input, time: time + input * 0.5 }));
 
-const spikePhase = phaseRange(excitationInhibition, 'spike');
 const balance = phaseRange(excitationInhibition, 'balance');
 
 /** Every signal of the scene, in the order of the phases. */
 export const ARRIVALS: readonly Arrival[] = [
-  { input: 1, time: phaseRange(excitationInhibition, 'single').start + 1.3 },
-  ...volley(spikePhase.start - 1.1),
-  { input: 3, time: phaseRange(excitationInhibition, 'inhibition').start + 1.3 },
-  { input: 3, time: balance.start + 1.4 },
-  ...volley(balance.start + 1.5),
+  { input: 1, time: phaseRange(excitationInhibition, 'single').start + 1.6 + TRAVEL },
+  ...volley(phaseRange(excitationInhibition, 'summation').start + 2 + TRAVEL),
+  { input: 3, time: phaseRange(excitationInhibition, 'inhibition').start + 1.6 + TRAVEL },
+  { input: 3, time: balance.start + 1.6 + TRAVEL },
+  ...volley(balance.start + 1.7 + TRAVEL),
 ];
 
-/** The effect of one signal some seconds after it arrived: a quick rise and a slow fade. */
+/** The effect of one signal some seconds after it arrived. */
 const effect = ({ input }: Arrival, age: number) =>
-  age <= 0 ? 0 : (input === 3 ? INHIBITION : EXCITATION) * (age / RISE) * Math.exp(1 - age / RISE);
+  (input === 3 ? INHIBITION : EXCITATION) * ramp(age, 0, EFFECT.risen) * (1 - ramp(age, EFFECT.fading, EFFECT.gone));
 
 /** Voltage from the inputs alone, without firing. */
 const summed = (time: number) =>
@@ -53,10 +58,13 @@ export const SPIKE_TIME = findSpike();
 /** The action potential, in seconds after firing. */
 const spike = keyframes([
   [0, THRESHOLD],
-  [0.45, 30],
-  [1.1, -76],
-  [2.6, REST],
+  [0.6, 30],
+  [1.6, -76],
+  [3.6, REST],
 ]);
+
+/** When the action potential travels along the axon and through its terminals, in seconds after firing. */
+export const JOURNEY = { axon: 2.7, terminals: 2.1, end: 3.8 };
 
 /** Voltage at the start of the axon in millivolts. An action potential overrides what is left of the inputs. */
 export function voltage(time: number): number {
@@ -73,9 +81,6 @@ export const excitement = (time: number) => {
   return Math.min(1, Math.max(-1, level));
 };
 
-/** Seconds a signal travels along an input fibre before it arrives. */
-const TRAVEL = 1;
-
 /** Returns how far (0–1) the current signal of an input has travelled, or undefined when there is none. */
 export function inputProgress(input: number, time: number): number | undefined {
   const arrival = ARRIVALS.find((item) => item.input === input && time >= item.time - TRAVEL && time < item.time + 0.25);
@@ -87,7 +92,7 @@ export const inputGlow = (input: number, time: number) =>
   Math.min(
     1,
     ARRIVALS.filter((arrival) => arrival.input === input).reduce(
-      (total, { time: at }) => total + ramp(time, at - 0.1, at + 0.15) * (1 - ramp(time, at + 0.4, at + 1.6)),
+      (total, { time: at }) => total + ramp(time, at - 0.1, at + 0.15) * (1 - ramp(time, at + 1, at + EFFECT.fading)),
       0,
     ),
   );

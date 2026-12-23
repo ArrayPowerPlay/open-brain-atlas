@@ -22,13 +22,16 @@ export function change(interval: number): number {
   return interval >= 0 ? Math.exp(-distance / 17) * jump : -0.6 * Math.exp(-distance / 34) * jump;
 }
 
+/** When the window phase runs through all intervals, from B far ahead to A far ahead. */
+export const SWEEP = { start: windowPhase.start + 1.5, end: windowPhase.end - 0.9 };
+
 /** Interval between the spikes at a moment of the scene. The window phase sweeps over all of them. */
 export const interval = keyframes([
-  [after.start - 0.2, 10],
-  [after.start + 0.5, -10],
-  [windowPhase.start, -10],
-  [windowPhase.start + 1.2, -LONGEST],
-  [windowPhase.end - 1, LONGEST],
+  [after.start + 0.2, 10],
+  [after.start + 1, -10],
+  [windowPhase.start + 0.2, -10],
+  [SWEEP.start, -LONGEST],
+  [SWEEP.end, LONGEST],
   [windowPhase.end - 0.4, LONGEST],
   [variety.start + 1, 10],
 ]);
@@ -51,18 +54,18 @@ function pair(sender: number): Pair {
 
 /** Every pair of spikes, in order. */
 export const PAIRS: readonly Pair[] = [
-  hebb.start + 1.2, hebb.start + 3.6, hebb.start + 6,
-  before.start + 0.7, before.start + 2.9, before.start + 5.1, before.start + 7.3,
-  after.start + 1.4, after.start + 3.6, after.start + 5.8,
-  windowPhase.start + 2.8, windowPhase.start + 5.6,
-  variety.start + 1.5, variety.start + 4.2, variety.start + 6.2,
+  hebb.start + 1.6, hebb.start + 3.8, hebb.start + 6,
+  before.start + 1.6, before.start + 3.5, before.start + 5.4, before.start + 7.3,
+  after.start + 1.8, after.start + 3.7, after.start + 5.6,
+  windowPhase.start + 2.8, windowPhase.start + 5.2, windowPhase.start + 7.6,
+  variety.start + 1.8, variety.start + 4.2, variety.start + 6.2,
 ].map(pair);
 
 /** Strength of the synapse, 1 at the start. Each pair moves it a step; it starts afresh for the window phase. */
 export function strength(time: number): number {
   if (time >= windowPhase.start) {
     const settled = 1 - ramp(time, windowPhase.start, windowPhase.start + 1);
-    const swept = pulse(time, windowPhase.start + 1, windowPhase.end, 0.5);
+    const swept = pulse(time, SWEEP.start, windowPhase.end, 0.5);
     return 1 + settled * (strength(windowPhase.start - 0.001) - 1) + 0.6 * swept * change(interval(time));
   }
   return PAIRS.filter(({ sender }) => sender >= before.start).reduce((total, { sender, receiver }) => {

@@ -45,3 +45,9 @@ export function searchRegions(input: string): RegionId[] {
     .sort((a, b) => a.score - b.score)
     .map(({ id }) => id);
 }
+
+/** Tells whether a query is the complete name of a region, or another name for it. */
+export function isRegionName(input: string): boolean {
+  const query = normalizeText(input);
+  return INDEX.some(({ names, aliases }) => names.includes(query) || aliases.includes(query));
+}

@@ -2,7 +2,7 @@
  * Tests for finding regions by name.
  */
 import { describe, expect, it } from 'vitest';
-import { normalizeText, searchRegions } from './searchRegions.ts';
+import { isRegionName, normalizeText, searchRegions } from './searchRegions.ts';
 
 describe('normalizeText', () => {
   it.each([
@@ -48,5 +48,12 @@ describe('searchRegions', () => {
     expect(searchRegions('  ')).toEqual([]);
     expect(searchRegions('xyz')).toEqual([]);
     expect(searchRegions('hippo xyz')).toEqual([]);
+  });
+});
+
+describe('isRegionName', () => {
+  it('knows complete names and aliases in both languages, however they are typed', () => {
+    for (const query of ['Hippocampus', 'hoi hai ma', 'Hồi hải mã', 'seahorse']) expect(isRegionName(query)).toBe(true);
+    for (const query of ['', 'hippo', 'memory']) expect(isRegionName(query)).toBe(false);
   });
 });

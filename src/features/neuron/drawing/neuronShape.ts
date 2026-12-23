@@ -58,6 +58,7 @@ export interface NeuronShape {
   axonPoints: Point[];
   /** Centres of the bulbs at the ends of the terminals. */
   terminalTips: readonly Point[];
+  /** From the axon hillock, where a neuron's own signal starts, to the end of the axon. */
   axonLine: string;
   /** From the end of the axon to each terminal. */
   terminalLines: string[];
@@ -92,6 +93,8 @@ export function buildNeuron({ body, scale, angle = 0, axon, terminals = [] }: Ne
   const hillockEnd = place({ x: 92, y: 0 });
   const hillock = curve([place({ x: 18, y: 0 }), place({ x: 54, y: 0 }), hillockEnd]);
   const axonPoints = curve([hillockEnd, ...axon]);
+  // A neuron's own signal starts here, just outside the round cell body, and not in its middle.
+  const signalStart = place({ x: 52, y: 0 });
   const end = axonPoints.at(-1)!;
   const beforeEnd = axonPoints.at(-6)!;
   const twigs = terminals.map((tip) => {
@@ -138,7 +141,7 @@ export function buildNeuron({ body, scale, angle = 0, axon, terminals = [] }: Ne
     dendriteTips: routes.map((points) => points[0]!),
     axonPoints,
     terminalTips: terminals,
-    axonLine: smoothPath([...hillock, ...axonPoints]),
+    axonLine: smoothPath([signalStart, ...axonPoints]),
     terminalLines: twigs.map((points) => smoothPath(points)),
   };
 }

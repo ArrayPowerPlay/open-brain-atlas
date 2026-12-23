@@ -25,7 +25,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
 import { useTheme } from '../../../theme/theme.ts';
 import styles from './BrainCanvas.module.css';
-import { BrainModel } from './brainModel.ts';
+import { BrainModel, type Hit } from './brainModel.ts';
 import type { Inset } from './cameraMath.ts';
 import { CameraRig } from './cameraRig.ts';
 import { MarkerLayer, type BrainMarker, type MarkerLayerHandle } from './MarkerLayer.tsx';
@@ -40,8 +40,6 @@ const MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
 const FIELD_OF_VIEW = 28;
 /** Radius of the sphere to fit when the whole brain is shown. Slightly tight: the brain is not a sphere. */
 const HOME_RADIUS = 1.06;
-/** For other opening views: how much of the box around the regions to fit. Its corners are always empty. */
-const HOME_FIT = 0.74;
 /** Nearer than this to the right edge, in pixels, the name of the hovered region hangs to the left of the pointer. */
 const TOOLTIP_ROOM = 380;
 /** How far, in pixels, a pointer may move between press and release and still count as a click. */
@@ -67,7 +65,7 @@ export interface BrainCanvasHandle {
 
 /** An opening view chosen by the page. */
 export interface HomeView {
-  /** Regions to fit into the picture, or null for the whole brain. */
+  /** Regions to bring near the middle of a picture that shows everything visible, or null for the whole brain. */
   regions: readonly RegionId[] | null;
   direction: Direction;
 }
@@ -101,6 +99,8 @@ export interface BrainCanvasProps {
   getHoverLabel?: (region: RegionId) => ReactNode;
   /** Called on a click or tap on a region. Dragging does not count. Without it, regions do not react. */
   onRegionClick?: (region: RegionId) => void;
+  /** Called on a click or tap on white matter, which is no region. Only together with `onRegionClick`. */
+  onTissueClick?: () => void;
   /** Called every time the visitor starts to rotate, zoom, pan or click. */
   onInteract?: () => void;
   ref?: Ref<BrainCanvasHandle>;
@@ -108,8 +108,8 @@ export interface BrainCanvasProps {
 
 /** What the pointer handlers need from the scene inside the canvas. */
 interface SceneHandle extends BrainCanvasHandle {
-  /** Returns the region at a point given in pixels from the top left of the canvas. */
-  pick: (x: number, y: number) => RegionId | null;
+  /** Returns what is at a point given in pixels from the top left of the canvas, or null beside the brain. */
+  pick: (x: number, y: number) => Hit | null;
   /** Asks for a new frame, for example after a label changed its size. */
   refresh: () => void;
 }
@@ -203,7 +203,7 @@ function Scene({
   // The first view is only the starting point; later ones arrive through setView.
   const [model] = useState(() => new BrainModel(scene, view));
   const [bounds] = useState(() => model.getBounds(null));
-  const [outline] = useState(() => model.getOutline({ whole: true }));
+  const [outline] = useState(() => model.getOutline('whole'));
   const rig = useRef<CameraRig | null>(null);
   const wasMoving = useRef(false);
   const [tracker] = useState(() => new MarkerTracker(model));
@@ -260,8 +260,11 @@ function Scene({
   /** Flies to the opening view that the page asked for. */
   const showHome = useCallback(
     ({ regions, direction }: HomeView) => {
-      const { center, radius } = regions ? model.getBounds(regions) : bounds;
-      rig.current?.show({ center, radius: regions ? radius * HOME_FIT : HOME_RADIUS, direction });
+      rig.current?.show(
+        regions
+          ? { points: model.getOutline('visible'), lean: model.getBounds(regions).center, direction }
+          : { center: bounds.center, radius: HOME_RADIUS, direction },
+      );
     },
     [model, bounds],
   );
@@ -308,7 +311,7 @@ function Scene({
       pick: (x, y) => {
         const { clientWidth, clientHeight } = gl.domElement;
         raycaster.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), camera);
-        return model.pick(raycaster);
+        return model.hit(raycaster);
       },
     };
   }, [camera, gl, home, showHome, model, wake]);
@@ -380,6 +383,7 @@ export default function BrainCanvas({
   inset,
   getHoverLabel,
   onRegionClick,
+  onTissueClick,
   onInteract,
   ref,
 }: BrainCanvasProps) {
@@ -455,7 +459,7 @@ export default function BrainCanvas({
     if (pendingHover.current) cancelAnimationFrame(pendingHover.current);
     pendingHover.current = requestAnimationFrame(() => {
       pendingHover.current = 0;
-      setHovered(scene.current?.pick(x, y) ?? null);
+      setHovered(scene.current?.pick(x, y)?.region ?? null);
     });
   };
 
@@ -467,8 +471,9 @@ export default function BrainCanvas({
     const tolerance = event.pointerType === 'touch' ? CLICK_TOLERANCE.touch : CLICK_TOLERANCE.mouse;
     if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > tolerance) return;
     const { x, y } = locate(event);
-    const region = scene.current?.pick(x, y);
-    if (region) onRegionClick(region);
+    const hit = scene.current?.pick(x, y);
+    if (hit?.region) onRegionClick(hit.region);
+    else if (hit) onTissueClick?.();
   };
 
   const hoverLabel = hovered && getHoverLabel?.(hovered);

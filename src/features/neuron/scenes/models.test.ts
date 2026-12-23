@@ -94,8 +94,10 @@ describe('summation model', () => {
     expect(peak('single')).toBeLessThan(sum.THRESHOLD);
   });
 
-  it('fires when three excitatory inputs add up, right when the text says so', () => {
-    expect(Math.abs(sum.SPIKE_TIME - phaseRange(excitationInhibition, 'spike').start)).toBeLessThan(0.3);
+  it('fires when three excitatory inputs add up, a moment after the text about it appears', () => {
+    const wait = sum.SPIKE_TIME - phaseRange(excitationInhibition, 'spike').start;
+    expect(wait).toBeGreaterThan(1.4);
+    expect(wait).toBeLessThan(2);
     expect(sum.voltage(sum.SPIKE_TIME)).toBeCloseTo(sum.THRESHOLD, 0);
     expect(peak('spike')).toBeGreaterThan(20);
   });

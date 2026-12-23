@@ -111,6 +111,7 @@ export const vi: Record<MessageKey, string> = {
   'quiz.mode.find-region.hint': 'Xoay não để nhìn quanh. Có vùng nằm bên trong: bóc bớt các lớp để thấy chúng.',
   'quiz.mode.find-region.mark': 'Đánh dấu một vùng trên não',
   'quiz.mode.find-region.marked': 'Đã đánh dấu một vùng',
+  'quiz.mode.find-region.tissue': 'Đây là chất trắng, không phải vùng trong quiz. Các vùng sẫm màu hơn.',
   'quiz.mode.find-region.choose': 'Chọn vùng này',
   'quiz.mode.find-region.describe': 'Trả lời không cần não 3D',
   'quiz.mode.find-region.describe.hide': 'Ẩn các mô tả',

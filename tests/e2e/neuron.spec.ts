@@ -2,8 +2,10 @@
  * End-to-end tests for the neuron scenes: playing, slow motion, dragging the timeline and moving between scenes.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { dopaminePredictionError, hebbianStdp, neuronScenes, phaseRange, synapse, type NeuronScene } from '../../src/data/neuron/index.ts';
+import { dopaminePredictionError, hebbianStdp, ltpLtd, neuronScenes, phaseRange, synapse, type NeuronScene } from '../../src/data/neuron/index.ts';
 import { MAX_FRAME_SECONDS } from '../../src/features/neuron/clock/clock.ts';
+import { CROSSING, TESTS } from '../../src/features/neuron/scenes/plasticityModel.ts';
+import { CALCIUM_DEPARTURES, CALCIUM_SECONDS } from '../../src/features/neuron/scenes/synapseModel.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
 const speed = (page: Page) => page.getByRole('slider', { name: 'Speed' });
@@ -393,6 +395,96 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         else expect(seen).toBeGreaterThan(30);
       });
     }
+  });
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`names while things happen at ${viewport.width}×${viewport.height}`, () => {
+    useScreen(viewport);
+
+    /**
+     * Returns what is wrong at some moments of the open scene: a label that cannot be seen, whose line ends on something
+     * else than the thing it names, or too few ions with their symbol.
+     */
+    const check = (page: Page, moments: number[], label: string, ion: string, least: number) =>
+      page.evaluate(
+        async (wanted) => {
+          const { visibility, seek } = (window as unknown as ProbedWindow).probe;
+          const problems: string[] = [];
+          for (const time of wanted.moments) {
+            await seek(time);
+            const group = document.querySelector(`main button svg [data-names="${wanted.label}"]`);
+            if (!group || visibility(group) < 0.9) {
+              problems.push(`no label at ${time.toFixed(1)} s`);
+              continue;
+            }
+            const { left, right, top, bottom } = group.querySelector('[class*=leaderEnd]')!.getBoundingClientRect();
+            const thing = document
+              .elementsFromPoint((left + right) / 2, (top + bottom) / 2)
+              .map((element) => element.closest('[data-part]'))
+              .find((element) => element && visibility(element) > 0.2)
+              ?.getAttribute('data-part');
+            if (thing !== wanted.label) problems.push(`the label ends on ${thing} at ${time.toFixed(1)} s`);
+            const ions = [...document.querySelectorAll(`main button svg g[data-part="${wanted.ion}"]`)];
+            const seen = ions.filter((element) => element.querySelector('text') && visibility(element) > 0.6).length;
+            if (seen < wanted.least) problems.push(`${seen} named ions at ${time.toFixed(1)} s`);
+          }
+          return problems;
+        },
+        { moments, label, ion, least },
+      );
+
+    test('the calcium channel keeps its name while Ca²⁺ passes', async ({ page }) => {
+      await openScene(page, synapse);
+      const moments = CALCIUM_DEPARTURES.flatMap((departure) => [0.3, 0.5, 0.7].map((share) => departure + CALCIUM_SECONDS * share));
+      expect(await check(page, moments, 'calciumChannel', 'calcium', 6)).toEqual([]);
+    });
+
+    test('the AMPA receptor has its name while Na⁺ flows in, and the ions carry their symbol', async ({ page }) => {
+      await openScene(page, ltpLtd);
+      const moments = [0.4, 0.7, 1, 1.3, 1.6].map((age) => TESTS.before + CROSSING + age);
+      expect(await check(page, moments, 'ampa', 'sodium', 2)).toEqual([]);
+    });
+  });
+}
+
+test.describe('on a very small phone', () => {
+  useScreen({ width: 320, height: 568 });
+
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(locale, () => {
+      test.use({ locale });
+
+      test('the whole picture and the whole explanation of every step are visible together', async ({ page }) => {
+        for (const scene of neuronScenes) {
+          await openScene(page, scene, locale === 'vi-VN');
+          const hidden = await page.evaluate(() => {
+            const top = document.querySelector('header')!.getBoundingClientRect().bottom;
+            const bottom = document.querySelector('header nav')!.getBoundingClientRect().top;
+            return [document.querySelector('main button svg')!, ...document.querySelectorAll('main article h3, main article h3 + p')]
+              .filter((part) => !part.closest('section'))
+              .map((part) => ({ name: part.textContent.slice(0, 30), box: part.getBoundingClientRect() }))
+              .filter(({ box }) => box.top < top || box.bottom > bottom)
+              .map(({ name, box }) => `${name}: ${Math.round(box.top)}–${Math.round(box.bottom)}, visible ${top}–${bottom}`);
+          });
+          expect.soft(hidden, scene.id).toEqual([]);
+        }
+      });
+    });
+  }
+});
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`graph of the timing at ${viewport.width}×${viewport.height}`, () => {
+    useScreen(viewport);
+
+    test('has a zero in the middle, and its unit stands beside a number', async ({ page }) => {
+      await openScene(page, hebbianStdp);
+      const texts = await page.locator('main button svg text').allTextContents();
+      expect(texts).toContain('0');
+      expect(texts).not.toContain('ms');
+      expect(texts.filter((text) => /^\+\d+ ms$/.test(text))).toHaveLength(1);
+    });
   });
 }
 

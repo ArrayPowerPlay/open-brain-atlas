@@ -17,21 +17,21 @@ interface Run {
 }
 
 /** Seconds a signal needs when both axons are compared. */
-const RACE_SECONDS: Record<Axon, number> = { bare: 5.2, wrapped: 1.7 };
+const RACE_SECONDS: Record<Axon, number> = { bare: 5.4, wrapped: 1.7 };
 
 /** When both signals of the race start. */
-export const RACE_LAUNCH = phaseRange(myelin, 'race').start + 0.9;
-const speeds = phaseRange(myelin, 'speeds').start + 0.9;
+export const RACE_LAUNCH = phaseRange(myelin, 'race').start + 1.6;
+const speeds = phaseRange(myelin, 'speeds').start + 1.7;
 
 /** The runs of each axon. The first one of the myelinated axon is slower, so that each jump can be followed. */
-const RUNS: Record<Axon, readonly Run[]> = {
+export const RUNS: Record<Axon, readonly Run[]> = {
   bare: [
-    { launch: phaseRange(myelin, 'bare').start + 0.7, seconds: 5.2 },
+    { launch: phaseRange(myelin, 'bare').start + 1.6, seconds: 5.4 },
     { launch: RACE_LAUNCH, seconds: RACE_SECONDS.bare },
     { launch: speeds, seconds: RACE_SECONDS.bare },
   ],
   wrapped: [
-    { launch: phaseRange(myelin, 'jumping').start + 0.7, seconds: 5.6 },
+    { launch: phaseRange(myelin, 'jumping').start + 1.6, seconds: 5.8 },
     { launch: RACE_LAUNCH, seconds: RACE_SECONDS.wrapped },
     { launch: speeds, seconds: RACE_SECONDS.wrapped },
   ],

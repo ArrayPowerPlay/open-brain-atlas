@@ -44,7 +44,7 @@ export class MarkerTracker {
   reset(regions: readonly RegionId[]) {
     this.regions = regions;
     this.anchors.clear();
-    this.outline = regions.length > 0 ? this.model.getOutline() : [];
+    this.outline = regions.length > 0 ? this.model.getOutline('solid') : [];
   }
 
   /**

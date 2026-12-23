@@ -76,10 +76,10 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 
 ## 8. Soát và hoàn thiện
 - [x] Sửa E2E chập chờn trên GitHub Actions: tìm nguyên nhân từng test (xem `docs/decisions.md`), chia E2E ra 4 máy
-- [~] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
-- [~] Sửa lỗi, soát lại
+- [x] Agent soát thiết kế (Opus 5.6, high) xem toàn bộ web, trả danh sách lỗi theo mức độ
+- [x] Sửa lỗi, soát lại
 - [~] Kiểm tra tốc độ tải và độ mượt. Tải lần đầu 3,4 MB; giả lập 4G 9 Mbit/s: giao diện 0,8 giây, não hiện xong 4,4 giây (đo trên bản đã đăng). Chưa đo được độ mượt trên card đồ hoạ thật
-- [ ] Toàn bộ test, lint, build đều qua
+- [x] Toàn bộ test, lint, build đều qua
 - [ ] Mở bản đã đăng trên GitHub Pages, xem bằng mắt lần cuối
 - [x] README có ảnh chụp thật và link web
 
@@ -107,3 +107,4 @@ Mỗi giai đoạn: test trước, code, kiểm tra bằng mắt nếu có giao 
 - 23/12 06:36: Xong quiz chế độ 3 và sửa E2E chập chờn. 1158 unit qua; E2E 136 qua, 1 trượt: hình "areas" của "Vùng bị che" trên điện thoại đo vị trí khi nhãn còn đang dời (lặp lại 2/8 lần), đang sửa. Soát thiết kế vòng 1: 0 nặng, 8 vừa, 14 nhẹ. Đang làm (chưa commit): một agent sửa tab Neuron, một agent sửa não 3D, quiz và hai tab đọc. Tiếp theo: soát vòng 2, README, xem bản trên web.
 - 23/12 07:24: Đã sửa xong lỗi soát vòng 1 (trừ đốm nhỏ ở mặt dưới não, cần dựng lại mô hình). 1195 unit và 179 E2E qua, không trượt. GitHub Actions xanh từ 06:38. Đang làm: soát vòng 2. README đã viết lại nhưng chưa commit, còn chờ ảnh ở docs/images. Tiếp theo: sửa lỗi vòng 2, đo tốc độ tải, chụp ảnh README, xem bản trên web.
 - 23/12 12:28: Đã sửa xong lỗi soát vòng 2 (1 nặng, 5 vừa, 11 nhẹ), trừ hai điểm phải dựng lại mô hình. 1216 unit và 452 E2E qua, không trượt. Đang làm: soát vòng 3. Tiếp theo: sửa nếu còn lỗi nặng/vừa, chụp lại ảnh README, tự xem bản trên web, báo cáo cuối. Script phụ trợ lưu ở .work/tools/.
+- 23/12 13:37: Soát vòng 3: không còn lỗi nặng, "đăng được". Đã sửa 3 lỗi vừa và hầu hết lỗi nhẹ. 1314 unit và 486 E2E qua, không trượt. Còn lại: xem bản đã đăng, báo cáo cuối.

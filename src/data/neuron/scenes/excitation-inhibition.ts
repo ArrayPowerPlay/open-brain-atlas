@@ -17,13 +17,13 @@ export const excitationInhibition = defineScene({
       seconds: 8,
       title: { en: 'Four inputs', vi: 'Bốn đầu vào' },
       text: {
-        en: 'Three excitatory inputs (+) push this neuron towards firing; one inhibitory input (−) holds it back. Its voltage rests near −70 mV.',
-        vi: 'Ba đầu vào kích thích (+) đẩy neuron này tới gần mức phát xung, một đầu vào ức chế (−) kìm nó lại. Điện thế đang nghỉ ở khoảng −70 mV.',
+        en: 'Three excitatory inputs (+) push this neuron towards firing; one inhibitory input (−) holds it back. Its voltage rests near −70\u00a0mV.',
+        vi: 'Ba đầu vào kích thích (+) đẩy neuron này tới gần mức phát xung, một đầu vào ức chế (−) kìm nó lại. Điện thế đang nghỉ ở khoảng −70\u00a0mV.',
       },
     },
     {
       id: 'single',
-      seconds: 6,
+      seconds: 7.5,
       title: { en: 'One excitatory signal', vi: 'Một tín hiệu kích thích' },
       text: {
         en: 'One excitatory input fires. The voltage rises a little, misses the threshold for firing and fades away.',
@@ -44,13 +44,13 @@ export const excitationInhibition = defineScene({
       seconds: 7,
       title: { en: 'The neuron fires', vi: 'Neuron phát xung' },
       text: {
-        en: 'At the start of the axon, the total passes about −55 mV. The neuron fires an impulse, an action potential.',
-        vi: 'Ở đầu sợi trục, tổng điện thế vượt khoảng −55 mV. Neuron phát ra một xung (điện thế hoạt động) chạy dọc sợi trục.',
+        en: 'At the start of the axon, the total passes about −55\u00a0mV. The neuron fires an impulse, an action potential.',
+        vi: 'Ở đầu sợi trục, tổng điện thế vượt khoảng −55\u00a0mV. Neuron phát ra một xung (điện thế hoạt động) chạy dọc sợi trục.',
       },
     },
     {
       id: 'inhibition',
-      seconds: 5,
+      seconds: 7,
       title: { en: 'An inhibitory signal', vi: 'Một tín hiệu ức chế' },
       text: {
         en: 'Now only the inhibitory input fires. It pushes the voltage down, further from the threshold.',
@@ -59,7 +59,7 @@ export const excitationInhibition = defineScene({
     },
     {
       id: 'balance',
-      seconds: 7.5,
+      seconds: 8.5,
       title: { en: 'All four at once', vi: 'Cả bốn cùng lúc' },
       text: {
         en: 'The same three signals arrive together with the inhibitory one. The total stays below the threshold, so the neuron does not fire.',

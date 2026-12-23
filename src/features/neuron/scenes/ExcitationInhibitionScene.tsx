@@ -12,7 +12,7 @@ import { clamp01, pulse, ramp } from '../drawing/motion.ts';
 import { buildNeuron, type NeuronShape } from '../drawing/neuronShape.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
 import { VoltageGraph } from '../drawing/VoltageGraph.tsx';
-import { ARRIVALS, excitement, inputGlow, inputProgress, SPIKE_TIME, voltage } from './summationModel.ts';
+import { ARRIVALS, EFFECT_SECONDS, excitement, inputGlow, inputProgress, JOURNEY, SPIKE_TIME, voltage } from './summationModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
 /** An input fibre that ends in a bulb touching the neuron. */
@@ -127,7 +127,7 @@ function Scene({ time, compact }: SceneProps) {
   const { labels: texts } = excitationInhibition;
   const level = excitement(time);
   const fired = time - SPIKE_TIME;
-  const verdictTime = ARRIVALS.at(-1)!.time + 1.2;
+  const verdictTime = ARRIVALS.at(-1)!.time + EFFECT_SECONDS - 0.4;
   const start = neuron.axonPoints[0]!;
 
   return (
@@ -143,9 +143,9 @@ function Scene({ time, compact }: SceneProps) {
       <circle className={styles.nucleus} cx={neuron.body.x} cy={neuron.body.y} r={19 * neuron.scale} />
       <circle className={styles.nucleolus} cx={neuron.body.x + 5} cy={neuron.body.y - 4} r={6 * neuron.scale} />
       <Glow at={start} radius={48 * neuron.scale} strength={pulse(fired, 0, 1.4, 0.2)} />
-      <Signal path={neuron.axonLine} progress={clamp01(fired / 2.2)} width={5 * neuron.scale} length={0.3} />
+      <Signal path={neuron.axonLine} progress={clamp01(fired / JOURNEY.axon)} width={5 * neuron.scale} length={0.3} />
       {neuron.terminalLines.map((path) => (
-        <Signal key={path} path={path} progress={clamp01((fired - 1.6) / 1.2)} width={4 * neuron.scale} length={0.5} />
+        <Signal key={path} path={path} progress={clamp01((fired - JOURNEY.terminals) / (JOURNEY.end - JOURNEY.terminals))} width={4 * neuron.scale} length={0.5} />
       ))}
 
       {inputs.map(({ kind, end }, input) => (
@@ -180,7 +180,7 @@ function Scene({ time, compact }: SceneProps) {
         {...labels.trigger}
         part="axon"
         text={pick(texts.trigger)}
-        strength={pulse(time, summation.start + 0.3, spike.start + 0.4, 0.5) + pulse(time, balance.start + 0.3, verdictTime, 0.5)}
+        strength={pulse(time, summation.start + 0.3, SPIKE_TIME + 0.4, 0.5) + pulse(time, balance.start + 0.3, verdictTime, 0.5)}
       />
       <g opacity={pulse(time, SPIKE_TIME + 0.3, spike.end, 0.4)}>
         <text className={styles.verdict} {...labels.verdict.at} textAnchor={labels.verdict.anchor}>

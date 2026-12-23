@@ -33,7 +33,41 @@
 .scene {
   position: relative;
   height: clamp(13rem, 42dvh, 26rem);
+}
+
+/* The shadow under the brain fades out instead of ending at a line. */
+.scene [role='img'] {
   mask-image: linear-gradient(#000 85%, transparent);
+}
+
+/* A short message over the lower part of the brain, which can still be turned below it. */
+.tissue {
+  position: absolute;
+  right: var(--page-gutter);
+  left: var(--page-gutter);
+  display: grid;
+  justify-items: center;
+  padding-bottom: var(--space-2);
+  pointer-events: none;
+}
+
+.tissue p {
+  max-width: 24rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--text-sm);
+  text-align: center;
+  text-wrap: balance;
+  animation: appear var(--duration-base) var(--ease);
+}
+
+@keyframes appear {
+  from {
+    translate: 0 0.5rem;
+    opacity: 0;
+  }
 }
 
 /* Centres the message that replaces the brain when it cannot be loaded. */
@@ -42,11 +76,15 @@
   height: auto;
 }
 
+/* On small phones it lies over the lower edge of the scene, so that the button is always whole. */
 .answerBar {
+  position: sticky;
+  bottom: var(--tabbar-height);
   display: grid;
   justify-items: center;
   gap: var(--space-1);
-  padding: 0 var(--page-gutter);
+  padding: 0 var(--page-gutter) var(--space-2);
+  background: var(--color-bg);
 }
 
 .answerBar > :is(label, button) {
@@ -60,6 +98,10 @@
 
 .findAnswers:empty {
   display: none;
+}
+
+.intro:focus {
+  outline: none;
 }
 
 .hint {
@@ -154,6 +196,11 @@
   [data-answered='true'] .scene {
     height: clamp(11rem, 26dvh, 24rem);
   }
+
+  /* It speaks of turning the brain, which has made room for the descriptions. */
+  .findAnswers:has(ol) > .hint {
+    display: none;
+  }
 }
 
 @media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
@@ -161,6 +208,9 @@
     position: absolute;
     inset: 0;
     height: auto;
+  }
+
+  .scene [role='img'] {
     mask-image: none;
   }
 

@@ -11,6 +11,7 @@ import { Label } from '../drawing/Label.tsx';
 import { clamp01, mix, pulse, ramp } from '../drawing/motion.ts';
 import { buildNeuron, disc, type NeuronShape } from '../drawing/neuronShape.ts';
 import { Glow, Signal } from '../drawing/Signal.tsx';
+import { INCOMING, TRIP } from './anatomyModel.ts';
 import type { SceneDrawing, SceneProps } from './types.ts';
 
 type LabelId = keyof typeof neuronAnatomy.labels;
@@ -101,7 +102,8 @@ const COMPACT = createLayout(
 /** Labels that stay in the picture, faded, after their phase. The others appear only while they are explained. */
 const LASTING: readonly LabelId[] = ['dendrites', 'soma', 'hillock', 'axon', 'myelin', 'terminals'];
 
-const signal = phaseRange(neuronAnatomy, 'signal');
+/** Returns how much of a stretch of time has passed (0–1). */
+const passed = (time: number, { start, end }: { start: number; end: number }) => clamp01((time - start) / (end - start));
 
 /** Returns how strongly a part is highlighted (0–1). The part and its phase share one name. */
 function highlight(part: 'dendrites' | 'soma' | 'hillock' | 'axon' | 'myelin' | 'terminals', time: number): number {
@@ -154,14 +156,13 @@ function Scene({ time, compact }: SceneProps) {
   const { body, scale, parts } = neuron;
 
   // The trip: along the dendrites, into the cell body, along the axon, into the terminals.
-  const trip = time - signal.start;
-  const alongDendrites = clamp01((trip - 0.2) / 1.7);
-  const alongAxon = clamp01((trip - 2) / 2.9);
-  const alongTerminals = clamp01((trip - 4.3) / 1.5);
+  const alongDendrites = passed(time, TRIP.dendrites);
+  const alongAxon = passed(time, TRIP.axon);
+  const alongTerminals = passed(time, TRIP.terminals);
   // At first the cell appears from its centre outwards.
   const reveal = ramp(time, -0.3, 2.4);
   // Small incoming signals while dendrites are explained.
-  const arriving = clamp01((time - phaseRange(neuronAnatomy, 'dendrites').start - 1) / 2.4);
+  const arriving = passed(time, INCOMING);
   const greeting = clamp01((time - 1.6) / 2.4);
 
   return (
@@ -182,7 +183,7 @@ function Scene({ time, compact }: SceneProps) {
           </g>
         ))}
         <Highlight outlines={[parts.body]} strength={highlight('soma', time)} />
-        <Glow at={body} radius={105 * scale} strength={pulse(trip, 1.2, 3.2, 0.7)} />
+        <Glow at={body} radius={105 * scale} strength={pulse(time, TRIP.body.start, TRIP.body.end, 0.7)} />
         <circle className={styles.nucleus} data-part="nucleus" cx={body.x} cy={body.y} r={19 * scale} />
         <circle className={styles.nucleolus} cx={body.x + 5 * scale} cy={body.y - 4 * scale} r={6 * scale} />
         <Signal path={neuron.axonLine} progress={alongAxon} width={5 * Math.sqrt(scale)} length={0.2} />
@@ -203,7 +204,7 @@ function Scene({ time, compact }: SceneProps) {
         {neuron.terminalLines.map((path) => (
           <Signal key={path} path={path} progress={alongTerminals} width={3.5 * Math.sqrt(scale)} length={0.4} />
         ))}
-        <Highlight outlines={parts.terminals} strength={0.9 * ramp(trip, 5.1, 5.8)} />
+        <Highlight outlines={parts.terminals} strength={0.9 * ramp(time, TRIP.arrival.start, TRIP.arrival.end)} />
       </g>
       {(Object.keys(labels) as LabelId[]).map((id) => (
         <Label key={id} part={id} {...labels[id]} text={pick(neuronAnatomy.labels[id])} strength={labelStrength(id, time)} />

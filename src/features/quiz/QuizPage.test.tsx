@@ -37,6 +37,7 @@ vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
     keptRegions,
     getHoverLabel,
     onRegionClick,
+    onTissueClick,
     markers,
     missed,
     home,
@@ -55,6 +56,7 @@ vi.mock('../brain/scene/BrainCanvas.tsx', () => ({
     >
       {onRegionClick &&
         REGIONS.map(({ id }) => <button key={id} data-testid={`click-${id}`} onClick={() => onRegionClick(id)} />)}
+      {onTissueClick && <button data-testid="click-tissue" onClick={onTissueClick} />}
       {markers?.map(({ regionId, content, active }) => (
         <div key={regionId} data-testid={`marker-${regionId}`} data-active={active}>
           {content}
@@ -360,9 +362,26 @@ describe('find the region', () => {
     expect(scene).toHaveAttribute('data-highlighted', '');
   });
 
+  it('says that white matter cannot be marked, until something else happens', async () => {
+    const scene = await ask('insula');
+    const note = () => screen.queryByText(/^This is white matter/);
+    expect(note()).not.toBeInTheDocument();
+    await userEvent.click(screen.getByTestId('click-tissue'));
+    expect(note()?.closest('[role="status"]')).toBeInTheDocument();
+    expect(scene).toHaveAttribute('data-highlighted', '');
+    expect(screen.getByRole('button', { name: 'Mark a region on the brain' })).toBeDisabled();
+    await userEvent.click(screen.getByTestId('click-insula'));
+    expect(note()).not.toBeInTheDocument();
+    await userEvent.click(screen.getByTestId('click-tissue'));
+    expect(scene).toHaveAttribute('data-highlighted', 'insula');
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2' } });
+    expect(note()).not.toBeInTheDocument();
+  });
+
   it('can be answered with four descriptions instead of the brain', async () => {
     await ask('pons');
     await userEvent.click(screen.getByRole('button', { name: 'Answer without the 3D brain' }));
+    expect(screen.getByText('Which description fits?')).toHaveFocus();
     expect(options()).toHaveLength(4);
     await userEvent.click(screen.getByRole('button', { name: /bulging middle part of the brainstem/ }));
     expect(verdict()).toHaveTextContent('That’s right');

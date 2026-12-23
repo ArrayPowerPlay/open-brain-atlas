@@ -104,6 +104,43 @@ test('search works without accents and with the keyboard only', async ({ page })
   await expect(search(page)).toBeFocused();
 });
 
+test('search also finds regions by what they do, and says why', async ({ page }) => {
+  await open(page);
+  for (const query of ['memory', 'tri nho']) {
+    await search(page).fill(query);
+    await expect(page.getByRole('option', { name: /^Hippocampus/ })).toContainText('new memories of events and facts');
+  }
+  await search(page).fill('motor');
+  await expect(page.getByRole('option').first()).toHaveText('Motor cortex');
+  await expect(page.getByRole('option', { name: /^Thalamus/ })).toContainText('motor areas');
+  await search(page).fill('breathing');
+  await page.getByRole('option', { name: /^Medulla/ }).click();
+  await expect(page).toHaveURL(/#\/region\/medulla$/);
+});
+
+for (const locale of ['en-US', 'vi-VN']) {
+  test.describe(`the search box in ${locale}`, () => {
+    test.use({ locale });
+    test('shows its whole hint on small screens', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The sizes are set here, so one project is enough');
+      await page.goto('./');
+      for (const [width, height] of [[740, 360], [568, 320], [844, 390], [320, 568]] as const) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(() => document.fonts.ready);
+        const spare = await page.getByRole('combobox').evaluate((element) => {
+          const input = element as HTMLInputElement;
+          const style = getComputedStyle(input);
+          const context = document.createElement('canvas').getContext('2d');
+          if (!context) throw new Error('2D canvas is not available');
+          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          return input.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - context.measureText(input.placeholder).width;
+        });
+        expect(spare, `${width} by ${height}`).toBeGreaterThanOrEqual(1);
+      }
+    });
+  });
+}
+
 test('an address opens its region directly, and back and forward follow the visits', async ({ page }) => {
   await open(page, '#/region/insula');
   await expect(title(page)).toHaveText('Insula');

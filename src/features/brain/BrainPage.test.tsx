@@ -203,6 +203,22 @@ describe('search', () => {
     expect(searchBox()).toHaveValue('');
   });
 
+  it('also finds regions by what they do, after those with the name, and says why', async () => {
+    await open();
+    await userEvent.type(searchBox(), 'memory');
+    const option = await screen.findByRole('option', { name: /^Hippocampus/ });
+    expect(option).toHaveTextContent('new memories of events and facts');
+    expect(screen.queryByText(/No region matches/)).not.toBeInTheDocument();
+    await userEvent.clear(searchBox());
+    await userEvent.type(searchBox(), 'cereb');
+    const options = await screen.findAllByRole('option');
+    expect(options[0]).toHaveTextContent(/^Cerebellum$/);
+    expect(options.length).toBeGreaterThan(1);
+    // The complete name of a region leaves nothing to look for.
+    await userEvent.type(searchBox(), 'ellum');
+    expect(screen.getAllByRole('option')).toHaveLength(1);
+  });
+
   it('says when nothing matches, and Escape clears the box without closing the panel', async () => {
     await open('#/region/insula');
     await panel('Insula');

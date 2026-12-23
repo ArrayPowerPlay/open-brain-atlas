@@ -14,7 +14,7 @@ import { Glow, Signal } from '../drawing/Signal.tsx';
 import {
   BASELINE,
   blockAt,
-  BLOCKS,
+  BLOCKS, COMPARISON,
   currentRow,
   HIGHEST_RATE,
   JUICE,
@@ -239,12 +239,12 @@ function Outcome({ box, index, time }: { box: Box; index: number; time: number }
     x: box.x + ((moment - from) / (to - from)) * box.width,
     y: floor - (rate(trial, moment) / HIGHEST_RATE) * (floor - top),
   });
-  const shown = ramp(time, error.start + 0.5 + index * 0.9, error.start + 1.9 + index * 0.9);
+  const shown = ramp(time, COMPARISON[index]!.start, COMPARISON[index]!.end);
   const level = floor - (BASELINE / HIGHEST_RATE) * (floor - top);
   const curve = Array.from({ length: 81 }, (_, step) => point(from + (step / 80) * (to - from) * shown));
   const juice = point(JUICE).x;
   // Only once the trials have faded out, so that both never lie on top of each other.
-  const visible = ramp(time, error.start + 0.3 + index * 0.9, error.start + 0.9 + index * 0.9);
+  const visible = ramp(time, error.start + 0.3, error.start + 0.9);
   if (visible <= 0) return null;
   return (
     <g opacity={visible}>
@@ -280,7 +280,7 @@ function Scene({ time, compact }: SceneProps) {
   const next = BLOCKS[BLOCKS.indexOf(block) + 1];
   const summary = ramp(time, error.start - 0.2, error.start + 0.3);
   // Each set of trials fades in, and out again before the next one.
-  const shown = ramp(time, block.start - 0.6, block.start - 0.2) * (next ? 1 - ramp(time, next.start - 1, next.start - 0.6) : 1) * (1 - summary);
+  const shown = ramp(time, block.appears, block.appears + 0.4) * (next ? 1 - ramp(time, next.appears - 0.4, next.appears) : 1) * (1 - summary);
 
   // The neuron fires together with the row that is playing. During the summary it only ticks over.
   const resting = time >= error.start;

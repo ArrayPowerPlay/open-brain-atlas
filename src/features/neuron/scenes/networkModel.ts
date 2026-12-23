@@ -94,7 +94,7 @@ const LAG = 0.34;
 
 /** Beats that tighten during the rhythm and come apart afterwards. */
 export const BEATS: readonly Beat[] = [
-  { time: brake.end - 1.2, spreadOut: 0.42, share: 0.6 },
+  { time: brake.end - 1.8, spreadOut: 0.42, share: 0.6 },
   ...[0.32, 0.2, 0.12, 0.07, 0.05, 0.05, 0.06].map((spreadOut, index) => ({
     time: rhythm.start + 0.35 + index * PERIOD,
     spreadOut,
@@ -115,11 +115,11 @@ function arrange(): Spike[] {
   }
   // The wave runs along the connections.
   for (const [cell, steps] of stepsFromSpark()) {
-    list.push({ cell, time: spread.start + 1 + steps * (TRAVEL + 0.35) + (steps === 0 ? 0 : scatter(cell + 70) * 0.2) });
+    list.push({ cell, time: spread.start + 1.5 + steps * (TRAVEL + 0.35) + (steps === 0 ? 0 : scatter(cell + 70) * 0.2) });
   }
   // The inhibitory neurons answer twice, and then everybody is quiet.
   INHIBITORY.forEach((cell, index) => {
-    list.push({ cell, time: brake.start + 0.4 + index * 0.13 }, { cell, time: brake.start + 1.5 + index * 0.13 });
+    list.push({ cell, time: brake.start + 1.45 + index * 0.1 }, { cell, time: brake.start + 2.1 + index * 0.1 });
   });
   BEATS.forEach(({ time, spreadOut, share }, beat) => {
     for (let cell = 0; cell < CELL_COUNT; cell += 1) {

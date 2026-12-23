@@ -116,6 +116,14 @@ describe('getMeshLook', () => {
     expect(getMeshLook('parietal-lobe', view({ highlighted: ['parietal-lobe'] })).accented).toBe(false);
   });
 
+  it('sets every region apart from the white matter in the same way, only while that is on the outside', () => {
+    const opened = view({ palette: 'neutral', visibleLayers: LAYERS.slice(1), kept: ['insula', 'cingulate-cortex'] });
+    for (const mesh of MESH_IDS) expect(getMeshLook(mesh, opened).shaded).toBe(mesh !== 'white-matter');
+    for (const other of [view({ palette: 'neutral' }), view({ palette: 'neutral', visibleLayers: LAYERS.slice(2) }), view({ visibleLayers: LAYERS.slice(1) })]) {
+      for (const mesh of MESH_IDS) expect(getMeshLook(mesh, other).shaded).toBe(false);
+    }
+  });
+
   describe('beside a region that was chosen by mistake', () => {
     it('marks the mistake lightly, and never the right region or a part of it', () => {
       const compared = view({ highlighted: ['motor-cortex'], missed: 'frontal-lobe' });

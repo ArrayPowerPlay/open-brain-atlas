@@ -56,13 +56,25 @@
 }
 
 .results li {
-  display: flex;
-  align-items: center;
+  display: grid;
+  align-content: center;
   min-height: var(--tap-target);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   line-height: 1.35;
   cursor: pointer;
+}
+
+/* Why a region without the words in its name was found. It lines up with the name, beside the colour dot. */
+.results small {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-left: calc(0.7rem + var(--space-3));
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .results li[aria-selected='true'] {
@@ -73,4 +85,15 @@
   padding: var(--space-4);
   color: var(--color-text-muted);
   overflow-wrap: anywhere;
+}
+
+/* A phone held sideways has a narrow box, which must still show its whole hint. */
+@media (height <= 500px) and (width >= 35rem) {
+  .search > svg {
+    left: var(--space-2);
+  }
+
+  .search input {
+    padding: 0 0 0 2.25rem;
+  }
 }

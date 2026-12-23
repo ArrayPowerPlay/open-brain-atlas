@@ -1,6 +1,7 @@
 /* Styles for NeuronPage. On every screen the picture, its controls and the whole explanation should fit without
-   scrolling, so there are four arrangements. The same limits are used in player/, and Stage.tsx follows them, too:
+   scrolling, so there are five arrangements. The same limits are used in player/, and Stage.tsx follows them, too:
    - phones: (width < 35rem), (width < 44rem) and (height > 500px), with an even tighter one below a height of 47rem
+   - very small phones: (width < 35rem) and (height < 37.5rem), where the controls stand below the explanation
    - phones held sideways, as in tokens.css: (height <= 500px) and (width >= 35rem)
    - low windows: (width >= 44rem) and (500px < height < 54rem)
    - everything else. */
@@ -150,6 +151,17 @@
     width: 1px;
     height: 1px;
     clip-path: inset(50%);
+  }
+}
+
+/* Very small phones: every line counts. */
+@media (width < 35rem) and (height < 37.5rem) {
+  .page {
+    gap: 0;
+  }
+
+  .list {
+    padding-block: 0;
   }
 }
 

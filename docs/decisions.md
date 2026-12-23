@@ -184,3 +184,11 @@ Nhãn cụ thể nằm ở đầu `scripts/model/build.py`. Các mesh vỏ não 
 - **Lớp "Chất trắng" chỉ hiện chất trắng**, vùng sâu chờ tới lớp của nó.
 - **Không dựng lại mô hình** chỉ vì vài đốm nhỏ ở mặt dưới não và mép chất trắng hơi góc cạnh. Gộp vào lần dựng sau.
 - **28 đáp án quiz sai quá lộ được thay**, danh sách ở `docs/content-review.md`.
+
+## Sửa sau soát thiết kế vòng 3 (2026-12-23)
+
+- **Hình động chính của mỗi bước neuron bắt đầu khoảng 1,5–2,5 giây sau khi chữ hiện**, để đọc xong mới xem.
+- **Mốc 20 ms và 100 ms ở cảnh STDP** lấy theo Feldman 2012, bài mới đọc được một phần. Lần này trang gốc từ chối truy cập tự động nên chưa đối chiếu lại được.
+- **Quiz "Tìm vùng" báo khi bấm vào chất trắng**; mọi vùng bấm được ở lớp này sẫm hơn cùng một mức nên không lộ đáp án.
+- **Tìm kiếm cả theo chức năng và vị trí**, khớp tên xếp trước, có dòng cho biết vì sao khớp. Có một danh sách từ đồng nghĩa ngắn.
+- **Để nguyên màn hình rất rộng (2560px)**: cột chữ hẹp ở giữa dễ đọc hơn dòng chữ kéo dài.

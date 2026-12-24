@@ -1,11 +1,13 @@
 /**
  * One open scene: where it stands among the others, its player, its notes, and the ways to its neighbours.
  */
+import { useState } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
 import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { consumeResumeTime } from '../pathway/pathwayState.ts';
 import { ScenePlayer } from '../player/ScenePlayer.tsx';
 import { sceneHref } from '../sceneHref.ts';
 import { drawings } from '../scenes/index.ts';
@@ -97,6 +99,7 @@ interface ScenePageProps {
 export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
   const { t, pick } = useI18n();
   const { scene, chapter, chapterNumber, position, previous, next } = place;
+  const [initialTime] = useState(() => consumeResumeTime(scene.id));
   return (
     <div className={styles.page}>
       <SceneMenu place={place} />
@@ -113,6 +116,7 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
           scene={scene}
           drawing={drawings[scene.id]}
           initialSpeed={speed}
+          initialTime={initialTime}
           onSpeedChange={onSpeedChange}
         />
         <SceneNotes scene={scene} />

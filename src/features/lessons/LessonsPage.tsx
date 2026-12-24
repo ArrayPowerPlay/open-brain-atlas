@@ -42,7 +42,7 @@ export default function LessonsPage() {
 
   return (
     <div ref={page}>
-      {place ? <ScenePage place={place} speed={speed} onSpeedChange={setSpeed} /> : <Overview />}
+      {place ? <ScenePage key={place.scene.id} place={place} speed={speed} onSpeedChange={setSpeed} /> : <Overview />}
     </div>
   );
 }

@@ -63,6 +63,35 @@
   content: '';
 }
 
+/* Progress as clear teal-cyan light running down the axon fibre to the last consecutively watched knot. */
+.content::after {
+  position: absolute;
+  top: 0;
+  left: calc(var(--fibre-x) - 2px);
+  width: 4px;
+  height: var(--fibre-lit, 0px);
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--glow-primary) 92%, var(--color-accent)),
+    var(--color-accent)
+  );
+  box-shadow: 0 0 12px 1px color-mix(in srgb, var(--glow-primary) 50%, transparent);
+  opacity: 1;
+  pointer-events: none;
+  content: '';
+  transition: height var(--duration-base) var(--ease);
+}
+
+.content[data-lit='none']::after {
+  opacity: 0;
+}
+
+.content[data-lit='full']::after {
+  height: auto;
+  bottom: 0;
+}
+
 .art {
   display: grid;
   max-width: 26rem;
@@ -86,8 +115,16 @@
 }
 
 .number {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.progressText {
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .content h2 {
@@ -128,9 +165,12 @@
   background: var(--color-surface-muted);
 }
 
-.knot {
+.knot,
+.knotWatched,
+.knotResume {
   position: absolute;
   top: 50%;
+  z-index: 1;
   /* From the edge of the link back to the fibre. */
   left: calc(-1 * (var(--fibre-x) + var(--space-4) - var(--space-3) + var(--knot) / 2));
   display: grid;
@@ -147,12 +187,39 @@
   transform: translateY(-50%);
   transition:
     border-color var(--duration-base) var(--ease),
+    background-color var(--duration-base) var(--ease),
     box-shadow var(--duration-base) var(--ease);
+}
+
+.knotWatched {
+  border-color: var(--glow-primary);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--glow-primary) 55%, transparent);
+}
+
+.knotResume {
+  border-color: var(--scene-signal);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--scene-signal) 30%, transparent),
+    0 0 16px color-mix(in srgb, var(--scene-signal) 50%, transparent);
+}
+
+.srOnly {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
 }
 
 /* A signal arrives at the scene that is about to be opened. */
 .scenes a:hover .knot,
-.scenes a:focus-visible .knot {
+.scenes a:hover .knotWatched,
+.scenes a:hover .knotResume,
+.scenes a:focus-visible .knot,
+.scenes a:focus-visible .knotWatched,
+.scenes a:focus-visible .knotResume {
   border-color: var(--scene-signal);
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--scene-signal) 35%, transparent),
@@ -207,7 +274,8 @@
   }
 
   /* Here the axon of the neuron in the picture arrives, see NeuronArt. */
-  .chapter:nth-of-type(1) .content::before {
+  .chapter:nth-of-type(1) .content::before,
+  .chapter:nth-of-type(1) .content::after {
     top: calc(var(--art) * 0.3);
   }
 

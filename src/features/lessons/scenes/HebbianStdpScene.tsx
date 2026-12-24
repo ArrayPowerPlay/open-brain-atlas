@@ -1,8 +1,9 @@
 /**
  * Drawing of scene 7: neuron A and neuron B with their synapse, beside the timing of their spikes and the change
  * that follows. Spikes and curve share one horizontal axis, so B's spike always stands above the point on the curve.
+ * Browsers with 3D graphics show HebbianStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
-import { memo } from 'react';
+import { lazy, memo } from 'react';
 import { hebbianStdp, phaseRange } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -262,4 +263,5 @@ export const hebbianStdpDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./HebbianStage.tsx')),
 };

@@ -201,10 +201,11 @@ test('without 3D graphics the flat drawing teaches the same steps, and Three.js 
   expect(await loadsThree()).toBe(false);
 });
 
-test('Three.js is loaded for a 3D stage, and not for a flat scene', async ({ page }) => {
+test('Three.js is loaded for a 3D stage, and not for the overview of the lessons', async ({ page }) => {
   const loadsThree = watchForThree(page);
-  await page.goto('./#/lessons/ltp-ltd');
-  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await page.goto('./#/lessons');
+  await expect(page.locator('main ol').getByRole('link').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
   expect(await loadsThree()).toBe(false);
   // The same check must notice Three.js where it is needed, or it would prove nothing.
   await page.goto('./#/lessons/neuron-anatomy');

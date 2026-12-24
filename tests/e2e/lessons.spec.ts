@@ -300,10 +300,14 @@ test('switching the language keeps the scene, the moment and the pause', async (
   await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
 });
 
-test('every scene fits the screen and stops at its end', async ({ page }) => {
-  for (const address of await sceneAddresses(page)) {
-    await page.goto(`./${address}`);
-    const scene = lessonScenes.find(({ id }) => address.endsWith(id))!;
+test('the overview links to every scene, in the order of the lessons', async ({ page }) => {
+  expect(await sceneAddresses(page)).toEqual(lessonScenes.map(({ id }) => `#/lessons/${id}`));
+});
+
+// One test for each scene: a single test for all of them needs more time with every scene that is added.
+for (const scene of lessonScenes) {
+  test(`${scene.id} fits the screen and stops at its end`, async ({ page }) => {
+    await page.goto(`./#/lessons/${scene.id}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(scene.title.en);
     // Before its first picture a scene stands still, also at the end of the timeline.
     await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
@@ -314,17 +318,16 @@ test('every scene fits the screen and stops at its end', async ({ page }) => {
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
-    expect(overflow, `${address}`).toBeLessThanOrEqual(0);
-  }
-});
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
 
 test.describe('on a phone', () => {
   useScreen({ width: 390, height: 844 });
 
-  test('picture, controls and the start of the explanation are visible without scrolling', async ({ page }) => {
-    for (const address of await sceneAddresses(page)) {
-      await page.goto(`./${address}`);
-      const scene = lessonScenes.find(({ id }) => address.endsWith(id))!;
+  for (const scene of lessonScenes) {
+    test(`${scene.id}: picture, controls and the start of the explanation are visible without scrolling`, async ({ page }) => {
+      await page.goto(`./#/lessons/${scene.id}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(scene.title.en);
       const picture = (await page.getByRole('button', { name: /the animation/ }).boundingBox())!;
       const play = (await page.getByRole('button', { name: /^(Play|Pause)$/ }).boundingBox())!;
@@ -334,10 +337,10 @@ test.describe('on a phone', () => {
       // The first line of the text is as tall as the title and follows right below it.
       const firstLine = title.y + title.height * 2;
       const order = [picture.y, picture.y + picture.height, play.y, rate.y, title.y, firstLine, tabs.y];
-      expect(order, `${address}`).toEqual([...order].sort((a, b) => a - b));
-      expect(picture.height, `${address}`).toBeGreaterThan(300);
-    }
-  });
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      expect(picture.height).toBeGreaterThan(300);
+    });
+  }
 });
 
 /** Browser windows on which nothing may need scrolling, from a phone with its address bar to a laptop. */
@@ -504,6 +507,8 @@ const stages3D: readonly string[] = [
   'myelin',
   'excitation-inhibition',
   'dopamine-prediction-error',
+  'ltp-ltd',
+  'hebbian-stdp',
 ];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
@@ -598,6 +603,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     });
 
     test('the AMPA receptor has its name while Na⁺ flows in, and the ions carry their symbol', async ({ page }) => {
+      await withoutWebGL(page);
       await openScene(page, ltpLtd);
       const moments = [0.4, 0.7, 1, 1.3, 1.6].map((age) => TESTS.before + CROSSING + age);
       expect(await check(page, moments, 'ampa', 'sodium', 2)).toEqual([]);
@@ -635,7 +641,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test.describe(`graph of the timing at ${viewport.width}×${viewport.height}`, () => {
     useScreen(viewport);
 
+    // The graph of the 3D stage has a test of its own; this one is about the flat drawing that takes its place without 3D graphics.
     test('has a zero in the middle, and its unit stands beside a number', async ({ page }) => {
+      await withoutWebGL(page);
       await openScene(page, hebbianStdp);
       const texts = await page.locator('main button svg text').allTextContents();
       expect(texts).toContain('0');
@@ -666,6 +674,8 @@ for (const viewport of FIRST_SCREENS) {
 
 for (const scene of [hebbianStdp, dopaminePredictionError]) {
   test(`${scene.id}: no line or branch runs through the words`, async ({ page }) => {
+    // The lines and words looked for here belong to the flat drawing. The 3D stage has a test of its own.
+    if (scene === hebbianStdp) await withoutWebGL(page);
     await openScene(page, scene);
     const crossed = await page.evaluate(async (count) => {
       const { seek } = (window as unknown as ProbedWindow).probe;

@@ -18,7 +18,7 @@ export const ltpLtd = defineScene({
       title: { en: 'Two kinds of receptor', vi: 'Hai loại thụ thể' },
       text: {
         en: 'This bump on a dendrite, a spine, has two kinds of receptor for chemical signals: AMPA and NMDA.',
-        vi: 'Phía dưới là gai nhánh, một mấu nhỏ trên sợi nhánh. Nó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
+        vi: 'Đây là gai nhánh, một mấu nhỏ trên sợi nhánh. Nó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
       },
     },
     {
@@ -83,6 +83,7 @@ export const ltpLtd = defineScene({
     nmda: { en: 'NMDA receptor', vi: 'Thụ thể NMDA' },
     glutamate: { en: 'Glutamate', vi: 'Chất glutamate' },
     response: { en: 'Response to one signal', vi: 'Đáp ứng với một tín hiệu' },
+    count: { en: 'AMPA receptors', vi: 'Số thụ thể AMPA' },
     before: { en: 'Before', vi: 'Trước' },
     potentiated: { en: 'After LTP', vi: 'Sau LTP' },
     depressed: { en: 'After LTD', vi: 'Sau LTD' },
@@ -95,6 +96,10 @@ export const ltpLtd = defineScene({
     {
       en: 'Real experiments use many more signals. The numbers of receptors and the sizes of the responses are made up to show the direction.',
       vi: 'Thí nghiệm thật dùng nhiều tín hiệu hơn hẳn. Số thụ thể và độ lớn đáp ứng ở đây chỉ để cho thấy chiều thay đổi.',
+    },
+    {
+      en: 'Receptors are drawn coming and going right at the synapse, in small bubbles of membrane. Many really enter beside it and then drift in.',
+      vi: 'Ở đây thụ thể tới và rời đi trong các bọc màng nhỏ ngay tại synapse. Thật ra nhiều thụ thể vào màng ở bên cạnh rồi mới trôi tới.',
     },
     {
       en: 'The reactions between Ca²⁺ and the receptors involve many proteins, which are left out here.',

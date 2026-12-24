@@ -1,6 +1,8 @@
 /**
- * Drawing of scene 6: a synapse on a dendritic spine whose AMPA receptors come and go, beside its responses.
+ * Drawing of scene 6: a synapse on a dendritic spine whose AMPA receptors come and go, beside its responses. Browsers
+ * with 3D graphics show LtpLtdStage.tsx instead; this flat drawing stands in for it elsewhere.
  */
+import { lazy } from 'react';
 import { ltpLtd, phaseRange } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { Cell } from '../drawing/Cell.tsx';
@@ -395,4 +397,5 @@ export const ltpLtdDrawing: SceneDrawing = {
   Scene,
   wideSize: { width: 960, height: 480 },
   compactSize: { width: 380, height: 304 },
+  Stage3D: lazy(() => import('./LtpLtdStage.tsx')),
 };

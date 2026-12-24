@@ -2,6 +2,7 @@
  * Entry point of the lessons: the chapters, their scenes in teaching order, and the helpers around them.
  */
 export * from './chapters.ts';
+export * from './regionLinks.ts';
 export * from './schema.ts';
 export { actionPotential } from './scenes/action-potential.ts';
 export { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';

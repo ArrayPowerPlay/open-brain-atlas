@@ -1,0 +1,145 @@
+/* Styles for ResponsePanel: a sheet of frosted glass over the right side of the picture. */
+
+.panel {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  /* The buttons of the stage stand below. */
+  bottom: 3.75rem;
+  width: calc(33% - var(--space-4));
+  padding: calc(var(--space-3) + 1px) calc(var(--space-4) + 1px) calc(var(--space-2) + 1px);
+  /* A drag that starts here still turns the scene. */
+  pointer-events: none;
+}
+
+/* The glass has a layer of its own, as in SummationPanel.module.css: painted together with the chart, its round corners
+   would never look quite the same twice. */
+.panel::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  will-change: transform;
+  border: 1px solid color-mix(in srgb, var(--glass-rim) 26%, transparent);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--glass-rim) 12%, transparent), transparent 42%),
+    color-mix(in srgb, var(--color-surface) 66%, transparent);
+  box-shadow: var(--shadow-overlay);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.compact {
+  top: var(--space-2);
+  right: var(--space-2);
+  bottom: 3.5rem;
+  width: calc(38% - var(--space-2));
+  padding: calc(var(--space-2) + 1px) calc(var(--space-2) + 1px) calc(var(--space-1) + 1px);
+}
+
+.compact::before {
+  /* Blurring what lies behind is slow on phones, so the glass is thicker there. */
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: none;
+}
+
+.chart {
+  position: relative;
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.title,
+.name {
+  fill: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.name {
+  fill: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.compact .title,
+.compact .name {
+  font-size: 0.75rem;
+}
+
+.axis {
+  stroke: var(--color-text-muted);
+  opacity: 0.45;
+}
+
+.level {
+  stroke: var(--color-text);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.5;
+}
+
+.areaTop {
+  stop-color: var(--scene-signal);
+  stop-opacity: 0.42;
+}
+
+.areaFloor {
+  stop-color: var(--scene-signal);
+  stop-opacity: 0.04;
+}
+
+.glow,
+.trace {
+  fill: none;
+  stroke: var(--scene-signal);
+  stroke-linejoin: round;
+  stroke-width: 2.75;
+}
+
+.glow {
+  stroke-width: 9;
+  opacity: 0.18;
+}
+
+.halo {
+  fill: var(--scene-signal);
+  opacity: calc(0.25 * var(--running, 0));
+}
+
+.dot {
+  fill: var(--scene-signal-core);
+  stroke: var(--scene-signal);
+  stroke-width: 2.5;
+  opacity: var(--running, 0);
+}
+
+.sign {
+  fill: var(--color-text);
+  font-size: 1.375rem;
+  font-weight: var(--weight-semibold);
+}
+
+.compact .sign {
+  font-size: 1rem;
+}
+
+.empty {
+  fill: none;
+  stroke: var(--color-text-muted);
+  opacity: 0.5;
+}
+
+.taken {
+  fill: color-mix(in srgb, var(--scene-target-edge) 75%, var(--glow-primary));
+}
+
+.number {
+  fill: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.compact .number {
+  font-size: 1.0625rem;
+}

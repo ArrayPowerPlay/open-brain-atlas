@@ -331,3 +331,19 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Thanh điều hướng đã tính cho 7 tab:** điện thoại hiện 4 tab và nút "Thêm"; từ 896px một hàng nhãn ngắn, từ 1152px nhãn đầy đủ.
 - **Đúng/sai luôn có biểu tượng và chữ**, không chỉ màu.
 - Hai ảnh còn chút ngờ về giấy phép (Sperry, fMRI của Haxby) đã được cân nhắc và giữ lại; lý do ở `docs/content-review.md`.
+
+## Cảnh "Synapse mạnh lên, yếu đi" và "Ai phát xung trước?" 3D (2026-12-24)
+
+- **Đồ thị nằm trên bảng kính cạnh hình 3D**, cùng một mốc thời gian với hình, nên chấm trên đồ thị và synapse luôn đổi cùng lúc.
+- **Synapse to ra hay nhỏ lại so với đường nét đứt "Cỡ lúc đầu"**, kèm chữ ↑ Mạnh lên / ↓ Yếu đi, nên không phải nhớ hình cũ hay dựa vào màu.
+- **Neuron A và B mang chữ cái ngay trên thân tế bào**; trên điện thoại cả cảnh xoay dọc để chừa chỗ cho đồ thị.
+- LTP/LTD: 21 lệnh vẽ, 153 nghìn tam giác (điện thoại 81 nghìn). Hebb/STDP: 30 lệnh vẽ, 208 nghìn (điện thoại 93 nghìn). Chưa đo trên card đồ hoạ thật.
+- **Test "vừa màn hình" tách mỗi cảnh một test**, vì một test đi hết mọi cảnh sẽ quá giờ khi thêm cảnh. Phép kiểm giữ nguyên.
+- **Mọi cảnh cũ đều đã thành 3D**, nên test "không tải Three.js khi chưa cần" dùng trang tổng quan Bài học thay cho một cảnh phẳng.
+
+## Lộ trình cá nhân (2026-12-24)
+
+- **Vệt sáng trên sợi trục dừng đúng ở cảnh cuối của chuỗi đã xem liền nhau.** Cảnh đã xem có dấu tích, chương ghi "Đã xem 2/3".
+- **Câu hỏi "Bắt đầu từ đâu?" chỉ là một dòng, bỏ qua được**, và không chọn sẵn đáp án. Không khoá cảnh nào.
+- **"Nên xem lại" gợi ý vùng não mà người xem từng nhầm trong quiz**, tối đa 3 vùng. Chỉ kèm bài học khi chữ của bài đó thật sự nhắc tới vùng ấy.
+- Lưu ở `localStorage`, có số phiên bản và nút xoá.

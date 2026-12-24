@@ -210,6 +210,17 @@ describe('spike-timing-dependent plasticity', () => {
       expect(Math.sign(receiver - sender)).toBe(Math.sign(stdp.interval(sender)));
     }
   });
+
+  it('leaves time to see the order: messengers cross before B can answer, and B clearly leads when it fires first', () => {
+    for (const { sender, receiver } of stdp.PAIRS) {
+      if (receiver > sender) expect(receiver).toBeGreaterThanOrEqual(sender + stdp.TRAVEL + stdp.CROSSING);
+      else expect(sender - receiver).toBeGreaterThan(0.5);
+    }
+    // One pair is over before the next one begins.
+    const firsts = stdp.PAIRS.map(({ sender, receiver }) => Math.min(sender, receiver));
+    const lasts = stdp.PAIRS.map(({ sender, receiver }) => Math.max(sender + stdp.TRAVEL, receiver));
+    firsts.slice(1).forEach((first, index) => expect(first).toBeGreaterThan(lasts[index]! + 0.3));
+  });
 });
 
 describe('dopamine and reward prediction error', () => {

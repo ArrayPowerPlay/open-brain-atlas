@@ -43,22 +43,26 @@ interface Pair {
   receiver: number;
 }
 
-/** Seconds a signal travels from A to the synapse. */
+/** Seconds a signal travels from A to the synapse, and seconds until its messengers have crossed the cleft and their effect has reached the body of B. */
 export const TRAVEL = 0.75;
+export const CROSSING = 0.6;
+
+/** How long before A fires B when it leads. Long intervals are squeezed, or two pairs would run into each other. */
+const lead = (gap: number) => 0.9 * (1 - Math.exp(gap / 9));
 
 /** Builds a pair. Milliseconds are stretched so that the order is easy to see. */
 function pair(sender: number): Pair {
   const gap = interval(sender);
-  return { sender, receiver: gap >= 0 ? sender + TRAVEL + gap * 0.012 : sender + gap * 0.035 };
+  return { sender, receiver: gap >= 0 ? sender + TRAVEL + CROSSING + gap * 0.01 : sender - lead(gap) };
 }
 
 /** Every pair of spikes, in order. */
 export const PAIRS: readonly Pair[] = [
-  hebb.start + 1.6, hebb.start + 3.8, hebb.start + 6,
+  hebb.start + 1.6, hebb.start + 3.7, hebb.start + 5.8,
   before.start + 1.6, before.start + 3.5, before.start + 5.4, before.start + 7.3,
-  after.start + 1.8, after.start + 3.7, after.start + 5.6,
-  windowPhase.start + 2.8, windowPhase.start + 5.2, windowPhase.start + 7.6,
-  variety.start + 1.8, variety.start + 4.2, variety.start + 6.2,
+  after.start + 2.1, after.start + 3.9, after.start + 5.7,
+  windowPhase.start + 2.7, windowPhase.start + 4.6, windowPhase.start + 7,
+  variety.start + 1.6, variety.start + 3.6, variety.start + 5.6,
 ].map(pair);
 
 /** Strength of the synapse, 1 at the start. Each pair moves it a step; it starts afresh for the window phase. */
@@ -70,6 +74,6 @@ export function strength(time: number): number {
   }
   return PAIRS.filter(({ sender }) => sender >= before.start).reduce((total, { sender, receiver }) => {
     const done = Math.max(sender + TRAVEL, receiver);
-    return total + 0.38 * change(interval(sender)) * (sender < after.start ? 1 : 2.4) * ramp(time, done, done + 0.6);
+    return total + 0.38 * change(interval(sender)) * (sender < after.start ? 1 : 2.4) * ramp(time, done, done + 0.9);
   }, 1);
 }

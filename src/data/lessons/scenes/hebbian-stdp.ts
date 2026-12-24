@@ -64,6 +64,7 @@ export const hebbianStdp = defineScene({
     synapse: { en: 'Synapse', vi: 'Mối nối' },
     stronger: { en: 'Stronger', vi: 'Mạnh lên' },
     weaker: { en: 'Weaker', vi: 'Yếu đi' },
+    atFirst: { en: 'Size at first', vi: 'Cỡ lúc đầu' },
     spikes: { en: 'When A and B fire', vi: 'Lúc A và B phát xung' },
     change: { en: 'Change in strength', vi: 'Thay đổi độ mạnh' },
     senderFirst: { en: 'A first', vi: 'A trước' },
@@ -71,6 +72,10 @@ export const hebbianStdp = defineScene({
     opposite: { en: 'Opposite rule', vi: 'Quy tắc ngược' },
   },
   simplified: [
+    {
+      en: 'The synapse is drawn far too large beside the two neurons. Its size and its number of receptors stand for its strength here, and they change much faster than in a real brain.',
+      vi: 'Synapse được vẽ to hơn thật rất nhiều so với hai neuron. Ở đây, kích thước và số thụ thể của nó tượng trưng cho độ mạnh, và chúng thay đổi nhanh hơn nhiều so với trong não thật.',
+    },
     {
       en: 'The curve is drawn by hand after the classic form. Measured points scatter widely, and the width of the window differs from synapse to synapse.',
       vi: 'Đường cong được vẽ phỏng theo dạng kinh điển. Số đo thật phân tán nhiều, và khung thời gian rộng hẹp tuỳ từng synapse.',

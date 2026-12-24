@@ -128,24 +128,24 @@ nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soá
 | 3. Cảm nhận và cử động | Phản xạ; bản đồ não và các đường nối; chạm và đau; nhìn; nghe và hiểu lời nói; cử động tay; tiểu não và học động tác |
 | 4. Não trong đời sống | Trí nhớ; khi ta sợ; chú ý và quyết định; giấc ngủ; não thay đổi theo tuổi; khi não gặp trục trặc |
 
-- [ ] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
+- [x] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
 - [x] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2. **Chủ dự án đã duyệt ngày 23/12/2026**
 - [ ] Các cảnh mới của chương 1 và 2
 - [ ] Chương 3, diễn trên não 3D
 - [ ] Chương 4, diễn trên não 3D. Phần bệnh chỉ để hiểu biết, không chẩn đoán hay khuyên chữa trị
-- [ ] Vài câu quiz cuối mỗi chương
+- [~] (xong chương 1, 2) Vài câu quiz cuối mỗi chương
 
 ## 12. Lộ trình cá nhân (nằm trong tab "Bài học", không làm tab riêng)
 Không tài khoản, không máy chủ. Tiến độ lưu bằng `localStorage` trên trình duyệt của từng người, như quiz đang làm.
 **Không dùng `sessionStorage`** vì đóng tab là mất.
 
-- [ ] Đánh dấu cảnh đã xem, tiến độ từng chương, nút "Học tiếp" về đúng chỗ đang dở
-- [ ] Lần đầu hỏi 1–2 câu, bỏ qua được (muốn tìm hiểu gì, đã biết tới đâu), để gợi ý nên bắt đầu ở đâu
-- [ ] Gợi ý ôn lại theo vùng và chủ đề hay trả lời sai ở quiz, kèm lý do vì sao gợi ý
-- [ ] Mọi cảnh luôn mở tự do, lộ trình chỉ gợi ý chứ không khoá
-- [ ] Tự lưu tiến độ vào `localStorage`, người dùng không phải bấm gì. Có nút xoá tiến độ, nói rõ tiến độ chỉ nằm trên máy này.
+- [x] Đánh dấu cảnh đã xem, tiến độ từng chương, nút "Học tiếp" về đúng chỗ đang dở
+- [x] Lần đầu hỏi 1–2 câu, bỏ qua được (muốn tìm hiểu gì, đã biết tới đâu), để gợi ý nên bắt đầu ở đâu
+- [x] Gợi ý ôn lại theo vùng và chủ đề hay trả lời sai ở quiz, kèm lý do vì sao gợi ý
+- [x] Mọi cảnh luôn mở tự do, lộ trình chỉ gợi ý chứ không khoá
+- [x] Tự lưu tiến độ vào `localStorage`, người dùng không phải bấm gì. Có nút xoá tiến độ, nói rõ tiến độ chỉ nằm trên máy này.
       **Không làm** xuất/nhập tiến độ bằng file (chủ dự án đã quyết)
-- [ ] Dữ liệu lưu có số phiên bản; dữ liệu hỏng hoặc trình duyệt chặn lưu thì web vẫn chạy. Không làm mất tiến độ quiz đang có
+- [x] Dữ liệu lưu có số phiên bản; dữ liệu hỏng hoặc trình duyệt chặn lưu thì web vẫn chạy. Không làm mất tiến độ quiz đang có
 
 ## 13. Tab "Thí nghiệm" (Lab)
 Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **được tự thiết kế và thêm thí nghiệm theo ý mình** nếu hợp lý,
@@ -221,3 +221,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 24/12 09:25: Tab Lịch sử đã lên web (137df87), Actions xanh cả 8 phần, chờ chủ dự án duyệt chuyển động. Chủ dự án dặn ngừng tài khoản này (hạn mức tuần 76%). Dở trong worktree, chưa ghép: LTP/LTD 3D (hình đạt, còn E2E), Hebb/STDP 3D (còn vòng ảnh cuối, E2E), khung não 3D + "Bản đồ não" (đã chạy, còn chỉnh hình), các loại neuron, glia, phản xạ, lộ trình cá nhân.
 - 24/12 14:35: LTP/LTD 3D, Hebb/STDP 3D (cả 9 cảnh cũ đều đã 3D) và lộ trình cá nhân đã ghép, push để đăng. Lint, build, 2051 unit qua; điện thoại trượt 1 test vì vệt sáng dừng sai nút, đã sửa và chạy lại qua; máy tính chưa chạy trọn vì máy quá tải (các test hết 30 giây), GitHub chạy lại trọn bộ. Đang dở trong worktree: khung não 3D và Bản đồ não, phản xạ, chương 3, các chất dẫn truyền và chương 4, tab Thí nghiệm, glia, các loại neuron. Đã có bản soát khoa học 4 cảnh mới.
 - 24/12 22:25: Bản 6a4b6a0 (LTP/LTD, Hebb/STDP 3D, lộ trình) đã lên web, đã mở xem trên web thật. Tab Thí nghiệm với ba thí nghiệm đầu đã ghép, push để đăng: lint, build, 2179 unit qua; E2E của tab và các cảnh dùng chung qua trên cả hai màn hình (một test hết giờ khi máy bận, chạy lại riêng qua). "Khi bạn..." làm sau.
+- 24/12 22:35: Đợt ghép hai: khung bài học trên não 3D và "Bản đồ bộ não", "Phản xạ", "Neuron có nhiều hình dạng", câu hỏi cuối chương 1 và 2. Lint, build, 2340 unit qua (một test hết giờ khi máy bận, chạy lại riêng qua); E2E của phần mới qua trên cả hai màn hình; đã sửa khung hình cảnh phản xạ thấp hơn các cảnh khác trên điện thoại. Đang dở: chương 3 và 4, glia, "Khi bạn...", vỏ não mịn hơn trên điện thoại.

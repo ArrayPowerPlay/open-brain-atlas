@@ -5,6 +5,7 @@
  */
 import type { Localized } from '../../i18n/index.ts';
 import { actionPotential } from './scenes/action-potential.ts';
+import { brainMap } from './scenes/brain-map.ts';
 import { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';
 import { excitationInhibition } from './scenes/excitation-inhibition.ts';
 import { hebbianStdp } from './scenes/hebbian-stdp.ts';
@@ -12,6 +13,8 @@ import { ltpLtd } from './scenes/ltp-ltd.ts';
 import { myelin } from './scenes/myelin.ts';
 import { networkFiring } from './scenes/network-firing.ts';
 import { neuronAnatomy } from './scenes/neuron-anatomy.ts';
+import { neuronTypes } from './scenes/neuron-types.ts';
+import { reflexArc } from './scenes/reflex-arc.ts';
 import { synapse } from './scenes/synapse.ts';
 import type { LessonScene } from './schema.ts';
 
@@ -42,7 +45,7 @@ const brainCells = defineChapter({
     en: 'Meet the cells of the brain and see how one of them sends a signal.',
     vi: 'Làm quen với các tế bào trong não và xem một tế bào gửi tín hiệu ra sao.',
   },
-  scenes: [neuronAnatomy, actionPotential, myelin],
+  scenes: [neuronAnatomy, neuronTypes, actionPotential, myelin],
 });
 
 const connectionsLearning = defineChapter({
@@ -63,7 +66,7 @@ const sensingMoving = defineChapter({
     en: 'Follow signals from the skin, eyes and ears to the brain, and back out to the hand.',
     vi: 'Đi theo tín hiệu từ da, mắt, tai lên não, rồi từ não ra bàn tay.',
   },
-  scenes: [],
+  scenes: [reflexArc, brainMap],
 });
 
 const everydayBrain = defineChapter({

@@ -355,3 +355,24 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Kết quả tính bằng mô hình đơn giản, tách khỏi phần vẽ**, nên kiểm tra được bằng unit test. Số nào chọn để minh hoạ thì nói rõ trong "Đã đơn giản hoá".
 - **Lúc mới mở, câu giải thích là "đang chờ"** chứ không kết luận: tín hiệu chưa chạy tới nơi thì chưa có gì để kết luận.
 - "Khi bạn..." làm sau, vì cần khung não 3D của chương 3 và 4.
+
+## Khung bài học trên não 3D và cảnh "Bản đồ bộ não" (2026-12-24)
+
+- **Chương 3 và 4 dùng chung một khung** (`src/features/lessons/brain3d/`): mỗi cảnh chỉ là một bản kể gồm vùng sáng, đường nối, camera và nhãn; hình ở mọi thời điểm là hàm thuần của thời gian.
+- **Mô hình não riêng cho bài học, nhẹ hơn bản ở trang Não 3D**, và một bản nhẹ nữa cho điện thoại. Trang Não 3D và Quiz đã so từng điểm ảnh, không đổi.
+- **Vùng tổn thương thì tối đi và có sọc chéo**, không chỉ đổi màu. Vùng nào vừa sáng vừa tối thì tối thắng.
+- **Cảnh về bệnh có một câu nhắc đứng suốt cảnh**, vì người xem có thể mở thẳng vào giữa cảnh.
+- Hai câu "cả não vẫn luôn hoạt động" và "đường nối là minh hoạ" có ở mọi cảnh trên não.
+
+## Cảnh "Phản xạ" và "Neuron có nhiều hình dạng" (2026-12-24)
+
+- **Tay, cơ và tuỷ sống nặn bằng trường khoảng cách** nên các phần liền nhau không có đường nối; khuỷu tay gập ngay trong shader để da, cơ, dây thần kinh cùng gập.
+- **Não ở cảnh phản xạ chỉ là biểu tượng nhỏ và ghi rõ như vậy.** Không nêu số mili giây vì nguồn đã đọc không có.
+- **Các loại neuron nằm chung một khung**, camera đi từ loại này sang loại khác rồi lùi ra cho thấy cảm giác, trung gian và vận động nối thành chuỗi.
+- Số tam giác giới hạn theo khung nhìn: khoảng 220 nghìn trên máy tính, 110 nghìn trên điện thoại. Chưa đo trên card đồ hoạ thật.
+
+## Câu hỏi cuối chương (2026-12-24)
+
+- **Mỗi chương 5 câu, chỉ hỏi điều các cảnh đã nói.** Câu sai có link mở đúng bước cần xem lại.
+- **Lối vào là nút hình thoi "?" ở cuối sợi trục của chương** và một lời mời ở cảnh cuối. Bỏ qua được, không khoá gì.
+- Kết quả lưu cùng lộ trình cá nhân. Dữ liệu người xem đã lưu từ bản trước vẫn đọc được.

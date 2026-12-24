@@ -38,6 +38,8 @@ export interface StageScript {
   locate?: (id: string, time: number) => Spot;
   /** Returns how visible a label is at a moment (0–1). */
   labelStrength: (id: string, time: number) => number;
+  /** Where the words stand: near their spots (the default), or along the edge of the picture, clear of a large object. */
+  labelRows?: 'near' | 'edge';
 }
 
 interface DirectorProps {
@@ -68,7 +70,7 @@ function Director({ clock, script, view, labels, connect, onShow }: DirectorProp
     const { pose, moving } = view.resolve(script.camera(time, aspect));
     placeCamera(camera as PerspectiveCamera, pose, aspect);
     labels.current?.place(
-      { width: size.width, height: size.height, reserved: TOOLS_HEIGHT },
+      { width: size.width, height: size.height, reserved: TOOLS_HEIGHT, rows: script.labelRows },
       (id) => project(script.locate?.(id, time) ?? script.anchors[id]!, camera as PerspectiveCamera, size),
       (id) => script.labelStrength(id, time),
     );

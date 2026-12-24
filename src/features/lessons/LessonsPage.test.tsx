@@ -5,7 +5,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { chapters, lessonScenes, openChapters, phaseRange, sceneDuration } from '../../data/lessons/index.ts';
+import { actionPotential, chapters, lessonScenes, openChapters, phaseRange, sceneDuration } from '../../data/lessons/index.ts';
+import { hasChapterCheck } from '../../data/lessons/questions/index.ts';
 import { App } from '../../app/App.tsx';
 import LessonsPage from './LessonsPage.tsx';
 import { drawings } from './scenes/index.ts';
@@ -51,9 +52,9 @@ describe('overview of the chapters', () => {
     for (const chapter of openChapters) {
       const region = within(screen.getByRole('region', { name: chapter.title.en }));
       expect(region.getByText(chapter.description.en)).toBeInTheDocument();
-      expect(region.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
-        chapter.scenes.map(({ id }) => `#/lessons/${id}`),
-      );
+      const expectedLinks = chapter.scenes.map(({ id }) => `#/lessons/${id}`);
+      if (hasChapterCheck(chapter.id)) expectedLinks.push(`#/lessons/check/${chapter.id}`);
+      expect(region.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(expectedLinks);
     }
     expect(screen.queryByRole('slider')).not.toBeInTheDocument();
   });
@@ -126,7 +127,7 @@ describe('menu of a scene', () => {
     open('#/lessons/action-potential');
     const button = () => screen.getByRole('button', { name: /^Choose a scene/ });
     expect(button()).toHaveAttribute('aria-expanded', 'false');
-    expect(button()).toHaveAccessibleName(`Choose a scene. Now open: Action potential, chapter 1, scene 2 of ${openChapters[0]!.scenes.length}`);
+    expect(button()).toHaveAccessibleName(`Choose a scene. Now open: Action potential, chapter 1, scene 3 of ${openChapters[0]!.scenes.length}`);
     await userEvent.click(button());
     expect(button()).toHaveAttribute('aria-expanded', 'true');
     menu().getByRole('link', { name: 'Parts of a neuron' }).focus();
@@ -149,7 +150,7 @@ describe('scene', () => {
   it('says where it is and links to its neighbours, also across chapters', () => {
     open('#/lessons/myelin');
     expect(screen.getByRole('heading', { level: 1, name: 'Myelin and jumping signals' })).toBeInTheDocument();
-    expect(screen.getByText('Chapter 1: Brain cells · Scene 3 of 3')).toBeInTheDocument();
+    expect(screen.getByText('Chapter 1: Brain cells · Scene 4 of 4')).toBeInTheDocument();
     for (const name of [/^Previous/, 'Go to the previous scene: Action potential']) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/action-potential');
     }
@@ -184,8 +185,8 @@ describe('scene', () => {
   });
 
   it('explains the phase at the chosen moment', () => {
-    open(`#/lessons/${secondScene.id}`);
-    setSlider(timeline(), phaseRange(secondScene, 'peak').start + 1);
+    open(`#/lessons/${actionPotential.id}`);
+    setSlider(timeline(), phaseRange(actionPotential, 'peak').start + 1);
     expect(screen.getByText(/^Near \+30 mV/)).toBeVisible();
     expect(timeline()).toHaveAttribute('aria-valuetext', 'Step 4 of 7: Peak');
   });

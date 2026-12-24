@@ -1,0 +1,46 @@
+/* Styles for Inset: a sheet of frosted glass in the upper right corner of the picture. */
+
+.inset {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: calc(30% - var(--space-4));
+  aspect-ratio: 1;
+  padding: var(--space-3);
+  pointer-events: none;
+}
+
+/* A layer of its own, so that the browser does not paint the round corners anew in every picture. */
+.inset::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  will-change: transform;
+  border: 1px solid color-mix(in srgb, var(--glass-rim) 26%, transparent);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--glass-rim) 12%, transparent), transparent 42%),
+    color-mix(in srgb, var(--color-surface) 66%, transparent);
+  box-shadow: var(--shadow-overlay);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.inset svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.compact {
+  top: var(--space-2);
+  right: var(--space-2);
+  width: calc(36% - var(--space-2));
+  padding: var(--space-2);
+}
+
+.compact::before {
+  /* Blurring what lies behind is slow on phones, so the glass is thicker there. */
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: none;
+}

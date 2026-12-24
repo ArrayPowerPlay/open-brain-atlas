@@ -1,0 +1,67 @@
+/* Styles for FlatBrain. Sizes are hundredths of the model's units; strokes keep their width when the drawing grows. */
+
+.glass {
+  fill: color-mix(in srgb, var(--glass-body) 22%, transparent);
+  stroke: var(--glass-rim);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.lit {
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.spot {
+  fill: var(--glow-primary);
+}
+
+.cord {
+  fill: none;
+  stroke: color-mix(in srgb, var(--glass-body) 60%, transparent);
+  stroke-width: 11;
+}
+
+.line {
+  fill: none;
+  stroke: var(--glow-primary);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-kind='inhibit'] .line {
+  stroke: var(--scene-inhibit);
+  stroke-dasharray: 9 5;
+}
+
+[data-kind='modulate'] .line {
+  stroke: var(--scene-transmitter);
+  stroke-dasharray: 2 5;
+}
+
+.signal {
+  fill: var(--scene-signal);
+  stroke: var(--scene-signal-core);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-kind='inhibit'] .signal {
+  fill: var(--scene-inhibit);
+}
+
+.dim {
+  stroke: var(--color-text-muted);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.dimGround {
+  fill: var(--color-surface);
+}
+
+.dimStripe {
+  stroke: var(--color-text-muted);
+  stroke-width: 1.6;
+}

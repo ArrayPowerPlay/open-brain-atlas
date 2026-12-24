@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { openChapters } from '../../../data/lessons/index.ts';
 import { functionQuestions } from '../../../data/quiz/index.ts';
 import type { Progress } from '../../quiz/engine/progress.ts';
-import { suggestReviews } from './recommend.ts';
+import { suggestChapterReviews, suggestReviews } from './recommend.ts';
+import { EMPTY_PATHWAY, recordChapterCheck } from './model.ts';
 
 describe('suggestReviews', () => {
   it('returns no suggestions when there is no quiz progress', () => {
@@ -89,5 +90,51 @@ describe('suggestReviews', () => {
     };
     const suggestions = suggestReviews(progress, openChapters, functionQuestions);
     expect(suggestions).toHaveLength(3);
+  });
+});
+
+describe('suggestChapterReviews', () => {
+  it('returns no suggestions when no chapter check has missed scenes', () => {
+    expect(suggestChapterReviews(EMPTY_PATHWAY, openChapters)).toEqual([]);
+    const perfect = recordChapterCheck(EMPTY_PATHWAY, 'brain-cells', {
+      score: 5,
+      total: 5,
+      missedQuestionIds: [],
+      missedSceneIds: [],
+    });
+    expect(suggestChapterReviews(perfect, openChapters)).toEqual([]);
+  });
+
+  it('suggests missed scenes from chapter checks with their chapter and miss count', () => {
+    let pathway = recordChapterCheck(EMPTY_PATHWAY, 'brain-cells', {
+      score: 3,
+      total: 5,
+      missedQuestionIds: ['bc-below-threshold', 'bc-na-k-order'],
+      missedSceneIds: ['action-potential', 'action-potential'],
+    });
+    pathway = recordChapterCheck(pathway, 'connections-learning', {
+      score: 4,
+      total: 5,
+      missedQuestionIds: ['cl-stdp-order'],
+      missedSceneIds: ['hebbian-stdp'],
+    });
+    const suggestions = suggestChapterReviews(pathway, openChapters);
+    expect(suggestions).toHaveLength(2);
+    expect(suggestions[0]!.scene.id).toBe('action-potential');
+    expect(suggestions[0]!.chapter.id).toBe('brain-cells');
+    expect(suggestions[0]!.missCount).toBe(2);
+    expect(suggestions[1]!.scene.id).toBe('hebbian-stdp');
+    expect(suggestions[1]!.chapter.id).toBe('connections-learning');
+    expect(suggestions[1]!.missCount).toBe(1);
+  });
+
+  it('ignores unknown scene ids safely', () => {
+    const pathway = recordChapterCheck(EMPTY_PATHWAY, 'brain-cells', {
+      score: 4,
+      total: 5,
+      missedQuestionIds: ['old-q'],
+      missedSceneIds: ['deleted-scene'],
+    });
+    expect(suggestChapterReviews(pathway, openChapters)).toEqual([]);
   });
 });

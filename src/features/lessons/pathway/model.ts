@@ -6,7 +6,7 @@ import { phaseIndexAt, type Chapter, type LessonScene } from '../../../data/less
 import { isRecord, parseJson } from '../../quiz/engine/progress.ts';
 
 /** Raise this when the saved shape changes; older data is ignored unless `parsePathway` migrates it. */
-export const PATHWAY_VERSION = 1;
+export const PATHWAY_VERSION = 2;
 
 /** How familiar the visitor already feels with the brain. */
 export type ExperienceLevel = 'new' | 'basics' | 'curious';
@@ -29,11 +29,20 @@ export interface LastPosition {
   readonly time: number;
 }
 
+/** Saved result of the most recent attempt at a chapter-end quiz. */
+export interface ChapterCheckResult {
+  readonly score: number;
+  readonly total: number;
+  readonly missedQuestionIds: readonly string[];
+  readonly missedSceneIds: readonly string[];
+}
+
 /** Everything stored for the personal pathway. */
 export interface PathwayState {
   readonly watched: readonly string[];
   readonly last: LastPosition | null;
   readonly onboarding: OnboardingState;
+  readonly checks: Readonly<Record<string, ChapterCheckResult>>;
 }
 
 /** Progress summary for one chapter. */
@@ -66,6 +75,7 @@ export const EMPTY_PATHWAY: PathwayState = {
   watched: [],
   last: null,
   onboarding: { status: 'unset' },
+  checks: {},
 };
 
 /** Tells whether a value is a non-empty string id. */
@@ -98,16 +108,42 @@ function parseLast(value: unknown): LastPosition | null {
   return { sceneId: value.sceneId, time: value.time };
 }
 
-/** Reads saved pathway JSON without ever throwing. Damaged fields are dropped while valid ones survive. */
+/** Parses saved chapter-check results, dropping malformed entries without throwing. */
+function parseChecks(value: unknown): Record<string, ChapterCheckResult> {
+  if (!isRecord(value)) return {};
+  const result: Record<string, ChapterCheckResult> = {};
+  for (const [chapterId, entry] of Object.entries(value)) {
+    if (!isId(chapterId) || !isRecord(entry)) continue;
+    const { score, total, missedQuestionIds, missedSceneIds } = entry;
+    if (
+      typeof total !== 'number' ||
+      !Number.isInteger(total) ||
+      total <= 0 ||
+      typeof score !== 'number' ||
+      !Number.isInteger(score) ||
+      score < 0 ||
+      score > total
+    ) {
+      continue;
+    }
+    const questions = Array.isArray(missedQuestionIds) ? missedQuestionIds.filter(isId) : [];
+    const scenes = Array.isArray(missedSceneIds) ? missedSceneIds.filter(isId) : [];
+    result[chapterId] = { score, total, missedQuestionIds: questions, missedSceneIds: scenes };
+  }
+  return result;
+}
+
+/** Reads saved pathway JSON without ever throwing. Migrates version 1 data and drops damaged fields while keeping valid ones. */
 export function parsePathway(text: string | null): PathwayState {
   const saved = parseJson(text);
-  if (!isRecord(saved) || saved.version !== PATHWAY_VERSION) return EMPTY_PATHWAY;
+  if (!isRecord(saved) || (saved.version !== 1 && saved.version !== PATHWAY_VERSION)) return EMPTY_PATHWAY;
   const rawWatched = Array.isArray(saved.watched) ? saved.watched : [];
   const watched = [...new Set(rawWatched.filter(isId))];
   return {
     watched,
     last: parseLast(saved.last),
     onboarding: parseOnboarding(saved.onboarding),
+    checks: saved.version === 1 ? {} : parseChecks(saved.checks),
   };
 }
 
@@ -118,7 +154,20 @@ export function serializePathway(state: PathwayState): string {
     watched: state.watched,
     last: state.last,
     onboarding: state.onboarding,
+    checks: state.checks,
   });
+}
+
+/** Saves the latest result of a chapter-end quiz inside the pathway state. */
+export function recordChapterCheck(state: PathwayState, chapterId: string, result: ChapterCheckResult): PathwayState {
+  if (!isId(chapterId)) return state;
+  return {
+    ...state,
+    checks: {
+      ...state.checks,
+      [chapterId]: result,
+    },
+  };
 }
 
 /** Returns whether a scene has been marked as watched. */

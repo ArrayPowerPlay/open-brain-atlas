@@ -179,8 +179,8 @@ test('links and the back button move between scenes, keeping the speed', async (
   await page.goto(FIRST);
   await speed(page).fill('0.5');
   await page.getByRole('link', { name: /^Next/ }).click();
-  await expect(page).toHaveURL(/#\/lessons\/action-potential$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Action potential' })).toBeFocused();
+  await expect(page).toHaveURL(/#\/lessons\/neuron-types$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Many shapes of neurons' })).toBeFocused();
   expect(await now(page)).toBeLessThan(5);
   await expect(speed(page)).toHaveValue('0.5');
 
@@ -189,7 +189,7 @@ test('links and the back button move between scenes, keeping the speed', async (
   await menu(page).getByRole('link', { name: 'Crossing a synapse' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crossing a synapse');
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Action potential');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Many shapes of neurons');
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parts of a neuron');
 });
@@ -501,6 +501,7 @@ for (const size of FIRST_SCREENS) {
 /** Scenes shown on a 3D stage. */
 const stages3D: readonly string[] = [
   'neuron-anatomy',
+  'neuron-types',
   'action-potential',
   'synapse',
   'network-firing',
@@ -509,6 +510,8 @@ const stages3D: readonly string[] = [
   'dopamine-prediction-error',
   'ltp-ltd',
   'hebbian-stdp',
+  'reflex-arc',
+  'brain-map',
 ];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */

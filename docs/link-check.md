@@ -267,3 +267,30 @@ Các con số trong thí nghiệm là số minh hoạ; nguồn chỉ được d�
 | Freeman và cs. 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4735253/> | Tốt | Các đoạn về mất myelin, hệ số an toàn, đường kính sợi trục | Bỏ myelin |
 | Felts và cs. 1997 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6573430/> | Tốt | Chỉ đọc tóm tắt; toàn văn chưa đọc | Bỏ myelin |
 | Scholarpedia: STDP | <http://www.scholarpedia.org/article/Spike-timing_dependent_plasticity> | Tốt | Hình 1 và các đoạn về thí nghiệm | Dạy hai neuron |
+## Nguồn của cảnh `neuron-types` (2026-12-24)
+
+Trang của UTHealth, BrainFacts và Queensland Brain Institute tải thẳng về đọc. Hai bài PMC đọc bản đầy đủ qua Europe PMC.
+Không dùng được: trang NINDS "Life and Death of a Neuron" (403) và NCBI Bookshelf NBK11154 (đòi kiểm tra trình duyệt), nên đã đổi sang nguồn khác.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho |
+|---|---|---|---|
+| BrainFacts, Neurons and Glia | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neurons-and-glia-113022> | Các đoạn về neuron | Neuron có nhiều hình dạng; sợi trục có thể dài hơn một mét |
+| UTHealth 1.8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Mục phân loại neuron và chú thích hình 8.9, 8.10 | Cách gọi tên theo hình dáng, người mô tả; tế bào tháp, Purkinje |
+| Queensland Brain Institute | <https://qbi.uq.edu.au/brain/brain-anatomy/types-neurons> | Trọn bài | Ba loại ở tuỷ sống; phân loại neuron trong não chưa xong |
+| UTHealth 2.2 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter02.html> | Mục neuron cảm giác ngoại biên và chú thích hình 2.2, 2.3 | Một nhánh ra da, một nhánh vào hệ thần kinh trung ương, thân nằm ngoài sợi |
+| UTHealth 3.1 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter01.html> | Các đoạn về neuron vận động alpha và đơn vị vận động | Tuỷ sống tới cơ, cơ co; một neuron nối với nhiều sợi cơ |
+| UTHealth 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Mở đầu, vỏ tiểu não, mục tế bào Purkinje và chú thích hình 5.7 | Quạt sợi nhánh gần như phẳng |
+| Zavvarian et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7247430/> | Tóm tắt, mở đầu, đoạn phân loại neuron trung gian | Loại tại chỗ có sợi ngắn, loại khác vươn xa |
+| Elston et al. 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3039119/> | Mở đầu và phần phương pháp | Neuron phổ biến nhất ở vỏ não; sợi nhánh ở đỉnh |
+## Nguồn của cảnh `brain-map` (2026-12-24)
+
+Các trang tải thẳng về đọc; bài PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| BrainFacts, các phần của não | xem `brainfacts-brain-landmarks` | Trọn bài | Bốn thuỳ, thể chai, vùng sâu, thân não và tiểu não |
+| BrainFacts, mạng neuron | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neural-networks-110822> | Trọn bài | Đường nối; ví dụ xem phim: đồi thị, thuỳ chẩm, thái dương, đỉnh, và chẩm gửi ngược về đồi thị |
+| UTHealth, phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Mục 1.1–1.4, một phần 1.5–1.6 | Chất trắng, thể chai, các phần của thân não |
+| UTHealth, phần 2 chương 13 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html> | Phần câu hỏi và đáp án về đồi thị | Đồi thị nhận tín hiệu của mọi giác quan trừ khứu giác |
+| Bài tổng quan về các bó chất trắng, 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/> | Đoạn chia ba kiểu bó sợi | Ba kiểu đường nối: giữa hai nửa, trong một nửa, giữa vỏ não và phần dưới |
+| MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Đoạn nói về việc dùng cả bộ não | Câu cố định "cả bộ não luôn hoạt động" của mọi cảnh trên não 3D |

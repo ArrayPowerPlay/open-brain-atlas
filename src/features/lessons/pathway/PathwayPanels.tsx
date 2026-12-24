@@ -20,8 +20,8 @@ import {
   type LearningGoal,
   type PathwayState,
 } from './model.ts';
-import { reopenOnboarding, resetPathway, saveOnboardingChoice, skipOnboardingChoice } from './pathwayState.ts';
-import { suggestReviews } from './recommend.ts';
+import { reopenOnboarding, resetPathway, saveOnboardingChoice, skipOnboardingChoice, usePathway } from './pathwayState.ts';
+import { suggestChapterReviews, suggestReviews } from './recommend.ts';
 import styles from './PathwayPanels.module.css';
 
 /** Compact first-visit prompt: one line by default, expands into two optional questions on click. */
@@ -137,18 +137,31 @@ export function OnboardingPanel({ pathway }: { pathway: PathwayState }) {
   );
 }
 
-/** Shows up to three brain regions missed in the Quiz, placed quietly below the chapters. */
+/** Shows up to three brain regions missed in the Quiz and scenes missed in chapter checks. */
 export function ReviewPanel() {
   const { t, pick, language } = useI18n();
   const quizProgress = useProgress();
+  const pathway = usePathway();
   const suggestions = suggestReviews(quizProgress, openChapters, functionQuestions);
+  const chapterSuggestions = suggestChapterReviews(pathway, openChapters);
 
-  if (suggestions.length === 0) return null;
+  if (suggestions.length === 0 && chapterSuggestions.length === 0) return null;
 
   return (
     <aside className={styles.review} aria-label={t('lessons.review.title')}>
       <p className={styles.reviewHeading}>{t('lessons.review.title')}</p>
       <ul className={styles.reviewList}>
+        {chapterSuggestions.map(({ scene, missCount }) => {
+          const reasonKey = missCount === 1 ? 'lessons.review.checkMissOne' : 'lessons.review.checkMissMany';
+          return (
+            <li key={`scene-${scene.id}`} className={styles.reviewItem}>
+              <a href={sceneHref(scene)} className={styles.reviewLink}>
+                {pick(scene.title)}
+              </a>
+              <p className={styles.reviewReason}>{t(reasonKey, { count: missCount })}</p>
+            </li>
+          );
+        })}
         {suggestions.map(({ regionId, missCount, lesson }) => {
           const reasonKey = missCount === 1 ? 'lessons.review.missOne' : 'lessons.review.missMany';
           return (
@@ -174,7 +187,11 @@ export function ReviewPanel() {
 export function PathwayFooter({ pathway }: { pathway: PathwayState }) {
   const { t } = useI18n();
   const [confirming, setConfirming] = useState(false);
-  const hasProgress = pathway.watched.length > 0 || pathway.last !== null || pathway.onboarding.status !== 'unset';
+  const hasProgress =
+    pathway.watched.length > 0 ||
+    pathway.last !== null ||
+    pathway.onboarding.status !== 'unset' ||
+    Object.keys(pathway.checks).length > 0;
 
   return (
     <aside className={styles.footer} aria-label={t('lessons.reset')}>

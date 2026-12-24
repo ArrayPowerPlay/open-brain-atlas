@@ -33,6 +33,7 @@ attribute vec3 traits; // hue, phase, strength
 uniform float time;
 uniform float near;
 uniform float far;
+uniform float level;
 
 vec3 onPath(float t) {
   float s = 1.0 - t;
@@ -48,6 +49,10 @@ float pace() {
  */
 float pulseAt(float number) {
   return fract(time * pace() + traits.y + number / ${PULSES.toFixed(1)}) * 1.6 - 0.1;
+}
+/** How much larger the brain is drawn than the model. */
+float scale() {
+  return length(modelMatrix[0].xyz);
 }
 /** Parts further away are dimmer, which gives the network its depth. */
 float nearness(float depth) {
@@ -69,13 +74,13 @@ void main() {
   vec3 side = normalize(cross(ahead.xyz - here.xyz, here.xyz));
   // Thin at both ends, as if the path melted into its region.
   float ends = smoothstep(0.0, 0.12, t) * smoothstep(1.0, 0.88, t);
-  here.xyz += side * position.y * lineWidth * (0.55 + 0.45 * ends);
+  here.xyz += side * position.y * lineWidth * scale() * (0.55 + 0.45 * ends);
   gl_Position = projectionMatrix * here;
   vAcross = position.y;
   vAlong = t;
   vHue = traits.x;
   vPulses = vec2(pulseAt(0.0), pulseAt(1.0));
-  vLight = traits.z * nearness(-here.z) * (0.25 + 0.75 * ends);
+  vLight = level * traits.z * nearness(-here.z) * (0.25 + 0.75 * ends);
 }`;
 
 const LINE_FRAGMENT = /* glsl */ `
@@ -118,8 +123,8 @@ varying float vLight;
 void main() {
   float t = pulseAt(number);
   vec4 here = modelViewMatrix * vec4(onPath(clamp(t, 0.0, 1.0)), 1.0);
-  vLight = traits.z * nearness(-here.z) * smoothstep(-0.02, 0.06, t) * smoothstep(1.03, 0.93, t);
-  here.xy += position.xy * pulseSize * (0.75 + 0.5 * traits.x);
+  vLight = level * traits.z * nearness(-here.z) * smoothstep(-0.02, 0.06, t) * smoothstep(1.03, 0.93, t);
+  here.xy += position.xy * pulseSize * scale() * (0.75 + 0.5 * traits.x);
   gl_Position = projectionMatrix * here;
   vPlace = position.xy;
 }`;
@@ -157,6 +162,7 @@ export class Signals {
     time: { value: 0 },
     near: { value: 3 },
     far: { value: 6 },
+    level: { value: 1 },
     lineWidth: { value: 0.019 },
     pulseSize: { value: 0.066 },
     quiet: this.quiet,
@@ -254,6 +260,12 @@ export class Signals {
   setDepth(near: number, far: number) {
     this.uniforms.near.value = near;
     this.uniforms.far.value = far;
+  }
+
+  /** Shows the signals at a moment and a brightness of their own, for lessons, where both follow from the scene time. */
+  setMoment(time: number, level: number) {
+    this.uniforms.time.value = time;
+    this.uniforms.level.value = level;
   }
 
   /** Moves signals and fades forward. Returns true while paths are still appearing or disappearing. */

@@ -56,8 +56,8 @@ describe('chapters', () => {
 describe('locateScene', () => {
   it('finds the chapter, the place in it, and the neighbours', () => {
     expect(locateScene('action-potential')).toMatchObject({
-      scene: { id: 'action-potential' }, chapter: { id: 'brain-cells' }, chapterNumber: 1, position: 2,
-      previous: { id: 'neuron-anatomy' }, next: { id: 'myelin' },
+      scene: { id: 'action-potential' }, chapter: { id: 'brain-cells' }, chapterNumber: 1, position: 3,
+      previous: { id: 'neuron-types' }, next: { id: 'myelin' },
     });
   });
 

@@ -485,7 +485,7 @@ export function growTerminals(random: Random, end: Vector3, heading: Vector3, co
 }
 
 /** Adds one myelin segment: a rounded sleeve around the axon with smaller ones inside, like the layers of a real one. */
-function addSleeve(mesh: Mesh, axonAt: (distance: number) => Vector3, [from, to]: readonly [number, number], [sides, rings]: readonly [number, number]) {
+export function addSleeve(mesh: Mesh, axonAt: (distance: number) => Vector3, [from, to]: readonly [number, number], [sides, rings]: readonly [number, number]) {
   for (const layer of [0.6, 0.8, 1]) {
     let previous: number | undefined;
     let axis: Vector3 | undefined;

@@ -15,6 +15,8 @@ node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/
 | `build.py` | Defines the regions and builds all meshes. `build.py <work> <out.glb> cortex` rebuilds one stage only |
 | `meshkit.py` | General helpers: smooth surfaces from voxels, region borders, ambient occlusion, GLB writer |
 | `check.py` | Geometry checks: closed meshes, border smoothness, loose crumbs, sharp or touching surfaces, triangle budget |
+| `slim.mjs` | Makes the two lighter copies for the lessons. Run it again whenever `brain.glb` changes |
+| `outlines.mjs` | Traces the outlines that the lessons draw where the browser has no 3D graphics (`brain3d/outlines.ts`). Same rule |
 | `preview/` | Draws the GLB with real three.js in Chromium |
 
 ## What is measured and what is drawn
@@ -41,3 +43,16 @@ node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/
 - Cortical meshes are open sheets (the outer surface only); all other meshes are closed. The file's own material is
   double sided, which is always safe. For cleaner outlines (no dark specks along the edges of gyri) use `FrontSide`, and
   switch cortical meshes to `DoubleSide` only when neighbouring regions are hidden and their inside can be seen.
+
+## The two copies for lessons
+
+`node scripts/model/slim.mjs` writes `public/models/brain-lesson.glb` (computers) and `brain-lesson-light.glb` (phones).
+Mesh names, axes, grid and baked shading stay the same. A lesson draws every layer twice, once for its depth and once as
+glass, together with lines and background, so the full model would be far too heavy there. Borders of the cortical sheets are
+locked: a moved border would open a gap between two regions. The simplifier comes with the type package of three.js.
+
+| File | Triangles | Size |
+|---|---|---|
+| `brain.glb` | 487,746 | 3.61 MB |
+| `brain-lesson.glb` | 90,432 | 0.57 MB |
+| `brain-lesson-light.glb` | 54,246 | 0.38 MB |

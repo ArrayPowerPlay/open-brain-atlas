@@ -4,14 +4,18 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  dopaminePredictionError, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, phaseRange, synapse,
+  dopaminePredictionError, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, neuronTypes, phaseRange, reflexArc, synapse,
 } from '../../../data/lessons/index.ts';
+import { BRAIN_STORIES } from '../brain3d/stories.ts';
+import { playStory } from '../brain3d/story.ts';
 import { ARRIVALS, DELIVERY, IGNITION, INCOMING, PASSAGE, TRIP } from './anatomyModel.ts';
 import { RELEASE_SECONDS } from './anatomyStage.ts';
 import * as dopamine from './dopamineModel.ts';
 import { RUNS } from './myelinModel.ts';
 import * as network from './networkModel.ts';
+import * as types from './neuronTypesModel.ts';
 import * as plasticity from './plasticityModel.ts';
+import * as reflex from './reflexModel.ts';
 import * as stdp from './stdpModel.ts';
 import * as sum from './summationModel.ts';
 import * as synapseModel from './synapseModel.ts';
@@ -80,6 +84,27 @@ const ROWS: Row[] = [
   ['comparison', phaseRange(dopaminePredictionError, 'error'), dopamine.COMPARISON[0]!.start, dopamine.COMPARISON.at(-1)!.end],
   ['wave', rhythmOf('spread'), wave[0]!.time, wave.at(-1)!.time + network.TRAVEL],
   ['inhibition', rhythmOf('brake'), answers[0]!.time, answers.at(-1)!.time],
+  ['types appearing', phaseRange(neuronTypes, 'lineup'), types.APPEARING.start, types.APPEARING.end],
+  ['sensory signal', phaseRange(neuronTypes, 'sensory'), types.SENSORY_RUNS[0].start, types.SENSORY_RUNS[0].end],
+  ['motor signal and twitch', phaseRange(neuronTypes, 'motor'), types.MOTOR_RUNS[0].gather.start, types.TWITCHES[0].end],
+  ['interneuron loop', phaseRange(neuronTypes, 'interneuron'), types.INTERNEURON_RUNS[0].start, types.INTERNEURON_RUNS[3].end],
+  ['pyramidal signal', phaseRange(neuronTypes, 'pyramidal'), types.FAMOUS_RUNS.pyramidal.gather.start, types.FAMOUS_RUNS.pyramidal.out.end],
+  ['purkinje signal and turn', phaseRange(neuronTypes, 'purkinje'), types.FAMOUS_RUNS.purkinje.gather.start, types.TURNING.back.end],
+  ['chain signal', phaseRange(neuronTypes, 'chain'), types.SENSORY_RUNS[1].start, types.TWITCHES[1].end],
+  ['reflex stimulus', phaseRange(reflexArc, 'stimulus'), reflex.STIMULUS.start, reflex.STIMULUS.end],
+  ['reflex sensory entry', phaseRange(reflexArc, 'spinal-entry'), reflex.SENSORY_TRIP.start, reflex.SENSORY_TRIP.end],
+  ['reflex relay', phaseRange(reflexArc, 'relay'), reflex.RELAY.start, reflex.RELAY.end],
+  ['reflex withdraw', phaseRange(reflexArc, 'withdraw'), reflex.MOTOR_TRIP.start, reflex.WITHDRAW.end],
+  ['reflex pain later', phaseRange(reflexArc, 'pain-later'), reflex.PAIN_TRIP.start, reflex.BRAIN_PAIN.end],
+  ['reflex modulation', phaseRange(reflexArc, 'modulation'), reflex.MODULATION_TRIP.start, reflex.MODULATION_EFFECT.end],
+  // Every step of every lesson on the 3D brain: from the first light or signal to the last.
+  ...BRAIN_STORIES.flatMap(({ scene, story }) => {
+    const play = playStory(scene, story);
+    return scene.phases.map(({ id }): Row => {
+      const { first, last } = play.eventsOf(id);
+      return [`${scene.id}, ${id}`, phaseRange(scene, id), first, last];
+    });
+  }),
 ];
 
 describe('pace of the scenes', () => {

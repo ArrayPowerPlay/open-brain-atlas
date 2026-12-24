@@ -7,6 +7,7 @@ import { REGION_LESSON_LINKS, type Chapter, type LessonScene } from '../../../da
 import type { FunctionQuestion } from '../../../data/quiz/index.ts';
 import { isRegionId, type RegionId } from '../../../data/regions/index.ts';
 import type { Progress } from '../../quiz/engine/progress.ts';
+import type { PathwayState } from './model.ts';
 
 /** Cards below this Leitner box were missed and have not yet recovered to "known". */
 const KNOWN_BOX = 2;
@@ -66,5 +67,41 @@ export function suggestReviews(
         missCount,
         lesson: lessonId ? openScenes.get(lessonId)! : null,
       };
+    });
+}
+
+/** One lesson scene suggested for review because the visitor missed a chapter-end quiz question about it. */
+export interface ChapterReviewSuggestion {
+  readonly scene: LessonScene;
+  readonly chapter: Chapter;
+  readonly missCount: number;
+}
+
+/**
+ * Returns up to three lesson scenes worth reviewing based on missed questions
+ * in the visitor's most recent chapter-end quiz attempts.
+ */
+export function suggestChapterReviews(pathway: PathwayState, chapters: readonly Chapter[]): ChapterReviewSuggestion[] {
+  const sceneLookup = new Map<string, { scene: LessonScene; chapter: Chapter }>();
+  for (const chapter of chapters) {
+    for (const scene of chapter.scenes) {
+      sceneLookup.set(scene.id, { scene, chapter });
+    }
+  }
+
+  const counts = new Map<string, number>();
+  for (const result of Object.values(pathway.checks)) {
+    for (const sceneId of result.missedSceneIds) {
+      if (!sceneLookup.has(sceneId)) continue;
+      counts.set(sceneId, (counts.get(sceneId) ?? 0) + 1);
+    }
+  }
+
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, MAX_SUGGESTIONS)
+    .map(([sceneId, missCount]) => {
+      const match = sceneLookup.get(sceneId)!;
+      return { scene: match.scene, chapter: match.chapter, missCount };
     });
 }

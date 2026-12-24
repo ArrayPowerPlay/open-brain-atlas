@@ -56,12 +56,14 @@ interface Frame {
   width: number;
   height: number;
   reserved?: number;
+  /** `near` (default) keeps a row close to its spots, `edge` puts it along the edge of the picture. */
+  rows?: 'near' | 'edge' | undefined;
 }
 
 /** Returns the labels whose spot is inside the picture, with a place for each. */
 export function placeLabels(labels: readonly LabelRequest[], frame: Frame): PlacedLabel[] {
   const shown = labels.filter(({ target: { x, y } }) => x >= 0 && y >= 0 && x <= frame.width && y <= frame.height);
-  const away = frame.height * ROW_DISTANCE;
+  const away = frame.rows === 'edge' ? frame.height : frame.height * ROW_DISTANCE;
   const heights = shown.map(({ target }) => target.y);
   return (['above', 'below'] as const).flatMap((side) => {
     const row = shown.filter((label) => label.side === side).sort((a, b) => a.target.x - b.target.x || a.id.localeCompare(b.id));

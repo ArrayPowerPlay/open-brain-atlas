@@ -4,11 +4,12 @@
  */
 import { useLayoutEffect, useRef } from 'react';
 import { lessonScenes, openChapters, type Chapter, type ChapterId } from '../../../data/lessons/index.ts';
+import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { chapterProgress, consecutiveWatchedCount, continueTarget, isSceneWatched, type PathwayState } from '../pathway/model.ts';
 import { OnboardingPanel, PathwayFooter, ReviewPanel } from '../pathway/PathwayPanels.tsx';
 import { requestResume, usePathway } from '../pathway/pathwayState.ts';
-import { sceneHref } from '../sceneHref.ts';
+import { chapterCheckHref, sceneHref } from '../sceneHref.ts';
 import { ChapterArt } from './ChapterArt.tsx';
 import { Crossing, FibreEnd } from './Fibre.tsx';
 import styles from './Overview.module.css';
@@ -121,6 +122,25 @@ function ChapterStop({ chapter, number, pathway, resumeSceneId }: ChapterStopPro
             );
           })}
         </ol>
+        {hasChapterCheck(chapter.id) && (() => {
+          const saved = pathway.checks[chapter.id];
+          const label = saved
+            ? t('lessons.check.entryDone', { score: saved.score, total: saved.total })
+            : t('lessons.check.entry');
+          return (
+            <a
+              href={chapterCheckHref(chapter.id)}
+              className={styles.checkEntry}
+              data-check={chapter.id}
+              data-done={saved ? 'true' : undefined}
+            >
+              <span className={styles.checkNode} aria-hidden="true">
+                <span className={styles.checkGlyph}>?</span>
+              </span>
+              <span>{label}</span>
+            </a>
+          );
+        })()}
         {number === openChapters.length && <FibreEnd />}
       </div>
     </section>

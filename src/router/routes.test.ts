@@ -12,6 +12,8 @@ const CASES: [string, Route][] = [
   ['#/lab', { tab: 'lab' }],
   ['#/lab/myelin', { tab: 'lab', experiment: 'myelin' }],
   ['#/lab/stimulate?strength=60&inputs=2', { tab: 'lab', experiment: 'stimulate', settings: 'strength=60&inputs=2' }],
+  ['#/lessons/check/brain-cells', { tab: 'lessons', check: 'brain-cells' }],
+  ['#/lessons/check/connections-learning', { tab: 'lessons', check: 'connections-learning' }],
   ['#/quiz', { tab: 'quiz' }],
   ['#/quiz/find', { tab: 'quiz', mode: 'find' }],
   ['#/history', { tab: 'history' }],
@@ -47,7 +49,7 @@ describe('routes', () => {
     expect(parseRoute('#/lessons/')).toEqual({ tab: 'lessons' });
   });
 
-  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/lab/a/b', '#/quiz?a=1', '#/labs', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
+  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/lab/a/b', '#/quiz?a=1', '#/labs', '#/lessons/check', '#/lessons/check/', '#/lessons/check/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
     'rejects %s',
     (hash) => {
       expect(parseRoute(hash)).toBeNull();

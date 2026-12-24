@@ -35,6 +35,12 @@ describe('placeLabels', () => {
     expect(first!.y + 10).toBeLessThanOrEqual(frame.height - 50);
   });
 
+  it('can put the rows along the edges of the picture, above the reserved strip', () => {
+    const [above, below] = placeLabels([label('a', 100, 150, 'above'), label('b', 200, 160, 'below')], { ...frame, reserved: 40, rows: 'edge' });
+    expect(above!.y).toBe(18);
+    expect(below!.y).toBe(frame.height - 40 - 18);
+  });
+
   it('leaves out labels whose spot is outside the picture', () => {
     expect(placeLabels([label('a', -30, 90, 'above'), label('b', 100, 90, 'above')], frame).map(({ id }) => id)).toEqual(['b']);
   });

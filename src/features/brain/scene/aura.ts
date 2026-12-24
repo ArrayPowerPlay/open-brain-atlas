@@ -14,7 +14,7 @@ uniform float behind;
 varying vec2 vPlace;
 void main() {
   vec4 here = modelViewMatrix * vec4(place, 1.0);
-  here.xy += position.xy * size;
+  here.xy += position.xy * size * length(modelMatrix[0].xyz);
   gl_Position = projectionMatrix * here;
   // Behind everything else, although it is drawn after the solid parts.
   if (behind > 0.5) gl_Position.z = gl_Position.w * 0.99999;

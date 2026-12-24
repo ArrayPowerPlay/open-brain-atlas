@@ -9,10 +9,12 @@ import {
   EMPTY_PATHWAY,
   markWatched,
   parsePathway,
+  recordChapterCheck,
   recordPosition,
   saveOnboarding,
   serializePathway,
   skipOnboarding,
+  type ChapterCheckResult,
   type ExperienceLevel,
   type LearningGoal,
   type PathwayState,
@@ -65,21 +67,40 @@ export function skipOnboardingChoice() {
   savedPathway.set(serializePathway(skipOnboarding(current)));
 }
 
+/** Saves the latest result of a chapter-end quiz in the same pathway store. */
+export function saveChapterCheckResult(chapterId: string, result: ChapterCheckResult) {
+  const current = readPathway();
+  savedPathway.set(serializePathway(recordChapterCheck(current, chapterId, result)));
+}
+
 /** Deletes only the lesson pathway progress, leaving quiz progress untouched. */
 export function resetPathway() {
   savedPathway.set(null);
 }
 
-/** One-shot in-memory marker so "Continue learning" resumes a scene without polluting the URL hash. */
+/** One-shot in-memory marker so "Continue learning" or "Review this scene" jumps cleanly without polluting the URL hash. */
 let pendingResumeId: string | null = null;
+let pendingJump: { sceneId: string; time: number } | null = null;
 
 /** Schedules the next mount of `sceneId` to start from its saved timestamp. */
 export function requestResume(sceneId: string) {
+  pendingJump = null;
   pendingResumeId = sceneId;
 }
 
-/** Returns and clears the saved timestamp if the visitor just asked to resume this scene. */
+/** Schedules the next mount of `sceneId` to start at a specific animation timestamp (e.g. a missed question's step). */
+export function requestSceneTime(sceneId: string, time: number) {
+  pendingResumeId = null;
+  pendingJump = { sceneId, time: Math.max(0, time) };
+}
+
+/** Returns and clears the requested start timestamp if the visitor just jumped to or resumed this scene. */
 export function consumeResumeTime(sceneId: string): number {
+  if (pendingJump?.sceneId === sceneId) {
+    const time = pendingJump.time;
+    pendingJump = null;
+    return time;
+  }
   if (pendingResumeId !== sceneId) return 0;
   pendingResumeId = null;
   const current = readPathway();

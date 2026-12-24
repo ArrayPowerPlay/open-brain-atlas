@@ -14,6 +14,7 @@ import {
   parsePathway,
   PATHWAY_VERSION,
   recommendedStart,
+  recordChapterCheck,
   recordPosition,
   saveOnboarding,
   serializePathway,
@@ -110,6 +111,61 @@ describe('parsePathway and serializePathway', () => {
       onboarding: { status: 'unset' },
     });
     expect(parsePathway(raw).last).toBeNull();
+  });
+
+  it('migrates version 1 data seamlessly with empty chapter check results', () => {
+    const v1 = JSON.stringify({
+      version: 1,
+      watched: ['neuron-anatomy'],
+      last: { sceneId: 'action-potential', time: 4.5 },
+      onboarding: { status: 'done', level: 'basics', goal: 'cells' },
+    });
+    const parsed = parsePathway(v1);
+    expect(PATHWAY_VERSION).toBe(2);
+    expect(parsed.watched).toEqual(['neuron-anatomy']);
+    expect(parsed.last).toEqual({ sceneId: 'action-potential', time: 4.5 });
+    expect(parsed.onboarding).toEqual({ status: 'done', level: 'basics', goal: 'cells' });
+    expect(parsed.checks).toEqual({});
+  });
+
+  it('round-trips chapter check results and drops malformed entries safely', () => {
+    const saved = recordChapterCheck(EMPTY_PATHWAY, 'brain-cells', {
+      score: 4,
+      total: 5,
+      missedQuestionIds: ['bc-myelin-race'],
+      missedSceneIds: ['myelin'],
+    });
+    const json = serializePathway(saved);
+    expect((JSON.parse(json) as { version: number }).version).toBe(2);
+    expect(parsePathway(json).checks).toEqual({
+      'brain-cells': {
+        score: 4,
+        total: 5,
+        missedQuestionIds: ['bc-myelin-race'],
+        missedSceneIds: ['myelin'],
+      },
+    });
+
+    const damaged = JSON.stringify({
+      version: 2,
+      watched: ['s1'],
+      last: null,
+      onboarding: { status: 'unset' },
+      checks: {
+        'brain-cells': { score: 4, total: 5, missedQuestionIds: ['bc-1', 42], missedSceneIds: ['myelin', ''] },
+        'bad-score': { score: 9, total: 5, missedQuestionIds: [], missedSceneIds: [] },
+        'bad-total': { score: 0, total: 0, missedQuestionIds: [], missedSceneIds: [] },
+        'not-object': 'oops',
+      },
+    });
+    expect(parsePathway(damaged).checks).toEqual({
+      'brain-cells': {
+        score: 4,
+        total: 5,
+        missedQuestionIds: ['bc-1'],
+        missedSceneIds: ['myelin'],
+      },
+    });
   });
 });
 

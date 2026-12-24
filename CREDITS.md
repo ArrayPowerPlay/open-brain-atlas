@@ -40,9 +40,14 @@ The model combines two open datasets. Both were changed; none of the original au
 
 This is a teaching model of one brain, not a medical reference.
 
+### Lighter copies for the lessons (`brain-lesson.glb`, `brain-lesson-light.glb`)
+Made from `brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer triangles (about a fifth and an eighth),
+nothing moved or added. The same credits and licence apply. The spinal cord and the connecting lines in the lessons are not
+in any of these files: this project draws them by rule, as an illustration.
+
 ### Licence of the resulting model
-`brain.glb` contains material adapted from the CC BY 4.0 atlas. It is shared under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): keep the credits above when you reuse it.
+`brain.glb` and its two lighter copies contain material adapted from the CC BY 4.0 atlas. They are shared under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): keep the credits above when you reuse them.
 The code that builds it is MIT.
 
 ## Pictures in the History tab (`public/history/`)

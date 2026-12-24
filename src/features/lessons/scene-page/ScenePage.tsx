@@ -5,11 +5,12 @@ import { useState } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
 import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
+import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { consumeResumeTime } from '../pathway/pathwayState.ts';
 import { ScenePlayer } from '../player/ScenePlayer.tsx';
-import { sceneHref } from '../sceneHref.ts';
+import { chapterCheckHref, sceneHref } from '../sceneHref.ts';
 import { drawings } from '../scenes/index.ts';
 import { SceneMenu } from './SceneMenu.tsx';
 import styles from './ScenePage.module.css';
@@ -120,6 +121,18 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
           onSpeedChange={onSpeedChange}
         />
         <SceneNotes scene={scene} />
+        {position === chapter.scenes.length && hasChapterCheck(chapter.id) && (
+          <section className={styles.checkInvite} aria-label={t('lessons.check.inviteTitle', { number: chapterNumber })}>
+            <div>
+              <h2>{t('lessons.check.inviteTitle', { number: chapterNumber })}</h2>
+              <p>{t('lessons.check.inviteText')}</p>
+            </div>
+            <a href={chapterCheckHref(chapter.id)} className={styles.checkInviteButton}>
+              {t('lessons.check.inviteButton')}
+              <NextIcon />
+            </a>
+          </section>
+        )}
         <NeighbourLinks previous={previous} next={next} />
       </article>
     </div>

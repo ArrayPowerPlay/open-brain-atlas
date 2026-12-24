@@ -7,13 +7,14 @@
  * ground the same shapes are drawn as tinted glass that covers it, because adding light to white shows nothing.
  */
 import { CustomBlending, FrontSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector4, type Color, type IUniform, type Texture } from 'three';
+import type { BendLights } from './bend.ts';
 import type { StagePalette } from './palette.ts';
 
 /** Most signals that can be under way at once. */
 const SIGNALS = 3;
 
 /** What changes from moment to moment. Create it once per scene and pass it to all materials. */
-export interface Lights {
+export interface Lights extends Partial<BendLights> {
   /** Brightness of each zone: 1 is normal, 0 dark. */
   levels: IUniform<number[]>;
   /** Signals under way: how far they are (see `along`), length of the tail, strength, delay between dendrites. */
@@ -64,12 +65,28 @@ varying vec3 vPlace;
 varying float vZone;
 varying float vAlong;
 varying float vLane;
+#ifdef BEND
+uniform vec4 bend;
+uniform vec2 bendTowards;
+#endif
 void main() {
   vec3 place = position + aura * swell;
   vec3 facing = swell > 0.0 ? aura : normal;
   #ifdef USE_INSTANCING
     place = (instanceMatrix * vec4(place, 1.0)).xyz;
     facing = mat3(instanceMatrix) * facing;
+  #endif
+  #ifdef BEND
+    /* The same turn as in bend.ts. The normal also leans with the way in which the turn builds up. */
+    vec2 arm = place.xy - bend.xy;
+    float share = clamp(dot(arm, bendTowards) / (2.0 * bend.w) + 0.5, 0.0, 1.0);
+    float turn = bend.z * share * share * (3.0 - 2.0 * share);
+    vec2 build = bendTowards * bend.z * 3.0 * share * (1.0 - share) / bend.w;
+    vec2 across = vec2(-arm.y, arm.x);
+    facing.xy -= build * dot(across, facing.xy) / (1.0 + dot(across, build));
+    mat2 rotation = mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
+    place.xy = bend.xy + rotation * arm;
+    facing.xy = rotation * facing.xy;
   #endif
   vec4 seen = modelViewMatrix * vec4(place, 1.0);
   vNormal = normalMatrix * facing;
@@ -174,6 +191,9 @@ void main() {
     if (layered) light *= 1.0 - 0.7 * heat;
     light = mix(light, signalColor * (0.5 + 0.5 * facing), min(hot * 1.15, 0.92)) + coreColor * pow(heat, 8.0) * facing * facing * 0.22;
     float cover = layered ? rim * 0.2 : clamp(density * 0.7 + rim * 0.35, 0.0, 0.92);
+    #ifdef FADES
+      cover *= min(level, 1.0);
+    #endif
     gl_FragColor = vec4(light, cover);
   } else {
     float strength = clamp(level, 0.0, 2.0);
@@ -183,6 +203,9 @@ void main() {
     float cover = clamp((density * (0.55 + 0.3 * grain) + rim * 0.95) * mix(0.12, 1.0, min(strength, 1.0)) + hot * 0.7, 0.0, 0.97);
     float gleam = shine * 0.8 * min(strength, 1.0) * (1.0 - cover);
     gl_FragColor = vec4(shade * cover + vec3(shine * 0.35 * cover + gleam), min(cover + gleam, 1.0));
+    #ifdef FADES
+      gl_FragColor *= min(level * 1.6, 1.0);
+    #endif
   }
 }`;
 
@@ -227,10 +250,12 @@ export interface GlassLook {
   density: number;
   /** Strength of the reflections, 1 if left out. */
   gloss?: number;
+  /** Where the brightness goes down to 0 the glass vanishes, and does not stay behind as a dark shape. */
+  fades?: boolean;
 }
 
-/** Turns on the strip of heat in the shaders of lights that have one. */
-const definesFor = ({ wave }: Lights) => (wave ? { WAVE: '' } : {});
+/** Turns on the strip of heat and the joint in the shaders of lights that have them. */
+const definesFor = ({ wave, bend }: Lights) => ({ ...(wave && { WAVE: '' }), ...(bend && { BEND: '' }) });
 
 /** Creates living glass. Draw it after `createDepthMaterial` so that only its nearest surface shows. */
 export function createGlass(lights: Lights, palette: StagePalette, look: GlassLook): ShaderMaterial {
@@ -238,7 +263,7 @@ export function createGlass(lights: Lights, palette: StagePalette, look: GlassLo
     ...PREMULTIPLIED,
     vertexShader: VERTEX,
     fragmentShader: GLASS_FRAGMENT,
-    defines: definesFor(lights),
+    defines: { ...definesFor(lights), ...(look.fades && { FADES: '' }) },
     uniforms: {
       ...lights,
       swell: { value: 0 },
@@ -272,12 +297,13 @@ export function createHalo(lights: Lights, palette: StagePalette, { color, swell
   });
 }
 
-/** Creates the invisible material that is drawn before glass and hides everything behind its nearest surface. */
-export const createDepthMaterial = () =>
+/** Creates the invisible material that is drawn before glass and hides everything behind its nearest surface. Shapes with a joint need their lights here too. */
+export const createDepthMaterial = (lights?: Lights) =>
   new ShaderMaterial({
     vertexShader: VERTEX,
     fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }',
-    uniforms: { swell: { value: 0 } },
+    ...(lights && { defines: definesFor(lights) }),
+    uniforms: { ...lights, swell: { value: 0 } },
     colorWrite: false,
     transparent: true,
   });

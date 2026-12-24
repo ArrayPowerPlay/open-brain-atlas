@@ -6,11 +6,17 @@ import { ROUND_LENGTH, type Round } from '../engine/round.ts';
 import styles from './RoundMarks.module.css';
 
 /** Renders the marks. They are decorative; show the same as text next to them. */
-export function RoundMarks({ round: { results, chosen, finished } }: { round: Round }) {
+export function RoundMarks({
+  round: { results, chosen, finished },
+  total = ROUND_LENGTH,
+}: {
+  round: Pick<Round, 'chosen' | 'finished'> & { results: readonly { correct: boolean }[] };
+  total?: number;
+}) {
   const current = finished ? -1 : results.length - (chosen === null ? 0 : 1);
   return (
     <div className={styles.marks} aria-hidden="true">
-      {Array.from({ length: ROUND_LENGTH }, (_, index) => {
+      {Array.from({ length: total }, (_, index) => {
         const result = results[index];
         const state = !result ? 'open' : result.correct ? 'right' : 'wrong';
         return (

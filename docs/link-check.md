@@ -254,3 +254,16 @@ Lần soát độc lập đã đọc lại các đoạn liên quan của mọi n
 | White 1986 (C. elegans) | <https://doi.org/10.1098/rstb.1986.0056> | **Chỉ tóm tắt** |
 | Video TED-Ed về H.M. | <https://www.youtube.com/watch?v=KkaXNvzE4pk> | Xác nhận qua oEmbed, **chỉ đọc phần giới thiệu**, chưa xem |
 | Video Nature về quang di truyền | <https://www.youtube.com/watch?v=I64X7vHSHOE> | Xác nhận qua oEmbed, **chỉ đọc phần giới thiệu**, chưa xem |
+
+## Nguồn của tab Thí nghiệm (2026-12-24)
+
+Các con số trong thí nghiệm là số minh hoạ; nguồn chỉ được dùng cho chiều thay đổi (mạnh hơn, chậm hơn, tắt hẳn).
+
+| Nguồn | Link | Trạng thái | Đã đọc | Dùng cho |
+|---|---|---|---|---|
+| Neuroscience Online, chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter01.html> | Tốt | Mục 1.2–1.4 | Kích thích neuron |
+| Neuronal Dynamics 1.3 | <https://neuronaldynamics.epfl.ch/online/Ch1.S3.html> | Tốt | Các đoạn về ngưỡng và dòng điện không đổi | Kích thích neuron |
+| Neuronal Dynamics 1.4 | <https://neuronaldynamics.epfl.ch/online/Ch1.S4.html> | Tốt | Mục 1.4.1 | Kích thích neuron |
+| Freeman và cs. 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4735253/> | Tốt | Các đoạn về mất myelin, hệ số an toàn, đường kính sợi trục | Bỏ myelin |
+| Felts và cs. 1997 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6573430/> | Tốt | Chỉ đọc tóm tắt; toàn văn chưa đọc | Bỏ myelin |
+| Scholarpedia: STDP | <http://www.scholarpedia.org/article/Spike-timing_dependent_plasticity> | Tốt | Hình 1 và các đoạn về thí nghiệm | Dạy hai neuron |

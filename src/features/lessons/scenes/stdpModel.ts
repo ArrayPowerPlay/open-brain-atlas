@@ -37,7 +37,7 @@ export const interval = keyframes([
 ]);
 
 /** One pair of spikes in scene seconds. */
-interface Pair {
+export interface Pair {
   /** When A fires; its signal then travels to the synapse. */
   sender: number;
   receiver: number;
@@ -50,11 +50,11 @@ export const CROSSING = 0.6;
 /** How long before A fires B when it leads. Long intervals are squeezed, or two pairs would run into each other. */
 const lead = (gap: number) => 0.9 * (1 - Math.exp(gap / 9));
 
-/** Builds a pair. Milliseconds are stretched so that the order is easy to see. */
-function pair(sender: number): Pair {
-  const gap = interval(sender);
-  return { sender, receiver: gap >= 0 ? sender + TRAVEL + CROSSING + gap * 0.01 : sender - lead(gap) };
-}
+/** Returns when B fires if A fires at a moment. Milliseconds are stretched so that the order is easy to see. */
+export const receiverTime = (sender: number, gap: number) => (gap >= 0 ? sender + TRAVEL + CROSSING + gap * 0.01 : sender - lead(gap));
+
+/** Builds a pair of the scene. */
+const pair = (sender: number): Pair => ({ sender, receiver: receiverTime(sender, interval(sender)) });
 
 /** Every pair of spikes, in order. */
 export const PAIRS: readonly Pair[] = [

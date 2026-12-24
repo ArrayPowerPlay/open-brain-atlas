@@ -1,0 +1,208 @@
+/* Styles for SettingsPanel. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.range label,
+.group legend {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.range output {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
+.slider {
+  composes: slider from '../../lessons/player/Controls.module.css';
+  grid-column: 1 / -1;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  padding: 0;
+}
+
+/* One frame around all options, like a switch with several positions. */
+.options {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.options label {
+  display: grid;
+  min-height: var(--tap-target);
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease);
+}
+
+.options label:hover {
+  background: var(--color-surface-muted);
+}
+
+.options label:has(:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.options label:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* A piece of myelin that is gone leaves a dashed place. */
+.options .piece:not(:has(:checked)) {
+  border-style: dashed;
+  color: var(--color-text-muted);
+}
+
+.options .piece:has(:checked) {
+  border-radius: var(--radius-full);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.link {
+  flex: 1 1 100%;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.link input {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.presets > span {
+  flex: 1 0 100%;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.presets button {
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.presets button:hover {
+  background: var(--color-surface-muted);
+}
+
+.presets button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Phones: every line counts, because picture and settings should be in sight together. */
+@media (width < 44rem) and (height > 500px) {
+  .panel {
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+  }
+
+  .controls {
+    gap: 0;
+  }
+
+  /* Name, slider and value in one row. */
+  .range {
+    grid-template-columns: 6.75rem 1fr 3.5rem;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+
+  .range label {
+    line-height: 1.3;
+  }
+
+  .range output {
+    order: 3;
+    text-align: right;
+  }
+
+  .slider {
+    grid-column: auto;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: 6.75rem 1fr;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+
+  .group legend {
+    float: left;
+    line-height: 1.3;
+  }
+
+  .options {
+    margin-block: var(--space-1);
+  }
+
+  /* All buttons in one row, also in Vietnamese. */
+  .actions button {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .panel {
+    gap: var(--space-1);
+    padding-block: var(--space-1);
+  }
+}

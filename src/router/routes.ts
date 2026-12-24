@@ -6,6 +6,7 @@
 export type Route =
   | { tab: 'brain'; region?: string }
   | { tab: 'lessons'; scene?: string }
+  | { tab: 'lab'; experiment?: string; settings?: string }
   | { tab: 'quiz'; mode?: string }
   | { tab: 'history'; event?: string }
   | { tab: 'facts' }
@@ -16,20 +17,27 @@ export type TabId = Route['tab'];
 /** Allowed shape of region, scene, mode and event ids: lowercase words joined by hyphens. */
 const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const ROUTE_PATTERN = new RegExp(`^#/([a-z]+)(?:/(${ID}))?/?$`);
+/** The settings of an experiment, behind a question mark. Anything else there is ignored. */
+const SETTINGS_PATTERN = /^[a-z0-9=&]{1,120}$/;
 
 /**
  * Reads a URL hash. Returns null when no page has that address.
- * It does not know which ids exist, so a page must handle an unknown region, scene, mode or event itself.
+ * It does not know which ids and settings exist, so a page must handle an unknown region, scene, mode, event or setting itself.
  */
 export function parseRoute(hash: string): Route | null {
   if (hash === '' || hash === '#' || hash === '#/') return { tab: 'brain' };
-  const [, section, id] = ROUTE_PATTERN.exec(hash) ?? [];
+  const [path = '', ...rest] = hash.startsWith('#/lab') ? hash.split('?') : [hash];
+  const [, section, id] = ROUTE_PATTERN.exec(path) ?? [];
   switch (section) {
     case 'region':
       return id ? { tab: 'brain', region: id } : null;
     case 'lessons':
     case 'neuron': // The tab's first name. Links shared back then must keep working.
       return id ? { tab: 'lessons', scene: id } : { tab: 'lessons' };
+    case 'lab': {
+      const settings = rest.join('?');
+      return { tab: 'lab', ...(id && { experiment: id }), ...(id && SETTINGS_PATTERN.test(settings) && { settings }) };
+    }
     case 'quiz':
       return id ? { tab: 'quiz', mode: id } : { tab: 'quiz' };
     case 'history':
@@ -49,6 +57,8 @@ export function formatRoute(route: Route): string {
       return route.region ? `#/region/${route.region}` : '#/';
     case 'lessons':
       return route.scene ? `#/lessons/${route.scene}` : '#/lessons';
+    case 'lab':
+      return route.experiment ? `#/lab/${route.experiment}${route.settings ? `?${route.settings}` : ''}` : '#/lab';
     case 'quiz':
       return route.mode ? `#/quiz/${route.mode}` : '#/quiz';
     case 'history':

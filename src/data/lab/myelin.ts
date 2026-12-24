@@ -1,0 +1,87 @@
+/**
+ * Experiment 2: take the myelin off an axon, piece by piece.
+ */
+import { MYELINATED_AXONS } from '../lessons/sources.ts';
+import { defineExperiment } from './schema.ts';
+import { DEMYELINATED_AXONS, SODIUM_CLUSTERING } from './sources.ts';
+
+export const removeMyelin = defineExperiment({
+  id: 'myelin',
+  title: { en: 'Take away myelin', vi: 'Bỏ myelin' },
+  intro: {
+    en: 'Take myelin off the lower axon and watch its signal race the one above.',
+    vi: 'Gỡ bớt myelin ở sợi dưới rồi xem tín hiệu của nó chạy đua với sợi trên.',
+  },
+  description: {
+    en: 'Two axons side by side. The upper one keeps all its myelin. On the lower one, pieces of myelin come off as you choose, and its signal slows down there or fades away.',
+    vi: 'Hai sợi trục nằm cạnh nhau. Sợi trên giữ nguyên myelin. Ở sợi dưới, các đoạn myelin biến mất theo lựa chọn của bạn, và tín hiệu tới đó thì chậm lại hoặc tắt dần.',
+  },
+  params: [
+    { id: 'pieces', kind: 'pieces', count: 5, label: { en: 'Myelin on your axon', vi: 'Myelin trên sợi của bạn' }, initial: 0b11011, piece: { en: 'Piece {n}', vi: 'Đoạn {n}' } },
+    { id: 'thickness', kind: 'range', label: { en: 'Thickness of your axon', vi: 'Độ dày sợi của bạn' }, min: 60, max: 160, step: 10, initial: 100, unit: { en: '%', vi: '%' } },
+  ],
+  presets: [
+    { id: 'whole', label: { en: 'All there', vi: 'Còn đủ' }, settings: { pieces: 0b11111, thickness: 100 } },
+    { id: 'patchy', label: { en: 'Every other one', vi: 'Mất xen kẽ' }, settings: { pieces: 0b01010, thickness: 100 } },
+    { id: 'gap', label: { en: 'Three in a row', vi: 'Mất ba đoạn liền' }, settings: { pieces: 0b10001, thickness: 100 } },
+    { id: 'thick', label: { en: 'Thicker axon', vi: 'Sợi dày hơn' }, settings: { pieces: 0b11111, thickness: 150 } },
+  ],
+  challenges: [
+    {
+      id: 'lose',
+      text: { en: 'Make the signal fade out before it reaches the end.', vi: 'Làm tín hiệu tắt giữa đường, trước khi tới đích.' },
+      done: { en: 'It faded out: too many bare pieces in a row.', vi: 'Tắt rồi: quá nhiều đoạn trần nằm liền nhau.' },
+    },
+    {
+      id: 'three-gone',
+      text: { en: 'Take away three pieces and still get the signal to the end.', vi: 'Bỏ ba đoạn mà tín hiệu vẫn tới được đích.' },
+      done: { en: 'It got through, because each bare piece is followed by myelin that lets it recover.', vi: 'Tới nơi rồi, vì sau mỗi đoạn trần lại có một đoạn myelin giúp tín hiệu mạnh trở lại.' },
+    },
+  ],
+  outcomes: {
+    waiting: { en: 'Both signals have just set off. Watch which one gets to the end first.', vi: 'Hai tín hiệu vừa xuất phát. Hãy xem bên nào tới đích trước.' },
+    same: { en: 'Both axons are alike, so both signals arrived together.', vi: 'Hai sợi giống hệt nhau nên hai tín hiệu tới đích cùng lúc.' },
+    thicker: {
+      en: 'Your axon has all its myelin and is thicker. Its signal arrived first, in {percent}% of the time.',
+      vi: 'Sợi của bạn còn đủ myelin và dày hơn. Tín hiệu tới trước, chỉ mất {percent}% thời gian của sợi trên.',
+    },
+    thinner: {
+      en: 'Your axon has all its myelin but is thinner. Its signal arrived later and took {times} times as long.',
+      vi: 'Sợi của bạn còn đủ myelin nhưng mảnh hơn. Tín hiệu tới sau, lâu gấp {times} lần.',
+    },
+    slower: {
+      en: 'The signal arrived, but took {times} times as long. Where myelin is gone, it can no longer jump: it creeps along and gets weaker.',
+      vi: 'Tín hiệu vẫn tới đích nhưng lâu gấp {times} lần. Ở chỗ mất myelin, nó không nhảy cóc được nữa mà bò chậm và yếu dần.',
+    },
+    made: {
+      en: 'Some myelin is gone, but the thicker axon made up for it: the signal took {percent}% of the time of the upper one.',
+      vi: 'Có mất myelin, nhưng sợi dày hơn đã bù lại: tín hiệu mất {percent}% thời gian của sợi trên.',
+    },
+    lost: {
+      en: 'The signal faded out on the bare stretch. It became too weak to set off the next spot, so nothing reached the end.',
+      vi: 'Tín hiệu tắt trên đoạn trần. Nó yếu tới mức không khởi động được chỗ kế tiếp, nên không có gì tới đích.',
+    },
+  },
+  labels: {
+    reference: { en: 'All its myelin', vi: 'Đủ myelin' },
+    yours: { en: 'Your axon', vi: 'Sợi của bạn' },
+    arrived: { en: 'Arrived', vi: 'Tới đích' },
+    lost: { en: 'Signal lost', vi: 'Tín hiệu tắt' },
+  },
+  simplified: [
+    {
+      en: 'How much slower the signal gets, and that it stops after two to three bare pieces in a row, is chosen for illustration. Some real axons still conduct across several bare stretches, only more slowly.',
+      vi: 'Tín hiệu chậm đi bao nhiêu, và việc nó tắt sau hai tới ba đoạn trần liền nhau, là chọn để minh hoạ. Có sợi trục thật vẫn dẫn được qua nhiều đoạn trần, chỉ là chậm hơn.',
+    },
+    {
+      en: 'Real myelin does not come off in neat pieces at the press of a button, and a real axon has far more than five.',
+      vi: 'Myelin thật không mất gọn từng đoạn khi bấm nút, và một sợi trục thật có nhiều hơn năm đoạn rất nhiều.',
+    },
+    {
+      en: 'This shows how a signal travels, nothing about how a person with an illness feels or fares.',
+      vi: 'Thí nghiệm chỉ cho thấy tín hiệu chạy thế nào, không nói gì về cảm giác hay diễn biến của người bệnh.',
+    },
+  ],
+  lesson: 'myelin',
+  sources: [SODIUM_CLUSTERING, DEMYELINATED_AXONS, MYELINATED_AXONS],
+});

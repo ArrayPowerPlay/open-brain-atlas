@@ -1,0 +1,21 @@
+/* Styles for TriesPanel, on top of those of the lesson's panel. */
+
+.zero {
+  stroke: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.gain line,
+.loss line {
+  stroke-width: 2.5;
+}
+
+.gain {
+  fill: var(--scene-signal);
+  stroke: var(--scene-signal);
+}
+
+.loss {
+  fill: var(--scene-inhibit);
+  stroke: var(--scene-inhibit);
+}

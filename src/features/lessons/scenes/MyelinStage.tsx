@@ -46,7 +46,7 @@ const SIDES: Record<LabelId, 'above' | 'below'> = {
 const wordOf = (id: LabelId) => myelin.labels[id === 'arrivedBare' || id === 'arrivedWrapped' ? 'arrived' : id];
 
 /** Returns a geometry that shares the vertices of another one but draws only some of its triangles. */
-function partOf(whole: BufferGeometry, { start, count }: { start: number; count: number }): BufferGeometry {
+export function partOf(whole: BufferGeometry, { start, count }: { start: number; count: number }): BufferGeometry {
   const part = new BufferGeometry();
   for (const [name, attribute] of Object.entries(whole.attributes)) part.setAttribute(name, attribute);
   part.setIndex(whole.index);
@@ -65,11 +65,24 @@ function lightUp(lights: Lights, level: number, reveal: number) {
  * layers lie on top of each other. At full strength their sum would turn the signal white, and nobody could see it
  * weaken on the way to the next node.
  */
-const SHEATH_LIGHT = { level: 0.5, signal: 0.1 } as const;
+export const SHEATH_LIGHT = { level: 0.5, signal: 0.1 } as const;
 
 /** Weakens all signals in some lights to a share of what they were just set to. */
 function dimSignals(lights: Lights, share: number) {
   for (const slot of lights.signals.value) slot.z *= share;
+}
+
+/** Creates the glass of an axon and of its myelin, each with its halo. */
+export function createFibreMaterials(lights: Lights, sheathLights: Lights, palette: StagePalette) {
+  const { body, rim, primary, secondary, signalCore, glowing } = palette;
+  const milk = rim.clone().lerp(secondary, 0.5);
+  return {
+    depth: createDepthMaterial(),
+    cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: glowing ? 0.4 : 0.5 }),
+    halo: createHalo(lights, palette, { color: primary, swell: 0.26, strength: glowing ? 0.12 : 0.075 }),
+    myelin: createGlass(sheathLights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.13 : 0.22 }),
+    myelinHalo: createHalo(sheathLights, palette, { color: secondary, swell: 0.2, strength: glowing ? 0.06 : 0.04 }),
+  };
 }
 
 /** Renders an axon with its myelin and terminals. */
@@ -90,17 +103,7 @@ function AxonGlass({ axon, model, palette }: { axon: Axon; model: MyelinModel; p
   });
 
   const outer = useMemo(() => (axon === 'wrapped' ? partOf(fibre.myelin, fibre.outerLayer) : undefined), [axon, fibre]);
-  const materials = useMemo(() => {
-    const { body, rim, primary, secondary, signalCore, glowing } = palette;
-    const milk = rim.clone().lerp(secondary, 0.5);
-    return {
-      depth: createDepthMaterial(),
-      cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: glowing ? 0.4 : 0.5 }),
-      halo: createHalo(lights, palette, { color: primary, swell: 0.26, strength: glowing ? 0.12 : 0.075 }),
-      myelin: createGlass(sheathLights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.13 : 0.22 }),
-      myelinHalo: createHalo(sheathLights, palette, { color: secondary, swell: 0.2, strength: glowing ? 0.06 : 0.04 }),
-    };
-  }, [palette, lights, sheathLights]);
+  const materials = useMemo(() => createFibreMaterials(lights, sheathLights, palette), [palette, lights, sheathLights]);
   useEffect(() => () => outer?.dispose(), [outer]);
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials]);
 

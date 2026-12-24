@@ -16,6 +16,7 @@ import { Header } from './Header.tsx';
 const PAGES = {
   brain: BrainPage,
   lessons: lazy(() => import('../features/lessons/LessonsPage.tsx')),
+  lab: lazy(() => import('../features/lab/LabPage.tsx')),
   quiz: lazy(() => import('../features/quiz/QuizPage.tsx')),
   history: lazy(() => import('../features/history/HistoryPage.tsx')),
   facts: lazy(() => import('../features/facts/FactsPage.tsx')),

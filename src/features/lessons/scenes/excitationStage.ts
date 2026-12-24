@@ -11,6 +11,7 @@ import { clamp01, ease, mix, pulse, ramp } from '../drawing/motion.ts';
 import { createCameraPath, type CameraPose, type Shot, type Spot } from '../stage3d/cameraPath.ts';
 import type { TravellingSignal } from '../stage3d/glowMaterials.ts';
 import { growNeuron, ZONES, type NeuronModel } from '../stage3d/neuronModel.ts';
+import type { TrainLights } from '../stage3d/pulseTrain.ts';
 import type { Wave } from '../stage3d/spreadLight.ts';
 import { buildInputs, courseLine, ENDINGS, FINENESS, LANE, type InputCourse, type InputKind } from './inputShape.ts';
 import { ARRIVALS, EFFECT_SECONDS, JOURNEY, REST, SPIKE_TIME, THRESHOLD, TRAVEL, voltage } from './summationModel.ts';
@@ -314,6 +315,44 @@ export function inputLevel(kind: InputKind, time: number): number {
     : pulse(time, single.start, inhibition.start + 0.8, 0.8);
   return opening * mix(1.15, 0.72, other);
 }
+
+/** What the picture asks for at a moment. The lesson answers from its script; an experiment from what happens in it. */
+export interface ExcitationPlay {
+  /** Impulses on the neuron's own axon, whose farthest terminal lies at `end`. */
+  impulses: (time: number, end: number) => TravellingSignal[];
+  /** Lights of the cell that can carry many impulses at once, and what fills them. They take the place of `impulses`. */
+  train?: TrainLights;
+  levels: (time: number) => number[];
+  charge: (time: number) => { warm: number; cold: number };
+  waves: (time: number) => Wave[];
+  spark: (time: number) => number;
+  endingGlow: (input: number, time: number) => number;
+  inputLevel: (kind: InputKind, time: number) => number;
+  kindSignals: (kind: InputKind, time: number, lengths: readonly number[]) => TravellingSignal[];
+  /** How visible the sign on an ending is (0–1). */
+  sign: (input: number, time: number) => number;
+  releaseAge: (input: number, time: number) => number | undefined;
+  /** Share of the messengers that an ending releases (0–1). */
+  released: (input: number, time: number) => number;
+}
+
+/** The lesson itself. */
+export const lessonPlay: ExcitationPlay = {
+  impulses: (time, end) => {
+    const impulse = impulseAt(time, end);
+    return impulse ? [impulse] : [];
+  },
+  levels: levelsAt,
+  charge: chargeAt,
+  waves: wavesAt,
+  spark: sparkAt,
+  endingGlow,
+  inputLevel,
+  kindSignals,
+  sign: (input, time) => Math.min(1, inputLevel(isInhibitory(input) ? 'inhibitory' : 'excitatory', time) * 1.3),
+  releaseAge,
+  released: () => 1,
+};
 
 /** The moment at which it is clear that the neuron stays silent although three excitatory signals have come. */
 const VERDICT = ARRIVALS.at(-1)!.time + EFFECT_SECONDS - 0.4;

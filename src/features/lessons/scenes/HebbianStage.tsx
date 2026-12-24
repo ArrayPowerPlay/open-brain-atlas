@@ -24,9 +24,8 @@ import { Stage3D, type StageScript } from '../stage3d/Stage3D.tsx';
 import { SymbolBalls, type Symbol, type SymbolBall } from '../stage3d/SymbolBalls.tsx';
 import { hebbianShapes, outerCut, RECEPTORS, RELEASE_SITES, STANDS, standMatrix, type HebbianShapes, type Side } from './hebbianShapes.ts';
 import {
-  bodyLight, cameraAt, createLocator, dockedAt, FIRST_SIZE, firingAt, firstLineAt, growthAt, inputLight, insideVesicle, LABEL_IDS, labelStrength, levelsAt, LOAD,
-  MOLECULE, moleculeAt, NARROW_LABELS, openness, receiverSignals, receptorPresence, revealAt, senderSignals, SIDES, sizeAt, spineLight, subunitAt, SUBUNITS, synapseLevel, TURN,
-  waitingAt, type Docked, type Gathering, type LabelId, type Mote,
+  cameraAt, createLocator, FIRST_SIZE, insideVesicle, LABEL_IDS, labelStrength, lessonPlay, LOAD, MOLECULE, NARROW_LABELS, revealAt, SIDES, SUBUNITS, TURN,
+  type Docked, type Gathering, type HebbianPlay, type LabelId, type Mote,
 } from './hebbianStage.ts';
 import { FACE_EDGE, receiverFace, senderFace, VESICLE } from './synapseShapes.ts';
 import { TimingPanel } from './TimingPanel.tsx';
@@ -51,6 +50,8 @@ const PIECE = 12;
 
 interface PartProps {
   shapes: HebbianShapes;
+  /** What happens when. It must stay the same while the picture runs. */
+  play: HebbianPlay;
   palette: StagePalette;
 }
 
@@ -112,7 +113,7 @@ function gather(gatherings: Gatherings, index: number, { at, reach, strength }: 
 }
 
 /** Draws one neuron in its place. */
-function Neuron({ side, shapes, palette }: PartProps & { side: Side }) {
+function Neuron({ side, shapes, palette, play }: PartProps & { side: Side }) {
   const [lights] = useState(createLights);
   const [gatherings] = useState(createGatherings);
   const model = shapes.neurons[side];
@@ -139,11 +140,11 @@ function Neuron({ side, shapes, palette }: PartProps & { side: Side }) {
   useDisposal(materials);
   useMoment((time) => {
     const signals: TravellingSignal[] = side === 'sender'
-      ? senderSignals(time, shapes.courses.sender(senderFace(0)))
-      : receiverSignals(time, model.reach.terminals);
-    gather(gatherings, 0, bodyLight(side, time, light), side);
-    if (side === 'receiver') gather(gatherings, 1, inputLight(time, light), side);
-    setLights(lights, { levels: levelsAt(side, time), reveal: revealAt(time), signals });
+      ? play.senderSignals(time, shapes.courses.sender(senderFace(0)))
+      : play.receiverSignals(time, model.reach.terminals);
+    gather(gatherings, 0, play.bodyLight(side, time, light), side);
+    if (side === 'receiver') gather(gatherings, 1, play.inputLight(time, light), side);
+    setLights(lights, { levels: play.levelsAt(side, time), reveal: revealAt(time), signals });
   });
   return (
     <group position={at} rotation={[0, 0, turn]} scale={scale}>
@@ -158,7 +159,7 @@ function Neuron({ side, shapes, palette }: PartProps & { side: Side }) {
 const [towards, middle, FORWARD] = [new Vector3(), new Vector3(), new Vector3(0, 0, 1)];
 
 /** Draws both nuclei, and the letters of the neurons in front of them. */
-function Middles({ shapes, palette, compact }: PartProps & { compact: boolean }) {
+function Middles({ shapes, palette, play, compact }: PartProps & { compact: boolean }) {
   const [lights] = useState(createLights);
   const ink = useMemo(() => read(palette.glowing ? '--scene-signal-core' : '--color-text'), [palette]);
   const materials = useMemo(() => {
@@ -171,7 +172,7 @@ function Middles({ shapes, palette, compact }: PartProps & { compact: boolean })
   }, [palette, lights]);
   useDisposal(materials);
   useMoment((time) => {
-    const [first, second] = [0.55 - 0.2 * firingAt('sender', time), 0.55 - 0.2 * firingAt('receiver', time)];
+    const [first, second] = [0.55 - 0.2 * play.firingAt('sender', time), 0.55 - 0.2 * play.firingAt('receiver', time)];
     setLights(lights, { levels: [first, first * 1.2, second, second * 1.2, 0, 0] });
   });
   const { camera } = useThree();
@@ -201,10 +202,12 @@ class Cuts {
   readonly sides: Record<Side, { cut: MembraneCut; outer: CutPoint[] }>;
   private readonly piece = createPoints(PIECE);
   private readonly shapes: HebbianShapes;
+  private readonly play: HebbianPlay;
   private readonly spots = [...RECEPTORS.keys()].sort((a, b) => RECEPTORS[a]! - RECEPTORS[b]!);
 
-  constructor(shapes: HebbianShapes) {
+  constructor(shapes: HebbianShapes, play: HebbianPlay) {
     this.shapes = shapes;
+    this.play = play;
     const count = { sender: 1, receiver: RECEPTORS.length + 1 };
     /** Creates the strips of one side: its face in pieces between the receptors, and the edge above and below. */
     const create = (side: Side) => {
@@ -222,7 +225,7 @@ class Cuts {
 
   /** Lays all strips for a moment. */
   apply(time: number) {
-    const size = sizeAt(time);
+    const size = this.play.sizeAt(time);
     const edge = FACE_EDGE * size;
     for (const side of ['sender', 'receiver'] as const) {
       const { cut, outer } = this.sides[side];
@@ -242,7 +245,7 @@ class Cuts {
       };
       if (side === 'receiver') {
         for (const index of this.spots) {
-          const half = 0.27 * receptorPresence(index, time);
+          const half = 0.27 * this.play.receptorPresence(index, time);
           const y = Math.min(edge, Math.max(-edge, RECEPTORS[index]!));
           lay(y - half);
           from = Math.min(edge, y + half);
@@ -262,7 +265,7 @@ class Cuts {
 const VEIL = { value: 0.3 };
 
 /** Draws bulb and spine: the far wall, a front that has cleared away, a soft halo, and the cut membrane. */
-function Heads({ shapes, palette }: PartProps) {
+function Heads({ shapes, palette, play }: PartProps) {
   const [growth] = useState(createGrowth);
   const [gatherings] = useState(createGatherings);
   const [lights] = useState(() => ({ senderBack: createLights(), senderFront: createLights(), receiverBack: createLights(), receiverFront: createLights() }));
@@ -293,7 +296,7 @@ function Heads({ shapes, palette }: PartProps) {
     },
     [materials],
   );
-  const cuts = useMemo(() => new Cuts(shapes), [shapes]);
+  const cuts = useMemo(() => new Cuts(shapes, play), [shapes, play]);
   /** The necks alone, which hide the ends of the axon and of the dendrite's stub that they cover. */
   const necks = useMemo(
     () =>
@@ -310,16 +313,16 @@ function Heads({ shapes, palette }: PartProps) {
   useEffect(() => () => Object.values(cuts.sides).forEach(({ cut }) => cut.geometry.dispose()), [cuts]);
 
   useMoment((time) => {
-    setValue(growth, growthAt(time));
+    setValue(growth, play.growthAt(time));
     cuts.apply(time);
-    gather(gatherings, 0, inputLight(time, light));
-    gather(gatherings, 1, spineLight(time, light));
-    const level = synapseLevel(time) * openingLight(time);
-    const clear = mix(1, 0.08, openness(time));
+    gather(gatherings, 0, play.inputLight(time, light));
+    gather(gatherings, 1, play.spineLight(time, light));
+    const level = play.synapseLevel(time) * openingLight(time);
+    const clear = mix(1, 0.08, play.openness(time));
     for (const side of ['sender', 'receiver'] as const) {
-      const signals = side === 'sender' ? senderSignals(time, shapes.courses.sender(senderFace(0))) : [];
-      const neck = levelsAt(side, time)[side === 'sender' ? 3 : 0]!;
-      setLights(lights[`${side}Back`], { levels: [0, level, level * 0.45, 0, 0, Math.min(1, level) * mix(0.4, 1, openness(time))], signals });
+      const signals = side === 'sender' ? play.senderSignals(time, shapes.courses.sender(senderFace(0))) : [];
+      const neck = play.levelsAt(side, time)[side === 'sender' ? 3 : 0]!;
+      setLights(lights[`${side}Back`], { levels: [0, level, level * 0.45, 0, 0, Math.min(1, level) * mix(0.4, 1, play.openness(time))], signals });
       setLights(lights[`${side}Front`], { levels: [neck, level, level * clear, 0, 0, 0], signals });
     }
   });
@@ -347,7 +350,7 @@ const docked: Docked = { ...mote, flat: 0 };
 const GONE = 1e-4;
 
 /** Draws all vesicles, and the messengers inside them and in the cleft. */
-function Vesicles({ shapes, palette }: PartProps) {
+function Vesicles({ shapes, palette, play }: PartProps) {
   const [lights] = useState(createLights);
   const { waiting } = shapes;
   const materials = useMemo(() => {
@@ -360,15 +363,15 @@ function Vesicles({ shapes, palette }: PartProps) {
   useEffect(() => () => ball.dispose(), [ball]);
   useEffect(() => () => copies.dispose(), [copies]);
   useMoment((time) => {
-    const level = synapseLevel(time) * openingLight(time) * 0.95;
+    const level = play.synapseLevel(time) * openingLight(time) * 0.95;
     setLights(lights, { levels: [level, level, 0, 0, 0, 0] });
     copies.apply((index, to) => {
       if (index < waiting.length) {
-        const { x, y, z, size } = waitingAt(waiting[index]!, index, time, mote);
+        const { x, y, z, size } = play.waitingAt(waiting[index]!, index, time, mote);
         const seen = Math.max(GONE, size);
         to.makeScale(seen, seen, seen).setPosition(x, y, z);
       } else {
-        const { x, y, z, size, flat, strength } = dockedAt(index - waiting.length, time, docked);
+        const { x, y, z, size, flat, strength } = play.dockedAt(index - waiting.length, time, docked);
         const seen = strength > 0 ? Math.max(GONE, size) : GONE;
         // While it melts in, it becomes flat and a little wider.
         to.makeScale(Math.max(GONE, seen * (1 - flat)), seen * (1 + 0.35 * flat), seen * (1 + 0.35 * flat)).setPosition(x, y, z);
@@ -379,11 +382,11 @@ function Vesicles({ shapes, palette }: PartProps) {
   const stored = waiting.length * LOAD;
   /** Hands all messengers over to the balls. */
   const fill = (beads: Bead[], time: number) => {
-    const level = Math.min(1, synapseLevel(time) * openingLight(time)) * 0.9;
+    const level = Math.min(1, play.synapseLevel(time) * openingLight(time)) * 0.9;
     beads.forEach((bead, index) => {
       if (index < stored) {
         const vesicle = Math.floor(index / LOAD);
-        waitingAt(waiting[vesicle]!, vesicle, time, mote);
+        play.waitingAt(waiting[vesicle]!, vesicle, time, mote);
         // Each vesicle holds its messengers turned a little differently.
         const [x, y, z] = insideVesicle(index % LOAD);
         const roll = scatter(vesicle + 400) * Math.PI * 2 + time * 0.12 * (vesicle % 2 === 0 ? 1 : -1);
@@ -392,7 +395,7 @@ function Vesicles({ shapes, palette }: PartProps) {
         mote.z += z;
         mote.strength *= level;
       } else {
-        moleculeAt(Math.floor((index - stored) / LOAD), (index - stored) % LOAD, time, mote);
+        play.moleculeAt(Math.floor((index - stored) / LOAD), (index - stored) % LOAD, time, mote);
         mote.strength *= openingLight(time);
       }
       bead.x = mote.x;
@@ -413,7 +416,7 @@ function Vesicles({ shapes, palette }: PartProps) {
 }
 
 /** Draws the receptors in the face of the spine. */
-function Receptors({ shapes, palette }: PartProps) {
+function Receptors({ shapes, palette, play }: PartProps) {
   const [lights] = useState(createLights);
   // The same subunits are drawn twice: first only their depth, then their nearest surface.
   const { depth, glass } = useMemo(() => {
@@ -437,9 +440,9 @@ function Receptors({ shapes, palette }: PartProps) {
   }, [palette, lights]);
   useDisposal(materials);
   useMoment((time) => {
-    const level = synapseLevel(time) * openingLight(time) * 1.2;
+    const level = play.synapseLevel(time) * openingLight(time) * 1.2;
     setLights(lights, { levels: [level, level, 0, 0, 0, 0] });
-    for (const copies of [depth, glass]) copies.apply((index, to) => subunitAt(Math.floor(index / SUBUNITS), index % SUBUNITS, time, to));
+    for (const copies of [depth, glass]) copies.apply((index, to) => play.subunitAt(Math.floor(index / SUBUNITS), index % SUBUNITS, time, to));
   });
   return (
     <>
@@ -453,7 +456,7 @@ function Receptors({ shapes, palette }: PartProps) {
 const DASH = { width: 0.085, period: 0.52 } as const;
 
 /** Draws the outline that bulb and spine had at first, as a dashed line on top of everything. */
-function FirstOutline({ shapes, palette }: PartProps) {
+function FirstOutline({ shapes, palette, play }: PartProps) {
   const geometry = useMemo(() => {
     const [position, reach, index] = [[] as number[], [] as number[], [] as number[]];
     for (const side of ['sender', 'receiver'] as const) {
@@ -497,22 +500,44 @@ function FirstOutline({ shapes, palette }: PartProps) {
   );
   useEffect(() => () => material.dispose(), [material]);
   useMoment((time) => {
-    setValue(strength, firstLineAt(time) * 0.85);
+    setValue(strength, play.firstLineAt(time) * 0.85);
   });
   return <mesh geometry={geometry} material={material} renderOrder={10} frustumCulled={false} />;
 }
 
 /** Draws the warm light around the two cell bodies while they fire. */
-function Glows({ palette }: { palette: StagePalette }) {
+function Glows({ palette, play }: Pick<PartProps, 'palette' | 'play'>) {
   const update = (sprites: Sprite[], time: number) =>
     sprites.forEach((sprite, index) => {
       const { at, scale } = index === 0 ? SENDER : RECEIVER;
       sprite.at = at;
       sprite.size = scale * 2.8;
       sprite.color = palette.signal;
-      sprite.strength = firingAt(index === 0 ? 'sender' : 'receiver', time) * (palette.glowing ? 0.42 : 0.35);
+      sprite.strength = play.firingAt(index === 0 ? 'sender' : 'receiver', time) * (palette.glowing ? 0.42 : 0.35);
     });
   return <Sprites count={2} palette={palette} update={update} core={0.001} hideable={false} order={-6.5} />;
+}
+
+/** Renders everything that can be seen in the picture, for the lesson and for the experiment in the lab. */
+export function HebbianWorld({ compact, ...parts }: PartProps & { compact: boolean }) {
+  const { palette, play } = parts;
+  return (
+    <>
+      <group scale={BACKDROP_SCALE}>
+        <Backdrop palette={palette} farNeurons={compact ? FEW_NEURONS : FAR_NEURONS} dust={compact ? 60 : 150} {...DUST} />
+      </group>
+      <group rotation={[0, 0, compact ? TURN : 0]}>
+        <Middles {...parts} compact={compact} />
+        <Neuron side="sender" {...parts} />
+        <Neuron side="receiver" {...parts} />
+        <Glows palette={palette} play={play} />
+        <Heads {...parts} />
+        <Vesicles {...parts} />
+        <Receptors {...parts} />
+        <FirstOutline {...parts} />
+      </group>
+    </>
+  );
 }
 
 /** Renders the scene. */
@@ -534,7 +559,6 @@ export default function HebbianStage({ clock, compact, onReady }: Drawing3DProps
     () => (compact ? NARROW_LABELS : LABEL_IDS).map((id) => ({ id, side: SIDES[compact ? 'compact' : 'wide'][id], text: `${{ stronger: '↑ ', weaker: '↓ ' }[id as string] ?? ''}${pick(hebbianStdp.labels[id])}` })),
     [pick, compact],
   );
-  const parts = { shapes, palette };
   return (
     <Stage3D
       clock={clock}
@@ -546,19 +570,7 @@ export default function HebbianStage({ clock, compact, onReady }: Drawing3DProps
       onReady={onReady}
       overlay={<TimingPanel clock={clock} compact={compact} />}
     >
-      <group scale={BACKDROP_SCALE}>
-        <Backdrop palette={palette} farNeurons={compact ? FEW_NEURONS : FAR_NEURONS} dust={compact ? 60 : 150} {...DUST} />
-      </group>
-      <group key={detail} rotation={[0, 0, compact ? TURN : 0]}>
-        <Middles {...parts} compact={compact} />
-        <Neuron side="sender" {...parts} />
-        <Neuron side="receiver" {...parts} />
-        <Glows palette={palette} />
-        <Heads {...parts} />
-        <Vesicles {...parts} />
-        <Receptors {...parts} />
-        <FirstOutline {...parts} />
-      </group>
+      <HebbianWorld key={detail} shapes={shapes} palette={palette} play={lessonPlay} compact={compact} />
     </Stage3D>
   );
 }

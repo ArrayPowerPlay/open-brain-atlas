@@ -18,8 +18,8 @@ import { addSpread, createSpread, setSpread } from '../stage3d/spreadLight.ts';
 import { Sprites, type Sprite } from '../stage3d/Sprites.tsx';
 import { Stage3D, type StageScript } from '../stage3d/Stage3D.tsx';
 import {
-  anchorAt, cameraAt, chargeAt, endingGlow, excitationModel, graphHeight, GRAPH_BREAK, impulseAt, inputLevel, isInhibitory, kindSignals, LABEL_IDS, labelStrength, levelsAt,
-  RELEASE_SECONDS, releaseAge, SIDES, sparkAt, TURN, wavesAt, type ExcitationModel, type LabelId,
+  anchorAt, cameraAt, excitationModel, graphHeight, GRAPH_BREAK, isInhibitory, LABEL_IDS, labelStrength, lessonPlay, RELEASE_SECONDS, SIDES, TURN,
+  type ExcitationModel, type ExcitationPlay, type LabelId,
 } from './excitationStage.ts';
 import type { InputKind } from './inputShape.ts';
 import { SummationPanel, type SignalGroup } from './SummationPanel.tsx';
@@ -53,20 +53,20 @@ const SIGNAL_GROUPS: readonly SignalGroup[] = (['+', '−'] as const).flatMap((s
 );
 
 /** The colours of this scene. */
-interface ScenePalette extends StagePalette {
+export interface ScenePalette extends StagePalette {
   inhibit: Color;
   /** Behind the signs. */
   shade: Color;
 }
 
 /** Returns the colours for the current theme. */
-function useScenePalette(): ScenePalette {
+export function useScenePalette(): ScenePalette {
   const palette = useStagePalette();
   return useMemo(() => ({ ...palette, inhibit: read('--scene-inhibit'), shade: read(palette.glowing ? '--color-bg' : '--color-text') }), [palette]);
 }
 
 /** Draws all inputs of one kind, in the colour of that kind. */
-function Inputs({ kind, shape, lengths, palette }: { kind: InputKind; shape: BufferGeometry; lengths: readonly number[]; palette: ScenePalette }) {
+function Inputs({ kind, shape, lengths, palette, play }: { play: ExcitationPlay; kind: InputKind; shape: BufferGeometry; lengths: readonly number[]; palette: ScenePalette }) {
   const [lights] = useState(createLights);
   const materials = useMemo(() => {
     const { glowing, signal, inhibit, signalCore, body } = palette;
@@ -82,8 +82,8 @@ function Inputs({ kind, shape, lengths, palette }: { kind: InputKind; shape: Buf
   }, [lights, kind, palette]);
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials]);
   useMoment((time) => {
-    const level = inputLevel(kind, time);
-    setLights(lights, { levels: [0, level, level, level, level, level], signals: kindSignals(kind, time, lengths) });
+    const level = play.inputLevel(kind, time);
+    setLights(lights, { levels: [0, level, level, level, level, level], signals: play.kindSignals(kind, time, lengths) });
   });
   return (
     <>
@@ -94,9 +94,9 @@ function Inputs({ kind, shape, lengths, palette }: { kind: InputKind; shape: Buf
   );
 }
 
-/** Draws the neuron with its inputs, signals and signs. */
-function Contents({ model, palette }: { model: ExcitationModel; palette: ScenePalette }) {
-  const [lights] = useState(createLights);
+/** Draws the neuron with its inputs, signals and signs, for the lesson and for the experiment in the lab. `play` must stay the same. */
+export function ExcitationWorld({ model, palette, play }: { model: ExcitationModel; palette: ScenePalette; play: ExcitationPlay }) {
+  const [lights] = useState(() => play.train?.lights ?? createLights());
   const [nucleusLights] = useState(createLights);
   const [spread] = useState(() => createSpread(model.hillock));
   const { inhibit } = palette;
@@ -107,16 +107,16 @@ function Contents({ model, palette }: { model: ExcitationModel; palette: ScenePa
   );
 
   useMoment((time) => {
-    const impulse = impulseAt(time, model.reach.terminals);
-    setLights(lights, { levels: levelsAt(time), signals: impulse ? [impulse] : [] });
-    const charge = chargeAt(time);
+    play.train?.run(time);
+    setLights(lights, { levels: play.levels(time), signals: play.train ? [] : play.impulses(time, model.reach.terminals) });
+    const charge = play.charge(time);
     setLights(nucleusLights, { levels: Array<number>(6).fill(0.62 + 0.25 * charge.warm - 0.25 * charge.cold) });
-    setSpread(spread, wavesAt(time), charge, isInhibitory);
+    setSpread(spread, play.waves(time), charge, isInhibitory);
   });
 
   /** Sets the light in the cell body, at the hillock, and in the endings. */
   const shine = (sprites: Sprite[], time: number) => {
-    const { warm, cold } = chargeAt(time);
+    const { warm, cold } = play.charge(time);
     const body = sprites[0]!;
     body.at = [0.3, 0, 0.2];
     body.size = 2.4;
@@ -124,15 +124,15 @@ function Contents({ model, palette }: { model: ExcitationModel; palette: ScenePa
     body.strength = Math.max(warm, cold) * 0.3;
     const spark = sprites[1]!;
     spark.at = [model.hillock.x, model.hillock.y, model.hillock.z];
-    spark.size = 1.3 + 0.9 * sparkAt(time);
+    spark.size = 1.3 + 0.9 * play.spark(time);
     spark.color = palette.signal;
-    spark.strength = warm * 0.16 + sparkAt(time) * 0.5;
+    spark.strength = warm * 0.16 + play.spark(time) * 0.5;
     model.contacts.forEach(({ middle }, input) => {
       const sprite = sprites[input + 2]!;
       sprite.at = middle;
       sprite.size = 1.15;
       sprite.color = isInhibitory(input) ? inhibit : palette.signal;
-      sprite.strength = endingGlow(input, time) * 0.42;
+      sprite.strength = play.endingGlow(input, time) * 0.42;
     });
   };
 
@@ -140,9 +140,9 @@ function Contents({ model, palette }: { model: ExcitationModel; palette: ScenePa
   const release = (sprites: Sprite[], time: number) => {
     sprites.forEach((sprite, index) => {
       const input = Math.floor(index / MESSENGERS);
-      const age = releaseAge(input, time);
+      const age = play.releaseAge(input, time);
       sprite.strength = 0;
-      if (age === undefined) return;
+      if (age === undefined || (index % MESSENGERS) + 0.5 > play.released(input, time) * MESSENGERS) return;
       const { face, surface, outward } = model.contacts[input]!;
       const share = Math.min(1, Math.max(0, (age - scatter(index) * 0.3) / (RELEASE_SECONDS - 0.3)));
       const angle = scatter(index + 60) * Math.PI * 2;
@@ -166,11 +166,11 @@ function Contents({ model, palette }: { model: ExcitationModel; palette: ScenePa
   return (
     <>
       <NeuronCell model={model} lights={lights} nucleusLights={nucleusLights} palette={palette} adapt={adapt} />
-      <Inputs kind="excitatory" shape={model.inputs.excitatory} lengths={model.lengths} palette={palette} />
-      <Inputs kind="inhibitory" shape={model.inputs.inhibitory} lengths={model.lengths} palette={palette} />
+      <Inputs kind="excitatory" shape={model.inputs.excitatory} lengths={model.lengths} palette={palette} play={play} />
+      <Inputs kind="inhibitory" shape={model.inputs.inhibitory} lengths={model.lengths} palette={palette} play={play} />
       <Sprites count={2 + model.contacts.length} palette={palette} update={shine} core={0.3} hideable={false} order={7} />
       <Sprites count={model.contacts.length * MESSENGERS} palette={palette} update={release} core={0.55} order={8} />
-      <Signs signs={signs} ink={palette.signalCore} shade={palette.shade} strength={(input, time) => Math.min(1, inputLevel(isInhibitory(input) ? 'inhibitory' : 'excitatory', time) * 1.3)} order={9} />
+      <Signs signs={signs} ink={palette.signalCore} shade={palette.shade} strength={play.sign} order={9} />
     </>
   );
 }
@@ -204,7 +204,7 @@ export default function ExcitationStage({ clock, compact, onReady }: Drawing3DPr
     >
       <Backdrop palette={palette} farNeurons={FAR_NEURONS} dust={compact ? 60 : 150} {...DUST} />
       <group rotation={[0, 0, compact ? TURN : 0]}>
-        <Contents key={compact ? 'light' : 'full'} model={model} palette={palette} />
+        <ExcitationWorld key={compact ? 'light' : 'full'} model={model} palette={palette} play={lessonPlay} />
       </group>
     </Stage3D>
   );

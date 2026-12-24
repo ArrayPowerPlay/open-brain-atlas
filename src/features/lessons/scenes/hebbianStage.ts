@@ -12,7 +12,7 @@ import { drift, mix, pulse, ramp, scatter } from '../drawing/motion.ts';
 import { createCameraPath, type CameraPose, type Shot, type Spot } from '../stage3d/cameraPath.ts';
 import type { TravellingSignal } from '../stage3d/glowMaterials.ts';
 import { HEAD_ZONES, inputWay, RECEPTORS, RELEASE_SITES, SIZES, sized, sizeFor, STANDS, standMatrix, type HebbianShapes, type Side, type Stand, type Waiting } from './hebbianShapes.ts';
-import { PAIRS, strength, TRAVEL } from './stdpModel.ts';
+import { PAIRS, strength, TRAVEL, type Pair } from './stdpModel.ts';
 import { receiverFace, senderFace, VESICLE } from './synapseShapes.ts';
 
 type PhaseId = (typeof hebbianStdp.phases)[number]['id'];
@@ -63,29 +63,12 @@ const FIRST: number = SIZES.first;
 const SMOOTH = Array.from({ length: 41 }, (_, step) => (step - 20) / 20);
 const WEIGHTS = SMOOTH.map((offset) => 1 + Math.cos(offset * Math.PI));
 const WEIGHT = WEIGHTS.reduce((sum, weight) => sum + weight, 0);
+
 /** Half of that time in seconds. It is longer while the interval sweeps over zero, where the strength turns around at once. */
 const smoothing = (time: number) => mix(0.45, 0.95, pulse(time, phases.window.start + 1, phases.variety.start + 1.5, 1.5));
 
-let latest = { time: NaN, size: FIRST };
-/** Returns how large the synapse is, as a share of that in "Crossing a synapse". It stands for the strength of the link. */
-export function sizeAt(time: number): number {
-  // Many things ask for the size of the same moment.
-  if (latest.time !== time) {
-    const half = smoothing(time);
-    const now = SMOOTH.reduce((sum, offset, item) => sum + strength(Math.max(0, time + offset * half)) * WEIGHTS[item]!, 0) / WEIGHT;
-    latest = { time, size: Math.min(SIZES.most, Math.max(SIZES.least, FIRST * now ** 0.6)) };
-  }
-  return latest.size;
-}
-/** Returns the same as a share of the way from the smallest to the largest size, as the growing shapes need it. */
-export const growthAt = (time: number) => (sizeAt(time) - SIZES.least) / (SIZES.most - SIZES.least);
-
 /** Returns how far a thing in the synapse is there, which needs a certain size (0–1). */
 export const presence = (size: number, needed: number) => ramp(size, needed, needed + 0.1);
-/** Returns how far a receptor is there. More of them fit into the face of a large spine. */
-export const receptorPresence = (index: number, time: number) => presence(sizeAt(time), sizeFor(RECEPTORS[index]!, 0.24));
-/** Returns how far a docked vesicle is there. */
-export const dockPresence = (site: number, time: number) => presence(sizeAt(time), sizeFor(RELEASE_SITES[site]!, 0.25));
 
 /** Returns how visible the dashed line is that keeps the first size of the synapse, to compare with (0–1). */
 export const firstLineAt = (time: number) => pulse(time, phases.before.start + 1.6, phases.variety.start + 1, 0.8);
@@ -106,46 +89,15 @@ export const synapseLevel = perStep({ hebb: 0.95, before: 1.1, after: 1.1, windo
 /** Returns how far the light has spread when the scene opens. */
 export const revealAt = (time: number) => mix(2.5, 16, ramp(time, -0.4, 2.4));
 
-/** Returns how brightly the body of a neuron flashes because it fires (0–1). */
-export function firingAt(side: Side, time: number): number {
-  return PAIRS.reduce((most, pair) => Math.max(most, ramp(time, pair[side] - 0.16, pair[side] + 0.08) * (1 - ramp(time, pair[side] + 0.2, pair[side] + 0.62))), 0);
-}
-
 /** Whether A fires first in a pair, so that its signal takes part in making B fire. */
-const helps = ({ sender, receiver }: (typeof PAIRS)[number]) => receiver > sender;
+const helps = ({ sender, receiver }: Pair) => receiver > sender;
 
 /** Seconds from the arrival in the bulb until the first messengers are on the other side. */
 const ACROSS = 0.18;
 
-/** Returns the brightness of the six zones of a neuron. */
-export function levelsAt(side: Side, time: number): number[] {
-  const breath = 0.03 * Math.sin(time * 1.6 + (side === 'sender' ? 0 : 2));
-  const level = neuronLevel(time) * mix(0.35, 1, ramp(time, -0.4, 1.8)) + breath;
-  const fired = firingAt(side, time);
-  return [level + fired * 0.15, level + fired * 0.25, level + fired * 0.25, level + fired * 0.15, level + fired * 0.15, level];
-}
-
 /** How a signal of A runs: it leaves the body as A fires, and is at the cleft `TRAVEL` seconds later. */
 const START = 1.1;
 const TAIL = 0.75;
-
-/** Returns the signals on the axon of A and in its bulb. `end` is the distance to the cleft. */
-export function senderSignals(time: number, end: number): TravellingSignal[] {
-  const pace = (end - START) / TRAVEL;
-  return PAIRS.filter(({ sender }) => time > sender && time < sender + TRAVEL + 1).map(({ sender }) => {
-    const age = time - sender;
-    return { at: START + pace * age, tail: TAIL, strength: ramp(age, 0, 0.18) * (1 - ramp(age, TRAVEL + 0.1, TRAVEL + 0.95)) };
-  });
-}
-
-/** Returns the signal of B on its own axon. `end` is the distance to its farthest terminal. */
-export function receiverSignals(time: number, end: number): TravellingSignal[] {
-  const seconds = 1.5;
-  return PAIRS.filter(({ receiver }) => time > receiver && time < receiver + seconds + 0.6).map(({ receiver }) => {
-    const age = time - receiver;
-    return { at: START + ((end - START) / seconds) * age, tail: TAIL, strength: ramp(age, 0, 0.2) * (1 - ramp(age, seconds - 0.1, seconds + 0.6)) };
-  });
-}
 
 /** Seconds that the light needs from the spine to the body of B. */
 const INWARDS = 0.52;
@@ -158,46 +110,6 @@ export interface Gathering {
 }
 
 const way = inputWay();
-/** Returns the light that runs from the spine into the body of B. There it adds up to an impulse, or fades away. */
-export function inputLight(time: number, light: Gathering): Gathering {
-  light.strength = 0;
-  for (const pair of PAIRS) {
-    const age = time - pair.sender - TRAVEL - ACROSS;
-    if (age <= 0 || age >= 1.7) continue;
-    const share = ramp(age, 0, INWARDS);
-    way.getPointAt(share, light.at);
-    light.reach = mix(1.3, 2.6, share);
-    // It is weaker when A comes too late to have helped.
-    light.strength = ramp(age, 0, 0.22) * (1 - ramp(age, INWARDS, 1.7)) * (helps(pair) ? 0.85 : 0.5);
-  }
-  return light;
-}
-
-/** Returns the light that stays in the head of the spine for a while after messengers have arrived. */
-export function spineLight(time: number, light: Gathering): Gathering {
-  const age = releaseAge(time) - ACROSS;
-  light.at.set(1.8, 0, 0);
-  light.reach = 2.6;
-  light.strength = age <= 0 ? 0 : 0.5 * ramp(age, 0, 0.3) * (1 - ramp(age, 0.5, 1.4));
-  return light;
-}
-
-/** Returns the light in the body of a neuron that fires. It spreads as it grows. */
-export function bodyLight(side: Side, time: number, light: Gathering): Gathering {
-  const { at, scale } = STANDS[side];
-  const fired = firingAt(side, time);
-  light.at.set(...at);
-  light.reach = scale * (0.9 + 0.65 * fired);
-  light.strength = fired * 0.62;
-  return light;
-}
-
-/** Returns how long ago the bulb last released messengers, or a negative number before the first time. */
-export function releaseAge(time: number): number {
-  let age = -1;
-  for (const { sender } of PAIRS) if (sender + TRAVEL <= time) age = time - sender - TRAVEL;
-  return age;
-}
 
 /** Something small on its way: its place, how large it is compared with its usual size, and how visible. */
 export interface Mote {
@@ -218,29 +130,6 @@ export interface Docked extends Mote {
   flat: number;
 }
 
-/** Works out where the vesicle at a release site is. It melts into the membrane, and another one takes its place. */
-export function dockedAt(site: number, time: number, mote: Docked): Docked {
-  const y = RELEASE_SITES[site]!;
-  const age = releaseAge(time);
-  const face = senderFace(y);
-  const there = dockPresence(site, time);
-  mote.y = y;
-  mote.z = 0;
-  if (age < 0 || age >= DOCK.leaves) {
-    const come = age < 0 ? 1 : ramp(age, DOCK.leaves, DOCK.arrived);
-    mote.x = face - mix(1.35, DOCKED, come);
-    mote.size = there * (age < 0 ? 1 : ramp(age, DOCK.leaves, DOCK.leaves + 0.4));
-    mote.flat = 0;
-  } else {
-    const melt = ramp(age, 0, DOCK.melted);
-    mote.x = face - DOCKED * (1 - melt);
-    mote.size = there;
-    mote.flat = melt;
-  }
-  mote.strength = mote.flat < 0.995 && mote.size > 0.01 ? 1 : 0;
-  return mote;
-}
-
 /** Messengers in one vesicle, and their radius. */
 export const LOAD = 7;
 export const MOLECULE = 0.085;
@@ -254,67 +143,218 @@ export function insideVesicle(index: number): Spot {
 
 const vesicleHere: Docked = { x: 0, y: 0, z: 0, size: 0, strength: 0, flat: 0 };
 
-/** Works out where a messenger of a docked vesicle is: inside it, on its way across the cleft, or in the next vesicle. */
-export function moleculeAt(site: number, index: number, time: number, mote: Mote): Mote {
-  const age = releaseAge(time);
-  const [dx, dy, dz] = insideVesicle(index);
-  const y = RELEASE_SITES[site]!;
-  if (age < 0 || age >= DOCK.leaves) {
-    const { x, size } = dockedAt(site, time, vesicleHere);
-    mote.x = x + dx * size;
-    mote.y = y + dy * size;
-    mote.z = dz * size;
-    mote.size = size;
-    mote.strength = size;
-    return mote;
-  }
-  const seed = site * LOAD + index;
-  const there = dockPresence(site, time);
-  const spill = ramp(age, 0.02 + 0.015 * index, 0.42 + 0.03 * index);
-  const aside = ramp(age, 0.08, 0.75);
-  const wander = drift(seed, time, 0.1 * aside);
-  const goalY = y + (scatter(seed + 7) - 0.5) * 1.5;
-  mote.x = mix(senderFace(y) - DOCKED + dx * there, mix(0.05, 0.5, scatter(seed + 31)) - 0.03 * goalY * goalY, spill) + wander.x;
-  mote.y = mix(y + dy * there, goalY, aside) + wander.y;
-  mote.z = mix(dz * there, (scatter(seed + 13) - 0.5) * 1.5, aside);
-  mote.size = there;
-  mote.strength = there * (1 - ramp(age, 0.5, DOCK.leaves - 0.02));
-  return mote;
-}
-
-/** Works out where a waiting vesicle floats. It is there only while the bulb is large enough. */
-export function waitingAt({ at, size: needed }: Waiting, index: number, time: number, mote: Mote): Mote {
-  const wander = drift(index + 20, time * 0.7, 0.05);
-  mote.x = at[0] + wander.x;
-  mote.y = at[1] + wander.y;
-  mote.z = at[2];
-  mote.size = needed <= SIZES.least ? 1 : presence(sizeAt(time), needed);
-  mote.strength = mote.size;
-  return mote;
-}
-
-/** Returns how far the receptors are open while messengers are there (0–1). */
-export const receptorOpening = (time: number) => {
-  const age = releaseAge(time);
-  return age < 0 ? 0 : ramp(age, 0.2, 0.5) * (1 - ramp(age, 0.9, 1.5));
-};
-
 /** Subunits around the pore of a receptor. */
 export const SUBUNITS = 4;
 const [place, turn, tilt, size, axis, FORWARD] = [new Vector3(), new Quaternion(), new Quaternion(), new Vector3(), new Vector3(), new Vector3(0, 0, 1)];
 
-/** Works out where one subunit of a receptor stands: around the pore, further out while the receptor is open. */
-export function subunitAt(index: number, part: number, time: number, matrix: Matrix4): Matrix4 {
-  const y = RECEPTORS[index]!;
-  const there = Math.max(1e-4, receptorPresence(index, time));
-  const open = receptorOpening(time);
-  const around = ((part + 0.5) / SUBUNITS) * Math.PI * 2;
-  const out = mix(0.17, 0.27, open) * there;
-  place.set(receiverFace(y) - 0.14 * there, y + Math.cos(around) * out, Math.sin(around) * out);
-  turn.setFromAxisAngle(FORWARD, 0.06 * y);
-  tilt.setFromAxisAngle(axis.set(0, -Math.sin(around), Math.cos(around)), -0.16 * open);
-  return matrix.compose(place, turn.premultiply(tilt), size.set(1.02 * there, 0.86 * there, 0.86 * there));
+/** What the synapse of a picture goes through. The lesson knows all of it in advance; an experiment adds pairs as it runs. */
+export interface HebbianSource {
+  /** When A and B fire, in order of time. The array may grow while the picture runs. */
+  pairs: readonly Pair[];
+  /** Returns the strength of the link at a moment, 1 at first. */
+  strength: (time: number) => number;
+  /** Half of the time in seconds over which the size is averaged. */
+  smoothing: (time: number) => number;
+  /** Returns how strongly the signal of a pair shines on its way into B (0–1). */
+  effect: (pair: Pair) => number;
+  openness: (time: number) => number;
+  neuronLevel: (time: number) => number;
+  synapseLevel: (time: number) => number;
+  firstLineAt: (time: number) => number;
 }
+
+/** Everything that the picture asks for at a moment. */
+export type HebbianPlay = ReturnType<typeof createHebbianPlay>;
+
+/** Works out from a source what the picture shows at any moment. */
+export function createHebbianPlay(source: HebbianSource) {
+  const { pairs } = source;
+
+  let latest = { time: NaN, size: FIRST };
+  /** Returns how large the synapse is, as a share of that in "Crossing a synapse". It stands for the strength of the link. */
+  function sizeAt(time: number): number {
+    // Many things ask for the size of the same moment.
+    if (latest.time !== time) {
+      const half = source.smoothing(time);
+      const now = SMOOTH.reduce((sum, offset, item) => sum + source.strength(Math.max(0, time + offset * half)) * WEIGHTS[item]!, 0) / WEIGHT;
+      latest = { time, size: Math.min(SIZES.most, Math.max(SIZES.least, FIRST * now ** 0.6)) };
+    }
+    return latest.size;
+  }
+  /** Returns the same as a share of the way from the smallest to the largest size, as the growing shapes need it. */
+  const growthAt = (time: number) => (sizeAt(time) - SIZES.least) / (SIZES.most - SIZES.least);
+
+  /** Returns how far a receptor is there. More of them fit into the face of a large spine. */
+  const receptorPresence = (index: number, time: number) => presence(sizeAt(time), sizeFor(RECEPTORS[index]!, 0.24));
+  /** Returns how far a docked vesicle is there. */
+  const dockPresence = (site: number, time: number) => presence(sizeAt(time), sizeFor(RELEASE_SITES[site]!, 0.25));
+
+  /** Returns how brightly the body of a neuron flashes because it fires (0–1). */
+  function firingAt(side: Side, time: number): number {
+    return pairs.reduce((most, pair) => Math.max(most, ramp(time, pair[side] - 0.16, pair[side] + 0.08) * (1 - ramp(time, pair[side] + 0.2, pair[side] + 0.62))), 0);
+  }
+
+  /** Returns the brightness of the six zones of a neuron. */
+  function levelsAt(side: Side, time: number): number[] {
+    const breath = 0.03 * Math.sin(time * 1.6 + (side === 'sender' ? 0 : 2));
+    const level = source.neuronLevel(time) * mix(0.35, 1, ramp(time, -0.4, 1.8)) + breath;
+    const fired = firingAt(side, time);
+    return [level + fired * 0.15, level + fired * 0.25, level + fired * 0.25, level + fired * 0.15, level + fired * 0.15, level];
+  }
+
+  /** Returns the signals on the axon of A and in its bulb. `end` is the distance to the cleft. */
+  function senderSignals(time: number, end: number): TravellingSignal[] {
+    const pace = (end - START) / TRAVEL;
+    return pairs.filter(({ sender }) => time > sender && time < sender + TRAVEL + 1).map(({ sender }) => {
+      const age = time - sender;
+      return { at: START + pace * age, tail: TAIL, strength: ramp(age, 0, 0.18) * (1 - ramp(age, TRAVEL + 0.1, TRAVEL + 0.95)) };
+    });
+  }
+
+  /** Returns the signal of B on its own axon. `end` is the distance to its farthest terminal. */
+  function receiverSignals(time: number, end: number): TravellingSignal[] {
+    const seconds = 1.5;
+    return pairs.filter(({ receiver }) => time > receiver && time < receiver + seconds + 0.6).map(({ receiver }) => {
+      const age = time - receiver;
+      return { at: START + ((end - START) / seconds) * age, tail: TAIL, strength: ramp(age, 0, 0.2) * (1 - ramp(age, seconds - 0.1, seconds + 0.6)) };
+    });
+  }
+
+  /** Returns the light that runs from the spine into the body of B. There it adds up to an impulse, or fades away. */
+  function inputLight(time: number, light: Gathering): Gathering {
+    light.strength = 0;
+    for (const pair of pairs) {
+      const age = time - pair.sender - TRAVEL - ACROSS;
+      if (age <= 0 || age >= 1.7) continue;
+      const share = ramp(age, 0, INWARDS);
+      way.getPointAt(share, light.at);
+      light.reach = mix(1.3, 2.6, share);
+      // It is weaker when A comes too late to have helped.
+      light.strength = ramp(age, 0, 0.22) * (1 - ramp(age, INWARDS, 1.7)) * source.effect(pair);
+    }
+    return light;
+  }
+
+  /** Returns the light that stays in the head of the spine for a while after messengers have arrived. */
+  function spineLight(time: number, light: Gathering): Gathering {
+    const age = releaseAge(time) - ACROSS;
+    light.at.set(1.8, 0, 0);
+    light.reach = 2.6;
+    light.strength = age <= 0 ? 0 : 0.5 * ramp(age, 0, 0.3) * (1 - ramp(age, 0.5, 1.4));
+    return light;
+  }
+
+  /** Returns the light in the body of a neuron that fires. It spreads as it grows. */
+  function bodyLight(side: Side, time: number, light: Gathering): Gathering {
+    const { at, scale } = STANDS[side];
+    const fired = firingAt(side, time);
+    light.at.set(...at);
+    light.reach = scale * (0.9 + 0.65 * fired);
+    light.strength = fired * 0.62;
+    return light;
+  }
+
+  /** Returns how long ago the bulb last released messengers, or a negative number before the first time. */
+  function releaseAge(time: number): number {
+    let age = -1;
+    for (const { sender } of pairs) if (sender + TRAVEL <= time) age = time - sender - TRAVEL;
+    return age;
+  }
+
+  /** Works out where the vesicle at a release site is. It melts into the membrane, and another one takes its place. */
+  function dockedAt(site: number, time: number, mote: Docked): Docked {
+    const y = RELEASE_SITES[site]!;
+    const age = releaseAge(time);
+    const face = senderFace(y);
+    const there = dockPresence(site, time);
+    mote.y = y;
+    mote.z = 0;
+    if (age < 0 || age >= DOCK.leaves) {
+      const come = age < 0 ? 1 : ramp(age, DOCK.leaves, DOCK.arrived);
+      mote.x = face - mix(1.35, DOCKED, come);
+      mote.size = there * (age < 0 ? 1 : ramp(age, DOCK.leaves, DOCK.leaves + 0.4));
+      mote.flat = 0;
+    } else {
+      const melt = ramp(age, 0, DOCK.melted);
+      mote.x = face - DOCKED * (1 - melt);
+      mote.size = there;
+      mote.flat = melt;
+    }
+    mote.strength = mote.flat < 0.995 && mote.size > 0.01 ? 1 : 0;
+    return mote;
+  }
+
+  /** Works out where a messenger of a docked vesicle is: inside it, on its way across the cleft, or in the next vesicle. */
+  function moleculeAt(site: number, index: number, time: number, mote: Mote): Mote {
+    const age = releaseAge(time);
+    const [dx, dy, dz] = insideVesicle(index);
+    const y = RELEASE_SITES[site]!;
+    if (age < 0 || age >= DOCK.leaves) {
+      const { x, size } = dockedAt(site, time, vesicleHere);
+      mote.x = x + dx * size;
+      mote.y = y + dy * size;
+      mote.z = dz * size;
+      mote.size = size;
+      mote.strength = size;
+      return mote;
+    }
+    const seed = site * LOAD + index;
+    const there = dockPresence(site, time);
+    const spill = ramp(age, 0.02 + 0.015 * index, 0.42 + 0.03 * index);
+    const aside = ramp(age, 0.08, 0.75);
+    const wander = drift(seed, time, 0.1 * aside);
+    const goalY = y + (scatter(seed + 7) - 0.5) * 1.5;
+    mote.x = mix(senderFace(y) - DOCKED + dx * there, mix(0.05, 0.5, scatter(seed + 31)) - 0.03 * goalY * goalY, spill) + wander.x;
+    mote.y = mix(y + dy * there, goalY, aside) + wander.y;
+    mote.z = mix(dz * there, (scatter(seed + 13) - 0.5) * 1.5, aside);
+    mote.size = there;
+    mote.strength = there * (1 - ramp(age, 0.5, DOCK.leaves - 0.02));
+    return mote;
+  }
+
+  /** Works out where a waiting vesicle floats. It is there only while the bulb is large enough. */
+  function waitingAt({ at, size: needed }: Waiting, index: number, time: number, mote: Mote): Mote {
+    const wander = drift(index + 20, time * 0.7, 0.05);
+    mote.x = at[0] + wander.x;
+    mote.y = at[1] + wander.y;
+    mote.z = at[2];
+    mote.size = needed <= SIZES.least ? 1 : presence(sizeAt(time), needed);
+    mote.strength = mote.size;
+    return mote;
+  }
+
+  /** Returns how far the receptors are open while messengers are there (0–1). */
+  const receptorOpening = (time: number) => {
+    const age = releaseAge(time);
+    return age < 0 ? 0 : ramp(age, 0.2, 0.5) * (1 - ramp(age, 0.9, 1.5));
+  };
+
+  /** Works out where one subunit of a receptor stands: around the pore, further out while the receptor is open. */
+  function subunitAt(index: number, part: number, time: number, matrix: Matrix4): Matrix4 {
+    const y = RECEPTORS[index]!;
+    const there = Math.max(1e-4, receptorPresence(index, time));
+    const open = receptorOpening(time);
+    const around = ((part + 0.5) / SUBUNITS) * Math.PI * 2;
+    const out = mix(0.17, 0.27, open) * there;
+    place.set(receiverFace(y) - 0.14 * there, y + Math.cos(around) * out, Math.sin(around) * out);
+    turn.setFromAxisAngle(FORWARD, 0.06 * y);
+    tilt.setFromAxisAngle(axis.set(0, -Math.sin(around), Math.cos(around)), -0.16 * open);
+    return matrix.compose(place, turn.premultiply(tilt), size.set(1.02 * there, 0.86 * there, 0.86 * there));
+  }
+
+  return {
+    openness: source.openness, synapseLevel: source.synapseLevel, firstLineAt: source.firstLineAt,
+    sizeAt, growthAt, receptorPresence, dockPresence, firingAt, levelsAt, senderSignals, receiverSignals, inputLight, spineLight, bodyLight, releaseAge, dockedAt, moleculeAt, waitingAt, receptorOpening, subunitAt,
+  };
+}
+
+/** The lesson itself. */
+export const lessonPlay = createHebbianPlay({
+  pairs: PAIRS, strength, smoothing, openness, neuronLevel, synapseLevel, firstLineAt, effect: (pair) => (helps(pair) ? 0.85 : 0.5),
+});
+export const {
+  sizeAt, growthAt, receptorPresence, dockPresence, firingAt, levelsAt, senderSignals, receiverSignals, inputLight, spineLight, bodyLight, releaseAge, dockedAt, moleculeAt, waitingAt, receptorOpening, subunitAt,
+} = lessonPlay;
 
 /** Which side of the picture each label stands on. */
 export const SIDES: Record<Layout, Record<LabelId, 'above' | 'below'>> = {
@@ -343,7 +383,7 @@ export function labelStrength(id: LabelId, time: number): number {
 const [senderPlace, receiverPlace] = [standMatrix(STANDS.sender), standMatrix(STANDS.receiver)];
 
 /** Creates the function that finds the spot each label names at a moment, as the picture shows it. */
-export function createLocator(compact: boolean): (id: string, time: number) => Spot {
+export function createLocator(compact: boolean, sizeNow: (time: number) => number = sizeAt): (id: string, time: number) => Spot {
   const point = new Vector3();
   /** Returns a spot on the surface of a cell body, in a direction of the scene. */
   const onBody = ({ at, scale }: Stand, x: number, y: number, z: number): Spot => {
@@ -356,7 +396,7 @@ export function createLocator(compact: boolean): (id: string, time: number) => S
   const find = (id: LabelId, time: number): Spot => {
     if (id === 'sender') return sender;
     if (id === 'receiver') return receiver;
-    const size = sizeAt(time);
+    const size = sizeNow(time);
     // On the glass of the spine or the bulb, a little inside its edge.
     if (id === 'atFirst') {
       // On the line around the spine if A stands above B: there it is clear of the word "stronger".

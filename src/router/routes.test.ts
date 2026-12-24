@@ -9,6 +9,9 @@ const CASES: [string, Route][] = [
   ['#/region/hippocampus', { tab: 'brain', region: 'hippocampus' }],
   ['#/lessons', { tab: 'lessons' }],
   ['#/lessons/action-potential', { tab: 'lessons', scene: 'action-potential' }],
+  ['#/lab', { tab: 'lab' }],
+  ['#/lab/myelin', { tab: 'lab', experiment: 'myelin' }],
+  ['#/lab/stimulate?strength=60&inputs=2', { tab: 'lab', experiment: 'stimulate', settings: 'strength=60&inputs=2' }],
   ['#/quiz', { tab: 'quiz' }],
   ['#/quiz/find', { tab: 'quiz', mode: 'find' }],
   ['#/history', { tab: 'history' }],
@@ -32,6 +35,10 @@ describe('routes', () => {
     expect(parseRoute(old)).not.toBeNull();
   });
 
+  it.each(['?', '?<script>', '?a=1?b=2', `?${'a'.repeat(200)}`, '?strength=%31'])('opens an experiment without its settings when they are broken: %s', (settings) => {
+    expect(parseRoute(`#/lab/stimulate${settings}`)).toEqual({ tab: 'lab', experiment: 'stimulate' });
+  });
+
   it.each(['', '#'])('treats %j as the home page', (hash) => {
     expect(parseRoute(hash)).toEqual({ tab: 'brain' });
   });
@@ -40,7 +47,7 @@ describe('routes', () => {
     expect(parseRoute('#/lessons/')).toEqual({ tab: 'lessons' });
   });
 
-  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
+  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/lab/a/b', '#/quiz?a=1', '#/labs', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
     'rejects %s',
     (hash) => {
       expect(parseRoute(hash)).toBeNull();

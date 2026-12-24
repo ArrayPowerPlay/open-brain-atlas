@@ -44,6 +44,16 @@ export function LessonsIcon() {
   );
 }
 
+/** A flask with something bubbling in it. */
+export function LabIcon() {
+  return (
+    <Icon>
+      <path d="M9 3.5h6M10 3.5v6L4.9 18a1.8 1.8 0 0 0 1.6 2.7h11a1.8 1.8 0 0 0 1.6-2.7L14 9.5v-6M7.4 14.2h9.2" />
+      <path d="M10.5 17.4v.01M13.8 16.9v.01" />
+    </Icon>
+  );
+}
+
 /** A question mark in a speech bubble. */
 export function QuizIcon() {
   return (
@@ -316,6 +326,15 @@ export function ChoicesIcon() {
       <circle cx="5.8" cy="12" r="2" fill="currentColor" />
       <circle cx="5.8" cy="18.2" r="2" />
       <path d="M11 5.8h9M11 12h9M11 18.2h9" />
+    </Icon>
+  );
+}
+
+/** Two links of a chain: a link to share. */
+export function ShareIcon() {
+  return (
+    <Icon>
+      <path d="M10 14a4 4 0 0 0 5.8.2l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4M14 10a4 4 0 0 0-5.8-.2l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4" />
     </Icon>
   );
 }

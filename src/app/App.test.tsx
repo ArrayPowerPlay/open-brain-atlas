@@ -51,7 +51,7 @@ describe('App', () => {
   it('opens a tab: marks it current, retitles the page, moves focus and scrolls to the top', async () => {
     render(<App />);
     const nav = screen.getByRole('navigation');
-    expect(within(nav).getAllByRole('link')).toHaveLength(6);
+    expect(within(nav).getAllByRole('link')).toHaveLength(7);
     expect(within(nav).getByRole('link', { name: '3D brain' })).toHaveAttribute('aria-current', 'page');
     expect(document.body).toHaveFocus();
 
@@ -71,6 +71,7 @@ describe('App', () => {
     const more = screen.getByRole('button', { name: 'More' });
     const panel = document.getElementById(more.getAttribute('aria-controls')!)!;
     expect(within(panel).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      expect.stringContaining('History'),
       expect.stringContaining('Facts'),
       expect.stringContaining('Resources'),
     ]);

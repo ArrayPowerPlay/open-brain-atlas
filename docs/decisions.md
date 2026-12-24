@@ -347,3 +347,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Câu hỏi "Bắt đầu từ đâu?" chỉ là một dòng, bỏ qua được**, và không chọn sẵn đáp án. Không khoá cảnh nào.
 - **"Nên xem lại" gợi ý vùng não mà người xem từng nhầm trong quiz**, tối đa 3 vùng. Chỉ kèm bài học khi chữ của bài đó thật sự nhắc tới vùng ấy.
 - Lưu ở `localStorage`, có số phiên bản và nút xoá.
+
+## Tab "Thí nghiệm" (2026-12-24)
+
+- **Đứng thứ ba, ngay sau Bài học.** `#/lab` mở luôn thí nghiệm đầu tiên thay cho một trang danh sách, để người xem bấm thử được ngay.
+- **Ba thí nghiệm đầu: Kích thích một neuron, Bỏ myelin, Dạy hai neuron.** Mỗi cái có mẫu sẵn, thử thách, nút Đặt lại, câu giải thích đổi theo kết quả, và link tới bài học.
+- **Kết quả tính bằng mô hình đơn giản, tách khỏi phần vẽ**, nên kiểm tra được bằng unit test. Số nào chọn để minh hoạ thì nói rõ trong "Đã đơn giản hoá".
+- **Lúc mới mở, câu giải thích là "đang chờ"** chứ không kết luận: tín hiệu chưa chạy tới nơi thì chưa có gì để kết luận.
+- "Khi bạn..." làm sau, vì cần khung não 3D của chương 3 và 4.

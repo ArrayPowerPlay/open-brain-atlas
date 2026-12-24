@@ -1,0 +1,57 @@
+/* Styles for LabPage. */
+
+.page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: var(--space-1) var(--page-gutter) var(--space-9);
+}
+
+/* The place of a choice is measured from the row, to bring it into view. */
+.choices {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-1);
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+}
+
+.choices a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.choices a:hover {
+  color: var(--color-text);
+}
+
+.choices a:focus-visible {
+  outline-offset: -3px;
+}
+
+.choices a[aria-current] {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+@media (width < 35rem) {
+  .choices a {
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+  }
+}
+
+@media (width >= 56rem) and (height > 500px) {
+  .page {
+    padding-top: var(--space-3);
+  }
+}

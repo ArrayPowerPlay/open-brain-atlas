@@ -1,0 +1,194 @@
+/* Styles for ExperimentPage and its parts, except the settings. Stacked on narrow screens, side by side on wide and low ones. */
+
+.experiment > header {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.experiment h1:focus {
+  outline: none;
+}
+
+.bench {
+  display: grid;
+  /* Not `hidden`, which would keep the picture from staying in sight below. */
+  overflow: clip;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.picture {
+  position: relative;
+  overflow: hidden;
+  /* What the header, the choices, the settings and the bar of tabs leave over. */
+  height: clamp(15rem, 100svh - var(--header-height) - var(--tabbar-height) - 17rem, 30rem);
+}
+
+.flat {
+  padding: var(--space-3);
+}
+
+.flatNote {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-3);
+  max-width: 55%;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.loading {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+.outcome,
+.challenges {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.bench h2 {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.outcome p {
+  max-width: var(--measure);
+  /* Room for the longest text, so that nothing below moves. */
+  min-height: calc(3 * var(--leading-body) * 1em);
+  margin-top: var(--space-1);
+}
+
+.challenges ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenges li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+}
+
+.mark {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  place-items: center;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+li[data-done='true'] .mark {
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+  background: var(--color-correct-soft);
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+  margin-top: var(--space-7);
+}
+
+.notes h2 {
+  font-size: var(--text-md);
+}
+
+.notes ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.publisher {
+  display: block;
+}
+
+.lesson {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-bottom: var(--space-3);
+  font-weight: var(--weight-medium);
+}
+
+/* Phones: from edge to edge. */
+@media (width < 44rem) and (height > 500px) {
+  .bench {
+    margin-inline: calc(-1 * var(--page-gutter));
+    border-radius: 0;
+  }
+}
+
+@media (width >= 44rem) {
+  .notes {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+/* Side by side. */
+@media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 27%, 21rem);
+  }
+
+  .picture {
+    height: auto;
+    min-height: clamp(17rem, 100svh - var(--header-height) - 20rem, 36rem);
+  }
+
+  .bench > :nth-child(even) {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .outcome p {
+    min-height: calc(2 * var(--leading-body) * 1em);
+  }
+}
+
+/* A phone held sideways: the picture fits the screen and stays there while the settings scroll past. */
+@media (height <= 500px) and (width >= 35rem) {
+  .picture {
+    position: sticky;
+    top: var(--header-height);
+    align-self: start;
+    height: calc(100svh - var(--header-height));
+    min-height: 0;
+  }
+}
+
+@media (width >= 56rem) and (height >= 46rem) {
+  .experiment > header {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-block: var(--space-4) var(--space-3);
+    clip-path: none;
+  }
+
+  .experiment h1 {
+    font-size: var(--text-xl);
+  }
+
+  .experiment > header p {
+    color: var(--color-text-muted);
+  }
+}

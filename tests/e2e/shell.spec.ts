@@ -10,6 +10,7 @@ import { chooseTheme } from './support/theme.ts';
 const TAB_CONTENTS = {
   '#/': 'canvas',
   '#/lessons': 'main ol a',
+  '#/lab': 'main [data-experiment]',
   '#/quiz': 'main a[href^="#/quiz/"]',
   '#/history': 'main article h3',
   '#/facts': 'main article a[href*="mcgovern.mit.edu"]',
@@ -150,7 +151,13 @@ for (const width of [390, 320]) {
           expect(overflow, hash).toBeLessThanOrEqual(0);
 
           await moreButton(page).click();
-          await expect(links).toHaveCount(6);
+          await expect(links).toHaveCount(7);
+          // The panel slides in. On the way, positions are fractions, and a height of 44 is measured as 43.99997.
+          await links.last().evaluate(async (link) => {
+            for (let part: Element | null = link; part; part = part.parentElement) {
+              await Promise.allSettled(part.getAnimations().map((animation) => animation.finished));
+            }
+          });
           for (const control of [...(await links.all()), moreButton(page), ...(await page.getByRole('banner').getByRole('button').all())]) {
             const box = await control.boundingBox();
             expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -194,7 +201,7 @@ for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const)
         const links = mainNavigation(page).getByRole('link');
         // From 896 pixels on, all tabs fit side by side.
         const hasMore = width < 896;
-        await expect(links).toHaveCount(hasMore ? 4 : 6);
+        await expect(links).toHaveCount(hasMore ? 4 : 7);
         await expect(moreButton(page)).toBeVisible({ visible: hasMore });
         const controls = [...(await links.all()), ...(await header.getByRole('button').all())];
         let edge = 0;
@@ -215,7 +222,7 @@ for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const)
         if (brand && first) expect(brand.x + brand.width).toBeLessThanOrEqual(first.x);
         expect(await links.evaluateAll((all) => all.some((link) => link.scrollWidth > link.clientWidth))).toBe(false);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-        await links.nth(2).click();
+        await links.nth(3).click();
         await expect(page).toHaveURL(/#\/quiz$/);
       });
     });
@@ -249,6 +256,8 @@ for (const [width, height] of [[390, 844], [844, 390]] as const) {
 
     await more.click();
     await page.keyboard.press('Tab');
+    await expect(mainNavigation(page).getByRole('link', { name: 'History' })).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(mainNavigation(page).getByRole('link', { name: 'Facts & myths' })).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(inside).toBeFocused();
@@ -274,18 +283,11 @@ for (const width of [896, 1024, 1152, 1440]) {
   for (const locale of ['en-US', 'vi-VN']) {
     test.describe(`${width}px wide in ${locale}`, () => {
       test.use({ locale, viewport: { width, height: 800 } });
-      test('the header has room for all tabs, and for a seventh one', async ({ page, isMobile }) => {
+      test('the header has room for all seven tabs', async ({ page, isMobile }) => {
         test.skip(isMobile, 'The size is set here, so one project is enough');
         await page.goto('./#/facts');
         await expect(page.locator(TAB_CONTENTS['#/facts']).first()).toBeAttached();
         const links = mainNavigation(page).getByRole('link');
-        await expect(links).toHaveCount(6);
-        // The tab that comes next. Its name is the longest one of a single word or two.
-        await links.nth(1).evaluate((link, name) => {
-          const copy = link.cloneNode(true) as HTMLElement;
-          copy.querySelectorAll('span').forEach((label) => (label.textContent = name));
-          link.after(copy);
-        }, locale === 'vi-VN' ? 'Thí nghiệm' : 'Experiments');
         await page.evaluate(() => document.fonts.ready);
         await expect(links).toHaveCount(7);
         const brand = await page.getByRole('banner').getByRole('link', { name: 'Open Brain Atlas' }).boundingBox();

@@ -130,7 +130,7 @@ nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soá
 
 - [x] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
 - [x] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2. **Chủ dự án đã duyệt ngày 23/12/2026**
-- [ ] Các cảnh mới của chương 1 và 2
+- [~] (xong chương 1, còn "Các chất dẫn truyền" của chương 2) Các cảnh mới của chương 1 và 2
 - [ ] Chương 3, diễn trên não 3D
 - [ ] Chương 4, diễn trên não 3D. Phần bệnh chỉ để hiểu biết, không chẩn đoán hay khuyên chữa trị
 - [~] (xong chương 1, 2) Vài câu quiz cuối mỗi chương
@@ -221,4 +221,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 24/12 09:25: Tab Lịch sử đã lên web (137df87), Actions xanh cả 8 phần, chờ chủ dự án duyệt chuyển động. Chủ dự án dặn ngừng tài khoản này (hạn mức tuần 76%). Dở trong worktree, chưa ghép: LTP/LTD 3D (hình đạt, còn E2E), Hebb/STDP 3D (còn vòng ảnh cuối, E2E), khung não 3D + "Bản đồ não" (đã chạy, còn chỉnh hình), các loại neuron, glia, phản xạ, lộ trình cá nhân.
 - 24/12 14:35: LTP/LTD 3D, Hebb/STDP 3D (cả 9 cảnh cũ đều đã 3D) và lộ trình cá nhân đã ghép, push để đăng. Lint, build, 2051 unit qua; điện thoại trượt 1 test vì vệt sáng dừng sai nút, đã sửa và chạy lại qua; máy tính chưa chạy trọn vì máy quá tải (các test hết 30 giây), GitHub chạy lại trọn bộ. Đang dở trong worktree: khung não 3D và Bản đồ não, phản xạ, chương 3, các chất dẫn truyền và chương 4, tab Thí nghiệm, glia, các loại neuron. Đã có bản soát khoa học 4 cảnh mới.
 - 24/12 22:25: Bản 6a4b6a0 (LTP/LTD, Hebb/STDP 3D, lộ trình) đã lên web, đã mở xem trên web thật. Tab Thí nghiệm với ba thí nghiệm đầu đã ghép, push để đăng: lint, build, 2179 unit qua; E2E của tab và các cảnh dùng chung qua trên cả hai màn hình (một test hết giờ khi máy bận, chạy lại riêng qua). "Khi bạn..." làm sau.
-- 24/12 22:35: Đợt ghép hai: khung bài học trên não 3D và "Bản đồ bộ não", "Phản xạ", "Neuron có nhiều hình dạng", câu hỏi cuối chương 1 và 2. Lint, build, 2340 unit qua (một test hết giờ khi máy bận, chạy lại riêng qua); E2E của phần mới qua trên cả hai màn hình; đã sửa khung hình cảnh phản xạ thấp hơn các cảnh khác trên điện thoại. Đang dở: chương 3 và 4, glia, "Khi bạn...", vỏ não mịn hơn trên điện thoại.
+- 24/12 22:35: Đợt ghép hai: khung bài học trên não 3D và "Bản đồ bộ não", "Phản xạ", "Neuron có nhiều hình dạng", "Tế bào thần kinh đệm", câu hỏi cuối chương 1 và 2. Lint, build, 2340 unit qua (một test hết giờ khi máy bận, chạy lại riêng qua); E2E của phần mới qua trên cả hai màn hình; đã sửa khung hình cảnh phản xạ thấp hơn các cảnh khác trên điện thoại. Đang dở: chương 3 và 4, "Khi bạn...", vỏ não mịn hơn trên điện thoại.

@@ -376,3 +376,9 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Mỗi chương 5 câu, chỉ hỏi điều các cảnh đã nói.** Câu sai có link mở đúng bước cần xem lại.
 - **Lối vào là nút hình thoi "?" ở cuối sợi trục của chương** và một lời mời ở cảnh cuối. Bỏ qua được, không khoá gì.
 - Kết quả lưu cùng lộ trình cá nhân. Dữ liệu người xem đã lưu từ bản trước vẫn đọc được.
+
+## Cảnh "Tế bào thần kinh đệm" (2026-12-24)
+
+- **Ba loại tế bào đệm đứng quanh một neuron trong cùng một khung**: ít nhánh bọc myelin cho ba sợi trục, hình sao nối mạch máu với neuron và ôm synapse, vi bào đệm dọn mảnh vụn.
+- **Mỗi thứ di chuyển có hình riêng** (cầu: dinh dưỡng, khối tám mặt: K⁺, cầu hồng: chất dẫn truyền), nên không chỉ phân biệt bằng màu.
+- Ở bước cuối, K⁺ và chất dẫn truyền chỉ hiện sau khi tín hiệu đã đi qua, để đúng thứ tự nguyên nhân và kết quả.

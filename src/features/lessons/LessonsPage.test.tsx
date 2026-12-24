@@ -150,12 +150,12 @@ describe('scene', () => {
   it('says where it is and links to its neighbours, also across chapters', () => {
     open('#/lessons/myelin');
     expect(screen.getByRole('heading', { level: 1, name: 'Myelin and jumping signals' })).toBeInTheDocument();
-    expect(screen.getByText('Chapter 1: Brain cells · Scene 4 of 4')).toBeInTheDocument();
+    expect(screen.getByText('Chapter 1: Brain cells · Scene 4 of 5')).toBeInTheDocument();
     for (const name of [/^Previous/, 'Go to the previous scene: Action potential']) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/action-potential');
     }
-    for (const name of [/^Next/, 'Go to the next scene: Crossing a synapse']) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/synapse');
+    for (const name of [/^Next/, "Go to the next scene: Glia, the brain's other cells"]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/glia');
     }
   });
 

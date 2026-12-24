@@ -9,6 +9,7 @@ export { actionPotential } from './scenes/action-potential.ts';
 export { brainMap } from './scenes/brain-map.ts';
 export { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';
 export { excitationInhibition } from './scenes/excitation-inhibition.ts';
+export { glia } from './scenes/glia.ts';
 export { hebbianStdp } from './scenes/hebbian-stdp.ts';
 export { ltpLtd } from './scenes/ltp-ltd.ts';
 export { myelin } from './scenes/myelin.ts';

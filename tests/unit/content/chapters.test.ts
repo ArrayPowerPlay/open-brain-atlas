@@ -62,8 +62,8 @@ describe('locateScene', () => {
   });
 
   it('continues in the next chapter after the last scene of one', () => {
-    expect(locateScene('myelin')?.next?.id).toBe('synapse');
-    expect(locateScene('synapse')).toMatchObject({ chapterNumber: 2, position: 1, previous: { id: 'myelin' } });
+    expect(locateScene('glia')?.next?.id).toBe('synapse');
+    expect(locateScene('synapse')).toMatchObject({ chapterNumber: 2, position: 1, previous: { id: 'glia' } });
   });
 
   it('has nothing before the first and after the last scene, and does not know other ids', () => {

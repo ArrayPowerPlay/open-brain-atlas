@@ -7,6 +7,7 @@ import { actionPotentialDrawing } from './ActionPotentialScene.tsx';
 import { brainMapStory } from './brainMapStory.ts';
 import { dopamineDrawing } from './DopamineScene.tsx';
 import { excitationInhibitionDrawing } from './ExcitationInhibitionScene.tsx';
+import { gliaDrawing } from './GliaScene.tsx';
 import { hebbianStdpDrawing } from './HebbianStdpScene.tsx';
 import { ltpLtdDrawing } from './LtpLtdScene.tsx';
 import { myelinDrawing } from './MyelinScene.tsx';
@@ -23,6 +24,7 @@ export const drawings: Record<SceneId, SceneDrawing> = {
   'neuron-anatomy': neuronAnatomyDrawing,
   'neuron-types': neuronTypesDrawing,
   'action-potential': actionPotentialDrawing,
+  glia: gliaDrawing,
   synapse: synapseDrawing,
   'excitation-inhibition': excitationInhibitionDrawing,
   myelin: myelinDrawing,

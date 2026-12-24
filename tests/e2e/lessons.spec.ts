@@ -212,7 +212,7 @@ test('the overview leads to every scene, and back to where the visitor left it',
 });
 
 test('the arrows lead from the last scene of a chapter to the next chapter and back', async ({ page }) => {
-  await page.goto('./#/lessons/myelin');
+  await page.goto('./#/lessons/glia');
   await page.getByRole('link', { name: 'Go to the next scene: Crossing a synapse' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Crossing a synapse' })).toBeFocused();
   await showMenu(page);
@@ -220,7 +220,7 @@ test('the arrows lead from the last scene of a chapter to the next chapter and b
   await expect(menu(page).getByRole('button', { name: /^Chapter 1/ })).toHaveAttribute('aria-expanded', 'false');
   await page.keyboard.press('Escape');
   await page.getByRole('link', { name: /^Go to the previous scene/ }).click();
-  await expect(page).toHaveURL(/#\/lessons\/myelin$/);
+  await expect(page).toHaveURL(/#\/lessons\/glia$/);
 });
 
 test('an unknown scene opens the overview and does not trap the back button', async ({ page }) => {
@@ -503,6 +503,7 @@ const stages3D: readonly string[] = [
   'neuron-anatomy',
   'neuron-types',
   'action-potential',
+  'glia',
   'synapse',
   'network-firing',
   'myelin',

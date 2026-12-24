@@ -8,6 +8,7 @@ import { actionPotential } from './scenes/action-potential.ts';
 import { brainMap } from './scenes/brain-map.ts';
 import { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';
 import { excitationInhibition } from './scenes/excitation-inhibition.ts';
+import { glia } from './scenes/glia.ts';
 import { hebbianStdp } from './scenes/hebbian-stdp.ts';
 import { ltpLtd } from './scenes/ltp-ltd.ts';
 import { myelin } from './scenes/myelin.ts';
@@ -45,7 +46,7 @@ const brainCells = defineChapter({
     en: 'Meet the cells of the brain and see how one of them sends a signal.',
     vi: 'Làm quen với các tế bào trong não và xem một tế bào gửi tín hiệu ra sao.',
   },
-  scenes: [neuronAnatomy, neuronTypes, actionPotential, myelin],
+  scenes: [neuronAnatomy, neuronTypes, actionPotential, myelin, glia],
 });
 
 const connectionsLearning = defineChapter({

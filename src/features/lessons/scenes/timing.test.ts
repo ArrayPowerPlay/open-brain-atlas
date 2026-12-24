@@ -4,13 +4,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  dopaminePredictionError, excitationInhibition, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, neuronTypes, phaseRange, reflexArc, synapse,
+  dopaminePredictionError, excitationInhibition, glia, hebbianStdp, ltpLtd, myelin, networkFiring, neuronAnatomy, neuronTypes, phaseRange, reflexArc, synapse,
 } from '../../../data/lessons/index.ts';
 import { BRAIN_STORIES } from '../brain3d/stories.ts';
 import { playStory } from '../brain3d/story.ts';
 import { ARRIVALS, DELIVERY, IGNITION, INCOMING, PASSAGE, TRIP } from './anatomyModel.ts';
 import { RELEASE_SECONDS } from './anatomyStage.ts';
 import * as dopamine from './dopamineModel.ts';
+import * as gliaModel from './gliaModel.ts';
 import { RUNS } from './myelinModel.ts';
 import * as network from './networkModel.ts';
 import * as types from './neuronTypesModel.ts';
@@ -105,6 +106,12 @@ const ROWS: Row[] = [
       return [`${scene.id}, ${id}`, phaseRange(scene, id), first, last];
     });
   }),
+  ['glia overview', phaseRange(glia, 'overview'), gliaModel.OVERVIEW_REVEAL.start, gliaModel.OVERVIEW_REVEAL.end],
+  ['oligodendrocyte wrapping', phaseRange(glia, 'oligodendrocyte'), gliaModel.OLIGO_WRAP.start, gliaModel.OLIGO_WRAP.end],
+  ['astrocyte nutrients', phaseRange(glia, 'astrocyte'), gliaModel.NUTRIENT_FLOW.start, gliaModel.NUTRIENT_FLOW.end],
+  ['astrocyte synapse wrap', phaseRange(glia, 'synapse-wrap'), gliaModel.SYNAPSE_WRAP.start, gliaModel.SYNAPSE_WRAP.end],
+  ['microglia phagocytosis', phaseRange(glia, 'microglia'), gliaModel.MICROGLIA_CLEAR.start, gliaModel.MICROGLIA_CLEAR.end],
+  ['glia together', phaseRange(glia, 'together'), gliaModel.TOGETHER_SIGNAL.start, gliaModel.TOGETHER_SIGNAL.end],
 ];
 
 describe('pace of the scenes', () => {

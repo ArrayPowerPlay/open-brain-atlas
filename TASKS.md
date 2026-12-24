@@ -165,13 +165,13 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 ## 15. Tab "Lịch sử" (History): con người đã hiểu về bộ não như thế nào
 Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của khoa học về bộ não, từ thời cổ đại tới nay.
 
-- [ ] Chọn khoảng 18–24 mốc, có cả ý tưởng đúng, sai và nửa đúng nửa sai. Không chỉ kể về phương Tây hay về các "thiên tài" đơn lẻ
-- [ ] Mỗi mốc có: năm, tên, mô tả ngắn, **ảnh** (giấy phép cho đăng lại, ghi nguồn và tác giả), **link** bài báo gốc hoặc bài tổng quan, blog, video
-- [ ] Mỗi mốc có **nhận xét**: khi đó họ đúng ở đâu, sai ở đâu, ngày nay hiểu thế nào. Có nhãn: đúng / đúng một phần / sai / còn tranh luận
-- [ ] Nối tới vùng não 3D và bài học liên quan
-- [ ] Giao diện dòng thời gian phát sáng, đẹp ngang các tab khác, animation mượt. Lọc theo thời kỳ hoặc theo nhãn đúng/sai
-- [ ] Thanh điều hướng vẫn gọn khi có 7 tab, nhất là trên điện thoại
-- [ ] Agent khác với agent viết soát lại nội dung và giấy phép ảnh
+- [x] Chọn khoảng 18–24 mốc, có cả ý tưởng đúng, sai và nửa đúng nửa sai. Không chỉ kể về phương Tây hay về các "thiên tài" đơn lẻ
+- [x] Mỗi mốc có: năm, tên, mô tả ngắn, **ảnh** (giấy phép cho đăng lại, ghi nguồn và tác giả), **link** bài báo gốc hoặc bài tổng quan, blog, video
+- [x] Mỗi mốc có **nhận xét**: khi đó họ đúng ở đâu, sai ở đâu, ngày nay hiểu thế nào. Có nhãn: đúng / đúng một phần / sai / còn tranh luận
+- [x] Nối tới vùng não 3D và bài học liên quan
+- [~] (chờ chủ dự án duyệt chuyển động) Giao diện dòng thời gian phát sáng, đẹp ngang các tab khác, animation mượt. Lọc theo thời kỳ hoặc theo nhãn đúng/sai
+- [x] Thanh điều hướng vẫn gọn khi có 7 tab, nhất là trên điện thoại
+- [x] Agent khác với agent viết soát lại nội dung và giấy phép ảnh
 
 ## 14. Hoàn thiện bản 2
 - [ ] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
@@ -218,3 +218,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 24/12 00:15: Kích thích/ức chế và Dopamine đã lên web, đã mở xem, không lỗi. Nút "Não phát sáng" chuyển sang trái, dưới ô tìm kiếm: push để đăng. Tiếp theo: giao diện tab Lịch sử, LTP/LTD và Hebb/STDP 3D.
 - 24/12 07:05: Nút "Não phát sáng" bên trái đã lên web (b77edce). Phiên bàn giao lúc 00:26 bị kẹt ở hộp xin quyền nên đêm qua không làm thêm được gì. Đang làm: giao diện tab Lịch sử, LTP/LTD 3D, Hebb/STDP 3D.
 - 24/12 08:35: Chủ dự án viết skill `glowing-3d-scene` và cho dùng thêm agent Gemini. Tab Lịch sử: giao diện xong, đang kiểm tra. LTP/LTD, Hebb/STDP 3D: code xong, còn vòng ảnh. Đang dở: khung não 3D + "Bản đồ não", các loại neuron, tế bào thần kinh đệm, phản xạ, lộ trình cá nhân. Chuyển tài khoản vì hạn mức phiên 94%.
+- 24/12 09:25: Tab Lịch sử đã lên web (137df87), Actions xanh cả 8 phần, chờ chủ dự án duyệt chuyển động. Chủ dự án dặn ngừng tài khoản này (hạn mức tuần 76%). Dở trong worktree, chưa ghép: LTP/LTD 3D (hình đạt, còn E2E), Hebb/STDP 3D (còn vòng ảnh cuối, E2E), khung não 3D + "Bản đồ não" (đã chạy, còn chỉnh hình), các loại neuron, glia, phản xạ, lộ trình cá nhân.

@@ -172,12 +172,17 @@ for (const locale of ['en-US', 'vi-VN']) {
 test('the same moment gives the same picture, however it was reached', async ({ page }) => {
   await openPaused(page);
   const moment = 12.3;
+  // The browser may round a pixel of the graph's thin curves differently each time, so the graph is compared by its content.
+  const graph = () => panel(page).evaluate((element) => element.outerHTML);
+  const picture = () => stage(page).screenshot({ mask: [panel(page)] });
   await goTo(page, moment);
-  const first = await stage(page).screenshot();
+  const first = { picture: await picture(), graph: await graph() };
   await goTo(page, 31);
+  expect(await graph()).not.toBe(first.graph);
   await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
   await goTo(page, moment);
-  expect(await largestDifference(page, first, await stage(page).screenshot())).toBeLessThanOrEqual(3);
+  expect(await graph()).toBe(first.graph);
+  expect(await largestDifference(page, first.picture, await picture())).toBeLessThanOrEqual(3);
 });
 
 test('without 3D graphics the flat drawing teaches the same steps', async ({ page }) => {

@@ -108,7 +108,7 @@ export const en = {
   'lessons.review.missOne': 'Missed {count} quiz question about this region',
   'lessons.review.missMany': 'Missed {count} quiz questions about this region',
   'lessons.review.lessonLink': 'Related lesson: {scene}',
-  'lessons.privacy.note': 'Your lesson progress is saved automatically in this browser on this device only.',
+  'lessons.privacy.note': 'Your lesson progress is saved automatically in this browser and is not sent anywhere.',
   'lessons.reset': 'Delete lesson progress',
   'lessons.reset.question': 'Delete your lesson progress? Your quiz progress stays safe.',
   'lessons.reset.confirm': 'Delete progress',

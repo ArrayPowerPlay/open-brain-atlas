@@ -120,19 +120,16 @@ test('marks a scene watched only at the last step and stops the fibre light dead
   await page.goto('./#/lessons');
   await expect(page.getByText(`2/${openChapters[0]!.scenes.length} watched`)).toBeVisible();
 
-  // Verify the luminous line stops directly on the center of knot #2 with full opacity.
-  const alignment = await page.evaluate(() => {
+  // The light grows to the knot of the second scene, which is found by its scene, and ends in its middle with full opacity.
+  const light = () => page.evaluate((id) => {
     const content = document.querySelector<HTMLElement>('main section:first-of-type [data-lit="partial"]')!;
     const after = getComputedStyle(content, '::after');
-    const before = getComputedStyle(content, '::before');
-    const contentRect = content.getBoundingClientRect();
-    const knot2 = content.querySelectorAll<HTMLElement>('ol li a [aria-hidden="true"]')[1]!.getBoundingClientRect();
-    const litEnd = contentRect.top + (parseFloat(before.top) || 0) + parseFloat(after.height);
-    const knotCenter = knot2.top + knot2.height / 2;
-    return { diff: Math.abs(litEnd - knotCenter), opacity: Number(after.opacity) };
-  });
-  expect(alignment.opacity).toBe(1);
-  expect(alignment.diff).toBeLessThan(2);
+    const knot = content.querySelector(`a[data-scene="${id}"] > :first-child`)!.getBoundingClientRect();
+    const end = content.getBoundingClientRect().top + parseFloat(after.top) + parseFloat(after.height);
+    return { off: Math.abs(end - (knot.top + knot.height / 2)), opacity: Number(after.opacity) };
+  }, firstTwo[1]!.id);
+  await expect.poll(async () => (await light()).off).toBeLessThan(2);
+  expect((await light()).opacity).toBe(1);
 
   await page.reload();
   await expect(page.getByText(`2/${openChapters[0]!.scenes.length} watched`)).toBeVisible();

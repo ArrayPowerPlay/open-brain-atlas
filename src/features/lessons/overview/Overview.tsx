@@ -53,7 +53,7 @@ function ChapterStop({ chapter, number, pathway, resumeSceneId }: ChapterStopPro
         content.style.removeProperty('--fibre-lit');
         return;
       }
-      const knot = content.querySelectorAll<HTMLElement>('ol li a [aria-hidden="true"]')[consecutive - 1];
+      const knot = content.querySelectorAll<HTMLElement>('[data-knot]')[consecutive - 1];
       if (!knot) return;
       const contentRect = content.getBoundingClientRect();
       const fibreTop = parseFloat(getComputedStyle(content, '::before').top) || 0;
@@ -101,7 +101,7 @@ function ChapterStop({ chapter, number, pathway, resumeSceneId }: ChapterStopPro
             return (
               <li key={scene.id}>
                 <a href={sceneHref(scene)} data-scene={scene.id} aria-describedby={statusId} data-watched={watched ? 'true' : undefined}>
-                  <span className={knotClass} aria-hidden="true">
+                  <span className={knotClass} data-knot aria-hidden="true">
                     {watched ? <CheckMark /> : index + 1}
                   </span>
                   <span>{pick(scene.title)}</span>{' '}

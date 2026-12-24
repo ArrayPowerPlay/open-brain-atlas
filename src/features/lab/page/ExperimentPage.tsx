@@ -34,7 +34,8 @@ interface State {
 function useSettings(experiment: LabExperiment, query: string | undefined) {
   const [state, setState] = useState<State>(() => ({ settings: parseSettings(experiment, query), seen: query, written: undefined }));
   if (query !== state.seen) {
-    setState({ ...state, seen: query, settings: query === state.written ? state.settings : parseSettings(experiment, query) });
+    // What this page has written is forgotten once another address is open: coming back to it later has to bring its settings back.
+    setState(query === state.written ? { ...state, seen: query } : { seen: query, written: undefined, settings: parseSettings(experiment, query) });
   }
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -42,8 +43,13 @@ function useSettings(experiment: LabExperiment, query: string | undefined) {
     (settings: LabSettings) => {
       const text = formatSettings(experiment, settings);
       setState((now) => ({ ...now, settings, written: text }));
+      const address = window.location.hash;
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => navigate({ tab: 'lab', experiment: experiment.id, settings: text }, { replace: true }), ADDRESS_DELAY);
+      timer.current = window.setTimeout(() => {
+        // Once the visitor has followed a link, the address is no longer about these settings. This page may still be there:
+        // the link can lead to the same experiment, and a busy browser changes the address before the page.
+        if (window.location.hash === address) navigate({ tab: 'lab', experiment: experiment.id, settings: text }, { replace: true });
+      }, ADDRESS_DELAY);
     },
     [experiment],
   );

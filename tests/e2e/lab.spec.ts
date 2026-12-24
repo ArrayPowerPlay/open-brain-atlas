@@ -98,6 +98,31 @@ test('a link carries the settings, and broken values fall back one by one', asyn
   await expect(page.locator('[data-experiment="stimulate"]')).toBeVisible();
 });
 
+test('a link followed right after a setting has changed keeps its own address', async ({ page }) => {
+  await page.clock.install({ time: 0 });
+  await withoutWebGL(page);
+  await page.goto('./#/lab/stimulate?strength=70&inputs=2&inhibition=0');
+  const strength = page.getByRole('slider', { name: 'Stimulation' });
+  await expect(strength).toHaveValue('70');
+  const tab = await showTab(page, 'Experiments');
+
+  // The address follows a setting a moment later. The clock stands still, so that the click comes before that on any machine.
+  await page.clock.pauseAt(3_600_000);
+  await strength.press('ArrowRight');
+  await expect(strength).toHaveValue('75');
+  await tab.click();
+  await expect(page).toHaveURL(/#\/lab$/);
+  await expect(strength).toHaveValue('30');
+  await page.clock.runFor(1_000);
+  await expect(page).toHaveURL(/#\/lab$/);
+  await expect(strength).toHaveValue('30');
+
+  // Without a link in between it still follows.
+  await strength.press('ArrowRight');
+  await page.clock.runFor(1_000);
+  await expect(page).toHaveURL(/#\/lab\/stimulate\?strength=35&inputs=2&inhibition=0$/);
+});
+
 test('where the browser refuses to copy, the link can be selected', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('refused')) } }));
   await open(page, '/myelin?pieces=10&thickness=120');

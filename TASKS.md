@@ -183,6 +183,8 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 Chi tiết kỹ thuật cho agent nằm ở cuối `.work/handoff.md`. Làm lần lượt, xong thì xoá dòng.
 
 0. **Xem GitHub Actions** của lần đẩy cuối (chương 4 và "Khi bạn..."): xanh thì mở web thật xem, đỏ thì sửa trước.
+   - **Lỗi nhỏ ở tab Thí nghiệm:** vừa đổi thông số mà mở ngay link khác khi máy chậm thì địa chỉ có thể bị kéo về thí nghiệm cũ.
+     Nghi do lần ghi địa chỉ trễ 0,3 giây trong `ExperimentPage.tsx`. Tái hiện bằng E2E trước rồi sửa (`lab.spec.ts:76`, điện thoại).
 1. **Chương 3:** 5 cảnh đã làm xong và đã ghép thử (2929 unit qua), chưa đưa vào `main`. Còn: chạy lại E2E, sửa mảnh vụn ở vỏ thính giác nền sáng
    (cảnh "Nghe", giây 22), giảm tam giác của "Nhìn" và "Nghe", ghi quyết định, rồi đăng.
 2. **Câu hỏi cuối chương 3 và 4:** đang được viết ở hai worktree `quiz3`, `quiz4`. Soát nghĩa Anh và Việt rồi ghép.

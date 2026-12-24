@@ -665,7 +665,7 @@ for (const language of ['en-US', 'vi-VN'] as const) {
       await expect(zoomIn).toBeInViewport({ ratio: 1 });
       await expect(reset).toBeInViewport({ ratio: 1 });
 
-      const note = page.getByText(/^(The signal paths are|Đường tín hiệu là)/);
+      const note = page.getByText(/^(The signal paths are|Đường tín hiệu chỉ)/);
       const hint = page.getByText(/^(Drag to rotate|Kéo để xoay)/);
       const sliderCard = slider.locator('xpath=ancestor::div[1]');
       const noteBox = await note.boundingBox();

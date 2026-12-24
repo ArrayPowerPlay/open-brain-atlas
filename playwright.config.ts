@@ -44,7 +44,8 @@ export default defineConfig({
   // Leaving a page while brain frames are still being drawn holds up the next page until they are done: 3 seconds on
   // four free cores, 7 on two. A real graphics card needs milliseconds. Passing checks do not wait any longer.
   expect: { timeout: 15_000 },
-  reporter: isCI ? [['github'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
+  // The list has the time of every test, which tells what to do when CI gets slow.
+  reporter: isCI ? [['list'], ['github'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: BASE_URL,
     trace: 'retain-on-failure',

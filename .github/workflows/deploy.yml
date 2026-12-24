@@ -49,8 +49,10 @@ jobs:
           path: dist
 
   # Drawing the 3D brain without a graphics card takes the whole machine, so the tests share several machines.
+  # Aim for shares of about 7 minutes: the same tests can take almost twice as long on a slower machine. If they get
+  # longer, add shares instead of time. GitHub runs at most 20 jobs at once on a free account.
   e2e:
-    name: e2e (${{ matrix.project }} ${{ matrix.shard }}/4)
+    name: e2e (${{ matrix.project }} ${{ matrix.share }})
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -58,8 +60,16 @@ jobs:
       # One failure should not hide the others.
       fail-fast: false
       matrix:
-        project: [desktop, mobile]
-        shard: [1, 2, 3, 4]
+        project: [desktop]
+        share: [1/12, 2/12, 3/12, 4/12, 5/12, 6/12, 7/12, 8/12, 9/12, 10/12, 11/12, 12/12]
+        # Phones have smaller pictures, which are drawn faster.
+        include:
+          - { project: mobile, share: 1/6 }
+          - { project: mobile, share: 2/6 }
+          - { project: mobile, share: 3/6 }
+          - { project: mobile, share: 4/6 }
+          - { project: mobile, share: 5/6 }
+          - { project: mobile, share: 6/6 }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,12 +84,13 @@ jobs:
           name: dist
           path: dist
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/4
+      - run: node scripts/e2e-share.mjs ${{ matrix.project }} ${{ matrix.share }}
       - name: Upload Playwright report and screenshots
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report-${{ matrix.project }}-${{ matrix.shard }}
+          # The names of files must not contain the slash of the share.
+          name: playwright-report-${{ matrix.project }}-${{ strategy.job-index }}
           path: |
             playwright-report/
             test-results/

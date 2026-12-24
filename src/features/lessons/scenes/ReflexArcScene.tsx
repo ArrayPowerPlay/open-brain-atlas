@@ -47,8 +47,8 @@ function FallbackDrawing({ time, compact }: SceneProps) {
   const modShare = clamp01((time - MODULATION_TRIP.start) / (MODULATION_TRIP.end - MODULATION_TRIP.start));
   const modDot = { x: 792 - 62 * modShare, y: 118 + 130 * modShare };
 
-  const sx = compact ? 0.41 : 1;
-  const sy = compact ? 0.62 : 1;
+  const sx = compact ? 0.395 : 1;
+  const sy = compact ? 0.63 : 1;
 
   return (
     <g data-part="reflex-fallback" transform={`scale(${sx} ${sy})`}>
@@ -129,6 +129,6 @@ function FallbackDrawing({ time, compact }: SceneProps) {
 export const reflexArcDrawing: SceneDrawing = {
   Scene: FallbackDrawing,
   wideSize: { width: 960, height: 480 },
-  compactSize: { width: 390, height: 300 },
+  compactSize: { width: 380, height: 304 },
   Stage3D: lazy(() => import('./ReflexStage.tsx')),
 };

@@ -9,19 +9,19 @@ import {
 
 export const neuronTypes = defineScene({
   id: 'neuron-types',
-  title: { en: 'Many shapes of neurons', vi: 'Neuron có nhiều hình dạng' },
+  title: { en: 'Neurons come in many shapes', vi: 'Neuron có nhiều hình dạng' },
   description: {
-    en: 'Five neurons side by side, each with its own outline: a sensory neuron coming from the skin, a motor neuron leading to a muscle, small interneurons, a pyramidal cell and a Purkinje cell. At the end a signal runs from the skin through three of them to the muscle, which shortens.',
+    en: 'Five neurons side by side, each with its own shape: a sensory neuron coming from the skin, a motor neuron leading to a muscle, small interneurons, a pyramidal cell and a Purkinje cell. At the end a signal runs from the skin through the first three to the muscle, which contracts.',
     vi: 'Năm loại neuron đặt cạnh nhau, mỗi loại một dáng: neuron cảm giác đi từ da, neuron vận động dẫn tới cơ, các neuron trung gian nhỏ, tế bào tháp và tế bào Purkinje. Cuối cảnh, một tín hiệu chạy từ da qua ba loại đầu tới cơ, và cơ co lại.',
   },
   phases: [
     {
       id: 'lineup',
       seconds: 5,
-      title: { en: 'Not all look alike', vi: 'Không neuron nào cũng giống nhau' },
+      title: { en: 'They don’t all look alike', vi: 'Mỗi neuron một dáng' },
       text: {
-        en: 'The neuron you just met is only one shape. Here are some others.',
-        vi: 'Neuron bạn vừa gặp chỉ là một kiểu dáng. Đây là vài kiểu khác.',
+        en: 'The neuron you just met has only one of many shapes. Here are some others.',
+        vi: 'Neuron bạn vừa gặp chỉ là một trong nhiều kiểu dáng. Đây là vài kiểu khác.',
       },
     },
     {
@@ -29,8 +29,8 @@ export const neuronTypes = defineScene({
       seconds: 7,
       title: { en: 'Sensory neuron', vi: 'Neuron cảm giác' },
       text: {
-        en: 'One long fibre brings news from the skin to the spinal cord. The cell body sits to one side.',
-        vi: 'Một sợi dài đưa tin từ da về tuỷ sống. Thân tế bào nằm lệch sang một bên sợi này.',
+        en: 'One long fibre carries news from the skin to the spinal cord. The cell body sits off to one side.',
+        vi: 'Một sợi dài đưa tin từ da về tuỷ sống. Thân tế bào nằm lệch sang một bên của sợi.',
       },
     },
     {
@@ -38,8 +38,8 @@ export const neuronTypes = defineScene({
       seconds: 7,
       title: { en: 'Motor neuron', vi: 'Neuron vận động' },
       text: {
-        en: 'Dendrites gather signals around the cell body. One long axon carries orders to a muscle, which shortens.',
-        vi: 'Sợi nhánh gom tín hiệu quanh thân tế bào. Một sợi trục dài đưa lệnh tới cơ, làm cơ co lại.',
+        en: 'Dendrites collect signals around the cell body. One long axon carries the orders to a muscle, which then contracts.',
+        vi: 'Các sợi nhánh quanh thân tế bào gom tín hiệu về. Một sợi trục dài đưa lệnh tới cơ, khiến cơ co lại.',
       },
     },
     {
@@ -47,8 +47,8 @@ export const neuronTypes = defineScene({
       seconds: 6.5,
       title: { en: 'Interneurons', vi: 'Neuron trung gian' },
       text: {
-        en: 'They stand between other neurons. The ones here have short fibres and pass signals around among neighbours.',
-        vi: 'Loại này đứng giữa các neuron khác. Ở đây chúng có sợi ngắn, chuyền tín hiệu qua lại với neuron ở gần.',
+        en: 'These sit between other neurons. The ones here have short fibres and pass signals around among their neighbours.',
+        vi: 'Loại này đứng giữa các neuron khác. Neuron ở đây có sợi ngắn, chuyền tín hiệu cho nhau trong phạm vi gần.',
       },
     },
     {
@@ -56,8 +56,8 @@ export const neuronTypes = defineScene({
       seconds: 6,
       title: { en: 'Pyramidal cell', vi: 'Tế bào tháp (pyramidal cell)' },
       text: {
-        en: 'A pyramid-shaped body with a long dendrite on top: the most common neuron in the cerebral cortex.',
-        vi: 'Thân hình tháp, có sợi nhánh dài vươn lên từ đỉnh. Đây là neuron phổ biến nhất ở vỏ não, lớp ngoài của não.',
+        en: 'A pyramid-shaped body with a long dendrite on top. It is the most common neuron in the cortex.',
+        vi: 'Thân có hình tháp, một sợi nhánh dài vươn lên từ đỉnh. Đây là neuron phổ biến nhất ở vỏ não.',
       },
     },
     {
@@ -65,8 +65,8 @@ export const neuronTypes = defineScene({
       seconds: 6.5,
       title: { en: 'Purkinje cell', vi: 'Tế bào Purkinje' },
       text: {
-        en: 'This cell of the cerebellum has dendrites like a large fan. From the side, the fan is almost flat.',
-        vi: 'Tế bào này ở tiểu não, có sợi nhánh xoè như chiếc quạt lớn. Nhìn từ bên cạnh, chiếc quạt gần như phẳng.',
+        en: 'This cell of the cerebellum spreads its dendrites like a large fan. From the side, it is almost flat.',
+        vi: 'Tế bào này ở tiểu não, sợi nhánh xoè ra như chiếc quạt lớn. Nhìn từ bên cạnh, chiếc quạt gần như phẳng.',
       },
     },
     {
@@ -74,7 +74,7 @@ export const neuronTypes = defineScene({
       seconds: 7,
       title: { en: 'In, processed, out', vi: 'Vào, xử lý, ra' },
       text: {
-        en: 'Sensory neurons bring signals in, interneurons handle them and pass them on, motor neurons carry signals out to muscles.',
+        en: 'Sensory neurons bring signals in. Interneurons handle them and pass them on. Motor neurons carry signals out to the muscles.',
         vi: 'Neuron cảm giác đưa tín hiệu vào, neuron trung gian xử lý rồi chuyển tiếp, neuron vận động đưa tín hiệu ra tới cơ.',
       },
     },
@@ -98,19 +98,19 @@ export const neuronTypes = defineScene({
   simplified: [
     {
       en: 'These are only a few well-known shapes. The brain has a huge variety of neurons, and scientists are still working out how to sort them.',
-      vi: 'Đây chỉ là vài hình dạng quen thuộc. Neuron trong não rất đa dạng, và các nhà khoa học vẫn đang tìm cách phân loại chúng.',
+      vi: 'Đây chỉ là vài hình dạng quen thuộc. Neuron trong não rất đa dạng, và các nhà khoa học vẫn đang tìm cách phân loại.',
     },
     {
-      en: 'Sensory, inter- and motor neuron are names for a job; this three-way split fits the spinal cord best. Pyramidal cells are named after their shape and Purkinje cells after a scientist, and both live elsewhere than drawn here.',
-      vi: 'Cảm giác, trung gian, vận động là tên theo nhiệm vụ; cách chia ba này hợp nhất với tuỷ sống. Tế bào tháp gọi theo hình dáng, tế bào Purkinje theo tên nhà khoa học, và chúng không nằm cạnh ba loại kia như trong hình.',
+      en: '“Sensory”, “inter-” and “motor” describe a job, and this three-way split fits the spinal cord best. Pyramidal cells are named after their shape and Purkinje cells after a scientist; in the body, neither sits next to the other three as drawn here.',
+      vi: '“Cảm giác”, “trung gian”, “vận động” là gọi theo nhiệm vụ, và cách chia ba này hợp nhất với tuỷ sống. Tế bào tháp gọi theo hình dáng, tế bào Purkinje theo tên một nhà khoa học, và chúng không nằm cạnh ba loại kia như trong hình.',
     },
     {
-      en: 'Not all interneurons are short: some reach distant parts of the spinal cord. And one signal never does the job alone, as many neurons work together.',
-      vi: 'Không phải neuron trung gian nào cũng ngắn: có loại vươn tới những đoạn tuỷ sống ở xa. Một tín hiệu cũng không làm việc một mình, vì có nhiều neuron cùng tham gia.',
+      en: 'Not all interneurons are short: some reach distant parts of the spinal cord. And no single signal does the job alone, because many neurons work together.',
+      vi: 'Không phải neuron trung gian nào cũng ngắn: có loại vươn tới những đoạn tuỷ sống ở xa. Và chỉ một tín hiệu thì không đủ, vì thật ra có nhiều neuron cùng tham gia.',
     },
     {
-      en: 'Nothing is to scale: the long fibres are drawn far too short and thick, signals are slowed down, and every neuron passes them on in the same simple way here.',
-      vi: 'Hình không theo tỉ lệ: các sợi dài được vẽ ngắn và dày hơn thật rất nhiều, tín hiệu chạy chậm lại, và ở đây neuron nào cũng chuyển tiếp theo cùng một cách đơn giản.',
+      en: 'Nothing is drawn to scale. The long fibres are far too short and thick, the signals are slowed down, and every neuron passes them on in the same simple way.',
+      vi: 'Hình không theo tỉ lệ. Các sợi dài được vẽ ngắn và dày hơn thật rất nhiều, tín hiệu chạy chậm lại, và neuron nào cũng chuyển tín hiệu theo cùng một cách đơn giản.',
     },
   ],
   sources: [

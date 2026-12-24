@@ -22,13 +22,20 @@ describe('searchContent', () => {
     ['vision', 'occipital-lobe'],
     ['giấc ngủ', 'pons'],
     ['mem', 'hippocampus'],
+    ['motor', 'thalamus'],
+    ['speech', 'frontal-lobe'],
+    ['learning', 'basal-ganglia'],
+    ['spatial', 'cingulate-cortex'],
+    ['nhiệt độ', 'insula'],
+    ['vị trí', 'parietal-lobe'],
+    ['hô hấp', 'medulla'],
   ])('%j finds the %s', (query, expected) => {
     expect(idsOf(query)).toContain(expected);
   });
 
   it('tells why a region matches, with the same sentence in both languages', () => {
     const match = searchContent('blood pressure').find(({ id }) => id === 'hypothalamus');
-    expect(match?.reason.en).toBe('Influences heart rate, blood pressure, appetite and stress responses.');
+    expect(match?.reason.en).toBe('Influences heart rate, blood pressure, appetite and how you respond to stress.');
     expect(match?.reason.vi).toContain('huyết áp');
   });
 

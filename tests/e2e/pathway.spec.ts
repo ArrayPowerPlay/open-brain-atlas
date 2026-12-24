@@ -11,7 +11,7 @@ import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts'
 import { PROGRESS_KEY } from '../../src/features/quiz/state/quizState.ts';
 import { chooseTheme } from './support/theme.ts';
 
-const timeline = (page: Page) => page.getByRole('slider', { name: /^(Timeline|Tiến trình)$/ });
+const timeline = (page: Page) => page.getByRole('slider', { name: /^(Timeline|Thanh thời gian)$/ });
 const speed = (page: Page) => page.getByRole('slider', { name: /^(Speed|Tốc độ)$/ });
 
 /** Seeds quiz progress with hippocampus and amygdala, which both have a linked lesson. */
@@ -93,10 +93,10 @@ test('answering onboarding shows a single compact line and keeps all scenes open
   await onboarding.getByText('How neurons connect & learn').click();
   await onboarding.getByRole('button', { name: 'Suggest a starting point' }).click();
 
-  await expect(onboarding).toContainText('Suggested start: Crossing a synapse');
+  await expect(onboarding).toContainText('You could start with: Crossing a synapse');
   await expect(onboarding).not.toContainText('still being written');
   await expect(onboarding.getByRole('link')).toHaveAttribute('href', '#/lessons/synapse');
-  await expect(onboarding.getByRole('button', { name: 'Change choice' })).toBeVisible();
+  await expect(onboarding.getByRole('button', { name: 'Change my answers' })).toBeVisible();
   await expect(page.locator('main ol a')).toHaveCount(lessonScenes.length);
 });
 
@@ -183,7 +183,7 @@ test('suggests missed brain regions after the chapters and only links genuinely 
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
   const reviewVi = page.getByRole('complementary', { name: 'Nên xem lại' });
   await expect(reviewVi).toContainText('Hồi hải mã (Hippocampus)');
-  await expect(reviewVi).toContainText('Bạn từng nhầm 1 câu về vùng này');
+  await expect(reviewVi).toContainText('Bạn từng trả lời sai 1 câu về vùng này');
 });
 
 test('deleting lesson progress asks first and leaves quiz progress untouched', async ({ page }) => {
@@ -201,7 +201,7 @@ test('deleting lesson progress asks first and leaves quiz progress untouched', a
   await page.goto('./#/lessons');
   await expect(page.locator('a[data-scene="neuron-anatomy"]')).toHaveAttribute('data-watched', 'true');
   await page.getByRole('button', { name: 'Delete lesson progress' }).click();
-  await expect(page.getByText('Delete your lesson progress? Your quiz progress stays safe.')).toBeVisible();
+  await expect(page.getByText('Delete your lesson progress? Your quiz progress will stay.')).toBeVisible();
   await page.getByRole('button', { name: 'Delete progress' }).click();
 
   await expect(page.locator('a[data-scene="neuron-anatomy"]')).not.toHaveAttribute('data-watched', 'true');

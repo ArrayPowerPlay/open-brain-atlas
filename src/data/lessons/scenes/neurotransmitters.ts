@@ -10,8 +10,8 @@ export const neurotransmitters = defineScene({
   id: 'neurotransmitters',
   title: { en: 'Chemical messengers', vi: 'Các chất dẫn truyền chính' },
   description: {
-    en: 'A glass brain full of small signals; then four groups of neurons deep inside light up in turn, and their lines spread far. In the corner, one chemical makes a muscle contract and slows the heart.',
-    vi: 'Một bộ não bằng kính đầy tín hiệu nhỏ, rồi bốn nhóm neuron nằm sâu lần lượt sáng lên và đường nối của chúng toả rất xa. Ở góc hình, cùng một chất làm cơ co lại nhưng làm tim đập chậm đi.',
+    en: 'A glass brain full of small signals. Then four groups of neurons deep inside light up in turn, their lines reaching far across the brain, while in the corner one and the same chemical makes a muscle contract and slows the heart.',
+    vi: 'Một bộ não bằng kính đầy tín hiệu nhỏ. Rồi bốn nhóm neuron nằm sâu lần lượt sáng lên, đường nối toả đi rất xa, còn ở góc hình, cùng một chất làm cơ co lại nhưng làm tim đập chậm đi.',
   },
   phases: [
     {
@@ -20,7 +20,7 @@ export const neurotransmitters = defineScene({
       title: { en: 'Two that work everywhere', vi: 'Hai chất có ở khắp nơi' },
       text: {
         en: 'Two chemicals carry most of the messages in the brain. Glutamate excites other neurons, GABA inhibits them.',
-        vi: 'Hai chất lo phần lớn việc truyền tin trong não. Glutamate kích thích neuron khác, còn GABA ức chế chúng.',
+        vi: 'Hai chất lo phần lớn việc truyền tin trong não. Glutamate kích thích neuron khác, còn GABA thì ức chế.',
       },
     },
     {
@@ -28,8 +28,8 @@ export const neurotransmitters = defineScene({
       seconds: 8,
       title: { en: 'Dopamine from the midbrain', vi: 'Dopamine từ não giữa' },
       text: {
-        en: 'Other chemicals come from small groups of neurons with far-reaching axons. Dopamine from the midbrain takes part in movement and in learning from rewards.',
-        vi: 'Có chất chỉ do vài nhóm neuron nhỏ tiết ra, nhưng sợi trục vươn rất xa. Dopamine từ não giữa góp phần vào cử động và học từ phần thưởng.',
+        en: 'Other chemicals come from small groups of neurons with very long axons. Midbrain dopamine takes part in movement and in learning from rewards.',
+        vi: 'Có những chất chỉ do vài nhóm neuron nhỏ tiết ra, nhưng sợi trục vươn rất xa. Dopamine từ não giữa góp phần vào cử động và việc học từ phần thưởng.',
       },
     },
     {
@@ -37,17 +37,17 @@ export const neurotransmitters = defineScene({
       seconds: 7.5,
       title: { en: 'Serotonin along the brainstem', vi: 'Serotonin dọc thân não' },
       text: {
-        en: 'Serotonin comes from groups along the middle of the brainstem. Their axons spread through the brain and down the spinal cord.',
+        en: 'Serotonin comes from neurons along the middle of the brainstem. Their axons spread through the brain and down the spinal cord.',
         vi: 'Serotonin đến từ các nhóm neuron nằm dọc giữa thân não. Sợi trục của chúng toả khắp não và xuống cả tuỷ sống.',
       },
     },
     {
       id: 'noradrenaline',
       seconds: 7.5,
-      title: { en: 'Noradrenaline from a tiny spot', vi: 'Noradrenaline từ một đốm nhỏ' },
+      title: { en: 'Noradrenaline from a tiny spot', vi: 'Noradrenaline từ một chấm nhỏ' },
       text: {
-        en: 'A tiny spot in the pons sends noradrenaline to almost the whole brain. Quiet in sleep, it speaks up at strong stimuli.',
-        vi: 'Một đốm rất nhỏ ở cầu não gửi noradrenaline tới gần khắp não. Nó im ắng khi ta ngủ, và lên tiếng khi có kích thích mạnh.',
+        en: 'A tiny spot in the pons sends noradrenaline to almost the whole brain. It is quiet in sleep and answers strong stimuli.',
+        vi: 'Một chấm rất nhỏ ở cầu não gửi noradrenaline đi gần khắp não. Khi ta ngủ, nơi này im ắng; khi có kích thích mạnh, nó hoạt động hẳn lên.',
       },
     },
     {
@@ -56,7 +56,7 @@ export const neurotransmitters = defineScene({
       title: { en: 'Acetylcholine in brain and muscle', vi: 'Acetylcholine ở não và cơ' },
       text: {
         en: 'In the basal forebrain, another group sends acetylcholine to the cortex. The same chemical makes your muscles contract.',
-        vi: 'Ở nền não trước, một nhóm khác gửi acetylcholine ra vỏ não. Cũng chính chất này làm các cơ của bạn co lại.',
+        vi: 'Ở nền não trước, một nhóm khác gửi acetylcholine ra vỏ não. Cũng chính chất này làm cơ bắp của bạn co lại.',
       },
     },
     {
@@ -64,8 +64,8 @@ export const neurotransmitters = defineScene({
       seconds: 7.5,
       title: { en: 'The receptor decides', vi: 'Thụ thể mới quyết định' },
       text: {
-        en: 'What a chemical does depends on the receptor. Acetylcholine excites the muscle of your arm, but it slows the heart.',
-        vi: 'Một chất gây ra tác động gì là tuỳ vào thụ thể nhận nó. Acetylcholine kích thích cơ ở cánh tay, nhưng lại làm tim đập chậm đi.',
+        en: 'What a chemical does depends on the receptor. Acetylcholine excites the muscles in your arm but slows your heart.',
+        vi: 'Một chất tác động ra sao còn tuỳ thụ thể nhận nó. Acetylcholine kích thích cơ ở cánh tay, nhưng lại làm tim đập chậm đi.',
       },
     },
   ],
@@ -76,22 +76,22 @@ export const neurotransmitters = defineScene({
     basalGanglia: { en: 'Basal ganglia', vi: 'Hạch nền' },
     prefrontal: { en: 'Prefrontal cortex', vi: 'Vỏ não trước trán' },
     brainstem: { en: 'Middle of the brainstem', vi: 'Dọc giữa thân não' },
-    pons: { en: 'A spot in the pons', vi: 'Một đốm ở cầu não' },
+    pons: { en: 'A spot in the pons', vi: 'Một chấm ở cầu não' },
     basalForebrain: { en: 'Basal forebrain', vi: 'Nền não trước' },
     cortex: { en: 'Cortex', vi: 'Vỏ não' },
   },
   simplified: [
     ...BRAIN_NOTES,
     {
-      en: 'The model does not contain these small groups of neurons. Their places are approximate, and only a few of their axons are drawn.',
-      vi: 'Mô hình không có những nhóm neuron nhỏ này. Vị trí của chúng là gần đúng, và hình chỉ vẽ vài sợi trục.',
+      en: 'The 3D model does not contain these small groups of neurons. Their places are approximate, and only a few of their axons are drawn.',
+      vi: 'Mô hình không có những nhóm neuron nhỏ này, nên vị trí của chúng chỉ là gần đúng. Hình cũng chỉ vẽ vài sợi trục.',
     },
     {
-      en: 'The brain uses many more chemicals, and each takes part in many things. None of them stands for a single feeling.',
-      vi: 'Não còn dùng nhiều chất khác, và mỗi chất tham gia nhiều việc. Không chất nào đại diện cho riêng một cảm xúc.',
+      en: 'The brain uses many more chemicals, and each one takes part in many things. None of them stands for a single feeling.',
+      vi: 'Não còn dùng nhiều chất khác, và chất nào cũng tham gia nhiều việc. Không chất nào đại diện cho riêng một cảm xúc.',
     },
     {
-      en: 'Other groups of neurons release these chemicals too. The acetylcholine for muscles and heart comes from other neurons, not from the basal forebrain.',
+      en: 'Other groups of neurons release these chemicals too. The acetylcholine that reaches the muscles and heart comes from other neurons, not from the basal forebrain.',
       vi: 'Còn những nhóm neuron khác cũng tiết ra các chất này. Acetylcholine tới cơ và tim là do neuron khác tiết ra, không phải từ nền não trước.',
     },
   ],

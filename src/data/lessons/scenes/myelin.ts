@@ -6,10 +6,10 @@ import { MYELINATED_AXONS, SALTATORY_CONDUCTION, UTH_PROPAGATION, WHITE_MATTER }
 
 export const myelin = defineScene({
   id: 'myelin',
-  title: { en: 'Myelin and jumping signals', vi: 'Myelin và dẫn truyền nhảy cóc' },
+  title: { en: 'Myelin and jumping signals', vi: 'Myelin và tín hiệu nhảy cóc' },
   description: {
-    en: 'Two axons side by side, one bare and one wrapped in myelin with small gaps. In the bare axon the signal is rebuilt at every step, in the wrapped one only at the gaps, so it reaches the end much sooner.',
-    vi: 'Hai sợi trục nằm cạnh nhau, một sợi trần, một sợi bọc myelin có các khe hở nhỏ. Ở sợi trần, tín hiệu được tạo lại ở từng đoạn một, còn ở sợi có myelin chỉ tạo lại tại khe hở nên tới đích sớm hơn nhiều.',
+    en: 'Two axons side by side, one bare and one wrapped in myelin with small gaps. The bare axon has to rebuild the signal at every step, the wrapped one only at the gaps, so there it reaches the end much sooner.',
+    vi: 'Hai sợi trục nằm cạnh nhau, một sợi trần, một sợi bọc myelin có các khe hở nhỏ. Ở sợi trần, tín hiệu phải được tạo lại ở từng đoạn một, còn ở sợi có myelin chỉ cần tạo lại tại khe hở nên tới đích sớm hơn nhiều.',
   },
   phases: [
     {
@@ -17,7 +17,7 @@ export const myelin = defineScene({
       seconds: 8,
       title: { en: 'Two axons', vi: 'Hai sợi trục' },
       text: {
-        en: 'Of two equally thick axons, the upper is bare and the lower wrapped in insulating myelin. The gaps are called nodes of Ranvier.',
+        en: 'These two axons are equally thick. The upper one is bare; the lower is wrapped in insulating myelin, with gaps called nodes of Ranvier.',
         vi: 'Hai sợi trục to bằng nhau. Sợi trên để trần, sợi dưới bọc myelin, một lớp cách điện có các khe hở gọi là eo Ranvier.',
       },
     },
@@ -27,7 +27,7 @@ export const myelin = defineScene({
       title: { en: 'Without myelin: step by step', vi: 'Không có myelin: đi từng bước' },
       text: {
         en: 'Sodium (Na⁺) channels sit all along the bare axon. Each stretch must fire before the next one can, like a slowly burning fuse.',
-        vi: 'Kênh natri (Na⁺) nằm dọc khắp sợi trục trần. Mỗi đoạn phải phát xung rồi mới tới đoạn kế tiếp, giống dây cháy chậm cháy dần.',
+        vi: 'Kênh natri (Na⁺) nằm dọc khắp sợi trục trần. Đoạn này phát xung xong mới tới đoạn kế tiếp, giống như dây cháy chậm.',
       },
     },
     {
@@ -36,7 +36,7 @@ export const myelin = defineScene({
       title: { en: 'With myelin: from node to node', vi: 'Có myelin: từ eo này sang eo kia' },
       text: {
         en: 'Under the myelin, the voltage change spreads ahead but weakens. The next node fires and renews it, so the signal seems to jump (saltatory conduction).',
-        vi: 'Dưới lớp myelin, thay đổi điện thế tự lan tới trước nhưng yếu dần. Eo Ranvier kế tiếp phát xung, làm tín hiệu mạnh trở lại, nên trông như nó nhảy cóc.',
+        vi: 'Dưới lớp myelin, thay đổi điện thế lan tới trước nhưng yếu dần. Tới eo Ranvier kế tiếp, tín hiệu được phát lại mạnh như cũ, trông như đang nhảy cóc.',
       },
     },
     {
@@ -44,7 +44,7 @@ export const myelin = defineScene({
       seconds: 7.5,
       title: { en: 'Side by side', vi: 'Chạy đua' },
       text: {
-        en: 'Now both start together. With myelin, only a few spots have to fire, and the signal gets to the end first.',
+        en: 'Now both start at once. With myelin only a few spots have to fire, so the signal reaches the end first.',
         vi: 'Giờ cả hai xuất phát cùng lúc. Sợi có myelin chỉ cần phát xung ở vài điểm nên tín hiệu tới đích trước.',
       },
     },
@@ -69,20 +69,20 @@ export const myelin = defineScene({
   },
   simplified: [
     {
-      en: 'The race is not to scale. In one group of brain axons, the stretches with myelin conducted about ten times faster than the bare ends of the same axons.',
-      vi: 'Cuộc đua không theo tỉ lệ thật. Ở một nhóm sợi trục trong não, đoạn có myelin dẫn nhanh gấp khoảng mười lần đoạn cuối để trần của chính các sợi đó.',
+      en: 'The race is not to scale. In one group of brain axons, the stretches with myelin carried signals about ten times faster than the bare ends of the same axons.',
+      vi: 'Cuộc đua không theo tỉ lệ thật. Ở một nhóm sợi trục trong não, đoạn có myelin dẫn tín hiệu nhanh gấp khoảng mười lần đoạn cuối để trần của chính các sợi đó.',
     },
     {
-      en: 'The signal does not really vanish and reappear. Under the myelin the voltage changes as well, only later and less strongly than at the nodes.',
-      vi: 'Tín hiệu không thật sự biến mất rồi hiện ra ở chỗ khác. Dưới lớp myelin điện thế vẫn thay đổi, chỉ là chậm hơn một chút và yếu hơn so với ở các eo.',
+      en: 'The signal does not really vanish and reappear. The voltage under the myelin changes too, only a little later and less strongly than at the nodes.',
+      vi: 'Tín hiệu không thật sự biến mất rồi hiện ra ở chỗ khác. Điện thế dưới lớp myelin vẫn thay đổi, chỉ chậm hơn một chút và yếu hơn so với ở các eo.',
     },
     {
       en: 'Only Na⁺ channels are drawn, and far too few of them. Real stretches of myelin are much longer than the gaps between them.',
-      vi: 'Hình chỉ vẽ kênh Na⁺ và vẽ ít hơn thực tế rất nhiều. Các đoạn myelin thật dài hơn hẳn so với khe hở giữa chúng.',
+      vi: 'Hình chỉ vẽ kênh Na⁺, và vẽ ít hơn thực tế rất nhiều. Các đoạn myelin thật dài hơn hẳn so với khe hở giữa chúng.',
     },
     {
-      en: 'Only one oligodendrocyte, the kind of cell that makes myelin in the brain, is drawn. Neighbouring stretches of myelin on an axon belong to different cells, and one cell can wrap several axons.',
-      vi: 'Hình chỉ vẽ một tế bào ít nhánh, loại tế bào tạo ra myelin trong não. Các đoạn myelin kề nhau trên một sợi trục là của những tế bào khác nhau, và một tế bào có thể bọc nhiều sợi trục.',
+      en: 'Myelin in the brain is made by cells called oligodendrocytes; only one is drawn here. Neighbouring stretches of myelin on an axon belong to different cells, and one cell can wrap several axons.',
+      vi: 'Trong não, myelin do tế bào ít nhánh tạo ra; hình chỉ vẽ một tế bào. Các đoạn myelin kề nhau trên một sợi trục thuộc về những tế bào khác nhau, và một tế bào có thể bọc nhiều sợi trục.',
     },
   ],
   sources: [UTH_PROPAGATION, MYELINATED_AXONS, SALTATORY_CONDUCTION, WHITE_MATTER],

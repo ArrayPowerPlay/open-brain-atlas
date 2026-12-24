@@ -68,7 +68,7 @@ describe('overview of the chapters', () => {
 
   it('marks exactly the scenes that go deeper', () => {
     open();
-    expect(screen.getAllByRole('link', { name: /Deeper$/ }).map((link) => link.getAttribute('href'))).toEqual([
+    expect(screen.getAllByRole('link', { name: /In more depth$/ }).map((link) => link.getAttribute('href'))).toEqual([
       '#/lessons/ltp-ltd', '#/lessons/hebbian-stdp',
     ]);
   });
@@ -200,7 +200,7 @@ describe('scene', () => {
     expect(speed()).toHaveAttribute('aria-valuetext', '0.2×');
     expect(timeline().value).toBe('12');
     await userEvent.click(screen.getByRole('button', { name: 'Switch to Vietnamese' }));
-    expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Tiến trình' }).value).toBe('12');
+    expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Thanh thời gian' }).value).toBe('12');
     expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Tốc độ' }).value).toBe('0.2');
   });
 

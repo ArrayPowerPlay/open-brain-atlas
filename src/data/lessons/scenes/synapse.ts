@@ -8,8 +8,8 @@ export const synapse = defineScene({
   id: 'synapse',
   title: { en: 'Crossing a synapse', vi: 'Truyền tin qua synapse' },
   description: {
-    en: 'The bulb at the end of an axon faces a small bump on a dendrite of the next neuron, with a narrow gap between them. An impulse arrives, calcium enters, and vesicles release neurotransmitter that opens channels on the other side.',
-    vi: 'Đầu tận cùng của một sợi trục nằm sát một chỗ lồi nhỏ trên sợi nhánh của neuron kế tiếp, giữa chúng là một khe hẹp. Xung điện tới, canxi đi vào, các túi thả chất dẫn truyền và chất này mở kênh ở phía bên kia.',
+    en: 'The bulb at the end of an axon faces a small bump on a dendrite of the next neuron, with a narrow gap between them. An impulse arrives, calcium flows in, and small packages release a messenger chemical that opens channels on the other side.',
+    vi: 'Đầu tận cùng của một sợi trục nằm sát một chỗ lồi nhỏ trên sợi nhánh của neuron kế tiếp, ở giữa là một khe hẹp. Khi xung điện tới, canxi tràn vào, các túi nhỏ thả chất dẫn truyền, và chất này mở kênh ở phía bên kia.',
   },
   phases: [
     {
@@ -17,8 +17,8 @@ export const synapse = defineScene({
       seconds: 7.5,
       title: { en: 'An impulse arrives', vi: 'Xung điện tới nơi' },
       text: {
-        en: 'An action potential, the neuron’s electrical impulse, reaches the axon terminal. It cannot jump the gap, so chemicals must carry the message.',
-        vi: 'Điện thế hoạt động, tức xung điện của neuron, chạy tới đầu tận cùng. Xung điện không vượt được khe hở nên phải nhờ hoá chất mang tin sang.',
+        en: 'An action potential, the neuron’s electrical impulse, reaches the axon’s end. It cannot jump the gap, so chemicals must carry the message.',
+        vi: 'Điện thế hoạt động, tức xung điện của neuron, chạy tới đầu tận cùng. Xung điện không vượt được khe hở nên phải nhờ hoá chất chuyển tin.',
       },
     },
     {
@@ -33,10 +33,10 @@ export const synapse = defineScene({
     {
       id: 'release',
       seconds: 6.5,
-      title: { en: 'Vesicles release', vi: 'Các túi thả chất dẫn truyền' },
+      title: { en: 'Vesicles empty out', vi: 'Các túi thả chất dẫn truyền' },
       text: {
-        en: 'Ca²⁺ makes small packages, vesicles, fuse with the membrane. They empty their neurotransmitter into the gap, the synaptic cleft.',
-        vi: 'Ca²⁺ khiến những túi nhỏ (vesicle) hoà vào màng. Chúng trút chất dẫn truyền thần kinh vào khe hở, gọi là khe synapse.',
+        en: 'Ca²⁺ makes small packages called vesicles merge with the membrane. Their neurotransmitter spills into the gap, the synaptic cleft.',
+        vi: 'Ca²⁺ khiến những túi nhỏ (vesicle) hoà vào màng. Chất dẫn truyền thần kinh trong túi đổ ra khe hở, gọi là khe synapse.',
       },
     },
     {
@@ -44,8 +44,8 @@ export const synapse = defineScene({
       seconds: 6.5,
       title: { en: 'Receptors catch it', vi: 'Gắn vào thụ thể' },
       text: {
-        en: 'The molecules drift across the cleft and dock on receptors that fit them, like a key in a lock.',
-        vi: 'Các phân tử trôi qua khe và gắn vào những thụ thể vừa khớp với chúng, như chìa khoá với ổ khoá.',
+        en: 'The molecules drift across the gap and dock on receptors that fit them, like a key in a lock.',
+        vi: 'Các phân tử trôi qua khe rồi gắn vào thụ thể vừa khớp với chúng, như chìa khoá với ổ khoá.',
       },
     },
     {
@@ -53,8 +53,8 @@ export const synapse = defineScene({
       seconds: 7,
       title: { en: 'Channels open', vi: 'Kênh mở ra' },
       text: {
-        en: 'These receptors are also channels, and docking opens them. Sodium (Na⁺) flows in, nudging the next neuron closer to firing.',
-        vi: 'Thụ thể ở đây cũng là kênh, có phân tử gắn vào thì mở. Natri (Na⁺) đi vào, đẩy neuron kế tiếp tới gần mức phát xung hơn.',
+        en: 'These receptors are also channels, and docking opens them. Sodium (Na⁺) flows in and nudges the next neuron closer to firing.',
+        vi: 'Thụ thể ở đây cũng là kênh: có phân tử gắn vào thì mở. Natri (Na⁺) đi vào, đẩy neuron kế tiếp tới gần mức phát xung hơn.',
       },
     },
     {
@@ -62,8 +62,8 @@ export const synapse = defineScene({
       seconds: 7.5,
       title: { en: 'Clearing up', vi: 'Dọn dẹp' },
       text: {
-        en: 'The channels close. The terminal takes some molecules back (reuptake), and a neighbouring helper cell, the astrocyte, clears the rest.',
-        vi: 'Kênh đóng lại. Đầu tận cùng thu hồi một phần (tái hấp thu), còn tế bào hình sao, một tế bào hỗ trợ ở cạnh, dọn phần còn lại.',
+        en: 'The channels close. The terminal takes some molecules back (reuptake), and a helper cell next to it, the astrocyte, clears the rest.',
+        vi: 'Kênh đóng lại. Đầu tận cùng thu về một phần chất dẫn truyền (tái hấp thu), tế bào hình sao ở cạnh dọn phần còn lại.',
       },
     },
   ],
@@ -80,16 +80,16 @@ export const synapse = defineScene({
   },
   simplified: [
     {
-      en: 'This is an excitatory synapse whose receptors are channels themselves. Other receptors work indirectly, and other synapses make the next cell less likely to fire.',
-      vi: 'Đây là một synapse kích thích, có thụ thể cũng chính là kênh. Có loại thụ thể tác động gián tiếp, và có synapse lại làm tế bào kế tiếp khó phát xung hơn.',
+      en: 'This synapse excites the next cell, and its receptors are channels themselves. Other receptors work indirectly, and other synapses make the next cell less likely to fire.',
+      vi: 'Synapse này kích thích tế bào kế tiếp, và thụ thể của nó cũng chính là kênh. Có loại thụ thể tác động gián tiếp, và có synapse lại làm tế bào kế tiếp khó phát xung hơn.',
     },
     {
-      en: 'Sizes, distances and numbers are not to scale, the colours are invented, and everything is slowed down a great deal. The front of the cells is left out to show what is inside.',
-      vi: 'Kích thước, khoảng cách và số lượng không đúng tỉ lệ, màu sắc là tự chọn, và mọi thứ được làm chậm đi rất nhiều. Mặt trước của các tế bào được bỏ đi để nhìn thấy bên trong.',
+      en: 'Sizes, distances and numbers are not to scale, the colours are invented, and everything is slowed down a great deal. The front of the cells is left out so that you can see inside.',
+      vi: 'Kích thước, khoảng cách và số lượng không đúng tỉ lệ, màu sắc là tự chọn, và mọi thứ được làm chậm đi rất nhiều. Mặt trước của các tế bào được bỏ đi để bạn nhìn thấy bên trong.',
     },
     {
-      en: 'How the gap is cleared depends on the neurotransmitter. Some are broken down by enzymes, which is not shown.',
-      vi: 'Cách dọn khe tuỳ vào từng chất dẫn truyền. Có chất bị enzyme phân giải, điều này không vẽ ở đây.',
+      en: 'How the gap is cleared depends on the neurotransmitter. Enzymes break some of them down, which is not shown here.',
+      vi: 'Mỗi chất dẫn truyền được dọn khỏi khe theo cách riêng. Có chất bị enzyme phân giải, cảnh này không vẽ điều đó.',
     },
   ],
   sources: ['brainfacts-synapses', UTH_AMINO_ACIDS],

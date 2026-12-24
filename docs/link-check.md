@@ -294,6 +294,7 @@ Không dùng được: trang NINDS "Life and Death of a Neuron" (403) và NCBI B
 | UTHealth 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Mở đầu, vỏ tiểu não, mục tế bào Purkinje và chú thích hình 5.7 | Quạt sợi nhánh gần như phẳng |
 | Zavvarian et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7247430/> | Tóm tắt, mở đầu, đoạn phân loại neuron trung gian | Loại tại chỗ có sợi ngắn, loại khác vươn xa |
 | Elston et al. 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3039119/> | Mở đầu và phần phương pháp | Neuron phổ biến nhất ở vỏ não; sợi nhánh ở đỉnh |
+| Gómez-Nieto et al. 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7563436/> | Phần 1, đầu phần 5 và chú thích hình 1 | Phản xạ giật mình do thân não tạo ra; đường chính qua cầu não mới được mô tả đầy đủ ở chuột, ở người chưa rõ |
 ## Nguồn của cảnh `brain-map` (2026-12-24)
 
 Các trang tải thẳng về đọc; bài PMC đọc qua Europe PMC.

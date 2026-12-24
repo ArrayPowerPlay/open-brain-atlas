@@ -13,7 +13,7 @@ const entries = () => screen.queryAllByRole('article');
 /** The entry of one event. */
 const entry = (id: string) => screen.getByRole('article', { name: getHistoryEvent(id)!.name.en });
 /** The button that opens the review of an event. */
-const toggle = (id: string) => within(entry(id)).getByRole('button', { name: /what held up/i });
+const toggle = (id: string) => within(entry(id)).getByRole('button', { name: /what was right/i });
 
 /** Switches the language the way another browser tab would. */
 function setLanguage(language: 'en' | 'vi') {

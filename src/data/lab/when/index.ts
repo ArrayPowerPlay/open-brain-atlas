@@ -17,7 +17,7 @@ export * from './situations.ts';
 /** Stands in the picture all the time. */
 export const WHEN_CAPTION = {
   en: 'The whole brain is always active. Light: what the text is about. Lines: illustrations.',
-  vi: 'Cả bộ não luôn hoạt động. Ánh sáng: phần đang nói tới. Đường nối: minh hoạ.',
+  vi: 'Cả bộ não luôn hoạt động. Ánh sáng: phần đang nói tới. Đường nối: hình minh hoạ.',
 };
 /** The same for narrow pictures. */
 export const WHEN_CAPTION_SHORT = {
@@ -32,12 +32,12 @@ export const when = defineExperiment({
   id: 'when',
   title: { en: 'When you…', vi: 'Khi bạn…' },
   intro: {
-    en: 'Choose what you are doing and watch parts of the brain take their turns. Then compare two situations.',
-    vi: 'Chọn việc bạn đang làm và xem các vùng não lần lượt góp sức. Rồi thử so sánh hai tình huống.',
+    en: 'Choose what you are doing and watch the parts of the brain take turns. Then compare two situations.',
+    vi: 'Chọn việc bạn đang làm và xem các vùng não lần lượt góp sức. Sau đó thử so sánh hai tình huống.',
   },
   description: {
-    en: 'A transparent brain. The parts that the text is about light up one after the other, and signals run between them.',
-    vi: 'Một bộ não trong suốt. Những phần đang được nói tới lần lượt sáng lên, tín hiệu chạy giữa chúng.',
+    en: 'A see-through brain. The parts the text is about light up one after the other, and signals run between them.',
+    vi: 'Một bộ não trong suốt. Những phần đang được nói tới lần lượt sáng lên, tín hiệu chạy qua lại giữa chúng.',
   },
   params: [
     { kind: 'choice', id: 'what', label: { en: 'When you…', vi: 'Khi bạn…' }, initial: 0, options: SITUATIONS.map(({ word }, value) => ({ value, label: word })) },
@@ -53,17 +53,17 @@ export const when = defineExperiment({
     {
       id: 'night',
       text: { en: 'Does the brain rest at night? Choose “sleep” and watch all four steps.', vi: 'Ban đêm não có nghỉ không? Chọn “ngủ” và xem hết bốn bước.' },
-      done: { en: 'It does not switch off. It only works in another rhythm, and in dream sleep almost as if awake.', vi: 'Não không tắt. Nó chỉ làm việc theo nhịp khác, và khi ngủ mơ thì gần như lúc thức.' },
+      done: { en: 'It does not switch off. It only works in another rhythm, and in dream sleep it is almost as if you were awake.', vi: 'Não không tắt, chỉ làm việc theo nhịp khác. Khi ngủ mơ thì gần giống lúc thức.' },
     },
     {
       id: 'shared',
-      text: { en: 'Under “Show”, compare two situations. Which parts do both have?', vi: 'Ở ô “Xem”, hãy so sánh hai tình huống. Những vùng nào có ở cả hai?' },
-      done: { en: 'Very different situations share many parts. No part belongs to one task alone.', vi: 'Những tình huống rất khác nhau vẫn có nhiều vùng chung. Không vùng nào chỉ dành cho một việc.' },
+      text: { en: 'Under “Show”, compare two situations. Which parts appear in both?', vi: 'Ở ô “Xem”, hãy so sánh hai tình huống. Những vùng nào có ở cả hai?' },
+      done: { en: 'Very different situations share many parts. No part is reserved for one task alone.', vi: 'Những tình huống rất khác nhau vẫn có nhiều vùng chung. Không vùng nào chỉ dành cho một việc.' },
     },
     {
       id: 'everywhere',
       text: { en: 'Under “Show”, follow a part that turns up in all five situations.', vi: 'Ở ô “Xem”, hãy theo một vùng có mặt trong cả năm tình huống.' },
-      done: { en: 'Found! It is there every time, but look at the text: its task changes with the situation.', vi: 'Tìm ra rồi! Lần nào nó cũng có mặt, nhưng đọc kỹ mà xem: việc của nó đổi theo tình huống.' },
+      done: { en: 'Found it! It is there every time, but read closely: its job changes with the situation.', vi: 'Tìm ra rồi! Lần nào vùng này cũng có mặt, nhưng đọc kỹ mà xem: mỗi tình huống lại làm một việc khác.' },
     },
   ],
   // Every step brings its own words, see situations.ts and lens.ts.
@@ -92,24 +92,24 @@ export const when = defineExperiment({
   simplified: [
     ...BRAIN_NOTES,
     {
-      en: 'Each situation shows only a few parts and one possible order. In a real brain much of this happens at the same time, and signals run back and forth.',
+      en: 'Each situation shows only a few parts and one possible order. In a real brain, much of this happens at the same time, and signals run back and forth.',
       vi: 'Mỗi tình huống chỉ cho thấy vài vùng và một thứ tự có thể xảy ra. Trong não thật, nhiều việc diễn ra cùng lúc và tín hiệu đi qua đi lại.',
     },
     {
-      en: 'Signals and slow waves are shown much slower than they are. The slow waves of deep sleep peak about once a second.',
-      vi: 'Tín hiệu và sóng chậm được làm chậm đi nhiều. Sóng chậm khi ngủ sâu thật ra lên đỉnh khoảng mỗi giây một lần.',
+      en: 'Signals and slow waves are shown much slower than they really are. In deep sleep, the slow waves peak about once a second.',
+      vi: 'Tín hiệu và sóng chậm ở đây được làm chậm đi nhiều. Khi ngủ sâu, sóng chậm thật ra lên đỉnh khoảng mỗi giây một lần.',
     },
     {
-      en: 'A lit lobe does not mean that all of it is at work. The places of small areas, such as the one for written words, are approximate.',
-      vi: 'Cả thuỳ sáng lên không có nghĩa là toàn bộ thuỳ đó làm việc. Vị trí các vùng nhỏ, như vùng nhận mặt chữ, chỉ là gần đúng.',
+      en: 'When a lobe lights up, that does not mean all of it is at work. The places of small areas, such as the one for written words, are approximate.',
+      vi: 'Một thuỳ sáng lên không có nghĩa là cả thuỳ đều đang làm việc. Vị trí các vùng nhỏ, như vùng nhận mặt chữ, chỉ là gần đúng.',
     },
     {
-      en: 'Mostly the left half is lit, because it can be seen best from here. Much of this happens in both halves.',
-      vi: 'Phần lớn chỉ nửa trái được làm sáng vì nhìn từ đây thấy rõ nhất. Nhiều việc trong số này diễn ra ở cả hai nửa.',
+      en: 'Mostly the left half is lit, because you can see it best from here. Much of this happens in both halves.',
+      vi: 'Thường chỉ nửa trái được chiếu sáng, vì nhìn từ góc này thấy rõ nhất. Nhiều việc trong số này diễn ra ở cả hai nửa.',
     },
     {
-      en: 'Much of what is known about the two ways to the amygdala and the replay in sleep comes from animals.',
-      vi: 'Nhiều hiểu biết về hai đường tới hạch hạnh nhân và về việc “chiếu lại” khi ngủ đến từ nghiên cứu trên động vật.',
+      en: 'Much of what we know about the two routes to the amygdala and the replay during sleep comes from animals.',
+      vi: 'Nhiều hiểu biết về hai đường tới hạch hạnh nhân và về việc “phát lại” khi ngủ đến từ nghiên cứu trên động vật.',
     },
   ],
   lesson: 'brain-map',

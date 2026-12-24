@@ -13,12 +13,12 @@ interface Option<Id extends string | number> {
 /** Subjects, in the order a beginner would read them. They follow the sections of docs/source-links.md. */
 export const RESOURCE_TOPICS = [
   { id: 'overview', label: { en: 'Quick overview', vi: 'Tổng quan nhanh' } },
-  { id: 'neurons-glia', label: { en: 'Neurons and glia', vi: 'Neuron và tế bào thần kinh đệm' } },
-  { id: 'signaling', label: { en: 'How signals travel', vi: 'Truyền tín hiệu' } },
-  { id: 'plasticity', label: { en: 'Learning and plasticity', vi: 'Học tập và tính dẻo của não' } },
-  { id: 'anatomy', label: { en: 'Brain regions and networks', vi: 'Các vùng và mạng lưới não' } },
-  { id: 'neuromodulation-stress', label: { en: 'Brain chemistry and stress', vi: 'Hoá học thần kinh và stress' } },
-  { id: 'methods', label: { en: 'Methods and critical reading', vi: 'Phương pháp và đọc có phản biện' } },
+  { id: 'neurons-glia', label: { en: 'Neurons and glia', vi: 'Neuron và tế bào đệm' } },
+  { id: 'signaling', label: { en: 'How signals travel', vi: 'Tín hiệu truyền đi thế nào' } },
+  { id: 'plasticity', label: { en: 'How the brain learns and changes', vi: 'Não học và thay đổi' } },
+  { id: 'anatomy', label: { en: 'Brain regions and networks', vi: 'Các vùng não và mạng lưới' } },
+  { id: 'neuromodulation-stress', label: { en: 'Brain chemistry and stress', vi: 'Hoá chất trong não và stress' } },
+  { id: 'methods', label: { en: 'Research methods and how to judge them', vi: 'Phương pháp và cách đọc nghiên cứu' } },
 ] as const satisfies readonly Option<string>[];
 export type ResourceTopic = (typeof RESOURCE_TOPICS)[number]['id'];
 
@@ -26,7 +26,7 @@ export type ResourceTopic = (typeof RESOURCE_TOPICS)[number]['id'];
 export const RESOURCE_TYPES = [
   { id: 'article', label: { en: 'Article', vi: 'Bài viết' } },
   { id: 'video', label: { en: 'Video lecture', vi: 'Video bài giảng' } },
-  { id: 'interactive', label: { en: 'Interactive', vi: 'Mô phỏng tương tác' } },
+  { id: 'interactive', label: { en: 'Interactive', vi: 'Mô phỏng' } },
   { id: 'book', label: { en: 'Book chapter', vi: 'Chương sách' } },
   { id: 'encyclopedia', label: { en: 'Encyclopedia', vi: 'Bách khoa toàn thư' } },
   { id: 'review', label: { en: 'Review paper', vi: 'Bài tổng quan khoa học' } },

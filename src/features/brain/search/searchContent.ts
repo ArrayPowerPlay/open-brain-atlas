@@ -28,6 +28,8 @@ const SYNONYMS: readonly (readonly string[])[] = [
   ['vision', 'sight', 'eyes'],
   ['hearing', 'sound'],
   ['speech', 'language'],
+  ['thở', 'hô hấp'],
+  ['spatial', 'space'],
 ];
 
 /** Reduces a text to lowercase words with their accents, separated and surrounded by single spaces. */

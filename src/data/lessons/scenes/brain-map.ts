@@ -20,7 +20,7 @@ export const brainMap = defineScene({
       title: { en: 'Four lobes', vi: 'Bốn thuỳ não' },
       text: {
         en: 'The cortex is the folded outer layer of the brain. Each half has four main lobes: frontal, parietal, temporal and occipital.',
-        vi: 'Vỏ não là lớp ngoài gấp nếp của não. Mỗi nửa não có bốn thuỳ chính: trán, đỉnh, thái dương và chẩm.',
+        vi: 'Vỏ não là lớp ngoài đầy nếp gấp của não. Mỗi nửa não có bốn thuỳ chính: trán, đỉnh, thái dương và chẩm.',
       },
     },
     {
@@ -28,16 +28,16 @@ export const brainMap = defineScene({
       seconds: 5.5,
       title: { en: 'White matter below', vi: 'Chất trắng bên dưới' },
       text: {
-        en: 'Under the cortex lies the white matter. It is made of bundled axons, wrapped in myelin.',
-        vi: 'Dưới vỏ não là chất trắng. Nó gồm các sợi trục bọc myelin, bó lại với nhau.',
+        en: 'Under the cortex lies the white matter: axons wrapped in myelin and bundled together.',
+        vi: 'Dưới vỏ não là chất trắng, gồm các sợi trục bọc myelin, bó lại với nhau.',
       },
     },
     {
       id: 'links',
       seconds: 11,
-      title: { en: 'Three kinds of links', vi: 'Ba kiểu đường nối' },
+      title: { en: 'Three kinds of connections', vi: 'Ba kiểu kết nối' },
       text: {
-        en: 'Some bundles join the two halves; the largest is the corpus callosum. Others link regions within one half. Others again link the cortex with the parts below.',
+        en: 'Some bundles join the two halves; the largest is the corpus callosum. Others connect regions within one half. Still others connect the cortex with the parts below.',
         vi: 'Có bó nối hai nửa não, lớn nhất là thể chai. Có bó nối các vùng trong cùng một nửa. Có bó nối vỏ não với các phần bên dưới.',
       },
     },
@@ -46,7 +46,7 @@ export const brainMap = defineScene({
       seconds: 6.5,
       title: { en: 'Deep inside', vi: 'Các vùng sâu' },
       text: {
-        en: 'The thalamus relays signals from most senses. The hippocampus helps form memories; the basal ganglia help steer movement.',
+        en: 'The thalamus passes on signals from most senses. The hippocampus helps form memories; the basal ganglia help guide movement.',
         vi: 'Đồi thị chuyển tiếp tín hiệu từ hầu hết giác quan. Hồi hải mã giúp tạo ký ức, hạch nền giúp điều chỉnh cử động.',
       },
     },
@@ -56,7 +56,7 @@ export const brainMap = defineScene({
       title: { en: 'Brainstem and cerebellum', vi: 'Thân não và tiểu não' },
       text: {
         en: 'The brainstem joins the brain to the spinal cord and helps control breathing. The cerebellum helps coordinate movement.',
-        vi: 'Thân não nối não với tuỷ sống và giúp điều hoà nhịp thở. Tiểu não giúp phối hợp cử động.',
+        vi: 'Thân não nối não với tuỷ sống và giúp điều chỉnh nhịp thở. Tiểu não giúp phối hợp cử động.',
       },
     },
     {
@@ -91,10 +91,10 @@ export const brainMap = defineScene({
     ...BRAIN_NOTES,
     {
       en: 'Every region takes part in many tasks, and most tasks need many regions. The jobs named here are only examples.',
-      vi: 'Vùng nào cũng tham gia nhiều việc, và hầu hết các việc cần nhiều vùng. Các chức năng nêu ở đây chỉ là ví dụ.',
+      vi: 'Vùng nào cũng tham gia nhiều việc, và hầu như việc gì cũng cần nhiều vùng. Các chức năng nêu ở đây chỉ là ví dụ.',
     },
     {
-      en: 'Only a few bundles are shown, far too thick and far too slow. The spinal cord is not part of the model; it is sketched and fades out.',
+      en: 'Only a few bundles are shown, much thicker and slower than in reality. The spinal cord is not part of the model; it is sketched in and fades out.',
       vi: 'Hình chỉ vẽ vài bó sợi, dày hơn và chậm hơn thật rất nhiều. Mô hình không có tuỷ sống; phần này được vẽ phác và mờ dần.',
     },
   ],

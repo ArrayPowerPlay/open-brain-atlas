@@ -10,17 +10,17 @@ export const brainLifespan = defineScene({
   id: 'brain-lifespan',
   title: { en: 'A changing brain', vi: 'Não thay đổi theo tuổi' },
   description: {
-    en: 'Links between places on the cortex appear in great number, then some fade while others grow brighter, and signals speed up. In the corner, a branch of a neuron gains and loses synapses above a line of ages from 0 to 80.',
-    vi: 'Rất nhiều đường nối hiện lên trên vỏ não, rồi một số mờ đi, số khác sáng hơn, và tín hiệu chạy nhanh dần. Ở góc hình, một nhánh neuron có thêm rồi bớt synapse, bên dưới là thước tuổi từ 0 tới 80.',
+    en: 'Large numbers of connections appear on the cortex, then some fade while others grow brighter, and signals speed up. In the corner, a branch of a neuron gains and loses synapses above a line of ages from 0 to 80.',
+    vi: 'Rất nhiều kết nối hiện lên trên vỏ não, rồi một số mờ đi, số khác sáng hơn, và tín hiệu chạy nhanh dần. Ở góc hình, một nhánh neuron mọc thêm rồi bớt đi synapse, bên dưới là thước tuổi từ 0 tới 80.',
   },
   phases: [
     {
       id: 'bloom',
       seconds: 7,
-      title: { en: 'A burst of connections', vi: 'Mối nối mọc rộ' },
+      title: { en: 'A burst of connections', vi: 'Kết nối mọc rộ' },
       text: {
-        en: 'In the first years, connections between neurons grow very fast. A two-year-old has about 50 percent more synapses than an adult.',
-        vi: 'Những năm đầu đời, mối nối giữa các neuron mọc rất nhanh. Trẻ hai tuổi có nhiều synapse hơn người lớn khoảng 50%.',
+        en: 'In early life, connections between neurons grow very fast. A two-year-old has about 50 percent more synapses than an adult.',
+        vi: 'Những năm đầu đời, kết nối giữa các neuron mọc rất nhanh. Trẻ hai tuổi có nhiều synapse hơn người lớn khoảng 50%.',
       },
     },
     {
@@ -28,8 +28,8 @@ export const brainLifespan = defineScene({
       seconds: 7.5,
       title: { en: 'Trimming', vi: 'Tỉa bớt' },
       text: {
-        en: 'Then the brain trims. Synapses that are often used get stronger, those hardly used disappear. This is fine-tuning, not damage.',
-        vi: 'Rồi não tỉa bớt. Synapse hay dùng thì mạnh lên, synapse ít dùng thì mất đi. Đó là tinh chỉnh, không phải hư hại.',
+        en: 'Then the brain trims back. Synapses used often get stronger; those hardly used disappear. This is fine-tuning, not damage.',
+        vi: 'Rồi não tỉa bớt. Synapse nào hay dùng thì mạnh lên, ít dùng thì mất đi. Đó là tinh chỉnh, không phải hư hại.',
       },
     },
     {
@@ -47,16 +47,16 @@ export const brainLifespan = defineScene({
       title: { en: 'The teenage years', vi: 'Tuổi thiếu niên' },
       text: {
         en: 'In teenagers, deep areas involved in reward seem to mature before the prefrontal cortex. It is a great time to learn, too.',
-        vi: 'Ở tuổi thiếu niên, các vùng sâu liên quan tới phần thưởng có vẻ chín sớm hơn vỏ não trước trán. Đây cũng là lúc học rất tốt.',
+        vi: 'Ở tuổi thiếu niên, các vùng sâu liên quan tới phần thưởng có vẻ trưởng thành sớm hơn vỏ não trước trán. Đây cũng là lúc ta học rất tốt.',
       },
     },
     {
       id: 'adult',
       seconds: 7,
-      title: { en: 'Never finished', vi: 'Không bao giờ "xong"' },
+      title: { en: 'Never finished', vi: 'Không bao giờ “xong”' },
       text: {
-        en: 'There is no birthday on which the brain is finished. Whenever you learn something new, some connections change.',
-        vi: 'Không có tuổi nào mà não được coi là đã "xong". Mỗi khi bạn học điều mới, một số mối nối lại thay đổi.',
+        en: 'There is no birthday on which your brain is finished. Whenever you learn something new, some connections change.',
+        vi: 'Không có tuổi nào mà não được coi là đã “xong”. Mỗi khi bạn học điều mới, một số kết nối lại thay đổi.',
       },
     },
     {
@@ -65,12 +65,12 @@ export const brainLifespan = defineScene({
       title: { en: 'Growing old', vi: 'Khi về già' },
       text: {
         en: 'With age, some areas slowly shrink and names take longer to recall. Skills such as cycling mostly stay, and most neurons live on.',
-        vi: 'Về già, một số vùng nhỏ lại dần và ta nhớ ra tên chậm hơn. Kỹ năng như đạp xe hầu như vẫn còn, và phần lớn neuron vẫn sống.',
+        vi: 'Về già, một số vùng não nhỏ dần và ta nhớ tên chậm hơn. Kỹ năng như đạp xe thì hầu như vẫn còn, và phần lớn neuron vẫn sống.',
       },
     },
   ],
   labels: {
-    links: { en: 'New connections', vi: 'Mối nối mới' },
+    links: { en: 'New connections', vi: 'Kết nối mới' },
     kept: { en: 'Often used', vi: 'Hay dùng' },
     sight: { en: 'Sight: early', vi: 'Nhìn: sớm' },
     hearing: { en: 'Hearing: early', vi: 'Nghe: sớm' },
@@ -84,20 +84,20 @@ export const brainLifespan = defineScene({
   simplified: [
     ...BRAIN_NOTES,
     {
-      en: 'The model is the brain of one adult. It keeps its shape here; only light and lines stand for the changes of a lifetime.',
-      vi: 'Mô hình là não của một người lớn. Hình dạng của nó giữ nguyên trong cả cảnh; chỉ ánh sáng và đường nối thể hiện thay đổi qua các tuổi.',
+      en: 'The model is the brain of one adult. Its shape stays the same here; only light and lines show how a brain changes over a lifetime.',
+      vi: 'Mô hình là não của một người lớn. Hình dạng được giữ nguyên trong cả cảnh; chỉ ánh sáng và đường nối thể hiện thay đổi qua các tuổi.',
     },
     {
-      en: 'In the last step, light marks three areas that shrink the most.',
-      vi: 'Ở bước cuối, ánh sáng đánh dấu ba vùng nhỏ lại nhiều nhất.',
+      en: 'In the last step, the light marks three areas that shrink the most.',
+      vi: 'Ở bước cuối, ánh sáng đánh dấu ba vùng nhỏ đi nhiều nhất.',
     },
     {
-      en: 'The ages are rough and the steps overlap. Trimming starts early and goes on into the teens, and myelin still increases in adults.',
-      vi: 'Các mốc tuổi chỉ là áng chừng và các bước chồng lên nhau. Việc tỉa bắt đầu sớm và kéo dài tới tuổi thiếu niên, còn myelin vẫn tăng ở người lớn.',
+      en: 'The ages are rough and the steps overlap. Trimming starts early and goes on into the teens, and adults still gain myelin.',
+      vi: 'Các mốc tuổi chỉ là áng chừng và các bước chồng lên nhau. Việc tỉa bắt đầu sớm và kéo dài tới tuổi thiếu niên, còn myelin vẫn tăng thêm ở người lớn.',
     },
     {
-      en: 'Growing old is not the same as dementia, which is caused by diseases. Some abilities, such as those with words, even improve up to middle age.',
-      vi: 'Già đi không đồng nghĩa với sa sút trí tuệ, vốn do bệnh gây ra. Có khả năng, như khả năng ngôn ngữ, còn tốt lên cho tới tuổi trung niên.',
+      en: 'Growing old is not the same as dementia, which is caused by diseases. Some abilities, such as using words, even improve up to middle age.',
+      vi: 'Già đi không đồng nghĩa với sa sút trí tuệ, vốn do bệnh gây ra. Có những khả năng, như dùng từ ngữ, còn tốt lên cho tới tuổi trung niên.',
     },
   ],
   sources: [BRAIN_FACTS_BOOK, BF_AGEING, BF_PLASTIC_BRAIN, BF_TEEN_BRAIN, WHOLE_BRAIN_ACTIVE],

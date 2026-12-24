@@ -36,7 +36,7 @@ for (const scene of lessonScenes as readonly LessonScene[]) {
         test.beforeEach(({ page }) => chooseTheme(page, theme));
         test(`${scene.id} ${theme} ${language}`, async ({ page }, testInfo) => {
           await openPaused(page, scene);
-          const stage = page.getByRole('button', { name: /(the animation|hoạt cảnh): / });
+          const stage = page.getByRole('button', { name: /(the animation|cảnh): / });
           const name = `${scene.id}-${testInfo.project.name}-${theme}-${language}`;
           const step = theme === 'light' ? 1 : 2;
           for (let index = 0; index < moments.length; index += step) {

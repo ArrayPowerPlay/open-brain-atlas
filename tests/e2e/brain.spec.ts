@@ -143,7 +143,7 @@ for (const language of ['en-US', 'vi-VN']) {
         test.skip(isMobile !== (width < 1000), 'The size is set here, so one project is enough');
       });
       const toggle = (page: Page) => page.getByRole('button', { name: /^(Glowing brain|Não phát sáng)$/ });
-      const note = (page: Page) => page.getByText(/^(The signal paths are|Đường tín hiệu là)/);
+      const note = (page: Page) => page.getByText(/^(The signal paths are|Đường tín hiệu chỉ để)/);
 
       /** Returns the place of an element, which must be there. */
       const place = async (element: Locator) => {
@@ -155,7 +155,7 @@ for (const language of ['en-US', 'vi-VN']) {
       test('lies below the search box, in line with it and clear of everything else', async ({ page }) => {
         // An unknown address, so that the notice shows as well. It hides the hint, which is checked once it is gone.
         await page.goto('./#/region/nowhere');
-        const notice = page.getByText(/^(That region isn’t in|Atlas này không có)/);
+        const notice = page.getByText(/^(That region isn’t in|Trang này không có vùng)/);
         await expect(notice).toBeVisible();
         const message = await place(notice);
         await waitForStillScene(page);

@@ -10,7 +10,7 @@ const EVENTS = 24;
 /** The entry of one event by the start of its English name. */
 const entry = (page: Page, name: RegExp) => page.getByRole('article', { name });
 /** The button that opens the review of an event, in either language. */
-const TOGGLE = /^(What held up|Đúng sai ở đâu)/;
+const TOGGLE = /^(What was right|Đúng ở đâu)/;
 
 /** How far the page can scroll sideways. */
 const sidewaysOverflow = (page: Page) =>

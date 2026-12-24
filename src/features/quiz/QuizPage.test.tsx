@@ -224,14 +224,14 @@ describe('guess by function', () => {
   });
 
   it.each([
-    [10, 'Every single one'],
+    [10, 'You got every single one'],
     [9, 'Nicely done'],
     [7, 'Nicely done'],
     [6, 'You know some of these'],
     [4, 'You know some of these'],
-    [3, 'This round was a hard one'],
-    [1, 'This round was a hard one'],
-    [0, 'This round was a hard one'],
+    [3, 'That was a hard round'],
+    [1, 'That was a hard round'],
+    [0, 'That was a hard round'],
   ])('comments honestly on %i of 10 right', (points, comment) => {
     openFinished('by-function', points);
     expect(screen.getByText(new RegExp(comment))).toBeInTheDocument();
@@ -241,7 +241,7 @@ describe('guess by function', () => {
     [10, 'You remembered every name'],
     [7, 'You remembered most of the names'],
     [5, 'You remembered some of the names'],
-    [1, 'Most of these names have not stuck yet'],
+    [1, 'Most of these names haven’t stuck yet'],
   ])('comments on %i of 10 names that the visitor remembered', (points, comment) => {
     openFinished('hidden-labels', points);
     expect(screen.getByText(new RegExp(comment))).toBeInTheDocument();
@@ -455,7 +455,7 @@ describe('hidden labels', () => {
     await userEvent.keyboard(' ');
     expect(names()).not.toEqual([]);
     await userEvent.keyboard('2');
-    expect(screen.getByText('Not yet. You will see it again soon')).toBeInTheDocument();
+    expect(screen.getByText('Not yet. You’ll see it again soon')).toBeInTheDocument();
   });
 
   it('describes the place in words on request', async () => {

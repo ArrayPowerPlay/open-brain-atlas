@@ -26,7 +26,7 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
   await page.goto('./#/lessons');
   const checkEntry = page.locator('a[data-check="brain-cells"]');
   await expect(checkEntry).toBeVisible();
-  await expect(checkEntry).toContainText('Check what you saw');
+  await expect(checkEntry).toContainText('Check what you remember');
 
   // Chapters without quiz questions must not show a check entry.
   await expect(page.locator('a[data-check="sensing-moving"]')).toHaveCount(0);
@@ -34,11 +34,11 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
 
   await checkEntry.click();
   await expect(page).toHaveURL(/#\/lessons\/check\/brain-cells$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Chapter 1 check' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Chapter 1 questions' })).toBeVisible();
 
   // F5 reload keeps the user on the chapter check page.
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Chapter 1 check' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Chapter 1 questions' })).toBeVisible();
 
   // Answer Q1 right, Q2 wrong, Q3 right, Q4 wrong, Q5 right -> 3/5.
   const pattern = [true, false, true, false, true];
@@ -56,13 +56,13 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
     );
     if (!right) missedSceneIds.add(question.sceneId);
 
-    const nextLabel = i === pattern.length - 1 ? 'See summary' : 'Next question';
+    const nextLabel = i === pattern.length - 1 ? 'See how you did' : 'Next question';
     await page.getByRole('button', { name: nextLabel }).click();
   }
 
   // Summary screen shows encouraging score and missed scenes list.
   await expect(page.locator('section').first()).toContainText('3/5');
-  await expect(page.getByText('Good start. These scenes are worth a second watch.')).toBeVisible();
+  await expect(page.getByText('Good start. The scenes below are worth watching again.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Next chapter: Connections and learning/ })).toBeVisible();
 
@@ -79,13 +79,13 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
   await page.reload();
   await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check again · 3/5');
   await expect(page.getByRole('complementary', { name: 'Worth another look' })).toContainText(
-    'Missed 2 chapter check questions',
+    'You missed 2 chapter questions',
   );
 
   // Resetting pathway progress clears chapter check results as well.
   await page.getByRole('button', { name: 'Delete lesson progress' }).click();
   await page.getByRole('button', { name: 'Delete progress' }).click();
-  await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check what you saw');
+  await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check what you remember');
   await expect(page.getByRole('complementary', { name: 'Worth another look' })).toHaveCount(0);
 });
 
@@ -100,7 +100,7 @@ test('last scene of a chapter shows an optional invitation without hiding Next s
   await page.goto(`./#/lessons/${chapters[0]!.scenes.at(-1)!.id}`);
   const invite = page.getByRole('region', { name: 'Finished Chapter 1?' });
   await expect(invite).toBeVisible();
-  await expect(invite.getByRole('link', { name: 'Try chapter questions' })).toHaveAttribute(
+  await expect(invite.getByRole('link', { name: 'Try the chapter questions' })).toHaveAttribute(
     'href',
     '#/lessons/check/brain-cells',
   );
@@ -120,7 +120,7 @@ test('unknown or disabled chapter check URLs redirect back to the lessons overvi
 test('works cleanly in Vietnamese', async ({ page }) => {
   await page.goto('./#/lessons');
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
-  await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Thử vài câu hỏi');
+  await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Thử xem bạn nhớ gì');
   await page.locator('a[data-check="brain-cells"]').click();
   await expect(page.getByRole('heading', { level: 1, name: 'Câu hỏi cuối chương 1' })).toBeVisible();
 

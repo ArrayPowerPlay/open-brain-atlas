@@ -33,7 +33,7 @@ export const LENS_GROUPS = [
     options: SITUATIONS.map((item, index) => ({ value: COMPARE + index, label: { en: `Compare: ${item.clause.en}`, vi: `So với: ${item.clause.vi}` } })),
   },
   {
-    label: { en: 'Follow one part through all five', vi: 'Theo một vùng qua cả năm tình huống' },
+    label: { en: 'Follow one part through all five situations', vi: 'Theo một vùng qua cả năm tình huống' },
     options: PART_IDS.map((part, index) => ({ value: FOLLOW + index, label: { en: `Follow: ${PARTS[part].en}`, vi: `Theo: ${PARTS[part].vi}` } })),
   },
 ];
@@ -66,10 +66,10 @@ export function compareSteps(first: Situation, second: Situation): CompareStep[]
   const only = (kind: 'first' | 'second', { clause }: Situation, parts: PartId[]): CompareStep => ({
     kind,
     parts,
-    title: { en: `Named only ${clause.en}`, vi: `Chỉ nhắc tới ${clause.vi}` },
+    title: { en: `Mentioned only ${clause.en}`, vi: `Chỉ nói tới ${clause.vi}` },
     text: {
-      en: `The ${list(parts, 'en')}. The other story does not name ${parts.length > 1 ? 'them, but they' : 'it, but it'} never ${parts.length > 1 ? 'switch' : 'switches'} off.`,
-      vi: `Đó là ${list(parts, 'vi')}. Chuyện kia không nhắc tới ${parts.length > 1 ? 'chúng, nhưng chúng' : 'nơi này, nhưng nó'} không hề tắt.`,
+      en: `The ${list(parts, 'en')}. The other story does not mention ${parts.length > 1 ? 'them, but they' : 'it, but it'} never ${parts.length > 1 ? 'switch' : 'switches'} off.`,
+      vi: `Đó là ${list(parts, 'vi')}. Tình huống kia không nhắc tới ${parts.length > 1 ? 'các vùng này, nhưng chúng' : 'vùng này, nhưng ở đó vùng này'} không hề tắt.`,
     },
   });
   const shared = mine.filter((part) => others.includes(part));
@@ -81,8 +81,8 @@ export function compareSteps(first: Situation, second: Situation): CompareStep[]
       parts: shared,
       title: { en: `In both: ${shared.length} parts`, vi: `Có ở cả hai: ${shared.length} vùng` },
       text: {
-        en: `The ${list(shared, 'en')}. The same part, but not the same task, and often another place within it.`,
-        vi: `Đó là ${list(shared, 'vi')}. Cùng một vùng nhưng việc khác nhau, và nhiều khi là chỗ khác trong vùng đó.`,
+        en: `The ${list(shared, 'en')}. The same part does a different job each time, often in a different spot within it.`,
+        vi: `Đó là ${list(shared, 'vi')}. Cùng một vùng nhưng mỗi lần làm việc khác, và nhiều khi ở chỗ khác trong vùng đó.`,
       },
     },
   ];
@@ -106,6 +106,6 @@ export function followSteps(part: PartId): FollowStep[] {
 
 /** Shown when a situation is compared with itself. */
 export const SAME: Said = {
-  title: { en: 'That is the same situation', vi: 'Đây là cùng một tình huống' },
+  title: { en: 'That is the same situation', vi: 'Hai tình huống này là một' },
   text: { en: 'Choose another one to compare it with, or go back to “Step by step”.', vi: 'Hãy chọn một tình huống khác để so sánh, hoặc quay về “Từng bước một”.' },
 };

@@ -180,7 +180,7 @@ test('links and the back button move between scenes, keeping the speed', async (
   await speed(page).fill('0.5');
   await page.getByRole('link', { name: /^Next/ }).click();
   await expect(page).toHaveURL(/#\/lessons\/neuron-types$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Many shapes of neurons' })).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1, name: 'Neurons come in many shapes' })).toBeFocused();
   expect(await now(page)).toBeLessThan(5);
   await expect(speed(page)).toHaveValue('0.5');
 
@@ -189,7 +189,7 @@ test('links and the back button move between scenes, keeping the speed', async (
   await menu(page).getByRole('link', { name: 'Crossing a synapse' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crossing a synapse');
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Many shapes of neurons');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Neurons come in many shapes');
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Parts of a neuron');
 });
@@ -293,10 +293,10 @@ test('switching the language keeps the scene, the moment and the pause', async (
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   const moment = String(phaseRange(synapse, 'release').start + 1);
   await timeline(page).fill(moment);
-  await expect(page.getByRole('heading', { level: 2, name: 'Vesicles release' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Vesicles empty out' })).toBeVisible();
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Các túi thả chất dẫn truyền' })).toBeVisible();
-  await expect(page.getByRole('slider', { name: 'Tiến trình' })).toHaveValue(moment);
+  await expect(page.getByRole('slider', { name: 'Thanh thời gian' })).toHaveValue(moment);
   await expect(page.getByRole('button', { name: 'Phát', exact: true })).toBeVisible();
 });
 

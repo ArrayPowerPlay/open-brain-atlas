@@ -36,7 +36,7 @@ export const HISTORY_ERAS = [
 /** What kind of page a link opens. */
 export const HISTORY_LINK_KINDS = [
   { id: 'original', label: { en: 'Original work', vi: 'Tài liệu gốc' } },
-  { id: 'review', label: { en: 'Research paper', vi: 'Bài nghiên cứu, tổng quan' } },
+  { id: 'review', label: { en: 'Research paper', vi: 'Bài nghiên cứu' } },
   { id: 'article', label: { en: 'Easy read', vi: 'Bài dễ đọc' } },
   { id: 'video', label: { en: 'Video', vi: 'Phim ngắn' } },
 ] as const satisfies readonly { id: string; label: Localized }[];

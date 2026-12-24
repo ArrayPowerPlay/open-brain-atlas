@@ -50,8 +50,8 @@ const brainCells = defineChapter({
   id: 'brain-cells',
   title: { en: 'Brain cells', vi: 'Tế bào não' },
   description: {
-    en: 'Meet the cells of the brain and see how one of them sends a signal.',
-    vi: 'Làm quen với các tế bào trong não và xem một tế bào gửi tín hiệu ra sao.',
+    en: 'Meet the cells that make up the brain, and see how one of them sends a signal.',
+    vi: 'Làm quen với các tế bào trong não và xem một tế bào gửi tín hiệu đi ra sao.',
   },
   scenes: [neuronAnatomy, neuronTypes, actionPotential, myelin, glia],
 });
@@ -60,8 +60,8 @@ const connectionsLearning = defineChapter({
   id: 'connections-learning',
   title: { en: 'Connections and learning', vi: 'Kết nối và học' },
   description: {
-    en: 'See how neurons talk to each other, and how their connections change when we learn.',
-    vi: 'Xem các neuron trò chuyện với nhau thế nào, và mối nối giữa chúng thay đổi ra sao khi ta học.',
+    en: 'See how neurons talk to each other, and how their connections change as we learn.',
+    vi: 'Xem các neuron trò chuyện với nhau thế nào, và kết nối giữa chúng thay đổi ra sao khi ta học.',
   },
   scenes: [synapse, excitationInhibition, neurotransmitters, networkFiring, ltpLtd, hebbianStdp, dopaminePredictionError],
   deeper: ['ltp-ltd', 'hebbian-stdp'],
@@ -71,7 +71,7 @@ const sensingMoving = defineChapter({
   id: 'sensing-moving',
   title: { en: 'Sensing and moving', vi: 'Cảm nhận và cử động' },
   description: {
-    en: 'Follow signals from the skin, eyes and ears to the brain, and back out to the hand.',
+    en: 'Follow signals from your skin, eyes and ears to the brain, and back out to your hand.',
     vi: 'Đi theo tín hiệu từ da, mắt, tai lên não, rồi từ não ra bàn tay.',
   },
   scenes: [reflexArc, brainMap],
@@ -81,8 +81,8 @@ const everydayBrain = defineChapter({
   id: 'everyday-brain',
   title: { en: 'The brain in daily life', vi: 'Não trong đời sống' },
   description: {
-    en: 'Remembering, being afraid, choosing, sleeping and growing older: what happens in the brain?',
-    vi: 'Nhớ, sợ, lựa chọn, ngủ và già đi: chuyện gì diễn ra trong não?',
+    en: 'Remembering, feeling afraid, choosing, sleeping, growing older: what happens in the brain?',
+    vi: 'Khi ta nhớ, sợ, lựa chọn, ngủ và già đi, chuyện gì diễn ra trong não?',
   },
   scenes: [memoryFormation, fearResponse, attentionDecision, sleep, brainLifespan, brainDisorders],
 });

@@ -10,8 +10,8 @@ export const sleep = defineScene({
   id: 'sleep',
   title: { en: 'What the brain does in sleep', vi: 'Não làm gì khi ngủ' },
   description: {
-    en: 'Awake, many spots on the cortex flicker out of step; in deep sleep they rise and fall together, and in REM sleep they part again. In the corner a line of brain waves turns from small and fast to large and slow and back.',
-    vi: 'Khi thức, nhiều đốm trên vỏ não chớp lệch nhau; khi ngủ sâu, chúng cùng sáng cùng tối, rồi lại lệch nhau trong giấc ngủ REM. Ở góc hình, đường sóng não đổi từ nhỏ và nhanh sang lớn và chậm, rồi trở lại.',
+    en: 'Awake, many spots on the cortex flicker out of step. In deep sleep they rise and fall together, and in REM sleep they part again, while in the corner a line of brain waves turns from small and fast to large and slow and back.',
+    vi: 'Khi thức, nhiều đốm trên vỏ não chớp lệch nhau; khi ngủ sâu, chúng cùng sáng cùng tối, rồi lại lệch nhau trong giấc ngủ REM. Ở góc hình, đường sóng não đổi từ nhỏ và nhanh sang lớn và chậm, rồi trở lại như trước.',
   },
   phases: [
     {
@@ -19,8 +19,8 @@ export const sleep = defineScene({
       seconds: 7.5,
       title: { en: 'Awake', vi: 'Khi thức' },
       text: {
-        en: 'Awake, cortical neurons fire out of step: brain waves are small and fast. Arousal systems in brainstem and hypothalamus keep you alert.',
-        vi: 'Khi thức, neuron vỏ não phát xung lệch nhau, nên sóng não nhỏ và nhanh. Các hệ thức tỉnh ở thân não và vùng dưới đồi giữ bạn tỉnh.',
+        en: 'Neurons in the cortex fire out of step, so brain waves are small and fast. Brainstem and hypothalamus systems keep you awake.',
+        vi: 'Neuron vỏ não phát xung lệch nhau, nên sóng não nhỏ và nhanh. Các hệ thống ở thân não và vùng dưới đồi giữ cho bạn tỉnh.',
       },
     },
     {
@@ -29,7 +29,7 @@ export const sleep = defineScene({
       title: { en: 'Falling asleep', vi: 'Chìm vào giấc ngủ' },
       text: {
         en: 'Then a small group of neurons in the hypothalamus inhibits these systems. You drift off to sleep.',
-        vi: 'Rồi một nhóm nhỏ neuron ở vùng dưới đồi ức chế các hệ thức tỉnh ấy. Bạn chìm vào giấc ngủ.',
+        vi: 'Rồi một nhóm nhỏ neuron ở vùng dưới đồi ức chế các hệ thống ấy. Bạn chìm vào giấc ngủ.',
       },
     },
     {
@@ -37,17 +37,17 @@ export const sleep = defineScene({
       seconds: 7,
       title: { en: 'Deep sleep', vi: 'Ngủ sâu' },
       text: {
-        en: 'In deep sleep, great numbers of cortical neurons fall silent together, then fire again together. This makes large, slow waves.',
-        vi: 'Khi ngủ sâu, rất nhiều neuron vỏ não cùng im lặng rồi cùng hoạt động trở lại. Vì thế sóng não lớn và chậm.',
+        en: 'Now huge numbers of neurons in the cortex fall silent together, then fire again together. This makes large, slow waves.',
+        vi: 'Giờ rất nhiều neuron vỏ não cùng im lặng rồi cùng hoạt động trở lại. Vì thế sóng não lớn và chậm.',
       },
     },
     {
       id: 'replay',
       seconds: 7.5,
-      title: { en: 'The day is replayed', vi: 'Phát lại chuyện trong ngày' },
+      title: { en: 'The day is replayed', vi: 'Chuyện trong ngày phát lại' },
       text: {
         en: 'Meanwhile the hippocampus sends signals to the cortex. Patterns from the day are replayed, which seems to help memories last.',
-        vi: 'Cùng lúc, hồi hải mã gửi tín hiệu tới vỏ não. Một số mẫu hoạt động trong ngày được phát lại, có vẻ nhờ vậy mà ký ức bền hơn.',
+        vi: 'Cùng lúc, hồi hải mã gửi tín hiệu tới vỏ não. Một số mẫu hoạt động ban ngày được phát lại, có vẻ nhờ vậy mà ta nhớ lâu hơn.',
       },
     },
     {
@@ -55,7 +55,7 @@ export const sleep = defineScene({
       seconds: 7.5,
       title: { en: 'REM sleep', vi: 'Giấc ngủ REM' },
       text: {
-        en: 'In REM sleep the cortex looks almost awake. The eyes dart about, most muscles go slack, and dreams are most vivid.',
+        en: 'In REM sleep the cortex looks almost awake. Your eyes dart about, most muscles go slack, and dreams are most vivid.',
         vi: 'Trong giấc ngủ REM, vỏ não trông gần như lúc thức. Mắt đảo nhanh, hầu hết các cơ mềm ra, và giấc mơ sống động nhất.',
       },
     },
@@ -73,7 +73,7 @@ export const sleep = defineScene({
     brainstem: { en: 'Brainstem', vi: 'Thân não' },
     hypothalamus: { en: 'Hypothalamus', vi: 'Vùng dưới đồi' },
     sleepSwitch: { en: 'Inhibiting group', vi: 'Nhóm ức chế' },
-    together: { en: 'Cortex, in step', vi: 'Vỏ não, cùng nhịp' },
+    together: { en: 'Cortex, in step', vi: 'Vỏ não, đều nhịp' },
     hippocampus: { en: 'Hippocampus', vi: 'Hồi hải mã' },
     cortex: { en: 'Cortex', vi: 'Vỏ não' },
     apart: { en: 'Cortex, out of step', vi: 'Vỏ não, lệch nhịp' },
@@ -82,16 +82,16 @@ export const sleep = defineScene({
   simplified: [
     ...BRAIN_NOTES,
     {
-      en: 'Sleep is active: the brain never switches off. Dreams happen mostly, but not only, in REM sleep.',
+      en: 'The brain stays active in sleep; it never switches off. Dreams come mostly, but not only, in REM sleep.',
       vi: 'Khi ngủ, não vẫn hoạt động chứ không tắt. Ta chủ yếu mơ trong giấc ngủ REM, nhưng không chỉ lúc đó.',
     },
     {
-      en: 'Replay was first seen neuron by neuron in rats. In people it is studied from outside the head, and how it helps memory is still being explored.',
-      vi: 'Việc phát lại được thấy đầu tiên ở từng neuron của chuột. Ở người, nó được đo từ bên ngoài đầu, và nó giúp trí nhớ ra sao vẫn đang được tìm hiểu.',
+      en: 'Replay was first seen in rats, neuron by neuron. In people it is studied from outside the head, and researchers are still exploring how it helps memory.',
+      vi: 'Hiện tượng phát lại được thấy đầu tiên ở chuột, trên từng neuron. Ở người, các nhà nghiên cứu đo từ bên ngoài đầu và vẫn đang tìm hiểu nó giúp trí nhớ ra sao.',
     },
     {
-      en: 'The waves and the night are drawn, not recorded. Lighter stages of sleep are left out, and the small groups of neurons sit in approximate places.',
-      vi: 'Sóng não và biểu đồ đêm là hình vẽ, không phải bản ghi thật. Hình bỏ qua các giai đoạn ngủ nông, và vị trí các nhóm neuron nhỏ là gần đúng.',
+      en: 'The waves and the chart of the night are drawings, not recordings. Lighter stages of sleep are left out, and the small groups of neurons sit only roughly in the right place.',
+      vi: 'Sóng não và biểu đồ cả đêm là hình vẽ, không phải bản ghi thật. Hình bỏ qua các giai đoạn ngủ nông, và vị trí các nhóm neuron nhỏ chỉ là gần đúng.',
     },
   ],
   sources: [BRAIN_FACTS_BOOK, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, BF_SLEEP_MEMORY, WHOLE_BRAIN_ACTIVE],

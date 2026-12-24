@@ -91,7 +91,7 @@ for (const theme of ['light', 'dark'] as const) {
           await openFindRegion(page, region);
           await waitForStillScene(page);
           if (region === 'hippocampus') {
-            await page.getByRole('button', { name: /^(Answer without|Trả lời không cần)/ }).click();
+            await page.getByRole('button', { name: /^(Answer without|Trả lời mà không cần)/ }).click();
             await shot('described');
           }
           await markPlace(page, place);
@@ -113,7 +113,7 @@ for (const theme of ['light', 'dark'] as const) {
           await shot('covered');
           await flipButton(page).click();
           await shot('flipped');
-          await page.getByRole('button', { name: /^(Show all names|Xem hết nhãn)$/ }).click();
+          await page.getByRole('button', { name: /^(Show all names|Lật hết các nhãn)$/ }).click();
           await shot('all');
           await page.keyboard.press('1');
           await shot('graded');

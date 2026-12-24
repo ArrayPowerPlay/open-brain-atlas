@@ -150,7 +150,7 @@ for (const locale of ['en-US', 'vi-VN']) {
       for (const id of ['stimulate', 'myelin', 'teach', 'when']) {
         await open(page, `/${id}`);
         await expect(page.locator(`[data-experiment="${id}"]`)).toBeVisible();
-        const bar = (await page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ }).boundingBox())!.y;
+        const bar = (await page.getByRole('navigation', { name: /^(Main|Menu chính)$/ }).boundingBox())!.y;
         const inputs = page.locator('input[type="range"], fieldset label, select');
         for (const input of await inputs.all()) {
           const box = (await input.boundingBox())!;
@@ -190,7 +190,7 @@ test('a situation is told step by step, and can be changed, compared and followe
 
   const before = await shownTime(page);
   await page.getByRole('radio', { name: 'sleep' }).check({ force: true });
-  await expect(outcome(page)).toContainText('Turning down the wake-up calls');
+  await expect(outcome(page)).toContainText('Quieting the wake-up system');
   for (const step of [2, 3, 4]) {
     await page.getByRole('button', { name: 'Next step' }).click();
     await expect(outcome(page)).toHaveAttribute('data-outcome', `sleep/${step}`);
@@ -200,7 +200,7 @@ test('a situation is told step by step, and can be changed, compared and followe
 
   const show = page.getByRole('combobox', { name: 'Show' });
   await show.selectOption({ label: 'Compare: when you are afraid' });
-  await expect(outcome(page)).toContainText('Named only when you sleep');
+  await expect(outcome(page)).toContainText('Mentioned only when you sleep');
   await page.getByRole('button', { name: 'Previous step' }).click();
   await expect(outcome(page)).toContainText(/In both: \d parts/);
   await expect(page.locator('[data-done="true"]')).toHaveCount(2);
@@ -230,7 +230,7 @@ test('without 3D the situations are drawn on the outlines of the brain', async (
   page.on('request', (request) => requests.push(request.url()));
   await withoutWebGL(page);
   await page.goto('./#/lab/when?what=3&lens=0&pace=100');
-  await expect(page.getByRole('img', { name: /^A transparent brain/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^A see-through brain/ })).toBeVisible();
   await page.getByRole('button', { name: 'Next step' }).click();
   await expect(outcome(page)).toHaveAttribute('data-outcome', 'remember/2');
   await expect(page.locator('[data-names="hippocampus"]')).toBeVisible(RESULT);

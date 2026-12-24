@@ -6,12 +6,12 @@ import type { Localized } from '../../i18n/index.ts';
 
 export const BRAIN_NOTES: readonly [Localized, Localized] = [
   {
-    en: 'The whole brain is always active. Light only marks the part that the text is about; it is not a brain scan.',
+    en: 'The whole brain is always active. The light only marks the part the text is about; it is not a brain scan.',
     vi: 'Cả bộ não luôn hoạt động. Ánh sáng chỉ đánh dấu phần đang được nói tới, không phải ảnh chụp não.',
   },
   {
-    en: 'The connecting lines are illustrations. They show what is linked, not the measured course of nerve tracts.',
-    vi: 'Các đường nối là minh hoạ. Chúng cho thấy phần nào nối với phần nào, không phải đường đi đo được của bó sợi.',
+    en: 'The connecting lines are illustrations. They show what is linked with what, not the measured course of nerve fibres.',
+    vi: 'Các đường nối là hình minh hoạ. Chúng cho biết phần nào nối với phần nào, không phải đường đi đo được của sợi thần kinh.',
   },
 ];
 

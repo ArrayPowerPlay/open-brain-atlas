@@ -12,15 +12,15 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'synapse',
     phaseId: 'release',
     prompt: {
-      en: 'An impulse arrives at the axon terminal. What happens right before vesicles fuse with the membrane and release neurotransmitter?',
-      vi: 'Một xung điện vừa tới đầu tận cùng sợi trục. Điều gì xảy ra ngay trước khi các túi synapse hoà vào màng và thả chất dẫn truyền?',
+      en: 'An impulse arrives at the end of the axon. What happens right before the vesicles merge with the membrane and release their neurotransmitter?',
+      vi: 'Một xung điện vừa tới đầu tận cùng của sợi trục. Chuyện gì xảy ra ngay trước khi các túi synapse hoà vào màng và thả chất dẫn truyền?',
     },
     options: [
       {
         id: 'reuptake',
         text: {
-          en: 'The astrocyte absorbs all neurotransmitter molecules from the cleft',
-          vi: 'Tế bào hình sao hút sạch mọi phân tử chất dẫn truyền ở khe',
+          en: 'The astrocyte takes up all the neurotransmitter in the gap',
+          vi: 'Tế bào hình sao hút sạch chất dẫn truyền trong khe',
         },
       },
       {
@@ -33,7 +33,7 @@ export const connectionsLearningQuestions = defineChapterQuestions([
       {
         id: 'jump-gap',
         text: {
-          en: 'The electrical impulse jumps directly across the synaptic cleft',
+          en: 'The electrical impulse jumps straight across the synaptic cleft',
           vi: 'Xung điện nhảy thẳng qua khe synapse sang neuron kế tiếp',
         },
       },
@@ -47,8 +47,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     ],
     answer: 'ca-enters',
     explanation: {
-      en: 'The impulse cannot jump the gap. Its voltage change opens Ca²⁺ channels, and incoming Ca²⁺ makes vesicles fuse with the membrane and release neurotransmitter.',
-      vi: 'Xung điện không tự vượt qua khe hở được. Nó làm mở kênh Ca²⁺, và Ca²⁺ đi vào khiến các túi synapse hoà vào màng để thả chất dẫn truyền.',
+      en: 'The impulse cannot jump the gap. Instead, the change in voltage opens Ca²⁺ channels. The Ca²⁺ that flows in makes the vesicles merge with the membrane and release their neurotransmitter.',
+      vi: 'Xung điện không tự vượt qua khe hở được. Điện thế thay đổi làm kênh Ca²⁺ mở ra, rồi Ca²⁺ đi vào khiến các túi synapse hoà vào màng và thả chất dẫn truyền.',
     },
   },
   {
@@ -57,43 +57,43 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'excitation-inhibition',
     phaseId: 'balance',
     prompt: {
-      en: 'Three excitatory inputs together are just enough to make a neuron fire. What happens when an inhibitory input arrives with them at the same time?',
-      vi: 'Ba đầu vào kích thích cùng lúc vừa đủ làm một neuron phát xung. Chuyện gì xảy ra nếu có thêm một đầu vào ức chế tới đúng lúc đó?',
+      en: 'Three excitatory inputs together are just enough to make a neuron fire. What happens if an inhibitory input arrives at the same moment?',
+      vi: 'Ba đầu vào kích thích cùng lúc là vừa đủ làm một neuron phát xung. Chuyện gì xảy ra nếu đúng lúc đó có thêm một đầu vào ức chế?',
     },
     options: [
       {
         id: 'fires-twice',
         text: {
-          en: 'The neuron fires twice as strongly because four inputs arrived',
-          vi: 'Neuron phát xung mạnh gấp đôi vì nhận tới bốn tín hiệu cùng lúc',
+          en: 'The neuron fires twice as strongly, because four inputs arrived',
+          vi: 'Neuron phát xung mạnh gấp đôi vì nhận tới bốn tín hiệu',
         },
       },
       {
         id: 'stays-below',
         text: {
           en: 'The total stays below the threshold, so the neuron does not fire',
-          vi: 'Tổng điện thế nằm dưới ngưỡng nên neuron không phát xung',
+          vi: 'Tổng không tới ngưỡng nên neuron không phát xung',
         },
       },
       {
         id: 'ignores-inhib',
         text: {
-          en: 'The inhibitory input is ignored once excitatory signals add up',
-          vi: 'Tín hiệu ức chế bị bỏ qua khi các tín hiệu kích thích đã cộng dồn',
+          en: 'The inhibitory input is ignored once the excitatory signals add up',
+          vi: 'Tín hiệu ức chế bị bỏ qua vì các tín hiệu kích thích đã cộng dồn',
         },
       },
       {
         id: 'fires-backwards',
         text: {
           en: 'The neuron sends an action potential back to the three inputs',
-          vi: 'Neuron gửi một xung ngược trở lại cho cả ba đầu vào kia',
+          vi: 'Neuron gửi một xung ngược về cho cả ba đầu vào kia',
         },
       },
     ],
     answer: 'stays-below',
     explanation: {
-      en: 'Inhibitory inputs push the voltage down, away from the threshold. Added together with the three excitatory inputs, the total stays below −55 mV.',
-      vi: 'Đầu vào ức chế kéo điện thế xuống, ra xa ngưỡng. Khi cộng cùng ba tín hiệu kích thích, tổng không tới ngưỡng nên neuron không phát xung.',
+      en: 'An inhibitory input pushes the voltage down, away from the threshold. Added to the three excitatory inputs, it keeps the total below −55 mV.',
+      vi: 'Đầu vào ức chế kéo điện thế xuống, ra xa ngưỡng. Cộng với ba tín hiệu kích thích, tổng vẫn chưa tới −55 mV nên neuron không phát xung.',
     },
   },
   {
@@ -102,43 +102,43 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'ltp-ltd',
     phaseId: 'insertion',
     prompt: {
-      en: 'How does the dendritic spine change differently during strong activity (LTP) compared with long, weak activity (LTD)?',
-      vi: 'Gai nhánh thay đổi khác nhau thế nào giữa hoạt động mạnh (LTP) và hoạt động yếu kéo dài (LTD)?',
+      en: 'How does strong activity (LTP) change a dendritic spine, compared with long, weak activity (LTD)?',
+      vi: 'Hoạt động mạnh (LTP) và hoạt động yếu kéo dài (LTD) làm gai nhánh thay đổi khác nhau thế nào?',
     },
     options: [
       {
         id: 'adds-vs-removes',
         text: {
           en: 'Strong activity adds more AMPA receptors; long, weak activity removes some',
-          vi: 'Hoạt động mạnh đưa thêm thụ thể AMPA lên màng; hoạt động yếu kéo dài rút bớt đi',
+          vi: 'Hoạt động mạnh gắn thêm thụ thể AMPA; hoạt động yếu kéo dài thì rút bớt đi',
         },
       },
       {
         id: 'removes-nmda',
         text: {
           en: 'Strong activity removes all NMDA receptors and blocks glutamate completely',
-          vi: 'Hoạt động mạnh rút sạch thụ thể NMDA và chặn hoàn toàn chất glutamate',
+          vi: 'Hoạt động mạnh rút sạch thụ thể NMDA và chặn hoàn toàn glutamate',
         },
       },
       {
         id: 'same-mg',
         text: {
-          en: 'Both keep Mg²⁺ locked inside NMDA receptors so Ca²⁺ never enters',
-          vi: 'Cả hai đều giữ Mg²⁺ bịt kín thụ thể NMDA nên Ca²⁺ không bao giờ vào được',
+          en: 'Both keep Mg²⁺ stuck in the NMDA receptors, so Ca²⁺ never gets in',
+          vi: 'Cả hai đều để Mg²⁺ bịt kín thụ thể NMDA nên Ca²⁺ không bao giờ vào được',
         },
       },
       {
         id: 'switches-cell',
         text: {
-          en: 'Strong activity turns the spine into a myelinated axon segment',
+          en: 'Strong activity turns the spine into a piece of axon with myelin',
           vi: 'Hoạt động mạnh biến gai nhánh thành một đoạn sợi trục có myelin',
         },
       },
     ],
     answer: 'adds-vs-removes',
     explanation: {
-      en: 'Strong activity pushes Mg²⁺ out of NMDA receptors, lets in lots of Ca²⁺, and adds AMPA receptors for a bigger response. Long, weak activity lets in little Ca²⁺ and removes some AMPA receptors.',
-      vi: 'Hoạt động mạnh đẩy Mg²⁺ ra khỏi NMDA, cho nhiều Ca²⁺ vào và thêm thụ thể AMPA để đáp ứng lớn hơn. Hoạt động yếu kéo dài chỉ cho ít Ca²⁺ vào và rút bớt thụ thể AMPA.',
+      en: 'Strong activity pushes Mg²⁺ out of the NMDA receptors, lets in lots of Ca²⁺ and adds AMPA receptors, so the response grows. Long, weak activity lets in only a little Ca²⁺ and removes some AMPA receptors.',
+      vi: 'Hoạt động mạnh đẩy Mg²⁺ ra khỏi thụ thể NMDA, cho nhiều Ca²⁺ vào và gắn thêm thụ thể AMPA, nên đáp ứng lớn hơn. Hoạt động yếu kéo dài chỉ cho ít Ca²⁺ vào và rút bớt thụ thể AMPA.',
     },
   },
   {
@@ -147,36 +147,36 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'hebbian-stdp',
     phaseId: 'after',
     prompt: {
-      en: 'Neuron A sends signals to neuron B. In the classic STDP rule, what happens if B fires first and A fires 10 ms later?',
-      vi: 'Neuron A gửi tín hiệu cho neuron B. Theo quy tắc STDP kinh điển, chuyện gì xảy ra nếu B phát xung trước rồi 10 ms sau A mới phát?',
+      en: 'Neuron A sends signals to neuron B. Under the classic STDP rule, what happens if B fires first and A fires 10 ms later?',
+      vi: 'Neuron A gửi tín hiệu cho neuron B. Theo quy tắc STDP kinh điển, chuyện gì xảy ra nếu B phát xung trước, 10 ms sau A mới phát?',
     },
     options: [
       {
         id: 'stronger',
         text: {
-          en: 'The synapse grows stronger because both neurons fired close together',
+          en: 'The synapse gets stronger, because both neurons fired close together',
           vi: 'Synapse mạnh lên vì hai neuron vẫn phát xung khá sát nhau',
         },
       },
       {
         id: 'no-change',
         text: {
-          en: 'Order never matters as long as the gap is under 20 ms',
-          vi: 'Thứ tự không quan trọng miễn là khoảng cách dưới 20 ms',
+          en: 'Nothing changes, because order does not matter within 20 ms',
+          vi: 'Không có gì thay đổi, vì trong vòng 20 ms thì thứ tự không quan trọng',
         },
       },
       {
         id: 'weaker',
         text: {
-          en: 'The synapse gets weaker because A arrived too late to help B fire',
+          en: 'The synapse gets weaker, because A came too late to help B fire',
           vi: 'Synapse yếu đi vì A đến quá muộn, không góp phần làm B phát xung',
         },
       },
     ],
     answer: 'weaker',
     explanation: {
-      en: 'In classic STDP, timing order matters: A leading B by up to about 20 ms strengthens the link, while B leading A weakens it.',
-      vi: 'Ở STDP kinh điển, thứ tự rất quan trọng: A phát xung trước B tới khoảng 20 ms làm mối nối mạnh lên, còn B đi trước A thì làm nó yếu đi.',
+      en: 'In classic STDP, the order matters. If A leads B by up to about 20 ms, the connection gets stronger; if B leads A, it gets weaker.',
+      vi: 'Theo STDP kinh điển, thứ tự rất quan trọng. A phát xung trước B trong khoảng 20 ms thì kết nối mạnh lên, còn B phát trước A thì kết nối yếu đi.',
     },
   },
   {
@@ -185,43 +185,43 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'dopamine-prediction-error',
     phaseId: 'predicted',
     prompt: {
-      en: 'After a monkey learns that a light always comes before a drop of juice, what does its midbrain dopamine neuron do when the announced juice arrives as predicted?',
-      vi: 'Sau khi con khỉ học được rằng ánh đèn luôn báo trước giọt nước quả, neuron dopamine ở não giữa phản ứng ra sao khi nước quả tới đúng như đã báo?',
+      en: 'A monkey has learned that a light always comes before a drop of juice. What does its midbrain dopamine neuron do when the juice arrives as announced?',
+      vi: 'Con khỉ đã học được rằng đèn sáng là sắp có giọt nước quả. Khi nước quả tới đúng như đã báo, neuron dopamine ở não giữa của nó phản ứng ra sao?',
     },
     options: [
       {
         id: 'big-burst',
         text: {
           en: 'It fires a bigger burst because the juice tastes just as good',
-          vi: 'Nó phát xung mạnh hơn nữa vì nước quả vẫn ngon như cũ',
+          vi: 'Neuron phát xung còn mạnh hơn vì nước quả vẫn ngon như cũ',
         },
       },
       {
         id: 'falls-silent',
         text: {
           en: 'It drops below its usual level as soon as the juice arrives',
-          vi: 'Nó lặng xuống thấp hơn mức nền ngay khi nước quả tới nơi',
+          vi: 'Neuron phát xung ít hơn mức nền ngay khi nước quả tới',
         },
       },
       {
         id: 'no-reaction',
         text: {
           en: 'It does not react to the juice, because the reward was no surprise',
-          vi: 'Nó không còn phản ứng với nước quả nữa vì phần thưởng không bất ngờ',
+          vi: 'Neuron không phản ứng với nước quả, vì phần thưởng không còn bất ngờ',
         },
       },
       {
         id: 'ignores-light',
         text: {
           en: 'It ignores the light and reacts only to random sounds',
-          vi: 'Nó bỏ qua ánh đèn và chỉ phản ứng với những âm thanh ngẫu nhiên',
+          vi: 'Neuron bỏ qua ánh đèn và chỉ phản ứng với âm thanh ngẫu nhiên',
         },
       },
     ],
     answer: 'no-reaction',
     explanation: {
-      en: 'Once the light predicts the juice, the burst shifts to the light. When the juice arrives right on time, it matches what was predicted, so the neuron does not react.',
-      vi: 'Khi ánh đèn đã báo trước nước quả, loạt xung chuyển sang lúc đèn sáng. Nước quả tới đúng như dự đoán thì không có bất ngờ nên neuron không phản ứng.',
+      en: 'Once the light predicts the juice, the burst shifts to the light. Juice that arrives right on time is exactly what was predicted, so the neuron does not react.',
+      vi: 'Khi đèn đã báo trước nước quả, loạt xung chuyển sang lúc đèn sáng. Nước quả tới đúng như dự đoán thì không có gì bất ngờ, nên neuron không phản ứng.',
     },
   },
 ]);

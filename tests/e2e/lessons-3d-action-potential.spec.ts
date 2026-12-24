@@ -25,7 +25,7 @@ async function openPaused(page: Page) {
 
 /** Moves to a moment and waits until it is drawn. */
 async function goTo(page: Page, time: number) {
-  await page.getByRole('slider', { name: /^(Timeline|Tiến trình)$/ }).fill(String(time));
+  await page.getByRole('slider', { name: /^(Timeline|Thanh thời gian)$/ }).fill(String(time));
   await expect.poll(async () => Math.abs(Number(await stage(page).getAttribute('data-shown')) - time)).toBeLessThan(0.002);
 }
 

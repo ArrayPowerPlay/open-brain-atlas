@@ -376,8 +376,8 @@ describe('about the model', () => {
     const about = screen.getByRole('region', { name: 'Where this model comes from' });
     expect(about).toHaveTextContent('Allen Institute');
     expect(about).toHaveTextContent('Midnight Scan Club');
-    expect(about).toHaveTextContent('Built from two open datasets');
-    expect(about).toHaveTextContent(/folds and the fissures of the cerebellum are an illustration/);
+    expect(about).toHaveTextContent('built it from two open datasets');
+    expect(about).toHaveTextContent(/folds and grooves of the cerebellum are drawn by the computer/);
     expect(about).not.toHaveTextContent('ds002179');
     expect(about).toHaveTextContent(/not for medical use/);
     expect(within(about).getAllByRole('link', { name: 'CC BY 4.0' })[0]).toHaveAttribute(

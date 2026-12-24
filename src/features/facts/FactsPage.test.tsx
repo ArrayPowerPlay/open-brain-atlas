@@ -39,7 +39,7 @@ describe('FactsPage', () => {
       if (fact.kind === 'fact') {
         expect(within(entry).getByRole('heading', { level: 2 })).toHaveTextContent(`Fact ${fact.statement.en}`);
       } else {
-        expect(within(entry).getByRole('heading', { level: 2 })).toHaveTextContent(`Often heard ${fact.claim.en}`);
+        expect(within(entry).getByRole('heading', { level: 2 })).toHaveTextContent(`You often hear ${fact.claim.en}`);
         expect(entry).toHaveTextContent(`In fact ${fact.reality.en}`);
       }
     });
@@ -77,7 +77,7 @@ describe('FactsPage', () => {
     setLanguage('vi');
     render(<FactsPage />);
     expect(screen.getByRole('radio', { name: `Hiểu nhầm ${myths.length}` })).toBeInTheDocument();
-    expect(at(entries(), 0)).toHaveTextContent(`Hay nghe nói ${at(myths, 0).claim.vi}`);
+    expect(at(entries(), 0)).toHaveTextContent(`Bạn hay nghe ${at(myths, 0).claim.vi}`);
     expect(at(entries(), 0)).toHaveTextContent(`Thực ra ${at(myths, 0).reality.vi}`);
     expect(at(entries(), 0)).toHaveTextContent(at(myths, 0).explanation.vi);
   });

@@ -4,7 +4,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 /** The main navigation in either language. Some pages have a second one. */
-export const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ });
+export const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Menu chính)$/ });
 
 /** The button that shows the other tabs. Wide screens do not have it. */
 export const moreButton = (page: Page) => mainNavigation(page).getByRole('button', { name: /^(More|Thêm)$/ });

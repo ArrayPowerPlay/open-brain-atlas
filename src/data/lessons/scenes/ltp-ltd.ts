@@ -8,8 +8,8 @@ export const ltpLtd = defineScene({
   id: 'ltp-ltd',
   title: { en: 'Stronger or weaker synapses (LTP/LTD)', vi: 'Synapse mạnh lên, yếu đi (LTP/LTD)' },
   description: {
-    en: 'A synapse on a small spine, with AMPA and NMDA receptors, next to a chart of the response. Strong activity lets in a lot of calcium and adds AMPA receptors, while long, weak activity lets in little and removes some.',
-    vi: 'Một synapse trên gai nhánh có thụ thể AMPA và NMDA, bên cạnh là hình so sánh đáp ứng. Hoạt động mạnh cho nhiều canxi vào và thêm thụ thể AMPA, còn hoạt động yếu, kéo dài cho ít canxi vào và rút bớt thụ thể.',
+    en: 'A synapse on a small bump with AMPA and NMDA receptors, next to a chart of how strongly it responds. Strong activity lets in a lot of calcium and adds AMPA receptors, while weak, drawn-out activity lets in little and removes some.',
+    vi: 'Một synapse trên gai nhánh có thụ thể AMPA và NMDA, bên cạnh là hình so sánh độ lớn đáp ứng. Hoạt động mạnh cho nhiều canxi vào và gắn thêm thụ thể AMPA, còn hoạt động yếu mà kéo dài cho ít canxi vào và rút bớt thụ thể.',
   },
   phases: [
     {
@@ -17,8 +17,8 @@ export const ltpLtd = defineScene({
       seconds: 6.5,
       title: { en: 'Two kinds of receptor', vi: 'Hai loại thụ thể' },
       text: {
-        en: 'This bump on a dendrite, a spine, has two kinds of receptor for chemical signals: AMPA and NMDA.',
-        vi: 'Đây là gai nhánh, một mấu nhỏ trên sợi nhánh. Nó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
+        en: 'This bump on a dendrite is called a spine. It has two kinds of receptor: AMPA and NMDA.',
+        vi: 'Mấu nhỏ trên sợi nhánh này gọi là gai nhánh. Trên đó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
       },
     },
     {
@@ -27,7 +27,7 @@ export const ltpLtd = defineScene({
       title: { en: 'An ordinary signal', vi: 'Một tín hiệu bình thường' },
       text: {
         en: 'The sender releases glutamate, a chemical messenger. AMPA receptors let sodium (Na⁺) in; magnesium (Mg²⁺) plugs the NMDA ones.',
-        vi: 'Neuron gửi thả ra glutamate, một chất mang tin. Thụ thể AMPA cho natri (Na⁺) vào. Thụ thể NMDA thì vẫn bị magiê (Mg²⁺) bịt kín.',
+        vi: 'Neuron gửi thả ra glutamate, một chất dẫn truyền. Thụ thể AMPA cho natri (Na⁺) vào, còn thụ thể NMDA vẫn bị magiê (Mg²⁺) bịt lại.',
       },
     },
     {
@@ -36,7 +36,7 @@ export const ltpLtd = defineScene({
       title: { en: 'Strong activity', vi: 'Hoạt động mạnh' },
       text: {
         en: 'Signals now come thick and fast. The spine turns so positive that Mg²⁺ is pushed out and much calcium (Ca²⁺) enters.',
-        vi: 'Giờ tín hiệu tới dồn dập. Bên trong gai nhánh trở nên dương tới mức đẩy Mg²⁺ ra, và nhiều canxi (Ca²⁺) đi vào.',
+        vi: 'Giờ tín hiệu tới dồn dập. Bên trong gai nhánh dương lên tới mức đẩy bật Mg²⁺ ra, và nhiều canxi (Ca²⁺) đi vào.',
       },
     },
     {
@@ -44,8 +44,8 @@ export const ltpLtd = defineScene({
       seconds: 5,
       title: { en: 'More receptors', vi: 'Thêm thụ thể' },
       text: {
-        en: 'The high Ca²⁺ level sets off reactions that put more AMPA receptors into the membrane.',
-        vi: 'Lượng Ca²⁺ cao khởi động các phản ứng đưa thêm thụ thể AMPA lên màng.',
+        en: 'All that Ca²⁺ sets off reactions that put more AMPA receptors into the membrane.',
+        vi: 'Nhiều Ca²⁺ như vậy khởi động các phản ứng đưa thêm thụ thể AMPA lên màng.',
       },
     },
     {
@@ -53,8 +53,8 @@ export const ltpLtd = defineScene({
       seconds: 5.5,
       title: { en: 'LTP: a bigger response', vi: 'LTP: đáp ứng lớn hơn' },
       text: {
-        en: 'The same glutamate now causes a bigger response. This lasting gain is long-term potentiation (LTP).',
-        vi: 'Vẫn lượng glutamate đó nhưng đáp ứng lớn hơn. Sự tăng lâu dài này gọi là tăng cường dài hạn (LTP).',
+        en: 'The same glutamate now gets a bigger response. This lasting gain is called long-term potentiation (LTP).',
+        vi: 'Vẫn lượng glutamate đó mà đáp ứng lớn hơn. Sự mạnh lên lâu dài này gọi là tăng cường dài hạn (LTP).',
       },
     },
     {
@@ -71,8 +71,8 @@ export const ltpLtd = defineScene({
       seconds: 7,
       title: { en: 'LTD: a smaller response', vi: 'LTD: đáp ứng nhỏ hơn' },
       text: {
-        en: 'The response is now smaller: long-term depression (LTD). It saves synapses from getting stuck at full strength, so learning continues.',
-        vi: 'Đáp ứng nay nhỏ hơn: suy giảm dài hạn (LTD). Nhờ đó synapse không bị kẹt ở mức mạnh nhất và vẫn còn học được.',
+        en: 'The response is now smaller: long-term depression (LTD). It keeps synapses from getting stuck at full strength, so learning can continue.',
+        vi: 'Đáp ứng giờ nhỏ hơn: đó là suy giảm dài hạn (LTD). Nhờ vậy synapse không bị kẹt ở mức mạnh nhất và ta vẫn học tiếp được.',
       },
     },
   ],
@@ -90,20 +90,20 @@ export const ltpLtd = defineScene({
   },
   simplified: [
     {
-      en: 'This is the best-known kind of LTP and LTD, studied mostly in the hippocampus. Other synapses change in other ways, for example by releasing more transmitter.',
-      vi: 'Đây là dạng LTP và LTD được biết rõ nhất, nghiên cứu chủ yếu ở hồi hải mã. Synapse khác có thể thay đổi theo cách khác, chẳng hạn thả nhiều chất dẫn truyền hơn.',
+      en: 'This is the best-known kind of LTP and LTD, studied mostly in the hippocampus. Other synapses change in other ways, for example by releasing more of their messenger chemical.',
+      vi: 'Đây là dạng LTP và LTD được hiểu rõ nhất, chủ yếu nhờ nghiên cứu ở hồi hải mã. Synapse khác có thể thay đổi theo cách khác, chẳng hạn thả ra nhiều chất dẫn truyền hơn.',
     },
     {
-      en: 'Real experiments use many more signals. The numbers of receptors and the sizes of the responses are made up to show the direction.',
-      vi: 'Thí nghiệm thật dùng nhiều tín hiệu hơn hẳn. Số thụ thể và độ lớn đáp ứng ở đây chỉ để cho thấy chiều thay đổi.',
+      en: 'Real experiments use many more signals. The numbers of receptors and the sizes of the responses are made up, only to show which way things change.',
+      vi: 'Thí nghiệm thật dùng nhiều tín hiệu hơn hẳn. Số thụ thể và độ lớn đáp ứng ở đây chỉ để cho thấy chiều thay đổi, không phải số đo.',
     },
     {
-      en: 'Receptors are drawn coming and going right at the synapse, in small bubbles of membrane. Many really enter beside it and then drift in.',
-      vi: 'Ở đây thụ thể tới và rời đi trong các bọc màng nhỏ ngay tại synapse. Thật ra nhiều thụ thể vào màng ở bên cạnh rồi mới trôi tới.',
+      en: 'Receptors are drawn coming and going right at the synapse, in small bubbles of membrane. In reality, many enter next to it and then drift in.',
+      vi: 'Ở đây thụ thể tới và rời đi trong các bọc màng nhỏ ngay tại synapse. Thật ra nhiều thụ thể vào màng ở chỗ bên cạnh rồi mới trôi tới.',
     },
     {
-      en: 'The reactions between Ca²⁺ and the receptors involve many proteins, which are left out here.',
-      vi: 'Từ Ca²⁺ tới việc thêm hay bớt thụ thể còn nhiều protein tham gia, cảnh này lược bỏ.',
+      en: 'Many proteins take part between the arrival of Ca²⁺ and the change in receptors. They are left out here.',
+      vi: 'Từ lúc có Ca²⁺ tới lúc thêm hay bớt thụ thể còn nhiều protein tham gia. Cảnh này lược bỏ phần đó.',
     },
   ],
   sources: ['brainfacts-storing-memories', UTH_PLASTICITY, 'luscher-malenka-ltp-ltd', AMPA_RECEPTORS],

@@ -156,6 +156,12 @@ export const SPINAL_INTERNEURONS = article(
   'Frontiers in Cellular Neuroscience (Zavvarian et al., 2020)',
   7247430,
 );
+/** Section 5: the startle reflex is generated in the brainstem; its primary circuit, through the pons, is only mapped in rats. */
+export const STARTLE_REFLEX = article(
+  'Prepulse Inhibition of the Auditory Startle Reflex Assessment as a Hallmark of Brainstem Sensorimotor Gating Mechanisms',
+  'Brain Sciences (Gómez-Nieto et al., 2020)',
+  7563436,
+);
 export const PYRAMIDAL_CELLS = article(
   'Pyramidal Cells in Prefrontal Cortex of Primates: Marked Differences in Neuronal Structure Among Species',
   'Frontiers in Neuroanatomy (Elston et al., 2011)',

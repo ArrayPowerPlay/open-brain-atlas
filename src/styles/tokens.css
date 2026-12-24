@@ -46,6 +46,8 @@
   --duration-base: 240ms;
   --duration-slow: 600ms;
   --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* For things that push others along: it starts gently as well. */
+  --ease-gentle: cubic-bezier(0.45, 0, 0.2, 1);
 
   /* Stacking order. */
   --layer-raised: 1;
@@ -78,7 +80,7 @@
 
 /* The site has three layouts. Style sheets repeat these conditions, because CSS cannot give them a name:
    - narrow, for phones and tablets: (width < 35rem), (width < 56rem) and (height > 500px)
-   - wide, with room for the five full tab labels in the header: (width >= 56rem)
+   - wide, with room for all seven tabs in the header: (width >= 56rem). Below that some are behind "More"
    - low, for phones held sideways: (height <= 500px) and (width >= 35rem). It has the tabs in a slim header and puts
      things side by side like the wide one, so most rules apply to `(width >= 56rem), (height <= 500px) and (width >= 35rem)`. */
 @media (width >= 56rem) {
@@ -122,6 +124,12 @@
   --color-correct-soft: #ddf0e3;
   --color-wrong: #b3372f;
   --color-wrong-soft: #f9e2df;
+
+  /* Ideas of the past that were partly right, or are still debated. The other two use the quiz colours. */
+  --color-partly: #7d4e00;
+  --color-partly-soft: #f8e9cd;
+  --color-debated: #5a48b4;
+  --color-debated-soft: #e7e3f8;
 
   /* 3D brain: regions that are not in focus, white matter, and the soft shadow below. */
   --brain-muted: #d8cfc9;
@@ -184,6 +192,11 @@
   --color-correct-soft: #14392f;
   --color-wrong: #f0948a;
   --color-wrong-soft: #472433;
+
+  --color-partly: #f2c178;
+  --color-partly-soft: #40311f;
+  --color-debated: #b9b0ff;
+  --color-debated-soft: #2b2a5e;
 
   --brain-muted: #8d8a8b;
   --brain-white-matter: #d9d2c8;

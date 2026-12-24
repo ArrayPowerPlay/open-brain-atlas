@@ -63,6 +63,52 @@ export function SparkIcon() {
   );
 }
 
+/** A clock whose hand is turned back. */
+export function HistoryIcon() {
+  return (
+    <Icon>
+      <path d="M4 5v4.5h4.5M4.4 9.3a8.2 8.2 0 1 1-.5 4.2M12 7.8v4.6l3 1.8" />
+    </Icon>
+  );
+}
+
+/** Three dots: more choices. */
+export function MoreIcon() {
+  return (
+    <Icon>
+      <path d="M5.5 12h.01M12 12h.01M18.5 12h.01" strokeWidth="3.4" />
+    </Icon>
+  );
+}
+
+/** A disc of which one half is filled: partly right. */
+export function PartlyIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="7.6" />
+      <path d="M12 4.4a7.6 7.6 0 0 0 0 15.2Z" fill="currentColor" />
+    </Icon>
+  );
+}
+
+/** Two arrows pulling apart: not settled. */
+export function DebatedIcon() {
+  return (
+    <Icon>
+      <path d="M10 5.5 5.5 10l4.5 4.5M5.5 10h13M14 9.5l4.5 4.5-4.5 4.5M18.5 14h-13" />
+    </Icon>
+  );
+}
+
+/** Two arrows to opposite corners: show it larger. */
+export function EnlargeIcon() {
+  return (
+    <Icon>
+      <path d="M13.5 5H19v5.5M10.5 19H5v-5.5M19 5l-5.8 5.8M5 19l5.8-5.8" />
+    </Icon>
+  );
+}
+
 /** A light bulb. */
 export function FactsIcon() {
   return (

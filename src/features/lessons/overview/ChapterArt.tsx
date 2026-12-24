@@ -27,7 +27,7 @@ interface Cell {
  * Glass tubes that melt into each other and into the cell bodies they belong to. Everything is drawn three times, each
  * time thinner: the bright edge, the wall behind it and the dark inside.
  */
-function Tubes({ strands, cells = [] }: { strands: readonly Strand[]; cells?: readonly Cell[] }) {
+export function Tubes({ strands, cells = [] }: { strands: readonly Strand[]; cells?: readonly Cell[] }) {
   const id = useId();
   return (
     <g className={styles.shine}>
@@ -79,7 +79,7 @@ function Distance({ strands }: { strands: readonly Strand[] }) {
 }
 
 /** Starts of dendrites, evenly around a cell body except where the axon leaves. */
-const around = ({ x, y, radius }: Cell, angles: readonly number[], length: number, width: number, forks = 2) =>
+export const around = ({ x, y, radius }: Cell, angles: readonly number[], length: number, width: number, forks = 2) =>
   angles.map((angle) => ({
     x: x + Math.cos((angle * Math.PI) / 180) * radius * 0.8,
     y: y + Math.sin((angle * Math.PI) / 180) * radius * 0.8,

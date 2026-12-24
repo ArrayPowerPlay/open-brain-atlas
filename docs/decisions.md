@@ -322,3 +322,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Ở mọi cỡ màn hình, nút nằm ngay dưới ô tìm kiếm, thẳng mép trái với ô đó**, theo yêu cầu của chủ dự án.
 - **Nút ẩn khi danh sách vùng hay kết quả tìm kiếm đang mở**, vì quầng sáng của nút lem ra ngoài mép danh sách.
 - **Trên màn rộng, khi mở bảng thông tin, não nằm giữa cột tìm kiếm và bảng** để nút không đè lên não.
+
+## Tab "Lịch sử" (2026-12-24)
+
+- **Mỗi thời kỳ là một neuron, mỗi mốc là một nút trên sợi trục.** Tín hiệu màu cam đuổi theo chỗ đang đọc, nên người xem luôn biết mình ở đâu.
+- **Mặc định gọn:** mỗi mốc chỉ có năm, tên, nhãn, ảnh và vài câu. "Đúng sai ở đâu, và ngày nay", nguồn và link nằm trong phần mở ra.
+- **Mở một mốc thì địa chỉ đổi để chia sẻ được**, nhưng không thêm bước Back. Link thẳng tới mốc đang bị lọc ẩn thì bộ lọc tự xoá.
+- **Thanh điều hướng đã tính cho 7 tab:** điện thoại hiện 4 tab và nút "Thêm"; từ 896px một hàng nhãn ngắn, từ 1152px nhãn đầy đủ.
+- **Đúng/sai luôn có biểu tượng và chữ**, không chỉ màu.
+- Hai ảnh còn chút ngờ về giấy phép (Sperry, fMRI của Haxby) đã được cân nhắc và giữ lại; lý do ở `docs/content-review.md`.

@@ -174,3 +174,83 @@ vì trang web của PMC yêu cầu kiểm tra trình duyệt với truy cập t�
 Đọc lại cho các cảnh này: BrainFacts "storing memories", Neuronal Dynamics 19.1, Feldman (STDP).
 Lüscher & Malenka lần này chỉ mở được phần tóm tắt. Bản PDF của Schultz, Dayan & Montague 1997 lần này không
 đọc được chữ, nên cảnh 8 dựa vào Schultz 2016, bài có in lại hình của bài 1997.
+
+## Nguồn của tab Lịch sử (2026-12-23)
+
+Trang web tải bằng script với tên khách chung chung; bài PMC đọc qua Europe PMC. “Trích đoạn” nghĩa là chỉ đọc những câu và đoạn
+liên quan tới ý được viết, không đọc trọn bài. Trang mô tả của từng ảnh đã được mở đọc (nguồn, tác giả, giấy phép); xem `CREDITS.md`.
+Lần soát độc lập đã đọc lại các đoạn liên quan của mọi nguồn trong bảng, trừ những chỗ ghi ở `docs/content-review.md`.
+
+| Nguồn | Link | Đã đọc |
+|---|---|---|
+| Edwin Smith papyrus (van Middendorp 2010) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2989268/> | Trích đoạn: niên đại, vài ca, kết luận |
+| Wikipedia, Edwin Smith Papyrus | <https://en.wikipedia.org/wiki/Edwin_Smith_Papyrus> | Trích đoạn: niên đại, màng não, bề mặt não, dịch não tuỷ, liệt, cách chữa |
+| Hippocrates, On the Sacred Disease | <https://classics.mit.edu/Hippocrates/sacred.html> | Trích đoạn: não là nguồn của vui buồn, đờm và mật |
+| Aristotle, Parts of Animals II | <https://classics.mit.edu/Aristotle/parts_animals.2.ii.html> | Phần 7: não làm dịu sức nóng của tim |
+| Reynolds 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7304406/> | Trích đoạn về Plato, Aristotle, Galen, Fritsch và Hitzig |
+| SEP, Galen | <https://plato.stanford.edu/entries/galen/> | Trích đoạn về não, nơi điều khiển, thí nghiệm trên động vật |
+| Xiang & Venkatesan 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9877481/> | Trích đoạn về rete mirabile, Berengario, Vesalius |
+| Rocca 1997 (Galen và não thất) | <https://doi.org/10.1080/09647049709525710> | **Chỉ tóm tắt** |
+| Tbakhi & Amr 2007 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6074172/> | Trích đoạn về thị giác và mắt |
+| Wikipedia, Ibn al-Haytham | <https://en.wikipedia.org/wiki/Ibn_al-Haytham> | Trích đoạn: niên đại sách, nhìn hoàn tất trong não, ảnh xuôi chiều |
+| Aaen-Stockdale 2008 | <https://doi.org/10.1068/p5940> | **Chỉ tóm tắt** |
+| Nguồn gốc câu của Lý Thời Trân (Religions 2025) | <https://www.mdpi.com/2077-1444/16/12/1476/html> | Tóm tắt, mở đầu, đoạn điểm lại tranh luận; không đọc hết phần Đạo giáo |
+| Birch 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7906889/> | Các đoạn nói về não và “nguyên thần” |
+| Engelhardt 2021 (Descartes) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8283885/> | Trích đoạn: năm xuất bản, tuyến H, tinh khí |
+| Caron 2015 (Willis) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4595957/> | Trích đoạn về Descartes và Steno |
+| Wikipedia, Pineal gland | <https://en.wikipedia.org/wiki/Pineal_gland> | Trích đoạn về melatonin |
+| National MagLab, Luigi Galvani | <https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/luigi-galvani/> | Trích đoạn: thí nghiệm, năm 1791, Volta |
+| Từ điện động vật tới kênh ion (Biomolecules 2024) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11202063/> | Trích đoạn về Galvani, Volta, sợi thần kinh mực |
+| Piccolino 1998 | <https://doi.org/10.1016/S0361-9230(98)00026-4> | **Chỉ tóm tắt** |
+| Parker Jones 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6143440/> | Tóm tắt và vài đoạn mở đầu |
+| Bauerle 2026 (não tướng học) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13526536/> | Tóm tắt, phần về Gall, Spurzheim |
+| Smithsonian, Phineas Gage | <https://www.smithsonianmag.com/history/phineas-gage-neurosciences-most-famous-patient-11390067/> | Trích đoạn: Harlow, Macmillan, Chile, năm mất, tấm ảnh |
+| Van Horn 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3353935/> | Tóm tắt, mở đầu, đoạn về vùng tổn thương |
+| Auffret 2026 | <https://doi.org/10.1080/0964704X.2025.2592020> | **Chỉ tóm tắt** |
+| Nasios 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6679886/> | Tóm tắt, mô hình kinh điển |
+| Dronkers 2007 | <https://doi.org/10.1093/brain/awm042> | **Chỉ tóm tắt** |
+| Engelhardt 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6601299/> | Trích đoạn về Broca, Leborgne, Lelong, Dax |
+| García-Lorenzo 2025 (Cajal) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12568619/> | Tóm tắt, mở đầu, đoạn về năm 1888 |
+| NobelPrize.org 1906 | <https://www.nobelprize.org/prizes/medicine/1906/article/> | Trích đoạn về đề cử và thuyết lưới |
+| Ghosh 2020 (Golgi) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7769101/> | Tóm tắt, mở đầu |
+| Torres-Pérez 2026 (Estable) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13874221/> | Trích đoạn: kính hiển vi điện tử, bài năm 1954 về chỗ hai neuron gặp nhau |
+| Kettenmann 2025 (tế bào hỗ trợ) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11920685/> | Trích đoạn: khoảng năm 1900, kênh nối giữa tế bào hình sao |
+| Zilles 2018 (Brodmann) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6202576/> | Trích đoạn: đời, bản đồ, quan điểm về chức năng |
+| Hansson 2025 (vợ chồng Vogt) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12498338/> | **Tóm tắt và mở đầu** |
+| Loewi, Nobel Lecture | <https://www.nobelprize.org/prizes/medicine/1936/loewi/lecture/> | Phần đầu và đoạn về “chất vagus” |
+| Linda Hall Library, Otto Loewi | <https://www.lindahall.org/about/news/scientist-of-the-day/otto-loewi/> | Trích đoạn: giấc mơ, năm 1938 |
+| Bechtel 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10600054/> | Trích đoạn về Loewi, “súp” và “tia lửa”, Eccles |
+| Caeira 2023 (Berger) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10756801/> | Trích đoạn: 1924, 1929, alpha, Adrian, năm 1935 |
+| Zeidman 2014 (Berger và Quốc xã) | <https://doi.org/10.1177/0883073813486558> | **Chỉ tóm tắt** |
+| Coenen & Zayachkivska 2013 (Beck) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3902832/> | Trích đoạn về Caton, Beck, Berger |
+| Phillips 2026 (nguồn của EEG) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12903115/> | Mở đầu: công dụng, nguồn gốc tín hiệu |
+| Mehta 2024 (Moniz) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11578627/> | Tóm tắt, đoạn về tác hại và đồng ý của người bệnh |
+| NobelPrize.org 1949, bài về Moniz | <https://www.nobelprize.org/prizes/medicine/1949/moniz/article/> | Phần lớn các đoạn về Moniz, Freeman, tác hại, thuốc 1952 |
+| Gordon 2023 (homunculus) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10172144/> | Tóm tắt, mở đầu |
+| Isitan 2020 | <https://doi.org/10.1016/j.eplepsyres.2020.106363> | **Chỉ tóm tắt** |
+| Hodgkin & Huxley 1952 | <https://doi.org/10.1113/jphysiol.1952.sp004764> | **Chỉ xác nhận tên bài** (không có tóm tắt) |
+| Wikipedia, Hodgkin–Huxley model | <https://en.wikipedia.org/wiki/Hodgkin%E2%80%93Huxley_model> | Mở đầu, các thành phần của mô hình |
+| Korngreen 2026 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13336477/> | Tóm tắt, mở đầu |
+| Squire 2009 (H.M.) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2649674/> | Đã đọc nửa đầu ở lần trước (xem trên); lần này Europe PMC lỗi 500 |
+| Annese 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3916843/> | Tóm tắt, mở đầu |
+| Hubel & Wiesel 1959 | <https://doi.org/10.1113/jphysiol.1959.sp006308> | **Chỉ xác nhận tên bài** (không có tóm tắt) |
+| NobelPrize.org 1981, thông cáo | <https://www.nobelprize.org/prizes/medicine/1981/press-release/> | Phần lớn thông cáo |
+| Barwich 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12381405/> | Tóm tắt và các đoạn về Hubel, Wiesel, Penfield |
+| DiCarlo 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3306444/> | **Chỉ tóm tắt** |
+| de Haan 2020 (não chia đôi) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7305066/> | Tóm tắt, mở đầu, đoạn mô tả thí nghiệm |
+| Nature 2012, A tale of two halves | <https://www.nature.com/articles/483260a> | Trích đoạn |
+| Pinto 2017 | <https://doi.org/10.1093/brain/aww358> | **Chỉ tóm tắt** |
+| Nielsen 2013 (não trái, não phải) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3743825/> | **Chỉ tóm tắt** ở lần này |
+| Bliss & Lømo 1973 | <https://doi.org/10.1113/jphysiol.1973.sp010273> | **Chỉ tóm tắt** |
+| Lømo 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11626224/> | Trích đoạn: 1966, 1968, Hebb, lần không lặp lại được |
+| LTP 50 năm (2024) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11343267/> | Mở đầu và đoạn về vai trò với hành vi |
+| Ogawa 1990 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC55275/> | **Chỉ tóm tắt** |
+| Logothetis 2008 | <https://doi.org/10.1038/nature06976> | **Chỉ tóm tắt** |
+| Eklund 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/> | **Chỉ tóm tắt**; đã xác nhận có đính chính (doi 10.1073/pnas.1612033113) nhưng chưa đọc bản đính chính |
+| Wikipedia, fMRI | <https://en.wikipedia.org/wiki/Functional_magnetic_resonance_imaging> | Phần lịch sử |
+| Boyden 2005 | <https://doi.org/10.1038/nn1525> | **Chỉ tóm tắt** |
+| Li & Roth 2026 (Nobel 2026) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13869429/> | Phần lớn các đoạn chính |
+| Dorkenwald 2024 (FlyWire) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842/> | Tóm tắt, mở đầu |
+| White 1986 (C. elegans) | <https://doi.org/10.1098/rstb.1986.0056> | **Chỉ tóm tắt** |
+| Video TED-Ed về H.M. | <https://www.youtube.com/watch?v=KkaXNvzE4pk> | Xác nhận qua oEmbed, **chỉ đọc phần giới thiệu**, chưa xem |
+| Video Nature về quang di truyền | <https://www.youtube.com/watch?v=I64X7vHSHOE> | Xác nhận qua oEmbed, **chỉ đọc phần giới thiệu**, chưa xem |

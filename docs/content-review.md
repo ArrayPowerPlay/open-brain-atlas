@@ -204,3 +204,61 @@ Chỉ có tóm tắt: PMC18253, 2895137, 3768102, 6577662. Không có cả tóm 
 Không mở được: NINDS và hai trang MSU (trả 403 cho script, không tìm đường vòng). PDF không trích được chữ: Allen & Lyons 2018, Schultz, Dayan & Montague 1997.
 
 Phần `src/data/resources` (tóm tắt link) và `src/data/lessons` không nằm trong lần soát này.
+
+# Soát tab Lịch sử (2026-12-23)
+
+Người soát không tham gia viết phần này. Cách làm: tải lại nguồn được dẫn, tìm đoạn đỡ cho từng ý (không đọc trọn bài dài); mở trang mô tả
+của cả 24 ảnh và mở từng file ảnh; so hai ngôn ngữ. Kết quả: 24 mốc giữ nguyên nhãn đúng/sai, 0 mốc bỏ. 7 mốc đạt, 17 mốc có sửa
+(chữ, nguồn hoặc ảnh).
+
+| Mốc | Kết quả | Vì sao |
+|---|---|---|
+| `edwin-smith-papyrus` | **Sửa** chữ | Thịt sống được dùng để cầm máu, không phải đắp vết thương nói chung |
+| `brain-or-heart` | Đạt | Khớp bản dịch Hippocrates, Aristotle và Reynolds 2020 |
+| `galen-nerves` | **Sửa** chữ, thêm nguồn | Thí nghiệm trong nguồn là thắt tuỷ sống. Ý về não thất trước đó không có link (Rocca 1997) |
+| `ibn-al-haytham-vision` | Đạt | Khớp nguồn; ý phản bác danh xưng “người sáng lập” khớp tóm tắt Aaen-Stockdale |
+| `li-shizhen-brain` | **Thêm nguồn** | Trước chỉ dựa một bài. Birch 2021 cho góc nhìn khác (có thể do ảnh hưởng phương Tây); tóm tắt Okuno 2011 cũng nói ý này đến từ Đạo giáo |
+| `descartes-pineal` | Đạt | Năm 1662, tuyến H, nhận xét của Steno đều khớp |
+| `galvani-animal-electricity` | **Sửa** chữ | Người phụ tá là người chạm dao mổ, không phải một mình Galvani. Piccolino không được giới thiệu là “nhà sử học” nữa vì chưa kiểm |
+| `gall-phrenology` | Đạt | Tính tự phụ, trí nhớ từ ngữ, gần sáu nghìn người ở nghiên cứu 2018 đều có trong nguồn |
+| `phineas-gage` | Đạt | Khớp Smithsonian, Van Horn, Auffret |
+| `broca-language` | **Sửa** một câu tiếng Việt | Ý khớp nguồn; “công đầu” đổi thành “công lao” cho đúng nghĩa |
+| `cajal-neuron-doctrine` | **Sửa** chữ, thêm 2 nguồn | Ý về khe giữa hai tế bào và về tế bào hình sao trước đó không có nguồn |
+| `brodmann-map` | **Sửa** chữ | Điều Brodmann bác bỏ là một khả năng phức tạp nằm gọn trong một vùng. Khác biệt giữa người với người có trong Zilles 2018 |
+| `loewi-chemical-signal` | **Đổi ảnh** | Xem bảng ảnh. Giấc mơ: “chỉ có lời của ông” là công bằng, khớp Linda Hall |
+| `berger-eeg` | **Sửa** chữ, thêm nguồn | Toà xét *kháng cáo* về triệt sản; tác giả nói động cơ không chắc. Câu “ngày nay” có thêm nguồn (Phillips 2026) |
+| `lobotomy` | **Sửa** chữ | Tên tiếng Việt thiếu ý “cách chữa bệnh”, và phẫu thuật cắt đường nối chứ không cắt bỏ thuỳ. “Quá đông” đổi thành “đầy” ở bản tiếng Anh |
+| `penfield-homunculus` | **Sửa** chữ, **đổi ảnh** | Bản đồ gồm cả cảm giác, không chỉ cử động |
+| `hodgkin-huxley` | Đạt | Thứ tự natri vào trước, kali ra sau có trong PMC11202063. Bài gốc 1952 chỉ xác nhận được tên |
+| `patient-hm` | **Sửa** chữ, **đổi ảnh** | “Phần lớn hồi hải mã” quá mạnh so với Annese 2014 |
+| `hubel-wiesel-vision` | **Sửa** chữ, thêm nguồn, **đổi ảnh** | Câu “ngày nay” nay dựa vào DiCarlo 2012 |
+| `split-brain` | **Sửa** chữ, thêm nguồn | Không có nguồn nói lời đồn “não trái, não phải” sinh ra từ các thí nghiệm này; nay chỉ nói nó đi quá bằng chứng (Nielsen 2013) |
+| `ltp-discovery` | **Sửa** chữ | Tóm tắt gốc: 30 phút tới 10 giờ. “Một trong những cách chính để não học” là quá lời. Tên tiếng Việt nay giống bài học |
+| `fmri-bold` | Đạt | Khớp Ogawa, Eklund, Wikipedia. Bản đính chính của Eklund vẫn chưa đọc được (Europe PMC lỗi 500) |
+| `optogenetics` | **Sửa** chữ, **đổi ảnh** | Nguồn nói nhóm khác, có Herlitze, làm cùng lúc |
+| `fly-connectome` | **Sửa** chữ, **đổi ảnh** | Bản đồ cho thấy đường đi có thể có, chưa phải tín hiệu; 1986 là năm công bố |
+
+## Câu hỏi về Berger và Quốc xã
+
+Caeira 2023 kể Berger bị buộc dừng nghiên cứu năm 1935. Zeidman 2014 viết ông góp tiền cho SS, giúp chọn người kế nhiệm theo Quốc xã và tự nguyện
+ngồi toà. Hai bài không loại trừ nhau ở mọi điểm. Trang dẫn cả hai và nói rõ điều nào đến từ nghiên cứu nào. Zeidman mới chỉ đọc được tóm tắt.
+
+## Ảnh
+
+18 ảnh giữ, 6 ảnh đổi. Mọi ảnh mới đều đã mở trang gốc.
+
+| Ảnh cũ | Lý do bỏ | Ảnh mới | Giấy phép |
+|---|---|---|---|
+| Loewi, chân dung Nobel 1936 | Hãng Ernst & Hilscher ở Vienna; Hilscher mất năm 1964 nên có thể còn bản quyền ở châu Âu | Loewi cạnh thiết bị, Viện Dược lý Graz | CC BY-SA 3.0 DE, Commons có lưu thư đồng ý |
+| Homunculus vẽ lại | Phỏng theo hình trong sách Penfield 1950, có thể còn bản quyền; chữ và nét bị cụt | Bản đồ vỏ não vận động trong sách Ranson 1920, cắt sát dải vận động | Phạm vi công cộng (sách Mỹ 1920; Ranson mất 1942; không rõ người vẽ) |
+| Hồi hải mã, mô hình xám | Chữ tiếng Anh quá nhỏ | Hồi hải mã cạnh cá ngựa, L. Seress | CC BY-SA 3.0, Commons có lưu thư đồng ý |
+| Sơ đồ Hubel–Wiesel | Ghi “own work” nhưng trông như quét từ sách | Chân dung Torsten Wiesel 2011 | CC BY-SA 4.0 |
+| Áp phích quang di truyền | Nhiều chữ nhỏ | Tảo lục *Chlamydomonas*, Dartmouth | Phạm vi công cộng |
+| Hệ thần kinh ruồi MaleCNS 2026 | Không phải bộ FlyWire 2024 mà mốc này kể | Não ruồi FlyWire, hình 1a của Dorkenwald 2024 | CC BY 4.0 |
+
+Còn chút ngờ: trang của ảnh Sperry (Thư viện Y khoa Mỹ) chỉ nói thư viện “tin là” thuộc phạm vi công cộng, không rõ người chụp. Ảnh fMRI là hình trong bài
+Haxby 2001; Commons coi là tác phẩm của cơ quan chính phủ Mỹ vì tác giả đều ở NIMH. Hai ảnh này giữ lại.
+
+## Chưa mở được
+
+Squire 2009 (Europe PMC lỗi 500, lần trước đã đọc nửa đầu); toàn văn các bài ghi “chỉ tóm tắt” trong `docs/link-check.md`; hai video chưa xem.

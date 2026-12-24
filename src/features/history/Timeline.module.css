@@ -1,0 +1,108 @@
+/* Styles for Timeline. The fibre runs along the left edge; its parts are drawn by FibrePiece and EraCell. */
+
+.timeline {
+  --fibre-rim: color-mix(in srgb, var(--glass-rim) 80%, var(--color-bg));
+  --fibre-core: color-mix(in srgb, var(--glass-body) 75%, var(--color-bg));
+  --fibre-x: 0.875rem;
+  /* Height of a knot, from the top of its event. Half a line of the year. */
+  --event-knot: 0.875rem;
+  --cell-size: 4.5rem;
+  --indent: calc(2 * var(--fibre-x) + var(--space-3));
+
+  position: relative;
+  margin-bottom: 5.25rem;
+  container-type: inline-size;
+}
+
+.head {
+  --knot-y: 3.5rem;
+  --knot-y-next: var(--event-knot);
+
+  position: relative;
+  display: flex;
+  height: 7rem;
+  align-items: center;
+  /* Clear of the dendrites. */
+  padding-left: calc(var(--indent) + var(--space-3));
+}
+
+/* A quiet light behind the cell gives the page some depth. */
+.head::before {
+  position: absolute;
+  top: 50%;
+  left: var(--fibre-x);
+  width: min(30rem, 100cqi);
+  height: 15rem;
+  translate: -30% -50%;
+  background: var(--stage-depth);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.head h2 {
+  position: relative;
+  scroll-margin-top: calc(var(--bar-clearance) + 1.5rem);
+}
+
+.head h2:focus {
+  outline: none;
+}
+
+.era > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.era > ol > li {
+  --knot-y: var(--event-knot);
+
+  position: relative;
+  padding: 0 0 var(--space-8) var(--indent);
+}
+
+/* The moving signal: a short, bright stretch of light. The script moves its centre along the fibre. */
+.signal {
+  position: absolute;
+  top: -0.9375rem;
+  left: calc(var(--fibre-x) - 0.25rem);
+  z-index: calc(var(--layer-raised) + 1);
+  width: 0.5rem;
+  height: 1.875rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(var(--scene-signal), var(--scene-signal-core) 45%, var(--scene-signal-core) 80%, var(--scene-signal));
+  box-shadow:
+    0 0 8px 2px color-mix(in srgb, var(--scene-signal) 75%, transparent),
+    0 0 26px 7px color-mix(in srgb, var(--scene-signal) 45%, transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@container (width >= 38rem) {
+  .head {
+    --cell-size: 6.25rem;
+
+    height: 8.5rem;
+    --knot-y: 4.25rem;
+
+    padding-left: calc(var(--indent) + var(--space-7));
+  }
+
+  .era > ol > li {
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (width >= 44rem) {
+  .timeline {
+    --fibre-x: 2.25rem;
+    --indent: 5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .timeline .head {
+    --cell-size: 7.5rem;
+  }
+}

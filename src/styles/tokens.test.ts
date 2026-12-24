@@ -57,6 +57,8 @@ const PAIRS: [front: string, grounds: string[], least: number][] = [
   ['--color-on-accent', ['--color-accent', '--color-accent-hover'], 4.5],
   ['--color-correct', ['--color-bg', '--color-surface', '--color-correct-soft'], 4.5],
   ['--color-wrong', ['--color-bg', '--color-surface', '--color-wrong-soft'], 4.5],
+  ['--color-partly', ['--color-bg', '--color-surface', '--color-partly-soft'], 4.5],
+  ['--color-debated', ['--color-bg', '--color-surface', '--color-debated-soft'], 4.5],
   ['--color-border-strong', ['--color-bg', '--color-surface'], 3],
   ['--color-focus', ['--color-bg', '--color-surface', '--color-surface-muted'], 3],
   ['--glass-rim', ['--color-bg', '--color-surface'], 3],

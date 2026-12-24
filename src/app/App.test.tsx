@@ -51,7 +51,7 @@ describe('App', () => {
   it('opens a tab: marks it current, retitles the page, moves focus and scrolls to the top', async () => {
     render(<App />);
     const nav = screen.getByRole('navigation');
-    expect(within(nav).getAllByRole('link')).toHaveLength(5);
+    expect(within(nav).getAllByRole('link')).toHaveLength(6);
     expect(within(nav).getByRole('link', { name: '3D brain' })).toHaveAttribute('aria-current', 'page');
     expect(document.body).toHaveFocus();
 
@@ -63,6 +63,34 @@ describe('App', () => {
     expect(document.title).toMatch(/lessons · Open Brain Atlas/i);
     expect(screen.getByRole('main')).toHaveFocus();
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('keeps the tabs that do not fit on a phone behind “More”, which closes in every usual way', async () => {
+    window.location.hash = '#/quiz';
+    render(<App />);
+    const more = screen.getByRole('button', { name: 'More' });
+    const panel = document.getElementById(more.getAttribute('aria-controls')!)!;
+    expect(within(panel).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      expect.stringContaining('Facts'),
+      expect.stringContaining('Resources'),
+    ]);
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(more).not.toHaveAttribute('aria-current');
+
+    await userEvent.click(more);
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{Escape}');
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(more).toHaveFocus();
+
+    await userEvent.click(more);
+    await userEvent.click(document.body);
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(more);
+    await userEvent.click(within(panel).getByRole('link', { name: 'Resources' }));
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(more).toHaveAttribute('aria-current', 'true'));
   });
 
   it('keeps focus where it is when only the region changes inside the brain tab', async () => {

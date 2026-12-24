@@ -1,7 +1,8 @@
 /**
  * End-to-end tests for the site frame: tabs, history, language, theme and small screens.
  */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { mainNavigation, moreButton, showTab } from './support/navigation.ts';
 import { LOW_SCREENS, waitForStillScene } from './support/scene.ts';
 import { chooseTheme } from './support/theme.ts';
 
@@ -10,28 +11,23 @@ const TAB_CONTENTS = {
   '#/': 'canvas',
   '#/lessons': 'main ol a',
   '#/quiz': 'main a[href^="#/quiz/"]',
+  '#/history': 'main article h3',
   '#/facts': 'main article a[href*="mcgovern.mit.edu"]',
   '#/resources': 'main article a[href*="deepmind.google"]',
 };
 
-/** The main navigation in either language. A lesson scene has a second one. */
-const mainNavigation = (page: Page) => page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ });
-
-/** Returns the navigation link of a tab by its accessible name. */
-const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true });
-
 test('tabs open pages and the back button returns to the previous one', async ({ page }) => {
   await page.goto('./#/resources');
-  await expect(tab(page, 'Resources')).toHaveAttribute('aria-current', 'page');
+  await expect(await showTab(page, 'Resources')).toHaveAttribute('aria-current', 'page');
 
-  await tab(page, 'Lessons').click();
+  await (await showTab(page, 'Lessons')).click();
   await expect(page).toHaveURL(/#\/lessons$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/lessons/i);
-  await tab(page, 'Quiz').click();
+  await (await showTab(page, 'Quiz')).click();
   await expect(page).toHaveTitle(/quiz/i);
 
   await page.goBack();
-  await expect(tab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
+  await expect(await showTab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/lessons/i);
   await page.goBack();
   await expect(page).toHaveURL(/#\/resources$/);
@@ -39,7 +35,7 @@ test('tabs open pages and the back button returns to the previous one', async ({
 
 test('an address from before the tab was called Lessons still opens its scene', async ({ page }) => {
   await page.goto('./#/neuron/synapse');
-  await expect(tab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
+  await expect(await showTab(page, 'Lessons')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crossing a synapse');
   await expect(page.getByRole('navigation', { name: 'Scenes' }).locator('[aria-current]')).toHaveAttribute('href', '#/lessons/synapse');
 
@@ -51,10 +47,10 @@ test('an address from before the tab was called Lessons still opens its scene', 
 
 test('an unknown address opens the 3D brain and does not trap the back button', async ({ page }) => {
   await page.goto('./#/facts');
-  await expect(tab(page, 'Facts & myths')).toHaveAttribute('aria-current', 'page');
+  await expect(await showTab(page, 'Facts & myths')).toHaveAttribute('aria-current', 'page');
   await page.evaluate(() => (window.location.hash = '#/nope'));
   await expect(page).toHaveURL(/#\/$/);
-  await expect(tab(page, '3D brain')).toHaveAttribute('aria-current', 'page');
+  await expect(await showTab(page, '3D brain')).toHaveAttribute('aria-current', 'page');
   await page.goBack();
   await expect(page).toHaveURL(/#\/facts$/);
 });
@@ -74,12 +70,12 @@ test('the skip link is the first stop and jumps to the content without changing 
 test('the chosen language is remembered after a reload', async ({ page }) => {
   await page.goto('./#/facts');
   await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
-  await expect(tab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
+  await expect(await showTab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
   await page.reload();
-  await expect(tab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
+  await expect(await showTab(page, 'Sự thật & hiểu nhầm')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
   await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
-  await expect(tab(page, 'Facts & myths')).toBeVisible();
+  await expect(await showTab(page, 'Facts & myths')).toBeVisible();
 });
 
 for (const [locale, lang] of [['vi-VN', 'vi'], ['en-GB', 'en'], ['fr-FR', 'en']] as const) {
@@ -88,7 +84,7 @@ for (const [locale, lang] of [['vi-VN', 'vi'], ['en-GB', 'en'], ['fr-FR', 'en']]
     test(`starts in ${lang}`, async ({ page }) => {
       await page.goto('./#/facts');
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      await expect(tab(page, lang === 'vi' ? 'Tài liệu' : 'Resources')).toBeVisible();
+      await expect(await showTab(page, lang === 'vi' ? 'Tài liệu' : 'Resources')).toBeVisible();
     });
   });
 }
@@ -128,7 +124,7 @@ test('a tab whose code cannot be downloaded offers a reload', async ({ page }) =
   await page.goto('./#/facts');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.route('**/*.js', (route) => route.abort());
-  await tab(page, 'Quiz').click();
+  await (await showTab(page, 'Quiz')).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await page.unroute('**/*.js');
   await page.getByRole('button', { name: 'Reload page' }).click();
@@ -146,17 +142,21 @@ for (const width of [390, 320]) {
           await expect(page.locator(content).first()).toBeAttached();
           if (hash === '#/') await waitForStillScene(page);
           const links = mainNavigation(page).getByRole('link');
-          await expect(links).toHaveCount(5);
+          await expect(links).toHaveCount(4);
           await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
           );
           expect(overflow, hash).toBeLessThanOrEqual(0);
 
-          for (const control of [...(await links.all()), ...(await page.getByRole('banner').getByRole('button').all())]) {
+          await moreButton(page).click();
+          await expect(links).toHaveCount(6);
+          for (const control of [...(await links.all()), moreButton(page), ...(await page.getByRole('banner').getByRole('button').all())]) {
             const box = await control.boundingBox();
             expect(box?.height).toBeGreaterThanOrEqual(44);
             expect(box?.width).toBeGreaterThanOrEqual(44);
+            expect(box!.x).toBeGreaterThanOrEqual(0);
+            expect(box!.x + box!.width).toBeLessThanOrEqual(width);
           }
           const clipped = await links.evaluateAll((all) => all.some((link) => link.scrollWidth > link.clientWidth));
           expect(clipped, `${hash} has clipped labels`).toBe(false);
@@ -184,7 +184,7 @@ for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const)
   for (const locale of ['en-US', 'vi-VN']) {
     test.describe(`a phone held sideways, ${width} by ${height} in ${locale}`, () => {
       test.use({ locale, viewport: { width, height } });
-      test('has all five tabs in a slim header and leaves the rest to the page', async ({ page, isMobile }) => {
+      test('has its tabs in a slim header and leaves the rest to the page', async ({ page, isMobile }) => {
         test.skip(!isMobile, 'The size is set here, so one project is enough');
         await page.goto('./#/facts');
         const header = page.getByRole('banner');
@@ -192,7 +192,10 @@ for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const)
         await page.evaluate(() => document.fonts.ready);
         expect((await header.boundingBox())?.height).toBeLessThanOrEqual(48);
         const links = mainNavigation(page).getByRole('link');
-        await expect(links).toHaveCount(5);
+        // From 896 pixels on, all tabs fit side by side.
+        const hasMore = width < 896;
+        await expect(links).toHaveCount(hasMore ? 4 : 6);
+        await expect(moreButton(page)).toBeVisible({ visible: hasMore });
         const controls = [...(await links.all()), ...(await header.getByRole('button').all())];
         let edge = 0;
         for (const control of controls) {
@@ -214,6 +217,87 @@ for (const [width, height] of [[568, 320], [667, 375], ...LOW_SCREENS] as const)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         await links.nth(2).click();
         await expect(page).toHaveURL(/#\/quiz$/);
+      });
+    });
+  }
+}
+
+for (const [width, height] of [[390, 844], [844, 390]] as const) {
+  test(`“More” opens a panel on the screen, shows that a tab inside is open, and closes in every usual way, ${width} by ${height}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'The size is set here, so one project is enough');
+    await page.setViewportSize({ width, height });
+    await page.goto('./#/quiz');
+    const more = moreButton(page);
+    const inside = mainNavigation(page).getByRole('link', { name: 'Resources' });
+    await expect(more).not.toHaveAttribute('aria-current');
+    await expect(inside).toBeHidden();
+
+    await more.click();
+    await expect(inside).toBeInViewport({ ratio: 1 });
+    for (const link of await page.locator('#more-tabs a').all()) {
+      expect(await link.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+      expect((await link.locator('svg').boundingBox())!.width).toBeGreaterThan(16);
+    }
+    await page.keyboard.press('Escape');
+    await expect(inside).toBeHidden();
+    await expect(more).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(inside).toBeVisible();
+    await page.getByRole('heading', { level: 1 }).click();
+    await expect(inside).toBeHidden();
+
+    await more.click();
+    await page.keyboard.press('Tab');
+    await expect(mainNavigation(page).getByRole('link', { name: 'Facts & myths' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(inside).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/resources$/);
+    await expect(inside).toBeHidden();
+    await expect(more).toHaveAttribute('aria-current', 'true');
+  });
+}
+
+test('“More” also closes with a press on the 3D brain', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Wide screens show every tab');
+  await page.goto('./');
+  await waitForStillScene(page);
+  await moreButton(page).click();
+  const inside = mainNavigation(page).getByRole('link', { name: 'Resources' });
+  await expect(inside).toBeVisible();
+  await page.locator('canvas').click({ position: { x: 40, y: 300 } });
+  await expect(inside).toBeHidden();
+});
+
+for (const width of [896, 1024, 1152, 1440]) {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`${width}px wide in ${locale}`, () => {
+      test.use({ locale, viewport: { width, height: 800 } });
+      test('the header has room for all tabs, and for a seventh one', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'The size is set here, so one project is enough');
+        await page.goto('./#/facts');
+        await expect(page.locator(TAB_CONTENTS['#/facts']).first()).toBeAttached();
+        const links = mainNavigation(page).getByRole('link');
+        await expect(links).toHaveCount(6);
+        // The tab that comes next. Its name is the longest one of a single word or two.
+        await links.nth(1).evaluate((link, name) => {
+          const copy = link.cloneNode(true) as HTMLElement;
+          copy.querySelectorAll('span').forEach((label) => (label.textContent = name));
+          link.after(copy);
+        }, locale === 'vi-VN' ? 'Thí nghiệm' : 'Experiments');
+        await page.evaluate(() => document.fonts.ready);
+        await expect(links).toHaveCount(7);
+        const brand = await page.getByRole('banner').getByRole('link', { name: 'Open Brain Atlas' }).boundingBox();
+        let edge = brand!.x + brand!.width;
+        for (const control of [...(await links.all()), ...(await page.getByRole('banner').getByRole('button').all())]) {
+          const box = (await control.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(edge - 0.5);
+          // One line of text.
+          expect(box.height).toBeLessThanOrEqual(64);
+          edge = box.x + box.width;
+        }
+        expect(edge).toBeLessThanOrEqual(width);
       });
     });
   }

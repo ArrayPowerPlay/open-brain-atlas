@@ -7,18 +7,19 @@ export type Route =
   | { tab: 'brain'; region?: string }
   | { tab: 'lessons'; scene?: string }
   | { tab: 'quiz'; mode?: string }
+  | { tab: 'history'; event?: string }
   | { tab: 'facts' }
   | { tab: 'resources' };
 
 export type TabId = Route['tab'];
 
-/** Allowed shape of region, scene and mode ids: lowercase words joined by hyphens. */
+/** Allowed shape of region, scene, mode and event ids: lowercase words joined by hyphens. */
 const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const ROUTE_PATTERN = new RegExp(`^#/([a-z]+)(?:/(${ID}))?/?$`);
 
 /**
  * Reads a URL hash. Returns null when no page has that address.
- * It does not know which ids exist, so a page must handle an unknown region, scene or mode itself.
+ * It does not know which ids exist, so a page must handle an unknown region, scene, mode or event itself.
  */
 export function parseRoute(hash: string): Route | null {
   if (hash === '' || hash === '#' || hash === '#/') return { tab: 'brain' };
@@ -31,6 +32,8 @@ export function parseRoute(hash: string): Route | null {
       return id ? { tab: 'lessons', scene: id } : { tab: 'lessons' };
     case 'quiz':
       return id ? { tab: 'quiz', mode: id } : { tab: 'quiz' };
+    case 'history':
+      return id ? { tab: 'history', event: id } : { tab: 'history' };
     case 'facts':
     case 'resources':
       return id ? null : { tab: section };
@@ -48,6 +51,8 @@ export function formatRoute(route: Route): string {
       return route.scene ? `#/lessons/${route.scene}` : '#/lessons';
     case 'quiz':
       return route.mode ? `#/quiz/${route.mode}` : '#/quiz';
+    case 'history':
+      return route.event ? `#/history/${route.event}` : '#/history';
     default:
       return `#/${route.tab}`;
   }

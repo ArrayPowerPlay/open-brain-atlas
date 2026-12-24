@@ -1,0 +1,78 @@
+/* Styles for PictureDialog. It fills the screen; the empty space around the picture closes it. */
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-4) var(--page-gutter);
+  overflow-y: auto;
+  border: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: none;
+}
+
+.dialog[open] {
+  display: grid;
+  animation: appear var(--duration-base) var(--ease);
+}
+
+.close {
+  position: fixed;
+  top: var(--space-2);
+  right: max(var(--space-2), calc(var(--page-gutter) - var(--space-2)));
+  z-index: var(--layer-raised);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+}
+
+.figure {
+  display: grid;
+  /* Never wider than the picture, but wide enough to read the text below a narrow one. */
+  width: min(100%, 50rem);
+  margin: auto;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 12rem);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.figure figcaption {
+  display: grid;
+  width: 100%;
+  max-width: var(--measure);
+  gap: var(--space-2);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones held sideways: the text beside the picture. */
+@media (height <= 500px) and (width >= 35rem) {
+  .figure {
+    grid-template-columns: auto minmax(14rem, 1fr);
+    width: min(100%, 56rem);
+    align-items: center;
+    padding-right: var(--tap-target);
+  }
+
+  .figure img {
+    max-height: calc(100dvh - 2 * var(--space-4));
+  }
+}

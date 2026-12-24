@@ -1,5 +1,5 @@
-/* Styles for Header. Phones first; the wide layout starts where all five full labels fit. Phones held sideways have the
-   tabs in the header as well, with short labels. */
+/* Styles for Header. Phones first: four tabs, and "More" with a panel for the others. Phones held sideways have the same
+   in the header. The wide layout starts where seven tabs fit side by side, first with short labels, then with full ones. */
 
 /* No transform, filter or backdrop-filter here: the fixed tab bar inside must stay relative to the screen. */
 .header {
@@ -42,7 +42,51 @@
   border-top: 1px solid var(--color-border);
 }
 
-.tab {
+.more {
+  position: relative;
+  display: grid;
+}
+
+.moreButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.panel,
+.openPanel {
+  position: absolute;
+  right: var(--space-2);
+  bottom: calc(100% + var(--space-2));
+  z-index: var(--layer-overlay);
+  display: grid;
+  width: max-content;
+  min-width: 11rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  transition:
+    opacity var(--duration-fast) var(--ease),
+    translate var(--duration-base) var(--ease);
+}
+
+/* Hidden from everybody, but only after it has faded. Opening shows it at once, so that Tab can go straight in. */
+.panel {
+  transition:
+    opacity var(--duration-fast) var(--ease),
+    translate var(--duration-base) var(--ease),
+    visibility var(--duration-base);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 var(--space-2);
+}
+
+.tab,
+.moreButton {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -58,30 +102,37 @@
   transition: color var(--duration-fast) var(--ease);
 }
 
-.tab:hover {
+.tab:hover,
+.moreButton:hover,
+.moreButton[aria-expanded='true'] {
   color: var(--color-text);
 }
 
-.tab[aria-current] {
+.tab[aria-current],
+.moreButton[aria-current] {
   color: var(--color-accent);
 }
 
 /* The current tab carries a line ending in a dot, like an axon and its terminal. */
 .tab[aria-current]::before,
-.tab[aria-current]::after {
+.tab[aria-current]::after,
+.moreButton[aria-current]::before,
+.moreButton[aria-current]::after {
   position: absolute;
   top: -1px;
   background: currentcolor;
   content: '';
 }
 
-.tab[aria-current]::before {
+.tab[aria-current]::before,
+.moreButton[aria-current]::before {
   left: calc(50% - 14px);
   width: 24px;
   height: 2px;
 }
 
-.tab[aria-current]::after {
+.tab[aria-current]::after,
+.moreButton[aria-current]::after {
   left: calc(50% + 8px);
   width: 6px;
   height: 6px;
@@ -89,12 +140,52 @@
   border-radius: 50%;
 }
 
-.tab:focus-visible {
+.tab:focus-visible,
+.moreButton:focus-visible {
   outline-offset: -4px;
 }
 
 .fullLabel {
   display: none;
+}
+
+/* In the panel: a list of rows with room for the full names. */
+@media (width < 56rem) {
+  .more .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: var(--tap-target);
+    padding-inline: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-md);
+  }
+
+  .more .tab svg {
+    display: block;
+    width: 1.375rem;
+  }
+
+  .more .tab:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .more .tab[aria-current] {
+    background: var(--color-accent-soft);
+  }
+
+  .more .tab[aria-current]::before,
+  .more .tab[aria-current]::after {
+    content: none;
+  }
+
+  .more .fullLabel {
+    display: inline;
+  }
+
+  .more .shortLabel {
+    display: none;
+  }
 }
 
 @media (width >= 56rem), (height <= 500px) and (width >= 35rem) {
@@ -121,36 +212,74 @@
     border: 0;
   }
 
-  .tab {
+  .tab,
+  .moreButton {
+    /* Space on both sides of the label. The line below the current tab is as wide as the label. */
+    --side: var(--space-2);
+
     min-width: var(--tap-target);
-    padding-inline: var(--space-3);
+    padding-inline: var(--side);
     font-size: var(--text-md);
   }
 
-  .tab svg {
+  .nav > .tab svg,
+  .moreButton svg {
     display: none;
   }
 
+  .panel,
+  .openPanel {
+    top: calc(100% + var(--space-1));
+    right: 0;
+    bottom: auto;
+  }
+
   .tab[aria-current]::before,
-  .tab[aria-current]::after {
+  .tab[aria-current]::after,
+  .moreButton[aria-current]::before,
+  .moreButton[aria-current]::after {
     top: auto;
     bottom: 12px;
   }
 
-  .tab[aria-current]::before {
-    left: var(--space-3);
-    width: calc(100% - 2 * var(--space-3) - 4px);
+  .tab[aria-current]::before,
+  .moreButton[aria-current]::before {
+    left: var(--side);
+    width: calc(100% - 2 * var(--side) - 4px);
   }
 
-  .tab[aria-current]::after {
-    right: var(--space-3);
+  .tab[aria-current]::after,
+  .moreButton[aria-current]::after {
+    right: var(--side);
     bottom: 10px;
     left: auto;
     margin: 0;
   }
 }
 
+/* All tabs side by side. */
 @media (width >= 56rem) {
+  .moreButton {
+    display: none;
+  }
+
+  .more,
+  .panel,
+  .openPanel {
+    display: contents;
+    visibility: visible;
+  }
+
+  .tab svg {
+    display: none;
+  }
+}
+
+@media (width >= 72rem) {
+  .tab {
+    --side: var(--space-3);
+  }
+
   .shortLabel {
     display: none;
   }
@@ -165,16 +294,25 @@
     font-size: var(--text-md);
   }
 
-  .tab {
+  .nav > .tab,
+  .moreButton {
     font-size: var(--text-sm);
   }
 
-  .tab[aria-current]::before {
+  .tab[aria-current]::before,
+  .moreButton[aria-current]::before {
     bottom: 7px;
   }
 
-  .tab[aria-current]::after {
+  .tab[aria-current]::after,
+  .moreButton[aria-current]::after {
     bottom: 5px;
+  }
+}
+
+@media (height <= 500px) and (width >= 56rem) {
+  .tab {
+    font-size: var(--text-sm);
   }
 }
 

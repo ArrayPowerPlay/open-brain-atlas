@@ -1,0 +1,13 @@
+/* Styles for EraCell. The parent sets --fibre-x and --knot-y. */
+
+.cell {
+  position: absolute;
+  top: var(--knot-y);
+  left: var(--fibre-x);
+  z-index: var(--layer-raised);
+  width: var(--cell-size);
+  height: var(--cell-size);
+  overflow: visible;
+  translate: -50% -50%;
+  pointer-events: none;
+}

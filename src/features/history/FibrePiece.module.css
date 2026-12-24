@@ -1,0 +1,124 @@
+/* Styles for FibrePiece. The parent is positioned and sets --fibre-x, the centre of the fibre, and --knot-y, the height
+   of the knot. Colours and widths are those of the fibre in the lessons overview. */
+
+.piece,
+.lastPiece {
+  position: absolute;
+  top: var(--knot-y);
+  bottom: calc(-1 * var(--knot-y-next, var(--knot-y)));
+  left: var(--fibre-x);
+  translate: -50% 0;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glow-primary) 40%, transparent));
+  pointer-events: none;
+}
+
+.lastPiece {
+  bottom: 0.625rem;
+}
+
+.piece svg,
+.lastPiece svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rim,
+.core {
+  fill: none;
+  stroke: var(--fibre-rim);
+  stroke-width: 7px;
+  vector-effect: non-scaling-stroke;
+}
+
+.core {
+  stroke: var(--fibre-core);
+  stroke-width: 4px;
+}
+
+/* The part that the signal has passed keeps glowing. The script sets how far down it is shown. */
+.lit {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 -20px 100%);
+}
+
+.lit .rim {
+  stroke: var(--glass-rim);
+}
+
+.lit .core {
+  stroke: color-mix(in srgb, var(--glow-primary) 70%, var(--fibre-core));
+}
+
+.end {
+  position: absolute;
+  bottom: -0.375rem;
+  left: 50%;
+  width: 0.875rem;
+  height: 0.875rem;
+  translate: -50% 0;
+  border: 1.5px solid var(--fibre-rim);
+  border-radius: 50%;
+  background: var(--fibre-core);
+}
+
+/* A bead of glass. --near and --behind come from the script: how close the signal is, and whether it has passed. */
+.knot {
+  --near: 0;
+  --behind: 0;
+
+  position: absolute;
+  top: var(--knot-y);
+  left: var(--fibre-x);
+  z-index: var(--layer-raised);
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: -50% -50%;
+  border: 1.5px solid var(--glass-rim);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow-primary) 30%, transparent);
+}
+
+.knot::before,
+.knot::after {
+  position: absolute;
+  border-radius: 50%;
+  content: '';
+}
+
+/* Light that stays. */
+.knot::before {
+  inset: 0.1875rem;
+  background: var(--glow-primary);
+  opacity: calc(0.15 + 0.75 * var(--behind));
+}
+
+/* The warm light of the signal itself. */
+.knot::after {
+  inset: -1.5px;
+  background: radial-gradient(circle, var(--scene-signal-core) 20%, var(--scene-signal) 75%);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--scene-signal) 35%, transparent),
+    0 0 22px 4px color-mix(in srgb, var(--scene-signal) 60%, transparent);
+  opacity: var(--near);
+}
+
+/* Light behind the cell body of an era while the signal is inside. */
+.cell {
+  --near: 0;
+
+  position: absolute;
+  top: var(--knot-y);
+  left: var(--fibre-x);
+  width: 7rem;
+  height: 7rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--scene-signal) 55%, transparent), transparent);
+  opacity: var(--near);
+  pointer-events: none;
+}

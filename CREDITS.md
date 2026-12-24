@@ -45,6 +45,39 @@ This is a teaching model of one brain, not a medical reference.
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): keep the credits above when you reuse it.
 The code that builds it is MIT.
 
+## Pictures in the History tab (`public/history/`)
+
+All but one come from [Wikimedia Commons](https://commons.wikimedia.org/); the picture of the fly brain comes from an open access article in Nature.
+The licence is the one stated on each file page, or in the article, on 2026-12-23.
+None of the authors endorse this project. The resized copies keep the licence of the original.
+
+| File | Source | Author | Date | Licence | Changes |
+|---|---|---|---|---|---|
+| `edwin-smith-papyrus.webp` | [Edwin Smith Papyrus v2](https://commons.wikimedia.org/wiki/File:Edwin_Smith_Papyrus_v2.jpg) | Jeff Dahl | c. 1600 BCE (papyrus) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `aristotle.webp` | [Aristotle Altemps Inv8575](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) | Roman copy after Lysippos; photo by Jastrow | 2006 (photo) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `galen.webp` | [Galenus](https://commons.wikimedia.org/wiki/File:Galenus.jpg) | Georg Paul Busch | 18th century | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `book-of-optics.webp` | [Thesaurus opticus Titelblatt](https://commons.wikimedia.org/wiki/File:Thesaurus_opticus_Titelblatt.jpg) | Unknown engraver; copy at the Bavarian State Library | 1572 (Latin edition) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `bencao-gangmu.webp` | [First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328](https://commons.wikimedia.org/wiki/File:First_edition_of_Bencao_Gangmu%3B_Chinese,_1590_Wellcome_L0039328.jpg) | Li Shizhen; image from Wellcome Collection | c. 1590 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Resized and saved as WebP. |
+| `descartes-pineal.webp` | [Descartes; Coordination of muscle and visual mechanisms. Wellcome L0002392](https://commons.wikimedia.org/wiki/File:Descartes%3B_Coordination_of_muscle_and_visual_mechanisms._Wellcome_L0002392.jpg) | After René Descartes; image from Wellcome Collection | 17th century | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Resized and saved as WebP. |
+| `galvani-frog-legs.webp` | [Galvani-frogs-legs-electricity](https://commons.wikimedia.org/wiki/File:Galvani-frogs-legs-electricity.jpg) | David Ames Wells (book), after Luigi Galvani | 19th century | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `phrenology-chart.webp` | [Phrenologychart](https://commons.wikimedia.org/wiki/File:Phrenologychart.png) | Fowlers & Wells (publisher) | 19th century | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `phineas-gage.webp` | [Phineas Gage GageMillerPhoto2010-02-17 Unretouched Color Cropped](https://commons.wikimedia.org/wiki/File:Phineas_Gage_GageMillerPhoto2010-02-17_Unretouched_Color_Cropped.jpg) | Unknown photographer; from the Gage family | before 1861 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `paul-broca.webp` | [Paul Broca](https://commons.wikimedia.org/wiki/File:Paul_Broca.jpg) | Pierre Petit | c. 1860 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `cajal-purkinje.webp` | [PurkinjeCell](https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg) | Santiago Ramón y Cajal | 1899 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `brodmann-map.webp` | [Human Brodmann areas (K. Brodmann, 1909, p. 131, Fig. 85-86)](https://commons.wikimedia.org/wiki/File:Human_Brodmann_areas_(K._Brodmann,_1909,_p._131,_Fig._85-86).jpg) | Korbinian Brodmann | 1909 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `otto-loewi.webp` | [Otto Loewi in the Institute of Pharmacology in Graz, Austria, with equipment](https://commons.wikimedia.org/wiki/File:Otto_Loewi_in_the_Institute_of_Pharmacology_in_Graz,_Austria,_with_equipment.jpg) | Institute of Pharmacology, Graz | 1930s, as the source states | [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) | Resized and saved as WebP. |
+| `first-eeg.webp` | [1st-eeg](https://commons.wikimedia.org/wiki/File:1st-eeg.png) | Hans Berger | 1929 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `lobotomy-instruments.webp` | [Watts-Freeman lobotomy instruments. Wellcome L0026980](https://commons.wikimedia.org/wiki/File:Watts-Freeman_lobotomy_instruments._Wellcome_L0026980.jpg) | Wellcome Collection | 20th century | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Resized and saved as WebP. |
+| `motor-map.webp` | [Human motor cortex topography](https://commons.wikimedia.org/wiki/File:Human_motor_cortex_topography.png) | Unknown artist, in a book by Stephen Walter Ranson; modified by Looie496 | 1920, modified 2008 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Cropped to the motor cortex and saved as WebP. |
+| `squid.webp` | [Loligo vulgaris](https://commons.wikimedia.org/wiki/File:Loligo_vulgaris.jpg) | Hans Hillewaert | 2005 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Resized and saved as WebP. |
+| `hippocampus.webp` | [Hippocampus and seahorse cropped](https://commons.wikimedia.org/wiki/File:Hippocampus_and_seahorse_cropped.JPG) | Professor Laszlo Seress; cropped by Anthonyhcole | 1980 (photo), 2010 (crop) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Saved as WebP. |
+| `torsten-wiesel.webp` | [Nobel Laureate Torsten Wiesel in 2011 Photo by Markus Marcetic for Young Academy of Sweden (cropped)](https://commons.wikimedia.org/wiki/File:Nobel_Laureate_Torsten_Wiesel_in_2011_Photo_by_Markus_Marcetic_for_Young_Academy_of_Sweden_(cropped).jpg) | Markus Marcetic for the Young Academy of Sweden | 2011 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Resized and saved as WebP. |
+| `roger-sperry.webp` | [Roger Wolcott Sperry](https://commons.wikimedia.org/wiki/File:Roger_Wolcott_Sperry.jpg) | Unknown; from the U.S. National Library of Medicine | Unknown | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `cajal-hippocampus.webp` | [CajalHippocampus](https://commons.wikimedia.org/wiki/File:CajalHippocampus.jpeg) | Santiago Ramón y Cajal | 1911 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `fmri-faces.webp` | [Haxby2001](https://commons.wikimedia.org/wiki/File:Haxby2001.jpg) | U.S. National Institute of Mental Health | 2012 (upload) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Resized and saved as WebP. |
+| `green-algae.webp` | [Chlamydomonas6-1](https://commons.wikimedia.org/wiki/File:Chlamydomonas6-1.jpg) | Dartmouth Electron Microscope Facility, Dartmouth College | 2007 (upload) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | Caption bar cropped off, resized and saved as WebP. |
+| `fly-brain.webp` | [Neuronal wiring diagram of an adult brain, Fig. 1a](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446842/) | Dorkenwald et al., Nature | 2024 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Panel a cropped, its letter removed, saved as WebP. |
+
 ## Fonts
 
 Both are self-hosted, unmodified, under the [SIL Open Font License 1.1](https://openfontlicense.org/).
@@ -65,5 +98,8 @@ trắng, chừa khe nhỏ quanh thân não và vùng dưới đồi, mở rộng
 minh hoạ vẽ theo quy tắc: hướng và kiểu xếp theo giải phẫu, còn số lượng, độ rộng, độ sâu và vị trí từng nếp không phải số đo.
 Đây là mô hình để học, không dùng cho mục đích y khoa.
 Tệp `brain.glb` được chia sẻ theo CC BY 4.0.
+
+Ảnh trong tab Lịch sử lấy từ Wikimedia Commons, riêng ảnh não ruồi lấy từ một bài báo mở của Nature. Tất cả thuộc phạm vi công cộng hoặc theo giấy phép CC BY, CC BY-SA. Bảng ở trên ghi tác giả,
+nguồn, giấy phép và thay đổi của từng ảnh. Bản thu nhỏ giữ nguyên giấy phép của ảnh gốc.
 
 Phông chữ Be Vietnam Pro và Bricolage Grotesque dùng theo giấy phép SIL Open Font License 1.1, không chỉnh sửa.

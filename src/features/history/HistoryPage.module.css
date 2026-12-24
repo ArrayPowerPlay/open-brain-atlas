@@ -1,0 +1,94 @@
+/* Styles for HistoryPage. */
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.filters > :first-child {
+  grid-column: 1 / -1;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  min-height: var(--tap-target);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.clear {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  color: var(--color-accent);
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.clear:hover {
+  color: var(--color-accent-hover);
+}
+
+.none {
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.none p:first-child {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+}
+
+.none p + p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.columns {
+  /* Height of the bar with the eras, which lies over the page below the header. The header itself is part of the
+     scroll padding of the page. */
+  --bar-clearance: var(--tap-target);
+}
+
+@media (height <= 500px) {
+  .columns {
+    --bar-clearance: 0px;
+  }
+}
+
+@media (width >= 64rem) {
+  .filters {
+    grid-template-columns: 1fr 14rem;
+    row-gap: var(--space-2);
+  }
+
+  .filters > :first-child {
+    grid-column: 1;
+  }
+
+  .status {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The eras stay beside the timeline while it scrolls past. */
+@media (width >= 64rem) and (height > 500px) {
+  .columns {
+    --bar-clearance: 0px;
+
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}

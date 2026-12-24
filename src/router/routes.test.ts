@@ -11,6 +11,8 @@ const CASES: [string, Route][] = [
   ['#/lessons/action-potential', { tab: 'lessons', scene: 'action-potential' }],
   ['#/quiz', { tab: 'quiz' }],
   ['#/quiz/find', { tab: 'quiz', mode: 'find' }],
+  ['#/history', { tab: 'history' }],
+  ['#/history/phineas-gage', { tab: 'history', event: 'phineas-gage' }],
   ['#/facts', { tab: 'facts' }],
   ['#/resources', { tab: 'resources' }],
 ];
@@ -38,7 +40,7 @@ describe('routes', () => {
     expect(parseRoute('#/lessons/')).toEqual({ tab: 'lessons' });
   });
 
-  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
+  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
     'rejects %s',
     (hash) => {
       expect(parseRoute(hash)).toBeNull();

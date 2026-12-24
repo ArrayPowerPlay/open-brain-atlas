@@ -1,0 +1,16 @@
+/* Styles for PictureCredit. */
+
+.credit {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Links end in a space for screen readers. In running text it should not be underlined. */
+.credit a {
+  text-decoration: none;
+}
+
+.credit a > :first-child {
+  text-decoration: underline;
+}

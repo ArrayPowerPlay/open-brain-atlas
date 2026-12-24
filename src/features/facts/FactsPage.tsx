@@ -3,6 +3,7 @@
  */
 import { useState } from 'react';
 import { ContentPage } from '../../components/ContentPage.tsx';
+import { FilterChips } from '../../components/FilterChips.tsx';
 import { facts, type Fact } from '../../data/facts/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { FactEntry } from './FactEntry.tsx';
@@ -20,22 +21,19 @@ export default function FactsPage() {
   const [filter, setFilter] = useState<Filter>('all');
   return (
     <ContentPage title={t('facts.title')} intro={t('facts.intro')}>
-      <fieldset className={styles.filters}>
-        <legend className="visually-hidden">{t('facts.filter')}</legend>
-        {FILTERS.map((id) => (
-          <label key={id}>
-            <input
-              type="radio"
-              name="facts-filter"
-              className="visually-hidden"
-              checked={filter === id}
-              onChange={() => setFilter(id)}
-            />
-            <span>{t(`facts.filter.${id}`)}</span>{' '}
-            <span className={styles.count}>{facts.filter((fact) => matches(fact, id)).length}</span>
-          </label>
-        ))}
-      </fieldset>
+      <div className={styles.filters}>
+        <FilterChips
+          legend={t('facts.filter')}
+          name="facts-filter"
+          options={FILTERS.map((id) => ({
+            id,
+            label: t(`facts.filter.${id}`),
+            count: facts.filter((fact) => matches(fact, id)).length,
+          }))}
+          value={filter}
+          onChange={setFilter}
+        />
+      </div>
       <ul className={styles.entries}>
         {facts
           .filter((fact) => matches(fact, filter))

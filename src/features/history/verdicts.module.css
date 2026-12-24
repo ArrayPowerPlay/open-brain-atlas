@@ -1,0 +1,39 @@
+/* Styles for VerdictBadge. */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.1875rem var(--space-3) 0.1875rem var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.right {
+  color: var(--color-correct);
+  background: var(--color-correct-soft);
+}
+
+.partly {
+  color: var(--color-partly);
+  background: var(--color-partly-soft);
+}
+
+.wrong {
+  color: var(--color-wrong);
+  background: var(--color-wrong-soft);
+}
+
+.debated {
+  color: var(--color-debated);
+  background: var(--color-debated-soft);
+}

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { waitForStillScene } from '../e2e/support/scene.ts';
 import { chooseTheme } from '../e2e/support/theme.ts';
 
-const PAGES = { brain: '#/', lessons: '#/lessons', quiz: '#/quiz', facts: '#/facts', resources: '#/resources' };
+const PAGES = { brain: '#/', lessons: '#/lessons', quiz: '#/quiz', history: '#/history', facts: '#/facts', resources: '#/resources' };
 
 for (const [name, hash] of Object.entries(PAGES)) {
   for (const theme of ['light', 'dark'] as const) {

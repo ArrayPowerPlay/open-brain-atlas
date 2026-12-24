@@ -9,6 +9,16 @@ import { afterEach } from 'vitest';
 /** jsdom has no matchMedia. This stand-in never matches, which means a wide screen. */
 window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as unknown as MediaQueryList;
 
+/** jsdom has no layout, so nothing ever changes its size. */
+window.ResizeObserver ??= class {
+  /** Does nothing. */
+  observe() {}
+  /** Does nothing. */
+  unobserve() {}
+  /** Does nothing. */
+  disconnect() {}
+};
+
 afterEach(() => {
   cleanup();
 });

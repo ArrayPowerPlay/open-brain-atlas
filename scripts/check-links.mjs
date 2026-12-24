@@ -1,5 +1,5 @@
 /**
- * Checks that every link in the reading list and in the facts still opens. Run it by hand with
+ * Checks that every link in the reading list, the facts and the history timeline still opens. Run it by hand with
  * `npm run check:links`; it needs the network, so it is not part of the tests or of CI.
  *
  * Sites that refuse scripts are listed under "look by hand" and do not count as broken. The exit
@@ -7,6 +7,7 @@
  * still says the same thing: update `lastChecked` only after reading it again.
  */
 import { facts, getFactSources } from '../src/data/facts/index.ts';
+import { historyEvents } from '../src/data/history/index.ts';
 import { resources } from '../src/data/resources/index.ts';
 import { classifyStatus } from '../src/data/link-status.ts';
 
@@ -40,7 +41,11 @@ async function checkSite(urls) {
   return results;
 }
 
-const urls = new Set([...resources, ...facts.flatMap(getFactSources)].map((link) => link.url));
+const historyUrls = historyEvents.flatMap(({ links, image }) => [
+  ...links.map((link) => link.url),
+  ...(image.kind === 'picture' ? [image.credit.sourceUrl] : []),
+]);
+const urls = new Set([...[...resources, ...facts.flatMap(getFactSources)].map((link) => link.url), ...historyUrls]);
 const sites = Map.groupBy(urls, (url) => new URL(url).hostname);
 const results = (await Promise.all([...sites.values()].map(checkSite))).flat();
 

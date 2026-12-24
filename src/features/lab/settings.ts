@@ -16,6 +16,8 @@ function isAllowed(param: LabParam, value: number): boolean {
       return value >= param.min && value <= param.max && (value - param.min) % param.step === 0;
     case 'choice':
       return param.options.some((option) => option.value === value);
+    case 'menu':
+      return param.groups.some(({ options }) => options.some((option) => option.value === value));
     case 'pieces':
       return value >= 0 && value < 2 ** param.count;
   }

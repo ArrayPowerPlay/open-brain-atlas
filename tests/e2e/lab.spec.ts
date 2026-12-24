@@ -122,11 +122,11 @@ for (const locale of ['en-US', 'vi-VN']) {
     test.use({ locale });
     test('picture and settings are in sight together, and nothing runs over the edge', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'Wide screens have them side by side');
-      for (const id of ['stimulate', 'myelin', 'teach']) {
+      for (const id of ['stimulate', 'myelin', 'teach', 'when']) {
         await open(page, `/${id}`);
         await expect(page.locator(`[data-experiment="${id}"]`)).toBeVisible();
         const bar = (await page.getByRole('navigation', { name: /^(Main|Điều hướng chính)$/ }).boundingBox())!.y;
-        const inputs = page.locator('input[type="range"], fieldset label');
+        const inputs = page.locator('input[type="range"], fieldset label, select');
         for (const input of await inputs.all()) {
           const box = (await input.boundingBox())!;
           expect(box.y + box.height).toBeLessThanOrEqual(bar);
@@ -147,4 +147,67 @@ test('without 3D a flat drawing runs the same experiment, and Three.js is never 
   await page.getByRole('button', { name: 'Train', exact: true }).click();
   await expect(outcome(page)).toHaveAttribute('data-outcome', 'stronger', RESULT);
   expect(scripts.filter((url) => /three|Stage/i.test(url))).toEqual([]);
+});
+
+test('a situation is told step by step, and can be changed, compared and followed without starting over', async ({ page }) => {
+  await open(page, '/when');
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'fear/1');
+  await expect(outcome(page)).toContainText('A dark shape in the corner');
+  await expect(page.locator('[data-stage="3d"]')).toContainText('The whole brain is always active');
+
+  // By hand through the steps, also while the picture stands still.
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'fear/2');
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Previous step' }).click();
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'fear/1');
+
+  const before = await shownTime(page);
+  await page.getByRole('radio', { name: 'sleep' }).check({ force: true });
+  await expect(outcome(page)).toContainText('Turning down the wake-up calls');
+  for (const step of [2, 3, 4]) {
+    await page.getByRole('button', { name: 'Next step' }).click();
+    await expect(outcome(page)).toHaveAttribute('data-outcome', `sleep/${step}`);
+  }
+  await expect(page.locator('[data-done="true"]')).toHaveCount(1);
+  expect(await shownTime(page)).toBeGreaterThanOrEqual(before);
+
+  const show = page.getByRole('combobox', { name: 'Show' });
+  await show.selectOption({ label: 'Compare: when you are afraid' });
+  await expect(outcome(page)).toContainText('Named only when you sleep');
+  await page.getByRole('button', { name: 'Previous step' }).click();
+  await expect(outcome(page)).toContainText(/In both: \d parts/);
+  await expect(page.locator('[data-done="true"]')).toHaveCount(2);
+
+  await show.selectOption({ label: 'Follow: thalamus' });
+  await expect(outcome(page)).toContainText('Thalamus, when you are afraid');
+  await expect(page.locator('[data-done="true"]')).toHaveCount(3);
+  await expect(page).toHaveURL(/#\/lab\/when\?what=2&lens=15&pace=100$/);
+
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'fear/1');
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await expect(show).toHaveValue('0');
+});
+
+test('the story goes on by itself, and faster if the pace is higher', async ({ page }) => {
+  await open(page, '/when?what=1&lens=0&pace=200');
+  await expect(page.getByRole('radio', { name: 'read', exact: true })).toBeChecked();
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'read/2', RESULT);
+  // Nine seconds of the story in four and a half of the clock.
+  expect(await shownTime(page)).toBeLessThan(8);
+});
+
+test('without 3D the situations are drawn on the outlines of the brain', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await withoutWebGL(page);
+  await page.goto('./#/lab/when?what=3&lens=0&pace=100');
+  await expect(page.getByRole('img', { name: /^A transparent brain/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'remember/2');
+  await expect(page.locator('[data-names="hippocampus"]')).toBeVisible(RESULT);
+  expect(requests.filter((url) => /three|Stage|\.glb/i.test(url))).toEqual([]);
 });

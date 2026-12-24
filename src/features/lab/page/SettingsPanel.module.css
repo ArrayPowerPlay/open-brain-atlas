@@ -34,6 +34,32 @@
   grid-column: 1 / -1;
 }
 
+/* Looks like the options of a switch, because it does the same. */
+.menu {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.menu label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.menu select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
 .group {
   min-width: 0;
   margin: 0;
@@ -87,6 +113,23 @@
 
 .options .piece:has(:checked) {
   border-radius: var(--radius-full);
+}
+
+/* Too many options for one line of a narrow column. */
+.many .options {
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-flow: row;
+}
+
+.many .options label {
+  grid-column: span 2;
+  padding-inline: var(--space-1);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.many .options label:nth-child(n + 4) {
+  grid-column: span 3;
 }
 
 .actions {
@@ -191,6 +234,33 @@
   }
 
   .options {
+    margin-block: var(--space-1);
+  }
+
+  /* All in one row below their name. */
+  .many {
+    display: block;
+  }
+
+  .many legend {
+    float: none;
+  }
+
+  .many .options {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, auto);
+    grid-auto-flow: column;
+  }
+
+  .many .options label:nth-child(n) {
+    grid-column: auto;
+    font-size: var(--text-sm);
+  }
+
+  .menu {
+    grid-template-columns: 6.75rem 1fr;
+    align-items: center;
+    column-gap: var(--space-2);
     margin-block: var(--space-1);
   }
 

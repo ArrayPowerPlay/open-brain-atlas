@@ -29,14 +29,20 @@
 }
 
 .flat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   padding: var(--space-3);
 }
 
+/* The drawing takes what the words below it leave. */
+.flat > svg {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
 .flatNote {
-  position: absolute;
-  bottom: var(--space-2);
-  left: var(--space-3);
-  max-width: 55%;
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
@@ -58,6 +64,34 @@
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+}
+
+/* Title of a step, and the buttons to the next one. */
+.told {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.told h2 {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.steps {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps span {
+  min-width: 3.25rem;
+  text-align: center;
 }
 
 .outcome p {
@@ -122,11 +156,16 @@ li[data-done='true'] .mark {
   display: block;
 }
 
-.lesson {
+.lessons {
+  display: grid;
+  justify-items: start;
+  margin-bottom: var(--space-3);
+}
+
+.lessons a {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
-  margin-bottom: var(--space-3);
   font-weight: var(--weight-medium);
 }
 
@@ -135,6 +174,26 @@ li[data-done='true'] .mark {
   .bench {
     margin-inline: calc(-1 * var(--page-gutter));
     border-radius: 0;
+  }
+
+  /* A story cannot be followed without its words, so they come right below the picture, and the settings after them. */
+  .story .picture {
+    height: clamp(15rem, 100svh - var(--header-height) - var(--tabbar-height) - 28.75rem, 30rem);
+  }
+
+  .story > section:not(.outcome) {
+    order: 1;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .story .outcome {
+    padding-block: var(--space-1) var(--space-2);
+  }
+
+  /* Room for the longest text of a step. */
+  .story .outcome p {
+    min-height: calc(4 * var(--leading-body) * 1em);
+    margin-top: 0;
   }
 }
 

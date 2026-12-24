@@ -7,8 +7,9 @@ import { createConduction } from './conduction/live.ts';
 import { createPairing } from './pairing/live.ts';
 import { initialSettings } from './settings.ts';
 import { createStimulation } from './stimulation/live.ts';
+import { createWhen } from './when/live.ts';
 
-const CREATE = { stimulate: createStimulation, myelin: createConduction, teach: createPairing };
+const CREATE = { stimulate: createStimulation, myelin: createConduction, teach: createPairing, when: createWhen };
 
 describe.each(experiments.map(({ id }) => id))('what %s says', (id) => {
   const experiment = experiments.find((item) => item.id === id) as LabExperiment;
@@ -18,8 +19,8 @@ describe.each(experiments.map(({ id }) => id))('what %s says', (id) => {
     const simulation = CREATE[id](chosen);
     /** Checks the sentence of this moment. */
     const check = () => {
-      const { outcome, numbers } = simulation.getReport();
-      const needed = [...experiment.outcomes[outcome]!.en.matchAll(/\{(\w+)\}/g)].map(([, name]) => name);
+      const { outcome, numbers, telling } = simulation.getReport();
+      const needed = [...(telling?.text ?? experiment.outcomes[outcome]!).en.matchAll(/\{(\w+)\}/g)].map(([, name]) => name);
       expect(Object.keys(numbers), outcome).toEqual(expect.arrayContaining(needed));
     };
     check();

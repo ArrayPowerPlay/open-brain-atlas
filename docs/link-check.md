@@ -390,3 +390,26 @@ Các trang tải thẳng về đọc.
 | UTHealth, phần 3 chương 6 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter06.html> | Phần Parkinson và các đoạn về vỏ vận động | Đường tới hạch nền yếu đi, cử động khó hơn |
 
 Ngoài các bảng trên, mọi cảnh diễn trên não 3D còn dẫn bài của MIT McGovern (<https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/>): đã mở lại, đọc các câu về việc dùng cả bộ não, kể cả khi ngủ.
+
+## Nguồn của thí nghiệm `when` ("Khi bạn...", 2026-12-24)
+
+Các trang của UTHealth, BrainFacts và Frontiers tải thẳng về đọc. Hai bài trên PMC (Danker & Anderson 2010, Preston & Eichenbaum 2013) **chỉ đọc được phần tóm tắt** qua Europe PMC,
+vì trang PMC đòi kiểm tra trình duyệt; vì vậy chỉ dùng cho điều mà phần tóm tắt nói rõ.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho |
+|---|---|---|---|
+| UTHealth 4.6 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html> | Các đoạn về đường vào, đường ra và học sợ | Sợ: đường ngắn và đường qua vỏ não; nhịp tim, huyết áp, nhịp thở; hồi hải mã với khung cảnh; hạch hạnh nhân cũng học điều dễ chịu |
+| UTHealth 4.7 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter07.html> | Các đoạn về H.M. và các hệ trí nhớ | Nhớ lại: ký ức nằm rải ở nhiều nơi; hạch hạnh nhân với ký ức có cảm xúc |
+| UTHealth 4.9 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter09.html> | Các đoạn về vỏ não trước trán và nhớ lại | Nhớ lại đi ngược đường đã dùng khi ghi nhớ; vỏ não trước trán nối với hạch hạnh nhân |
+| UTHealth 2.15 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html> | Các đoạn về thể gối ngoài và vỏ não thị giác | Mắt, đồi thị, thuỳ chẩm |
+| UTHealth 2.13 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html> | Các đoạn về đường đi của âm thanh | Âm thanh qua thân não và đồi thị tới thuỳ thái dương |
+| UTHealth 3.3, 3.4, 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html> (và `chapter04`, `chapter05`) | Các đoạn về vỏ tiền vận động, vòng hạch nền, chức năng và đường nối của tiểu não | Chơi đàn: chọn động tác, kìm động tác khác, đúng nhịp và vừa lực, vòng qua đồi thị |
+| BrainFacts, nơi não đọc | <https://www.brainfacts.org/thinking-sensing-and-behaving/language/2025/this-is-where-your-brain-reads-090925> | Trọn bài | Mọi bước của "đọc" |
+| BrainFacts, ra quyết định | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2023/decision-making> | Đoạn về vỏ não trước trán | Sợ: kìm phản ứng đầu tiên |
+| BrainFacts, ba bài về giấc ngủ | <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2012/how-is-sleep-regulated>, <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2022/what-on-earth-is-sleep-102522>, <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2015/the-secret-to-memory-a-good-nights-sleep> | Các đoạn về hệ giữ tỉnh, sóng chậm, phát lại, REM | Mọi bước của "ngủ" |
+| BrainFacts, hình dạng của ký ức | <https://www.brainfacts.org/thinking-sensing-and-behaving/learning-and-memory/2025/the-shape-of-our-memories-101625> | Các đoạn về hồi hải mã và nhớ lại | Hồi hải mã buộc các mảnh lại; mỗi lần nhớ là một lần đổi |
+| BrainFacts, âm nhạc | <https://www.brainfacts.org/thinking-sensing-and-behaving/hearing/2020/music-a-full-brain-workout-110920> | Trọn bài | Chơi đàn: vùng thị giác, thính giác, vận động, xúc giác, tiểu não |
+| Danker & Anderson 2010 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2853176/> | **Chỉ tóm tắt** | Nhớ lại: một phần vùng cũ hoạt động trở lại |
+| Preston & Eichenbaum 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3789138/> | **Chỉ tóm tắt** | Nhớ lại: vỏ não trước trán và hồi hải mã cùng làm việc, bối cảnh |
+| Olszewska et al. 2021 | <https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.630829/full> | Các đoạn về hệ nghe và hệ vận động | Luyện tập làm đổi liên kết giữa nghe và cử động |
+| MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Các đoạn về việc dùng cả bộ não | Câu cố định; khi ngủ cả bộ não vẫn hoạt động |

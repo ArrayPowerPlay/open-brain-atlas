@@ -31,12 +31,12 @@ interface PictureProps {
 }
 
 /** Renders the flat drawing with a word about why it is there. */
-function FlatPicture({ view, clock, onReady }: PictureProps) {
+function FlatPicture({ view, clock, compact, onReady }: PictureProps & { compact: boolean }) {
   const { t } = useI18n();
   useEffect(onReady, [onReady]);
   return (
     <>
-      {view.renderFlat(clock)}
+      {view.renderFlat({ clock, compact })}
       <p className={styles.flatNote}>{t('lab.flat')}</p>
     </>
   );
@@ -51,7 +51,7 @@ export function Picture({ view, clock, onReady }: PictureProps) {
   return (
     <div className={`${styles.picture} ${flat ? styles.flat : ''}`}>
       {flat ? (
-        <FlatPicture view={view} clock={clock} onReady={onReady} />
+        <FlatPicture view={view} clock={clock} compact={compact} onReady={onReady} />
       ) : (
         <ErrorBoundary onFail={() => setFailed(true)}>
           <Suspense fallback={<div className={styles.loading}><Loading message={t('lab.loading')} /></div>}>

@@ -16,13 +16,15 @@ export interface StageProps<Kind extends Simulation> extends Drawing3DProps {
 export interface FlatProps<Kind extends Simulation> {
   clock: Clock;
   simulation: Kind;
+  /** Whether the screen is small. */
+  compact: boolean;
 }
 
 /** A running experiment and how to show it. */
 export interface RunningView {
   simulation: Simulation;
   renderStage: (props: Drawing3DProps) => ReactNode;
-  renderFlat: (clock: Clock) => ReactNode;
+  renderFlat: (props: Omit<FlatProps<Simulation>, 'simulation'>) => ReactNode;
 }
 
 /** Returns a function that starts an experiment with some settings. */
@@ -34,7 +36,7 @@ export function defineView<Kind extends Simulation>(
     return {
       simulation,
       renderStage: (props) => <Stage {...props} simulation={simulation} />,
-      renderFlat: (clock) => <Flat clock={clock} simulation={simulation} />,
+      renderFlat: (props) => <Flat {...props} simulation={simulation} />,
     };
   };
 }

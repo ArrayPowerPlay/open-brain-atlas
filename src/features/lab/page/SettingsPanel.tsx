@@ -20,6 +20,9 @@ interface ControlProps {
   onChange: (value: number) => void;
 }
 
+/** Options that fit beside the name of the setting on a phone. */
+const MOST_BESIDE = 4;
+
 /** Renders the control that fits the kind of a setting. All of them are native inputs, so that the keyboard works. */
 function Control({ param, value, onChange }: ControlProps) {
   const { pick } = useI18n();
@@ -46,8 +49,24 @@ function Control({ param, value, onChange }: ControlProps) {
       </div>
     );
   }
+  if (param.kind === 'menu') {
+    return (
+      <div className={styles.menu}>
+        <label htmlFor={id}>{label}</label>
+        <select id={id} value={value} onChange={(event) => onChange(Number(event.currentTarget.value))}>
+          {param.groups.map((group, index) => {
+            const options = group.options.map((option) => (
+              <option key={option.value} value={option.value}>{pick(option.label)}</option>
+            ));
+            return group.label ? <optgroup key={index} label={pick(group.label)}>{options}</optgroup> : options;
+          })}
+        </select>
+      </div>
+    );
+  }
+  const many = param.kind === 'choice' && param.options.length > MOST_BESIDE;
   return (
-    <fieldset className={styles.group}>
+    <fieldset className={`${styles.group} ${many ? styles.many : ''}`}>
       <legend>{label}</legend>
       <div className={styles.options}>
         {param.kind === 'choice'

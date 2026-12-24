@@ -3,13 +3,25 @@
  * show any moment again; an experiment only moves forwards, because the visitor may change something at any time.
  */
 import type { LabSettings } from '../../data/lab/index.ts';
+import type { Localized } from '../../i18n/index.ts';
 import { createClock, type Clock } from '../lessons/clock/clock.ts';
+
+/** Words that a simulation brings itself, for one that tells a story step by step. */
+export interface Telling {
+  title: Localized;
+  text: Localized;
+  /** Position of the step, from 0, and how many there are. */
+  step: number;
+  steps: number;
+}
 
 /** What a simulation has to tell the page. A new object each time something worth telling has happened. */
 export interface Report {
   /** Which explanation fits, and the numbers in it. */
   outcome: string;
   numbers: Readonly<Record<string, number>>;
+  /** Takes the place of the explanation in the data. */
+  telling?: Telling;
   /** Challenges that are done. They stay done. */
   done: readonly string[];
 }
@@ -25,6 +37,8 @@ export interface Simulation {
   /** Starts a training, for experiments that have one. */
   train?: () => void;
   isTraining?: () => boolean;
+  /** Jumps to a step, for experiments that tell a story. */
+  goTo?: (step: number) => void;
   /** Takes back what has built up, for experiments in which something does. */
   reset?: () => void;
 }
@@ -33,12 +47,12 @@ export interface Simulation {
 export const createLabClock = (): Clock => createClock({ duration: Infinity });
 
 /** Keeps the latest report and tells listeners about it. */
-export function createReporter(outcome: string) {
+export function createReporter(outcome: string, telling?: Telling) {
   const listeners = new Set<() => void>();
-  let report: Report = { outcome, numbers: {}, done: [] };
+  let report: Report = { outcome, numbers: {}, done: [], ...(telling && { telling }) };
   /** Replaces the report, unless nothing would change. */
   const update = (next: Report) => {
-    const same = next.outcome === report.outcome && next.done.length === report.done.length
+    const same = next.telling === report.telling && next.outcome === report.outcome && next.done.length === report.done.length
       && Object.entries(next.numbers).every(([name, value]) => report.numbers[name] === value);
     if (same) return;
     report = next;
@@ -52,6 +66,8 @@ export function createReporter(outcome: string) {
     },
     /** Says what has just happened. */
     tell: (latest: string, numbers: Report['numbers'] = {}) => update({ ...report, outcome: latest, numbers }),
+    /** Says it in the words of the simulation itself. */
+    narrate: (latest: string, telling: Telling) => update({ ...report, outcome: latest, numbers: {}, telling }),
     /** Marks a challenge as done. */
     complete: (challenge: string) => {
       if (!report.done.includes(challenge)) update({ ...report, done: [...report.done, challenge] });

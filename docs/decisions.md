@@ -394,3 +394,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 
 - **Mô hình bài học cho điện thoại nay có vỏ não chi tiết bằng bản máy tính** (433 KB). Bản trước quá ít tam giác nên nhìn như giấy gấp.
 - **Vùng đang sáng không còn bị vẽ chồng hai lần**, nên tuy mịn hơn mà mỗi khung hình vẫn dưới 150 nghìn tam giác trên điện thoại. Trần cũ là 110 nghìn; nâng lên vì hình đẹp quan trọng hơn. Chưa đo trên điện thoại thật.
+
+## Thí nghiệm "Khi bạn..." (2026-12-24)
+
+- **Năm tình huống (sợ, đọc, ngủ, nhớ lại, chơi đàn), mỗi cái bốn bước trên não 3D.** Đứng cuối danh sách, nên `#/lab` vẫn mở "Kích thích neuron".
+- **So hai tình huống, hoặc theo một vùng qua cả năm**, để thấy cùng một vùng góp phần vào nhiều việc. Cố ý dùng vùng lớn và viết "chỉ nhắc tới khi...", tránh kiểu "vùng X = chức năng Y".
+- **Đổi lựa chọn thì ánh sáng và camera chuyển dần** trên cùng một não, không chạy lại từ đầu. Nếu đang tạm dừng thì hình tự chạy tiếp, để hình luôn khớp với chữ.
+- **Trên điện thoại, chữ nằm ngay dưới hình, phần chỉnh nằm sau**, vì thí nghiệm này là một câu chuyện để đọc.
+- Bấm thẳng vào một vùng trên hình để xem vùng đó có mặt ở đâu thì chưa làm; hiện chọn trong danh sách "Xem".

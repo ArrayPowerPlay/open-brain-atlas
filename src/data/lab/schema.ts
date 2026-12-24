@@ -36,7 +36,14 @@ export interface PiecesParam<Id extends string = string> extends BaseParam<Id> {
   piece: Localized;
 }
 
-export type LabParam<Id extends string = string> = RangeParam<Id> | ChoiceParam<Id> | PiecesParam<Id>;
+/** One of many options, in a list that opens. */
+export interface MenuParam<Id extends string = string> extends BaseParam<Id> {
+  kind: 'menu';
+  /** A group without a label is not set apart from the rest. */
+  groups: readonly { label?: Localized; options: readonly { value: number; label: Localized }[] }[];
+}
+
+export type LabParam<Id extends string = string> = RangeParam<Id> | ChoiceParam<Id> | PiecesParam<Id> | MenuParam<Id>;
 
 /** A value for every setting of an experiment. */
 export type LabSettings<Param extends string = string> = Record<Param, number>;
@@ -53,13 +60,18 @@ export interface LabExperiment<Id extends string = string, Param extends string 
   presets: readonly { id: string; label: Localized; settings: Partial<LabSettings<Param>> }[];
   /** Small tasks, one after the other. The simulation tells when each is done. */
   challenges: readonly { id: string; text: Localized; done: Localized }[];
-  /** Explains what has just happened. `{name}` marks a number that the simulation fills in. */
+  /**
+   * Explains what has just happened. `{name}` marks a number that the simulation fills in. Empty for a simulation that
+   * brings its own words with every report.
+   */
   outcomes: Readonly<Record<Outcome, Localized>>;
   /** Words written inside the picture. */
   labels: Readonly<Record<Label, Localized>>;
   simplified: readonly Localized[];
   /** The lesson that explains more. */
   lesson: string;
+  /** Further lessons. One that does not exist yet may stand here already: it shows as soon as it does. */
+  moreLessons?: readonly string[];
   sources: readonly [SourceRef, ...SourceRef[]];
 }
 

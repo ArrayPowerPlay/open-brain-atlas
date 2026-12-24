@@ -3,14 +3,17 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
+import { IconButton } from '../../../components/IconButton.tsx';
+import { PreviousIcon, NextIcon } from '../../../components/icons.tsx';
 import type { experiments, LabExperiment, LabSettings } from '../../../data/lab/index.ts';
 import { locateScene } from '../../../data/lessons/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { formatMessage, useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { navigate } from '../../../router/useRoute.ts';
+import type { Clock } from '../../lessons/clock/clock.ts';
 import { formatSettings, initialSettings, parseSettings } from '../settings.ts';
-import { createLabClock, type Simulation } from '../simulation.ts';
+import { createLabClock, type Simulation, type Telling } from '../simulation.ts';
 import { views } from '../views.ts';
 import { Challenges } from './Challenges.tsx';
 import styles from './ExperimentPage.module.css';
@@ -47,10 +50,42 @@ function useSettings(experiment: LabExperiment, query: string | undefined) {
   return [state.settings, change] as const;
 }
 
-/** Says in words what the simulation has just shown. */
-function Outcome({ experiment, simulation }: { experiment: LabExperiment; simulation: Simulation }) {
+/** Moves through the steps of a story by hand. */
+function Steps({ telling: { step, steps }, onStep }: { telling: Telling; onStep: (step: number) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className={styles.steps} role="group" aria-label={t('lab.steps')}>
+      <IconButton label={t('lab.back')} onClick={() => onStep((step + steps - 1) % steps)}>
+        <PreviousIcon />
+      </IconButton>
+      <span>{t('lab.step', { step: step + 1, steps })}</span>
+      <IconButton label={t('lab.next')} onClick={() => onStep((step + 1) % steps)}>
+        <NextIcon />
+      </IconButton>
+    </div>
+  );
+}
+
+/** Says in words what the simulation has just shown. A story brings its own words, and buttons to go through its steps. */
+function Outcome({ experiment, simulation, clock }: { experiment: LabExperiment; simulation: Simulation; clock: Clock }) {
   const { t, pick, language } = useI18n();
-  const { outcome, numbers } = useSyncExternalStore(simulation.subscribe, simulation.getReport);
+  const { outcome, numbers, telling } = useSyncExternalStore(simulation.subscribe, simulation.getReport);
+  if (telling) {
+    /** Goes to a step and lets it play. */
+    const go = (step: number) => {
+      simulation.goTo?.(step);
+      clock.play();
+    };
+    return (
+      <section className={styles.outcome} data-outcome={outcome}>
+        <div className={styles.told}>
+          <h2>{pick(telling.title)}</h2>
+          {telling.steps > 1 && <Steps telling={telling} onStep={go} />}
+        </div>
+        <p aria-live="polite">{pick(telling.text)}</p>
+      </section>
+    );
+  }
   const written = Object.fromEntries(Object.entries(numbers).map(([name, value]) => [name, value.toLocaleString(language)]));
   return (
     <section className={styles.outcome} data-outcome={outcome}>
@@ -60,10 +95,11 @@ function Outcome({ experiment, simulation }: { experiment: LabExperiment; simula
   );
 }
 
-/** What the experiment leaves out, the lesson that explains more, and the sources. */
+/** What the experiment leaves out, the lessons that explain more, and the sources. */
 function Notes({ experiment }: { experiment: LabExperiment }) {
   const { t, pick } = useI18n();
-  const lesson = locateScene(experiment.lesson)!.scene;
+  // A lesson that nobody has written yet is left out.
+  const lessons = [experiment.lesson, ...(experiment.moreLessons ?? [])].flatMap((id) => locateScene(id)?.scene ?? []);
   return (
     <div className={styles.notes}>
       <section>
@@ -75,9 +111,13 @@ function Notes({ experiment }: { experiment: LabExperiment }) {
         </ul>
       </section>
       <section>
-        <a className={styles.lesson} href={formatRoute({ tab: 'lessons', scene: lesson.id })}>
-          {t('lab.lesson', { lesson: pick(lesson.title) })}
-        </a>
+        <div className={styles.lessons}>
+          {lessons.map((lesson) => (
+            <a key={lesson.id} href={formatRoute({ tab: 'lessons', scene: lesson.id })}>
+              {t('lab.lesson', { lesson: pick(lesson.title) })}
+            </a>
+          ))}
+        </div>
         <h2>{t('lessons.sources')}</h2>
         <ul>
           {experiment.sources.map(resolveSource).map(({ title, publisher, url }) => (
@@ -129,20 +169,25 @@ export function ExperimentPage({ experiment, query }: ExperimentPageProps) {
         <h1 tabIndex={-1}>{pick(experiment.title)}</h1>
         <p>{pick(experiment.intro)}</p>
       </header>
-      <div className={styles.bench}>
+      <div className={`${styles.bench} ${simulation.goTo ? styles.story : ''}`}>
         <Picture view={view} clock={clock} onReady={start} />
         <SettingsPanel
           experiment={experiment}
           settings={settings}
-          onChange={change}
+          onChange={(next) => {
+            change(next);
+            // What a story shows next would stay invisible while the picture stands still.
+            if (simulation.goTo) clock.play();
+          }}
           onReset={() => {
             change(initialSettings(experiment));
             simulation.reset?.();
+            if (simulation.goTo) clock.play();
           }}
           clock={clock}
           simulation={simulation}
         />
-        <Outcome experiment={experiment} simulation={simulation} />
+        <Outcome experiment={experiment} simulation={simulation} clock={clock} />
         <Challenges experiment={experiment} simulation={simulation} />
       </div>
       <Notes experiment={experiment} />

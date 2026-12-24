@@ -1,0 +1,12 @@
+/* The drawing fills the picture and keeps its proportions. */
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  margin: 0;
+  font-size: var(--text-xs);
+}

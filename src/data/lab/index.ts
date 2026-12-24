@@ -4,11 +4,12 @@
 import { removeMyelin } from './myelin.ts';
 import { stimulate } from './stimulate.ts';
 import { teach } from './teach.ts';
+import { when } from './when/index.ts';
 
-export { removeMyelin, stimulate, teach };
-export type { ChoiceParam, LabExperiment, LabParam, LabSettings, PiecesParam, RangeParam } from './schema.ts';
+export { removeMyelin, stimulate, teach, when };
+export type { ChoiceParam, LabExperiment, LabParam, LabSettings, MenuParam, PiecesParam, RangeParam } from './schema.ts';
 
-export const experiments = [stimulate, removeMyelin, teach] as const;
+export const experiments = [stimulate, removeMyelin, teach, when] as const;
 export type ExperimentId = (typeof experiments)[number]['id'];
 
 /** Finds an experiment by the id in an address. */

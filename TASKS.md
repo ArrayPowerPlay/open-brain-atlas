@@ -151,8 +151,8 @@ Không tài khoản, không máy chủ. Tiến độ lưu bằng `localStorage` 
 Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **được tự thiết kế và thêm thí nghiệm theo ý mình** nếu hợp lý,
 đúng khoa học và có nguồn. Trước khi code, ghi thiết kế ngắn vào `docs/decisions.md`.
 
-- [ ] Danh sách gốc:
-  - [ ] **Khi bạn...** sợ, đọc, ngủ, nhớ lại, chơi đàn: các vùng sáng lần lượt trên não 3D. Ghi rõ đây là hình minh hoạ,
+- [x] Danh sách gốc:
+  - [x] **Khi bạn...** sợ, đọc, ngủ, nhớ lại, chơi đàn: các vùng sáng lần lượt trên não 3D. Ghi rõ đây là hình minh hoạ,
         cả não vẫn luôn hoạt động
   - [x] **Kích thích neuron:** kéo độ mạnh, xem khi nào nó phát tín hiệu
   - [x] **Bỏ myelin:** xem tín hiệu chậm lại hoặc tắt
@@ -178,6 +178,17 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [ ] Toàn bộ test, lint, build đều qua; đo lại tốc độ tải
 - [ ] Cập nhật README, ảnh chụp, `CREDITS.md`
 - [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
+
+## Việc tiếp theo (ghi 24/12 23:55, phiên sau làm từ đây)
+Chi tiết kỹ thuật cho agent nằm ở cuối `.work/handoff.md`. Làm lần lượt, xong thì xoá dòng.
+
+0. **Xem GitHub Actions** của lần đẩy cuối (chương 4 và "Khi bạn..."): xanh thì mở web thật xem, đỏ thì sửa trước.
+1. **Chương 3:** 5 cảnh đã làm xong và đã ghép thử (2929 unit qua), chưa đưa vào `main`. Còn: chạy lại E2E, sửa mảnh vụn ở vỏ thính giác nền sáng
+   (cảnh "Nghe", giây 22), giảm tam giác của "Nhìn" và "Nghe", ghi quyết định, rồi đăng.
+2. **Câu hỏi cuối chương 3 và 4:** đang được viết ở hai worktree `quiz3`, `quiz4`. Soát nghĩa Anh và Việt rồi ghép.
+3. **Soát thiết kế 7 tab:** đang làm ở `look1` (các tab khác) và `look2` (Bài học, Thí nghiệm). Xem ảnh trước/sau rồi ghép.
+4. **Mục 14:** chạy trọn bộ kiểm tra, đo lại tốc độ tải, cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
+5. **Chờ chủ dự án duyệt chuyển động** các cảnh và thí nghiệm mới, rồi sửa lần cuối.
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
@@ -223,3 +234,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 24/12 22:25: Bản 6a4b6a0 (LTP/LTD, Hebb/STDP 3D, lộ trình) đã lên web, đã mở xem trên web thật. Tab Thí nghiệm với ba thí nghiệm đầu đã ghép, push để đăng: lint, build, 2179 unit qua; E2E của tab và các cảnh dùng chung qua trên cả hai màn hình (một test hết giờ khi máy bận, chạy lại riêng qua). "Khi bạn..." làm sau.
 - 24/12 22:35: Đợt ghép hai: khung bài học trên não 3D và "Bản đồ bộ não", "Phản xạ", "Neuron có nhiều hình dạng", "Tế bào thần kinh đệm", câu hỏi cuối chương 1 và 2. Lint, build, 2374 unit qua; E2E của phần mới qua trên cả hai màn hình; đã sửa khung hình cảnh phản xạ trên điện thoại và bố cục xoay ngang ở cảnh cuối chương. Tab Thí nghiệm (2c877e5) đã lên web, đã mở xem trên web thật. Đang dở: chương 3 và 4, "Khi bạn...", vỏ não mịn hơn trên điện thoại.
 - 24/12 23:40: Đợt hai (f7a7465) đã lên web, đã mở xem trên web thật. Đợt ba: 6 cảnh của chương 4 và "Các chất dẫn truyền", vỏ não mịn hơn trên điện thoại. Lint, build, 2573 unit qua. Còn: 5 cảnh chương 3, "Khi bạn...", câu hỏi cuối chương 3 và 4, soát thiết kế cuối (mục 14).
+- 24/12 23:55: Xong thí nghiệm "Khi bạn...". Đang chạy song song: chương 3, câu hỏi cuối chương 3 và 4, soát thiết kế. Việc còn lại xem mục "Việc tiếp theo" ở trên.

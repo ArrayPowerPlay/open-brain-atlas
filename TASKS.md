@@ -154,13 +154,13 @@ Người xem tự chỉnh và thấy kết quả ngay. Agent làm phần này **
 - [ ] Danh sách gốc:
   - [ ] **Khi bạn...** sợ, đọc, ngủ, nhớ lại, chơi đàn: các vùng sáng lần lượt trên não 3D. Ghi rõ đây là hình minh hoạ,
         cả não vẫn luôn hoạt động
-  - [ ] **Kích thích neuron:** kéo độ mạnh, xem khi nào nó phát tín hiệu
-  - [ ] **Bỏ myelin:** xem tín hiệu chậm lại hoặc tắt
-  - [ ] **Dạy hai neuron:** đổi thứ tự phát tín hiệu, xem kết nối mạnh lên hay yếu đi
+  - [x] **Kích thích neuron:** kéo độ mạnh, xem khi nào nó phát tín hiệu
+  - [x] **Bỏ myelin:** xem tín hiệu chậm lại hoặc tắt
+  - [x] **Dạy hai neuron:** đổi thứ tự phát tín hiệu, xem kết nối mạnh lên hay yếu đi
 - [ ] Thí nghiệm agent tự đề xuất thêm
 - [ ] Tăng tính tuỳ biến để thu hút người dùng. Gợi ý, agent chọn cái hợp lý: chỉnh nhiều thông số cùng lúc, tự nối một
       mạng neuron nhỏ, so sánh hai thiết lập cạnh nhau, thử thách nhỏ, có mẫu sẵn và nút đặt lại, chia sẻ thiết lập bằng link
-- [ ] Mỗi thí nghiệm có câu "Thử xem", giải thích điều vừa xảy ra, và link tới bài học liên quan
+- [x] Mỗi thí nghiệm có câu "Thử xem", giải thích điều vừa xảy ra, và link tới bài học liên quan
 
 ## 15. Tab "Lịch sử" (History): con người đã hiểu về bộ não như thế nào
 Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của khoa học về bộ não, từ thời cổ đại tới nay.
@@ -220,3 +220,4 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - 24/12 08:35: Chủ dự án viết skill `glowing-3d-scene` và cho dùng thêm agent Gemini. Tab Lịch sử: giao diện xong, đang kiểm tra. LTP/LTD, Hebb/STDP 3D: code xong, còn vòng ảnh. Đang dở: khung não 3D + "Bản đồ não", các loại neuron, tế bào thần kinh đệm, phản xạ, lộ trình cá nhân. Chuyển tài khoản vì hạn mức phiên 94%.
 - 24/12 09:25: Tab Lịch sử đã lên web (137df87), Actions xanh cả 8 phần, chờ chủ dự án duyệt chuyển động. Chủ dự án dặn ngừng tài khoản này (hạn mức tuần 76%). Dở trong worktree, chưa ghép: LTP/LTD 3D (hình đạt, còn E2E), Hebb/STDP 3D (còn vòng ảnh cuối, E2E), khung não 3D + "Bản đồ não" (đã chạy, còn chỉnh hình), các loại neuron, glia, phản xạ, lộ trình cá nhân.
 - 24/12 14:35: LTP/LTD 3D, Hebb/STDP 3D (cả 9 cảnh cũ đều đã 3D) và lộ trình cá nhân đã ghép, push để đăng. Lint, build, 2051 unit qua; điện thoại trượt 1 test vì vệt sáng dừng sai nút, đã sửa và chạy lại qua; máy tính chưa chạy trọn vì máy quá tải (các test hết 30 giây), GitHub chạy lại trọn bộ. Đang dở trong worktree: khung não 3D và Bản đồ não, phản xạ, chương 3, các chất dẫn truyền và chương 4, tab Thí nghiệm, glia, các loại neuron. Đã có bản soát khoa học 4 cảnh mới.
+- 24/12 22:25: Bản 6a4b6a0 (LTP/LTD, Hebb/STDP 3D, lộ trình) đã lên web, đã mở xem trên web thật. Tab Thí nghiệm với ba thí nghiệm đầu đã ghép, push để đăng: lint, build, 2179 unit qua; E2E của tab và các cảnh dùng chung qua trên cả hai màn hình (một test hết giờ khi máy bận, chạy lại riêng qua). "Khi bạn..." làm sau.

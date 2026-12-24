@@ -148,9 +148,12 @@
   list-style: none;
 }
 
+/* The number stands beside the first line of a long title, and a short title stays in the middle of its row. */
 .group ol a {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: baseline;
   gap: var(--space-3);
   min-height: var(--tap-target);
   padding: var(--space-1) var(--space-3) var(--space-1) var(--space-6);

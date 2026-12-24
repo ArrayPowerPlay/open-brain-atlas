@@ -55,7 +55,7 @@ const replay = {
 const blocked = strands('blocked', 3, [{ at: [0.05, -0.36, -0.06], spread: [0.01, 0, 0.03] }, { at: [0.045, -0.62, -0.17], spread: [0.005, 0, 0.015] }, { at: [0.03, -0.92, -0.18], spread: [0.01, 0, 0.012] }], { kind: 'inhibit' });
 
 const SOFT = { cortex: 'faint', 'white-matter': 'hidden', deep: 'faint', 'brainstem-cerebellum': 'faint' } as const;
-const WHOLE = { azimuth: 88, elevation: 12, width: 2.25, height: 1.75, layers: { ...SOFT, cortex: 'glass' }, narrow: { width: 1.7, height: 2.15 } } as const;
+const WHOLE = { azimuth: 88, elevation: 12, width: 2.25, height: 1.75, layers: { ...SOFT, cortex: 'glass' }, narrow: { width: 2, height: 2.55 } } as const;
 
 export const sleepStory = defineStory(sleep, {
   points,
@@ -85,10 +85,10 @@ export const sleepStory = defineStory(sleep, {
   ],
   steps: {
     awake: { ...WHOLE, drift: 1.4, network: 0.4 },
-    'falling-asleep': { look: [0, -0.1, 0.02], azimuth: 82, elevation: 8, drift: 1.4, width: 1.2, height: 0.95, layers: { ...SOFT, cortex: 'trace' }, network: 0.08, narrow: { width: 0.95, height: 1.2 } },
+    'falling-asleep': { look: [0, -0.1, 0.02], azimuth: 82, elevation: 8, drift: 1.4, width: 1.2, height: 0.95, layers: { ...SOFT, cortex: 'trace' }, network: 0.08, narrow: { width: 1.1, height: 1.4 } },
     'deep-sleep': { ...WHOLE, drift: 1.4, network: 0.05 },
     replay: { ...WHOLE, azimuth: 94, drift: 1.4, layers: SOFT, network: 0.05 },
-    rem: { ...WHOLE, look: [0, -0.12, 0], azimuth: 92, drift: -1.4, width: 2.25, height: 1.95, network: 0.35, cord: true, narrow: { width: 1.75, height: 2.2 } },
+    rem: { ...WHOLE, look: [0, -0.12, 0], azimuth: 92, drift: -1.4, width: 2.25, height: 1.95, network: 0.35, cord: true, narrow: { width: 2, height: 2.55 } },
     night: { ...WHOLE, drift: 1.4, network: 0.15 },
   },
   labels: {

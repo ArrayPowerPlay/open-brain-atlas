@@ -80,7 +80,7 @@
 .note {
   /* Never wider than the search box above it. */
   max-width: 15rem;
-  padding: 0 var(--space-3);
+  padding: 0.125rem var(--space-3);
   border-radius: var(--radius-sm);
   /* Looks like the page behind it, and only shows when the enlarged brain reaches this far. */
   background: color-mix(in srgb, var(--color-bg) 65%, transparent);
@@ -88,4 +88,10 @@
   font-size: var(--text-xs);
   line-height: 1.45;
   text-wrap: balance;
+}
+
+@media (height <= 500px) and (width >= 35rem) {
+  .note {
+    line-height: 1.3;
+  }
 }

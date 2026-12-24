@@ -647,3 +647,42 @@ for (const [width, height] of [[768, 1024], [844, 1000]] as const) {
     expect(slider.width).toBeGreaterThan(250);
   });
 }
+
+for (const language of ['en-US', 'vi-VN'] as const) {
+  test.describe(`landscape controls fit in 740 by 360 in ${language}`, () => {
+    test.use({ locale: language, viewport: { width: 740, height: 360 } });
+
+    test('keeps the layer slider, model info button and view controls fully inside the viewport', async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The size is set here, so one project is enough');
+      await open(page);
+      const slider = page.getByRole('slider');
+      const info = page.getByRole('button', { name: /^(About the model|Về mô hình)/ });
+      const zoomIn = page.getByRole('button', { name: /^(Zoom in|Phóng to)$/ });
+      const reset = page.getByRole('button', { name: /^(Back to the first view|Về góc nhìn ban đầu)$/ });
+
+      await expect(slider).toBeInViewport({ ratio: 1 });
+      await expect(info).toBeInViewport({ ratio: 1 });
+      await expect(zoomIn).toBeInViewport({ ratio: 1 });
+      await expect(reset).toBeInViewport({ ratio: 1 });
+
+      const note = page.getByText(/^(The signal paths are|Đường tín hiệu là)/);
+      const hint = page.getByText(/^(Drag to rotate|Kéo để xoay)/);
+      const sliderCard = slider.locator('xpath=ancestor::div[1]');
+      const noteBox = await note.boundingBox();
+      const sliderBox = await sliderCard.boundingBox();
+      const infoBox = await info.boundingBox();
+      const resetBox = await reset.boundingBox();
+      if (!noteBox || !sliderBox || !infoBox || !resetBox) throw new Error('A control is missing');
+
+      const hintBox = (await hint.count()) > 0 && (await hint.isVisible()) ? await hint.boundingBox() : null;
+      if (hintBox) {
+        const hit = overlap(noteBox, hintBox);
+        expect(Math.min(hit.width, hit.height)).toBe(0);
+      }
+      const noteSliderHit = overlap(noteBox, sliderBox);
+      expect(Math.min(noteSliderHit.width, noteSliderHit.height)).toBe(0);
+      const resetInfoHit = overlap(resetBox, infoBox);
+      expect(Math.min(resetInfoHit.width, resetInfoHit.height)).toBe(0);
+    });
+  });
+}

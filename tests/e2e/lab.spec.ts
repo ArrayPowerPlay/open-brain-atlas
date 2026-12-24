@@ -236,3 +236,17 @@ test('without 3D the situations are drawn on the outlines of the brain', async (
   await expect(page.locator('[data-names="hippocampus"]')).toBeVisible(RESULT);
   expect(requests.filter((url) => /three|Stage|\.glb/i.test(url))).toEqual([]);
 });
+
+test.describe('a phone held sideways, 740 by 360', () => {
+  test.use({ viewport: { width: 740, height: 360 } });
+  test('shows the whole picture at once, and keeps it there while the settings scroll past', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'The size is set here, so one project is enough');
+    for (const id of ['stimulate', 'myelin', 'teach', 'when']) {
+      await open(page, `/${id}`);
+      await expect(page.locator(`[data-experiment="${id}"]`)).toBeVisible();
+      await expect(page.locator('[data-shown]')).toBeInViewport({ ratio: 0.99 });
+      await page.locator('input, select').last().scrollIntoViewIfNeeded();
+      await expect(page.locator('[data-shown]')).toBeInViewport({ ratio: 0.99 });
+    }
+  });
+});

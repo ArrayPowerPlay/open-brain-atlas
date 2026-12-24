@@ -258,3 +258,46 @@ for (const theme of ['dark', 'light'] as const) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('links of the pathway are high enough for a finger, also where a remark lies close to them', async ({ page }) => {
+  await seedQuizMistakes(page);
+  await page.goto('./#/lessons');
+  const review = page.getByRole('complementary', { name: 'Worth another look' });
+  await expect(review.getByRole('link')).toHaveCount(4);
+  for (const link of await review.getByRole('link').all()) {
+    await link.scrollIntoViewIfNeeded();
+    /** How many pixels of height, down the middle of the link, a press really reaches. */
+    const reached = await link.evaluate((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return Array.from({ length: Math.round(height) }, (_, y) => document.elementFromPoint(left + width / 2, top + y + 0.5)).filter((hit) => hit && element.contains(hit)).length;
+    });
+    expect(reached, (await link.textContent()) ?? '').toBeGreaterThanOrEqual(43);
+  }
+});
+
+test('in the list of scenes a short title stands in the middle of its row, and the number of a long one beside its first line', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The list is only there all the time on a large screen');
+  await page.goto('./#/lessons/synapse');
+  const titles = page.getByRole('navigation', { name: 'Scenes' }).locator('ol:not([hidden]) a');
+  await expect(titles.first()).toBeVisible();
+  const rows = await titles.evaluateAll((links) =>
+    links.map((link) => {
+      /** Returns the lines of text of a part. */
+      const linesOf = (part: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(part);
+        return [...range.getClientRects()].filter(({ width }) => width > 0);
+      };
+      const [number, title] = [linesOf(link.children[0]!), linesOf(link.children[1]!)];
+      const row = link.getBoundingClientRect();
+      const middle = (box: DOMRect) => box.top + box.height / 2;
+      return { lines: title.length, offCentre: Math.abs(middle(title[0]!) - middle(row)), offFirstLine: Math.abs(middle(number[0]!) - middle(title[0]!)) };
+    }),
+  );
+  expect(rows.some(({ lines }) => lines === 1)).toBe(true);
+  expect(rows.some(({ lines }) => lines > 1)).toBe(true);
+  for (const { lines, offCentre, offFirstLine } of rows) {
+    expect(offFirstLine).toBeLessThan(2);
+    if (lines === 1) expect(offCentre).toBeLessThan(2);
+  }
+});

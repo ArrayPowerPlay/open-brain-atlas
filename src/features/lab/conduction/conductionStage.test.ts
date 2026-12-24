@@ -7,6 +7,7 @@ import { createDepthMaterial, createLights } from '../../lessons/stage3d/glowMat
 import { createFibreMaterials } from '../../lessons/scenes/MyelinStage.tsx';
 import type { StagePalette } from '../../lessons/stage3d/palette.ts';
 import { addChange, createChange } from './changingFibre.ts';
+import { isVerticalFrame } from './ConductionStage.tsx';
 
 const color = new Color('white');
 /** Colours do not matter here. */
@@ -37,5 +38,11 @@ describe('an axon that changes', () => {
     const material = createDepthMaterial();
     material.vertexShader = 'void main() {}';
     expect(() => addChange(material, createChange())).toThrow(/shader has changed/);
+  });
+
+  it('uses vertical axons only for portrait compact frames, not landscape phones', () => {
+    expect(isVerticalFrame(false, 1440, 900)).toBe(false);
+    expect(isVerticalFrame(true, 390, 844)).toBe(true);
+    expect(isVerticalFrame(true, 740, 360)).toBe(false);
   });
 });

@@ -733,3 +733,44 @@ test.describe('a small laptop, 1024 by 768', () => {
     });
   }
 });
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`disabled primary button keeps readable contrast in ${theme} theme`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'One project is enough for theme contrast');
+    await chooseTheme(page, theme);
+    await page.goto('./#/quiz/find-region');
+    const button = confirmButton(page);
+    await expect(button).toBeDisabled();
+    const ratio = await button.evaluate((el) => {
+      const parse = (color: string): [number, number, number] => {
+        const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!match) return [0, 0, 0];
+        return [Number(match[1]), Number(match[2]), Number(match[3])];
+      };
+      const blend = (fg: [number, number, number], bg: [number, number, number], alpha: number): [number, number, number] => [
+        fg[0] * alpha + bg[0] * (1 - alpha),
+        fg[1] * alpha + bg[1] * (1 - alpha),
+        fg[2] * alpha + bg[2] * (1 - alpha),
+      ];
+      const lum = (rgb: [number, number, number]) => {
+        const [r, g, b] = rgb.map((v) => {
+          const c = v / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }) as [number, number, number];
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const style = getComputedStyle(el);
+      const opacity = Number(style.opacity);
+      const pageBg = parse(getComputedStyle(document.body).backgroundColor);
+      const btnBg = parse(style.backgroundColor);
+      const btnFg = parse(style.color);
+      const bg = blend(btnBg, pageBg, opacity);
+      const fgRaw = blend(btnFg, btnBg, opacity);
+      const fg = blend(fgRaw, pageBg, opacity);
+      const l1 = lum(bg);
+      const l2 = lum(fg);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+}

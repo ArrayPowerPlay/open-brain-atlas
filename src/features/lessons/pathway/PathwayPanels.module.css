@@ -4,7 +4,7 @@
 .inlineRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: 0 var(--space-3);
   margin-top: var(--space-3);
 }
@@ -16,6 +16,9 @@
 }
 
 .inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
   color: var(--color-text);
   font-weight: var(--weight-medium);
   text-decoration: underline;
@@ -216,10 +219,23 @@
   gap: 2px;
 }
 
+.inlineRow .textButton,
+.footerActions .textButton,
+.footerActions .resetButton {
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
 .reviewLink {
+  display: inline-flex;
+  align-items: center;
+  /* Above the remark, whose box reaches over its edge. */
+  position: relative;
+  min-height: var(--tap-target);
   width: fit-content;
+  /* The two links are high enough for a finger; the remark between them moves into their empty edges, so that the three stay together. */
+  margin-bottom: calc(-1 * var(--space-2));
   color: var(--color-text);
-  font-size: var(--text-base);
+  font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -238,8 +254,13 @@
 }
 
 .reviewLesson {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
   width: fit-content;
-  margin-top: 2px;
+  margin-top: calc(-1 * var(--space-2));
+  /* Keeps its distance also when the title needs two lines. */
+  padding-block: var(--space-3);
   color: var(--color-accent);
   font-size: var(--text-xs);
   text-decoration: underline;

@@ -48,10 +48,13 @@ const DUST = { centre: [0, 0, 0], room: [11, 6.5, 11] } as const;
 const ORDER: Record<Layer | 'network' | 'lines' | 'cord' | 'aura', number> = {
   network: 0.2, deep: 1, cord: 3.4, 'brainstem-cerebellum': 4, 'white-matter': 6, cortex: 8, lines: 9.5, aura: 10,
 };
-/** Light on a dark ground, and coloured glass on a light one. */
+/**
+ * Light on a dark ground, and coloured glass on a light one. `resting` is how far the outlines step back from what is lit.
+ * `thin` below 1 makes faint layers easier to see and leaves clear and dense glass as it is: on a light ground they would vanish.
+ */
 const LOOKS = {
-  dark: { rim: '--glow-primary', low: '--glow-secondary', glassRim: 1.05, resting: 0.5, glow: 1, aura: 0.09, core: '--scene-signal-core', quiet: 0.42 },
-  light: { rim: '--glass-rim', low: '--glow-secondary', glassRim: 0.75, resting: 0.62, glow: 0, aura: 0.06, core: '--scene-signal', quiet: 0.42 },
+  dark: { rim: '--glow-primary', low: '--glow-secondary', glassRim: 1.05, resting: 0.5, glow: 1, aura: 0.09, core: '--scene-signal-core', quiet: 0.42, thin: 1 },
+  light: { rim: '--glass-rim', low: '--glow-secondary', glassRim: 0.85, resting: 0.3, glow: 0, aura: 0.06, core: '--scene-signal', quiet: 0.42, thin: 0.7 },
 } as const;
 /** Share of the network of fine lines that is drawn. */
 const NETWORK = { full: 1, light: 0.4 } as const;
@@ -225,7 +228,8 @@ class BrainPicture {
     const { look } = this;
     this.light.glassRim.value = look.glassRim * reveal * (1 - look.resting * state.spotlight);
     for (const { layer, glass, depth, mesh } of this.layers) {
-      const { opacity, density } = state.layers[layer];
+      const { density } = state.layers[layer];
+      const opacity = state.layers[layer].opacity ** look.thin;
       depth.visible = mesh.visible = opacity > 0.001;
       glass.material.opacity = opacity;
       glass.levels.density.value = density * reveal;
@@ -259,7 +263,7 @@ class BrainPicture {
       if (combined) combinedLayers.add(layer);
       glass.combineLayer.value = combined ? 1 : 0;
       glass.layerDensity.value = layerState.density * reveal;
-      glass.layerOpacity.value = layerState.opacity;
+      glass.layerOpacity.value = layerState.opacity ** look.thin;
       glass.layerWhole.value = whole > 0 ? 1 : 0;
       mesh.visible = most > 0.001;
       depth.visible = mesh.visible && !surface;

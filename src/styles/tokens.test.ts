@@ -1,7 +1,8 @@
 /**
  * Checks that the two theme blocks in tokens.css stay in step with each other and with the toolbar colour,
- * and that text and edges stand out enough in both (WCAG 2 AA).
+ * that every token in use exists, and that text and edges stand out enough in both (WCAG 2 AA).
  */
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { THEME_COLORS } from '../theme/theme.ts';
 import css from './tokens.css?raw';
@@ -64,7 +65,26 @@ const PAIRS: [front: string, grounds: string[], least: number][] = [
   ['--glass-rim', ['--color-bg', '--color-surface'], 3],
 ];
 
+/** Returns the text of all files of the site with one of the endings, by their path. */
+const sources = (...endings: string[]): Map<string, string> =>
+  new Map(
+    readdirSync('src', { recursive: true, encoding: 'utf8' })
+      .filter((path) => endings.some((ending) => path.endsWith(ending)))
+      .map((path) => [path, readFileSync(`src/${path}`, 'utf8')]),
+  );
+
 describe('design tokens', () => {
+  it('are defined wherever a style sheet uses one without a fallback', () => {
+    // Some are set by a component for its own style sheet.
+    const known = new Set([...[...sources('.css', '.tsx').values()].join('\n').matchAll(/(--[\w-]+)['"]?(?: as string)?\]?\s*:|setProperty\(\s*['"](--[\w-]+)/g)].map(([, declared, set]) => declared ?? set));
+    const sheets = [...sources('.css')];
+    const missing = sheets.flatMap(([path, sheet]) =>
+      [...sheet.matchAll(/var\((--[\w-]+)\s*\)/g)].map(([, name = '']) => name).filter((name) => !known.has(name)).map((name) => `${name} in ${path}`),
+    );
+    expect(sheets.length).toBeGreaterThan(20);
+    expect(missing).toEqual([]);
+  });
+
   it('defines the same names in the light and dark theme', () => {
     const light = [...themeTokens('light').keys()];
     expect(light).toContain('--color-text');

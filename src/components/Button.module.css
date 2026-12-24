@@ -18,7 +18,9 @@
 }
 
 .base:disabled {
-  opacity: 0.5;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
   cursor: not-allowed;
 }
 

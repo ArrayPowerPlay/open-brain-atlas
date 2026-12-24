@@ -223,13 +223,14 @@ li[data-done='true'] .mark {
   }
 }
 
-/* A phone held sideways: the picture fits the screen and stays there while the settings scroll past. */
+/* A phone held sideways: the picture fits below the header and the row of experiments, so that all of it is in sight at
+   once, and it stays there while the settings scroll past. */
 @media (height <= 500px) and (width >= 35rem) {
   .picture {
     position: sticky;
     top: var(--header-height);
     align-self: start;
-    height: calc(100svh - var(--header-height));
+    height: calc(100svh - var(--header-height) - var(--tap-target) - var(--space-2));
     min-height: 0;
   }
 }

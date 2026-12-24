@@ -146,10 +146,24 @@ const SIDES: Record<LabelId, 'above' | 'below'> = { reference: 'above', yours: '
 const NARROW_SIDES: Record<LabelId, 'above' | 'below'> = { reference: 'above', yours: 'above', arrivedReference: 'below', arrivedYours: 'below', lost: 'below' };
 const IDS = Object.keys(SIDES) as LabelId[];
 
+/** Returns true only when the compact layout is portrait (e.g. phone upright), not landscape (e.g. 740×360). */
+export function isVerticalFrame(compact: boolean, width: number, height: number): boolean {
+  return compact && height > width * 1.05;
+}
+
 /** Renders the picture. */
 export default function ConductionStage({ clock, compact, onReady, simulation }: StageProps<Conduction>) {
   const { pick } = useI18n();
   const palette = useStagePalette();
+  const [vertical, setVertical] = useState(() =>
+    typeof window === 'undefined' ? compact : isVerticalFrame(compact, window.innerWidth, window.innerHeight),
+  );
+  useEffect(() => {
+    const update = () => setVertical(isVerticalFrame(compact, window.innerWidth, window.innerHeight));
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [compact]);
   const fibres = fibreShapes(compact ? 'light' : 'full');
   const script = useMemo<StageScript>(() => {
     /** Returns the spot of a label before the picture is turned. */
@@ -157,15 +171,15 @@ export default function ConductionStage({ clock, compact, onReady, simulation }:
       const axon = id === 'reference' || id === 'arrivedReference' ? fibres.reference : fibres.yours;
       if (id === 'lost') return spot(axon.axonAt(alongOf(simulation.lost(time).at)));
       if (id === 'arrivedReference' || id === 'arrivedYours') return spot(axon.axonAt(axon.reach.axon - 0.04));
-      const way = alongOf(compact ? 0.35 : 0.5);
+      const way = alongOf(vertical ? 0.35 : 0.5);
       return spot(axon.axonAt(way).addScaledVector(around(axon.axonAt, way).front, RADIUS * 0.8));
     };
     return {
-      camera: createStill(SHOTS[compact ? 'compact' : 'wide']),
+      camera: createStill(SHOTS[vertical ? 'compact' : 'wide']),
       anchors: {},
       locate: (id, time) => {
         const [x, y, z] = find(id as LabelId, time);
-        return compact ? [y, -x, z] : [x, y, z];
+        return vertical ? [y, -x, z] : [x, y, z];
       },
       labelStrength: (id, time) => {
         if (id === 'lost') return simulation.lost(time).strength;
@@ -174,11 +188,11 @@ export default function ConductionStage({ clock, compact, onReady, simulation }:
         return ramp(time, 0.6, 1.2);
       },
     };
-  }, [fibres, simulation, compact]);
+  }, [fibres, simulation, vertical]);
   const labels = useMemo(() => {
     const { arrived, ...words } = removeMyelin.labels;
-    return IDS.map((id) => ({ id, side: (compact ? NARROW_SIDES : SIDES)[id], text: pick(id === 'arrivedReference' || id === 'arrivedYours' ? arrived : words[id]) }));
-  }, [pick, compact]);
+    return IDS.map((id) => ({ id, side: (vertical ? NARROW_SIDES : SIDES)[id], text: pick(id === 'arrivedReference' || id === 'arrivedYours' ? arrived : words[id]) }));
+  }, [pick, vertical]);
   return (
     <Stage3D
       clock={clock}
@@ -190,7 +204,7 @@ export default function ConductionStage({ clock, compact, onReady, simulation }:
       onReady={onReady}
     >
       <Backdrop palette={palette} farNeurons={FAR_NEURONS} dust={compact ? 60 : 150} {...DUST} />
-      <group key={compact ? 'light' : 'full'} rotation={[0, 0, compact ? TURN : 0]}>
+      <group key={`${vertical ? 'down' : 'across'}-${compact ? 'light' : 'full'}`} rotation={[0, 0, vertical ? TURN : 0]}>
         {FIBRES.map((id) => (
           <AxonGlass key={id} id={id} fibre={fibres[id]} simulation={simulation} palette={palette} />
         ))}

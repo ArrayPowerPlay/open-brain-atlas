@@ -41,8 +41,8 @@ The model combines two open datasets. Both were changed; none of the original au
 This is a teaching model of one brain, not a medical reference.
 
 ### Lighter copies for the lessons (`brain-lesson.glb`, `brain-lesson-light.glb`)
-Made from `brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer triangles (about a fifth and an eighth),
-nothing moved or added. The same credits and licence apply. The spinal cord and the connecting lines in the lessons are not
+Made from `brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer triangles (about a fifth and a seventh),
+with the smooth surface directions (normals) taken from the closest point of `brain.glb`, nothing moved or added. The same credits and licence apply. The spinal cord and the connecting lines in the lessons are not
 in any of these files: this project draws them by rule, as an illustration.
 
 ### Licence of the resulting model

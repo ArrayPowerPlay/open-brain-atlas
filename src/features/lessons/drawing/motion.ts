@@ -16,6 +16,16 @@ export const ease = (share: number) => share * share * (3 - 2 * share);
 /** Goes smoothly from 0 to 1 between two moments. */
 export const ramp = (time: number, start: number, end: number) => ease(clamp01((time - start) / (end - start)));
 
+/**
+ * Returns the area under `ramp` up to a moment. Added to a steady count it gives the turns of something whose speed changes
+ * smoothly, such as a heart that beats faster, without a jump.
+ */
+export function rampArea(time: number, start: number, end: number): number {
+  const length = end - start;
+  const share = clamp01((time - start) / length);
+  return length * (share ** 3 - share ** 4 / 2) + Math.max(0, time - end);
+}
+
 /** Fades in after `start`, holds at 1, and is back at 0 at `end`. */
 export const pulse = (time: number, start: number, end: number, fade: number) =>
   ramp(time, start, start + fade) * (1 - ramp(time, end - fade, end));

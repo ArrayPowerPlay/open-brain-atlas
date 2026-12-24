@@ -66,9 +66,16 @@ export interface LitGlass {
   spotLosses: { value: number[] };
   /** 1 for light on a dark ground, 0 for coloured glass on a light one. */
   glow: { value: number };
+  /** 1 when this pass also draws the layer's glass so the layer pass can skip this mesh. */
+  combineLayer: { value: number };
+  /** Layer glass density and opacity used when `combineLayer` is 1. */
+  layerDensity: { value: number };
+  layerOpacity: { value: number };
+  /** 1 when the whole mesh is lit/dimmed (layer glass goes over it), 0 for spot-only (spot goes over layer glass). */
+  layerWhole: { value: number };
 }
 
-/** Creates the material of a mesh that lights up. Where no light falls on it, nothing is drawn. */
+/** Creates the material of a mesh that lights up. Where no light falls on it, nothing is drawn unless `combineLayer` is 1. */
 export function createLitGlass(light: TissueLight): LitGlass {
   const { material, levels } = createTissueGlass(light);
   const halves = { value: new Vector2() };
@@ -77,11 +84,15 @@ export function createLitGlass(light: TissueLight): LitGlass {
   const lossHalves = { value: new Vector2() };
   const spotLosses = { value: Array<number>(MOST_SPOTS).fill(0) };
   const glow = { value: 1 };
+  const combineLayer = { value: 0 };
+  const layerDensity = { value: 0 };
+  const layerOpacity = { value: 0 };
+  const layerWhole = { value: 0 };
   extend(material, 'lesson-lit', (shader) => {
-    Object.assign(shader.uniforms, { halves, spots, spotLevels, lossHalves, spotLosses, glow });
+    Object.assign(shader.uniforms, { halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole });
     shader.fragmentShader = swap(
       shader.fragmentShader, 'uniform float density;',
-      `uniform float density;\nuniform vec2 halves;\nuniform vec4 spots[${MOST_SPOTS}];\nuniform float spotLevels[${MOST_SPOTS}];\nuniform vec2 lossHalves;\nuniform float spotLosses[${MOST_SPOTS}];\nuniform float glow;`,
+      `uniform float density;\nuniform vec2 halves;\nuniform vec4 spots[${MOST_SPOTS}];\nuniform float spotLevels[${MOST_SPOTS}];\nuniform vec2 lossHalves;\nuniform float spotLosses[${MOST_SPOTS}];\nuniform float glow;\nuniform float combineLayer;\nuniform float layerDensity;\nuniform float layerOpacity;\nuniform float layerWhole;`,
     );
     shader.fragmentShader = swap(shader.fragmentShader, FINISH, /* glsl */ `
 float shown = mix(halves.x, halves.y, ${HALF});
@@ -93,35 +104,48 @@ for (int index = 0; index < ${MOST_SPOTS}; index += 1) {
   loss = 1.0 - (1.0 - loss) * (1.0 - (1.0 - smoothstep(1.0, 1.3, away)) * spotLosses[index]);
 }
 shown = max(shown, loss);
-if (shown <= 0.001) discard;
-// Thick glass with a lamp above on the left: a deep and rich colour in the shade, a bright outline and one soft reflection.
-// That is what makes a smooth part look round and not like a paper cut.
-const vec3 lamp = vec3(-0.44, 0.66, 0.61);
-vec3 rich = clamp(mix(vec3(dot(own, vec3(0.3, 0.59, 0.11))), own, 1.4), 0.0, 1.0);
-// Dull colours of the atlas would look like clay here: every light has to shine.
-rich *= max(1.0, mix(0.76, 0.86, glow) / max(rich.r, max(rich.g, rich.b)));
-float turned = 0.5 + 0.5 * dot(normal, lamp);
-float glint = pow(max(dot(reflect(-tissueView, normal), lamp), 0.0), 16.0) * tissueRidge;
-float outline = pow(tissueEdge, 2.1);
-vec3 dark = mix(rich * rich * 0.2, rich * 0.96, pow(turned, 2.6)) * mix(0.4, 1.0, tissueRidge)
-  + (0.6 * rich + 0.4) * (0.95 * outline + 0.42 * glint) * (0.4 + 0.6 * tissueRidge);
-vec3 bright = mix(rich * 0.5, rich * 1.12, turned) * mix(0.62, 1.0, tissueRidge) * (1.0 - 0.4 * outline) + 0.3 * glint;
-vec3 color = min(mix(bright, dark, glow), 1.0);
-if (loss > 0.001) {
-  // Matt and hatched, with stripes that lie in the brain and turn with it.
-  float across = (vPlace.y + 0.75 * vPlace.z) * 26.0;
-  float soft = max(fwidth(across), 0.02);
-  float stripe = 1.0 - smoothstep(0.17 - soft, 0.17 + soft, abs(fract(across) - 0.5));
-  float shade = mix(0.5, 1.0, tissueRidge) * (0.65 + 0.35 * turned);
-  vec3 matt = mix(vec3(0.60, 0.64, 0.72), vec3(0.075, 0.085, 0.16), glow) * shade;
-  vec3 line = mix(vec3(0.33, 0.36, 0.46), vec3(0.36, 0.40, 0.55), glow) * mix(0.7, 1.0, tissueRidge);
-  color = mix(color, mix(matt, line, stripe) + glow * 0.22 * outline, loss);
+vec4 layerGlass = vec4(0.0);
+if (combineLayer > 0.5) {
+  float clear = mix(max(halves.x, lossHalves.x), max(halves.y, lossHalves.y), ${HALF});
+  float layerCover = clamp((1.0 - 0.92 * clear) * layerDensity * (0.75 + 0.6 * fold), 0.0, 1.0);
+  layerGlass = vec4(body * (0.62 + 0.55 * tissueUp) * (1.0 - 0.55 * fold) * layerCover, layerCover);
+  layerGlass = (vec4(tissueRim * shine, shine) + layerGlass * (1.0 - shine)) * layerOpacity;
 }
-gl_FragColor = vec4(color, 1.0) * 0.94;
-gl_FragColor *= shown * opacity;`);
+if (shown <= 0.001) {
+  if (combineLayer <= 0.5) discard;
+  gl_FragColor = layerGlass;
+} else {
+  // Thick glass with a lamp above on the left: a deep and rich colour in the shade, a bright outline and one soft reflection.
+  // That is what makes a smooth part look round and not like a paper cut.
+  const vec3 lamp = vec3(-0.44, 0.66, 0.61);
+  vec3 rich = clamp(mix(vec3(dot(own, vec3(0.3, 0.59, 0.11))), own, 1.4), 0.0, 1.0);
+  // Dull colours of the atlas would look like clay here: every light has to shine.
+  rich *= max(1.0, mix(0.76, 0.86, glow) / max(rich.r, max(rich.g, rich.b)));
+  float turned = 0.5 + 0.5 * dot(normal, lamp);
+  float glint = pow(max(dot(reflect(-tissueView, normal), lamp), 0.0), 16.0) * tissueRidge;
+  float outline = pow(tissueEdge, 2.1);
+  vec3 dark = mix(rich * rich * 0.2, rich * 0.96, pow(turned, 2.6)) * mix(0.4, 1.0, tissueRidge)
+    + (0.6 * rich + 0.4) * (0.95 * outline + 0.42 * glint) * (0.4 + 0.6 * tissueRidge);
+  vec3 bright = mix(rich * 0.5, rich * 1.12, turned) * mix(0.62, 1.0, tissueRidge) * (1.0 - 0.4 * outline) + 0.3 * glint;
+  vec3 color = min(mix(bright, dark, glow), 1.0);
+  if (loss > 0.001) {
+    // Matt and hatched, with stripes that lie in the brain and turn with it.
+    float across = (vPlace.y + 0.75 * vPlace.z) * 26.0;
+    float soft = max(fwidth(across), 0.02);
+    float stripe = 1.0 - smoothstep(0.17 - soft, 0.17 + soft, abs(fract(across) - 0.5));
+    float shade = mix(0.5, 1.0, tissueRidge) * (0.65 + 0.35 * turned);
+    vec3 matt = mix(vec3(0.60, 0.64, 0.72), vec3(0.075, 0.085, 0.16), glow) * shade;
+    vec3 line = mix(vec3(0.33, 0.36, 0.46), vec3(0.36, 0.40, 0.55), glow) * mix(0.7, 1.0, tissueRidge);
+    color = mix(color, mix(matt, line, stripe) + glow * 0.22 * outline, loss);
+  }
+  vec4 litOut = vec4(color, 1.0) * 0.94 * shown * opacity;
+  gl_FragColor = combineLayer > 0.5
+    ? (layerWhole > 0.5 ? layerGlass + litOut * (1.0 - layerGlass.a) : litOut + layerGlass * (1.0 - litOut.a))
+    : litOut;
+}`);
   });
   levels.solidity.value = 0;
-  return { material, levels, halves, spots, spotLevels, lossHalves, spotLosses, glow };
+  return { material, levels, halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole };
 }
 
 /** Creates the glass of the spinal cord. It fades out downwards, between the two heights of the model. */

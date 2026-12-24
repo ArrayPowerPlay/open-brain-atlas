@@ -9,20 +9,32 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { MeshoptEncoder } from 'meshoptimizer/encoder';
 import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
+import { BufferAttribute, BufferGeometry, Triangle, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshBVH } from 'three-mesh-bvh';
 
 const folder = new URL('../../public/models/', import.meta.url);
 /** Cortical meshes are open sheets that touch each other: their borders must stay exactly where they are. */
 const SHEETS = ['frontal-lobe', 'prefrontal-cortex', 'motor-cortex', 'parietal-lobe', 'somatosensory-cortex', 'temporal-lobe', 'occipital-lobe', 'insula', 'cingulate-cortex'];
-/** Share of the triangles to keep. The folds of the cortex carry the picture; the rest mostly shines through glass. */
+/**
+ * Share of the triangles to keep. The folds of the cortex and cerebellum carry the picture; deep structures are smooth,
+ * white matter mostly shines as a faint ghost through glass, and ventricles only show when lit.
+ */
 const COPIES = {
   'brain-lesson.glb': { sheets: 0.19, cerebellum: 0.11, 'white-matter': 0.16, rest: 0.3 },
-  'brain-lesson-light.glb': { sheets: 0.12, cerebellum: 0.046, 'white-matter': 0.07, rest: 0.16 },
+  'brain-lesson-light.glb': {
+    sheets: 0.19, cerebellum: 0.11, 'white-matter': 0.04,
+    midbrain: 0.16, pons: 0.16, medulla: 0.16,
+    rest: 0.10,
+  },
 };
-/** How much a bent normal counts against a shifted point when the simplifier chooses what to remove. */
-const NORMAL_WEIGHT = 0.35;
+/**
+ * How much a bent normal counts against a shifted point when the simplifier chooses what to remove.
+ * Kept modest so the simplifier preserves fold geometry instead of bridging across narrow sulci.
+ */
+const NORMAL_WEIGHT = 0.15;
 
-/** Returns the meshes of the full model with plain numbers. */
+/** Returns the meshes of the full model with plain numbers and their BVHs for normal transfer. */
 async function read() {
   const file = readFileSync(new URL('brain.glb', folder));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -30,12 +42,106 @@ async function read() {
   return scene.children.map(({ name, geometry }) => {
     /** Copies an attribute into a list with three numbers per point. */
     const list = (attribute) => Float32Array.from({ length: attribute.count * 3 }, (_, index) => attribute.getComponent(Math.floor(index / 3), index % 3));
-    return { name, index: Uint32Array.from(geometry.index.array), position: list(geometry.attributes.position), normal: list(geometry.attributes.normal), color: list(geometry.attributes.color) };
+    const index = Uint32Array.from(geometry.index.array);
+    const position = list(geometry.attributes.position);
+    const normal = list(geometry.attributes.normal);
+    const color = list(geometry.attributes.color);
+    const bvhGeometry = new BufferGeometry();
+    bvhGeometry.setAttribute('position', new BufferAttribute(position.slice(), 3));
+    bvhGeometry.setIndex(new BufferAttribute(index.slice(), 1));
+    const bvh = new MeshBVH(bvhGeometry);
+    const bvhIndex = Uint32Array.from(bvhGeometry.index.array);
+    return { name, index, position, normal, color, bvh, bvhIndex };
   });
 }
 
-/** Removes triangles from a mesh and drops the points that nothing uses any more. */
-function slim({ name, index, position, normal, color }, share) {
+/**
+ * Transfers smooth normals from the full-resolution mesh onto every vertex of the simplified mesh.
+ * Searches the same region on the full mesh and prefers triangles facing the same side (`dot > 0`)
+ * so split normals along cut seams (brainstem, cerebellum) never pull a normal from the opposite cap.
+ */
+function transferNormals(full, slimPos, slimNorm) {
+  const count = slimPos.length / 3;
+  const out = new Float32Array(count * 3);
+  const { bvh, bvhIndex, position: fullPos, normal: fullNorm } = full;
+
+  const query = new Vector3();
+  const current = new Vector3();
+  const candidate = new Vector3();
+  const a = new Vector3();
+  const b = new Vector3();
+  const c = new Vector3();
+  const na = new Vector3();
+  const nb = new Vector3();
+  const nc = new Vector3();
+  const bary = new Vector3();
+  const closest = new Vector3();
+  const hit = { point: new Vector3(), distance: 0, faceIndex: 0 };
+  const tri = new Triangle();
+
+  /** Interpolates the smooth normal of a triangle in the full mesh at `point`. */
+  const normalAt = (faceIndex, point, target) => {
+    const j0 = bvhIndex[faceIndex * 3];
+    const j1 = bvhIndex[faceIndex * 3 + 1];
+    const j2 = bvhIndex[faceIndex * 3 + 2];
+    a.set(fullPos[j0 * 3], fullPos[j0 * 3 + 1], fullPos[j0 * 3 + 2]);
+    b.set(fullPos[j1 * 3], fullPos[j1 * 3 + 1], fullPos[j1 * 3 + 2]);
+    c.set(fullPos[j2 * 3], fullPos[j2 * 3 + 1], fullPos[j2 * 3 + 2]);
+    Triangle.getBarycoord(point, a, b, c, bary);
+    na.set(fullNorm[j0 * 3], fullNorm[j0 * 3 + 1], fullNorm[j0 * 3 + 2]);
+    nb.set(fullNorm[j1 * 3], fullNorm[j1 * 3 + 1], fullNorm[j1 * 3 + 2]);
+    nc.set(fullNorm[j2 * 3], fullNorm[j2 * 3 + 1], fullNorm[j2 * 3 + 2]);
+    target.set(0, 0, 0).addScaledVector(na, bary.x).addScaledVector(nb, bary.y).addScaledVector(nc, bary.z);
+    if (target.lengthSq() > 0) target.normalize();
+  };
+
+  for (let i = 0; i < count; i += 1) {
+    query.set(slimPos[i * 3], slimPos[i * 3 + 1], slimPos[i * 3 + 2]);
+    current.set(slimNorm[i * 3], slimNorm[i * 3 + 1], slimNorm[i * 3 + 2]);
+    if (current.lengthSq() > 0) current.normalize();
+
+    bvh.closestPointToPoint(query, hit);
+    normalAt(hit.faceIndex, hit.point, candidate);
+
+    // If the closest face is on the opposite side (e.g., split-normal seam on a cut cap),
+    // search nearby triangles for the closest same-side surface point.
+    if (candidate.dot(current) <= 0.1) {
+      let bestDistSq = Infinity;
+      const bestNormal = new Vector3().copy(current);
+      const maxRadiusSq = Math.max(hit.distance * hit.distance * 4, 1e-4);
+      bvh.shapecast({
+        intersectsBounds: (box) => box.distanceToPoint(query) ** 2 <= bestDistSq && box.distanceToPoint(query) ** 2 <= maxRadiusSq,
+        intersectsTriangle: (_triangle, triIndex) => {
+          const j0 = bvhIndex[triIndex * 3];
+          const j1 = bvhIndex[triIndex * 3 + 1];
+          const j2 = bvhIndex[triIndex * 3 + 2];
+          tri.a.set(fullPos[j0 * 3], fullPos[j0 * 3 + 1], fullPos[j0 * 3 + 2]);
+          tri.b.set(fullPos[j1 * 3], fullPos[j1 * 3 + 1], fullPos[j1 * 3 + 2]);
+          tri.c.set(fullPos[j2 * 3], fullPos[j2 * 3 + 1], fullPos[j2 * 3 + 2]);
+          tri.closestPointToPoint(query, closest);
+          const distSq = closest.distanceToSquared(query);
+          if (distSq >= bestDistSq || distSq > maxRadiusSq) return false;
+          normalAt(triIndex, closest, candidate);
+          if (candidate.dot(current) > 0.1) {
+            bestDistSq = distSq;
+            bestNormal.copy(candidate);
+          }
+          return false;
+        },
+      });
+      candidate.copy(bestNormal);
+    }
+
+    out[i * 3] = candidate.x;
+    out[i * 3 + 1] = candidate.y;
+    out[i * 3 + 2] = candidate.z;
+  }
+  return out;
+}
+
+/** Removes triangles from a mesh, drops unused points, and transfers smooth normals from the full mesh. */
+function slim(full, share) {
+  const { name, index, position, normal, color } = full;
   const isSheet = SHEETS.includes(name);
   const target = Math.floor((index.length / 3) * share) * 3;
   const [kept] = MeshoptSimplifier.simplifyWithAttributes(
@@ -50,7 +156,9 @@ function slim({ name, index, position, normal, color }, share) {
     });
     return moved;
   };
-  return { name, index: kept, count, position: move(position), normal: move(normal), color: move(color) };
+  const movedPos = move(position);
+  const movedNorm = move(normal);
+  return { name, index: kept, count, position: movedPos, normal: transferNormals(full, movedPos, movedNorm), color: move(color) };
 }
 
 /** Writes meshes as a GLB with EXT_meshopt_compression, on the same grid as the full model. */

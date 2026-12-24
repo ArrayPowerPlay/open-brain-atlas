@@ -509,10 +509,17 @@ const stages3D: readonly string[] = [
   'myelin',
   'excitation-inhibition',
   'dopamine-prediction-error',
+  'brain-map',
   'ltp-ltd',
   'hebbian-stdp',
   'reflex-arc',
-  'brain-map',
+  'neurotransmitters',
+  'memory-formation',
+  'fear-response',
+  'attention-decision',
+  'sleep',
+  'brain-lifespan',
+  'brain-disorders',
 ];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */
@@ -622,8 +629,9 @@ test.describe('on a very small phone', () => {
     test.describe(locale, () => {
       test.use({ locale });
 
-      test('the whole picture and the whole explanation of every step are visible together', async ({ page }) => {
-        for (const scene of lessonScenes) {
+      // One test per scene, so that a new scene does not use up the time of the others.
+      for (const scene of lessonScenes) {
+        test(`${scene.id}: the whole picture and the whole explanation are visible together`, async ({ page }) => {
           await openScene(page, scene, locale === 'vi-VN');
           const hidden = await page.evaluate(() => {
             const top = document.querySelector('header')!.getBoundingClientRect().bottom;
@@ -634,9 +642,9 @@ test.describe('on a very small phone', () => {
               .filter(({ box }) => box.top < top || box.bottom > bottom)
               .map(({ name, box }) => `${name}: ${Math.round(box.top)}–${Math.round(box.bottom)}, visible ${top}–${bottom}`);
           });
-          expect.soft(hidden, scene.id).toEqual([]);
-        }
-      });
+          expect(hidden).toEqual([]);
+        });
+      }
     });
   }
 });

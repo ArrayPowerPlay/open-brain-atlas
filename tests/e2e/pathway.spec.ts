@@ -14,7 +14,7 @@ import { chooseTheme } from './support/theme.ts';
 const timeline = (page: Page) => page.getByRole('slider', { name: /^(Timeline|Tiến trình)$/ });
 const speed = (page: Page) => page.getByRole('slider', { name: /^(Speed|Tốc độ)$/ });
 
-/** Seeds quiz progress with hippocampus (has linked lesson) and amygdala (no linked lesson). */
+/** Seeds quiz progress with hippocampus and amygdala, which both have a linked lesson. */
 async function seedQuizMistakes(page: Page) {
   await page.addInitScript(
     ({ key }) => {
@@ -174,8 +174,9 @@ test('suggests missed brain regions after the chapters and only links genuinely 
   // Hippocampus links to 3D brain AND its genuinely related lesson (LTP/LTD).
   await expect(review.getByRole('link', { name: 'Hippocampus' })).toHaveAttribute('href', '#/region/hippocampus');
   await expect(review.getByRole('link', { name: /Related lesson: Stronger or weaker synapses/ })).toHaveAttribute('href', '#/lessons/ltp-ltd');
-  // Amygdala links to 3D brain with NO forced lesson link.
+  // So does the amygdala. Lessons that do not discuss these regions are not offered.
   await expect(review.getByRole('link', { name: 'Amygdala' })).toHaveAttribute('href', '#/region/amygdala');
+  await expect(review.getByRole('link', { name: /Related lesson: When something scares you/ })).toHaveAttribute('href', '#/lessons/fear-response');
   await expect(review.getByRole('link', { name: /Excite or inhibit/ })).toHaveCount(0);
 
   // Switch to Vietnamese and verify translations.

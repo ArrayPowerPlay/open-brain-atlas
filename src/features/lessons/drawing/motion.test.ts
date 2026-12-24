@@ -2,13 +2,20 @@
  * Tests for the timing helpers used by the scenes.
  */
 import { describe, expect, it } from 'vitest';
-import { drift, ease, keyframes, pulse, ramp, scatter } from './motion.ts';
+import { drift, ease, keyframes, pulse, ramp, rampArea, scatter } from './motion.ts';
 
 describe('motion', () => {
   it('ramps smoothly from 0 to 1 and stays there', () => {
     expect([ramp(0, 1, 2), ramp(1.5, 1, 2), ramp(9, 1, 2)]).toEqual([0, 0.5, 1]);
     expect(ease(0.25)).toBeLessThan(0.25);
     expect(ease(0.75)).toBeGreaterThan(0.75);
+  });
+
+  it('adds up the area under a ramp', () => {
+    let sum = 0;
+    for (let time = 0; time < 5; time += 0.001) sum += ramp(time + 0.0005, 1, 3) * 0.001;
+    expect(rampArea(5, 1, 3)).toBeCloseTo(sum, 4);
+    expect([rampArea(0, 1, 3), rampArea(1, 1, 3), rampArea(3, 1, 3)]).toEqual([0, 0, 1]);
   });
 
   it('pulses: fades in, holds, fades out', () => {

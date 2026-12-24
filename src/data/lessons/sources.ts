@@ -4,12 +4,15 @@
  */
 import type { SourceLink } from '../sources.ts';
 
-/** Builds a link to a chapter of the open textbook "Neuroscience Online", section 1. */
+/** Builds a link to a chapter of the open textbook "Neuroscience Online", section 1 if no other is given. */
 const uthealth = (title: string, chapter: string, section = 1): SourceLink => ({
   title,
   publisher: 'Neuroscience Online, UTHealth Houston',
   url: `https://nba.uth.tmc.edu/neuroscience/m/s${section}/chapter${chapter}.html`,
 });
+
+/** Builds a link to an article of BrainFacts.org. */
+const brainFacts = (title: string, path: string): SourceLink => ({ title, publisher: 'BrainFacts.org', url: `https://www.brainfacts.org/${path}` });
 
 /** Builds a link to an article in PubMed Central. */
 const article = (title: string, publisher: string, id: number): SourceLink => ({
@@ -55,8 +58,35 @@ export const UTH_CENTRAL_SYNAPSES = uthealth('Synaptic Transmission in the Centr
 export const UTH_PLASTICITY = uthealth('Synaptic Plasticity', '07');
 export const UTH_CELL_TYPES = uthealth('Organization of Cell Types', '08');
 export const UTH_ACETYLCHOLINE = uthealth('Acetylcholine Neurotransmission', '11');
+export const UTH_AMINES = uthealth('Biogenic Amine Neurotransmitters', '12');
 export const UTH_AMINO_ACIDS = uthealth('Amino Acid Neurotransmitters', '13');
 export const UTH_REFLEXES = uthealth('Spinal Reflexes and Descending Motor Pathways', '02', 3);
+export const UTH_HIPPOCAMPUS = uthealth('Limbic System: Hippocampus', '05', 4);
+export const UTH_AMYGDALA = uthealth('Limbic System: Amygdala', '06', 4);
+export const UTH_MEMORY = uthealth('Learning and Memory', '07', 4);
+export const UTH_ASSOCIATION = uthealth('Higher Cortical Functions: Association and Executive Processing', '09', 4);
+
+export const BF_NEUROTRANSMITTERS = brainFacts(
+  'Classical Neurotransmitters: Brain Communicators',
+  'brain-anatomy-and-function/cells-and-circuits/2012/classical-neurotransmitters-brain-communicators',
+);
+export const BF_PATIENT_HM = brainFacts('The Curious Case of Patient H.M.', 'in-the-lab/tools-and-techniques/2018/the-curious-case-of-patient-hm-082818');
+export const BF_SHAPE_OF_MEMORIES = brainFacts('The Shape of Our Memories', 'thinking-sensing-and-behaving/learning-and-memory/2025/the-shape-of-our-memories-101625');
+export const BF_FEAR = brainFacts('How Fear Responses Shape Our Actions', 'thinking-sensing-and-behaving/emotions-stress-and-anxiety/2024/how-fear-responses-shape-our-actions-031324');
+export const BF_STRESS = brainFacts('Stress, the Brain, and the Body', 'brain-anatomy-and-function/body-systems/2022/stress-the-brain-and-body-102822');
+export const BF_ATTENTION = brainFacts('Attention and Focus', 'thinking-sensing-and-behaving/thinking-and-awareness/2022/attention-and-focus-082922');
+export const BF_DECISIONS = brainFacts('Decision-Making', 'thinking-sensing-and-behaving/thinking-and-awareness/2023/decision-making');
+export const BF_SLEEP_REGULATION = brainFacts('How Is Sleep Regulated?', 'thinking-sensing-and-behaving/sleep/2012/how-is-sleep-regulated');
+export const BF_WHAT_IS_SLEEP = brainFacts('What on Earth Is Sleep?', 'thinking-sensing-and-behaving/sleep/2022/what-on-earth-is-sleep-102522');
+export const BF_SLEEP_MEMORY = brainFacts("The Secret to Memory: A Good Night's Sleep", 'thinking-sensing-and-behaving/sleep/2015/the-secret-to-memory-a-good-nights-sleep');
+export const BF_AGEING = brainFacts('How the Brain Changes With Age', 'thinking-sensing-and-behaving/aging/2019/how-the-brain-changes-with-age-083019');
+export const BF_PLASTIC_BRAIN = brainFacts('The Plastic Brain', 'thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-plastic-brain-092719');
+export const BF_TEEN_BRAIN = brainFacts('The Teen Brain in a Grown-Up World', 'thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-teen-brain-in-a-grown-up-world-041919');
+export const BF_STROKE = brainFacts('What Are the Different Types of Stroke and How Do They Affect the Brain?', 'diseases-and-disorders/injury/2018/what-are-the-different-types-of-stroke-and-how-do-they-affect-the-brain-111918');
+export const BF_ALZHEIMERS = brainFacts("Alzheimer's Disease", 'diseases-and-disorders/neurodegenerative-disorders/2012/alzheimers-disease');
+export const BF_PARKINSONS = brainFacts("Parkinson's Disease", 'diseases-and-disorders/neurodegenerative-disorders/2012/parkinsons-disease');
+export const NHLBI_STROKE: SourceLink = { title: 'What Is a Stroke?', publisher: 'National Heart, Lung, and Blood Institute (NIH)', url: 'https://www.nhlbi.nih.gov/health/stroke' };
+export const BRAIN_FACTS_BOOK = brainFacts('Brain Facts: A Primer on the Brain and Nervous System (8th edition)', 'the-brain-facts-book');
 
 export const MEASURING_POTENTIALS = article(
   'Tools to measure membrane potential of neurons',
@@ -83,6 +113,12 @@ export const AMPA_RECEPTORS = article(
   'Cellular and Molecular Neurobiology (de León-López et al., 2025)',
   11754374,
 );
+export const ISCHAEMIC_STROKE = article(
+  'Understanding the Pathophysiology of Ischemic Stroke',
+  'Biomolecules (Salaudeen et al., 2024)',
+  10968326,
+);
+export const UTH_BASAL_GANGLIA_DISORDERS = uthealth('Disorders of the Motor System', '06', 3);
 export const DOPAMINE_PREDICTION_ERROR = article(
   'Dopamine reward prediction error coding',
   'Dialogues in Clinical Neuroscience (Schultz, 2016)',

@@ -47,12 +47,16 @@ node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/
 ## The two copies for lessons
 
 `node scripts/model/slim.mjs` writes `public/models/brain-lesson.glb` (computers) and `brain-lesson-light.glb` (phones).
-Mesh names, axes, grid and baked shading stay the same. A lesson draws every layer twice, once for its depth and once as
-glass, together with lines and background, so the full model would be far too heavy there. Borders of the cortical sheets are
-locked: a moved border would open a gap between two regions. The simplifier comes with the type package of three.js.
+Mesh names, axes, grid and baked shading stay the same. After simplification, vertex normals are transferred from the
+closest same-region, same-side point on `brain.glb` (via `three-mesh-bvh`), and `NORMAL_WEIGHT` is kept modest (0.15)
+so folds keep their shape instead of bridging across narrow sulci. For the phone copy, more triangles are kept on the
+cortex and cerebellum and fewer on white matter, deep structures, and ventricles. A lesson draws every layer twice,
+once for its depth and once as glass, together with lines and background, so the full model would be far too heavy there.
+Borders of the cortical sheets are locked: a moved border would open a gap between two regions. The simplifier comes with
+the type package of three.js.
 
 | File | Triangles | Size |
 |---|---|---|
 | `brain.glb` | 487,746 | 3.61 MB |
 | `brain-lesson.glb` | 90,432 | 0.57 MB |
-| `brain-lesson-light.glb` | 54,246 | 0.38 MB |
+| `brain-lesson-light.glb` | 65,392 | 0.44 MB |

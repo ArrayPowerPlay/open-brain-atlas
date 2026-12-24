@@ -382,3 +382,15 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Ba loại tế bào đệm đứng quanh một neuron trong cùng một khung**: ít nhánh bọc myelin cho ba sợi trục, hình sao nối mạch máu với neuron và ôm synapse, vi bào đệm dọn mảnh vụn.
 - **Mỗi thứ di chuyển có hình riêng** (cầu: dinh dưỡng, khối tám mặt: K⁺, cầu hồng: chất dẫn truyền), nên không chỉ phân biệt bằng màu.
 - Ở bước cuối, K⁺ và chất dẫn truyền chỉ hiện sau khi tín hiệu đã đi qua, để đúng thứ tự nguyên nhân và kết quả.
+
+## Chương 4 và "Các chất dẫn truyền" trên não 3D (2026-12-24)
+
+- **Bảy cảnh dùng chung khung não 3D**, mỗi cảnh thêm nhiều nhất một khung phụ nhỏ (tim và phổi, sóng não, mối nối giữa hai neuron) để nối điều xảy ra trong não với thứ người xem quen thuộc.
+- **"Khi não gặp trục trặc":** vùng bị ảnh hưởng tối đi và có sọc chéo, không dùng màu đỏ báo động. Dòng "Chỉ để hiểu biết, không phải lời khuyên y tế" hiện suốt cảnh. Không liệt kê triệu chứng; chỉ nói nghi đột quỵ là trường hợp cấp cứu, theo nguồn NHLBI.
+- **Bước về Parkinson nhìn từ dưới lên**, vì nhìn ngang thì hạch nền và hồi hải mã che mất chất đen. Vị trí chất đen là gần đúng và cảnh có ghi rõ.
+- **Một vùng não chỉ được gắn bài học khi chữ của bài thật sự nhắc tới vùng đó.**
+
+## Vỏ não mịn hơn trên điện thoại (2026-12-24)
+
+- **Mô hình bài học cho điện thoại nay có vỏ não chi tiết bằng bản máy tính** (433 KB). Bản trước quá ít tam giác nên nhìn như giấy gấp.
+- **Vùng đang sáng không còn bị vẽ chồng hai lần**, nên tuy mịn hơn mà mỗi khung hình vẫn dưới 150 nghìn tam giác trên điện thoại. Trần cũ là 110 nghìn; nâng lên vì hình đẹp quan trọng hơn. Chưa đo trên điện thoại thật.

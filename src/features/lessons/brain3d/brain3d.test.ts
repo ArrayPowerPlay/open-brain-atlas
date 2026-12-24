@@ -148,7 +148,9 @@ describe('the lesson model', () => {
   it('has every mesh, and stays within the budget of triangles', () => {
     for (const { parts } of Object.values(shapes)) expect([...parts.keys()].sort()).toEqual([...PARTS].sort());
     expect(shapes.full.triangles).toBeLessThan(190_000);
-    expect(shapes.light.triangles).toBeLessThan(115_000);
+    // Raised from 115,000 to 150,000 after deduplicating surface-lit glass passes in BrainStage/brainGlass
+    // so the phone model can keep smooth cortical and cerebellar folds close to desktop quality.
+    expect(shapes.light.triangles).toBeLessThan(150_000);
   });
 
   it('has the shared places on or in the region that they name, on both sides', () => {

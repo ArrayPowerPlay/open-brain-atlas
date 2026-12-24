@@ -31,6 +31,8 @@ export const POINTS = definePoints({
   parietal: { at: [0.5, 0.47, -0.5], region: 'parietal-lobe', radius: 0.2 },
   temporal: { at: [0.75, -0.18, 0.01], region: 'temporal-lobe', radius: 0.2 },
   occipital: { at: [0.38, 0.03, -0.87], region: 'occipital-lobe', radius: 0.2 },
+  /** Outer side of the front of the frontal lobe. */
+  'lateral-prefrontal': { at: [0.48, 0.3, 0.52], region: 'prefrontal-cortex', radius: 0.17, approximate: true },
   insula: { at: [0.46, 0, 0.21], region: 'insula', radius: 0.16 },
   cingulate: { at: [0.07, 0.34, 0.29], region: 'cingulate-cortex', radius: 0.16 },
   // Special areas of the cortex. The model has no borders for them.
@@ -50,12 +52,21 @@ export const POINTS = definePoints({
   hippocampus: { at: [0.27, -0.17, 0.02], region: 'hippocampus', radius: 0.12 },
   amygdala: { at: [0.24, -0.19, 0.16], region: 'amygdala', radius: 0.1 },
   'basal-ganglia': { at: [0.25, 0.05, 0.2], region: 'basal-ganglia', radius: 0.15 },
+  accumbens: { at: [0.1, -0.04, 0.29], region: 'basal-ganglia', radius: 0.07, approximate: true },
+  /** Neurons of the hypothalamus that hold back the arousal systems during sleep. */
+  'sleep-switch': { at: [0.04, -0.07, 0.19], region: 'hypothalamus', radius: 0.06, approximate: true },
   callosum: { at: [0, 0.24, 0.1], region: 'corpus-callosum', radius: 0.14, single: true },
   // Brainstem, cerebellum and what lies below.
   midbrain: { at: [0.08, -0.12, 0], region: 'midbrain', radius: 0.1 },
   'substantia-nigra': { at: [0.1, -0.09, 0.05], region: 'midbrain', radius: 0.07, approximate: true },
   'central-grey': { at: [0.02, -0.07, -0.14], region: 'midbrain', radius: 0.07, approximate: true },
+  'ventral-tegmental': { at: [0.03, -0.11, 0.06], region: 'midbrain', radius: 0.06, approximate: true },
   pons: { at: [0.07, -0.36, -0.04], region: 'pons', radius: 0.12 },
+  'locus-coeruleus': { at: [0.05, -0.3, -0.19], region: 'pons', radius: 0.06, approximate: true },
+  /** Groups of serotonin neurons, one above the other along the middle of the brainstem. */
+  'raphe-upper': { at: [0, -0.16, -0.13], region: 'midbrain', radius: 0.07, single: true, approximate: true },
+  'raphe-middle': { at: [0, -0.36, -0.14], region: 'pons', radius: 0.07, single: true, approximate: true },
+  'raphe-lower': { at: [0, -0.57, -0.17], region: 'medulla', radius: 0.07, single: true, approximate: true },
   medulla: { at: [0.05, -0.6, -0.16], region: 'medulla', radius: 0.09 },
   cerebellum: { at: [0.57, -0.43, -0.48], region: 'cerebellum', radius: 0.2 },
   /** Where most fibres of the movement pathway change sides, at the lower end of the medulla. */
@@ -63,6 +74,7 @@ export const POINTS = definePoints({
   'cord-top': { at: [0.025, -0.82, -0.175], radius: 0.06, approximate: true },
   'cord-end': { at: [0.025, -1.42, -0.2], radius: 0.06, approximate: true },
   // Outside the model.
+  'basal-forebrain': { at: [0.12, -0.1, 0.27], radius: 0.07, approximate: true },
   chiasm: { at: [0, -0.2, 0.27], radius: 0.07, single: true, approximate: true },
   eye: { at: [0.33, -0.2, 1.05], radius: 0.13, approximate: true },
 });

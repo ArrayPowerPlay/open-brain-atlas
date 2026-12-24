@@ -113,16 +113,47 @@ class BrainPicture {
     // Nothing here is solid tissue, which would need the moist film.
     this.light.sheen.value = 0;
     this.group.scale.setScalar(SCALE);
-    this.layers = LAYERS.map((layer) => {
-      const glass = createLayerGlass(this.light, PARTS.length);
-      const depth = this.add(new Mesh(shapes.layers[layer], createDepthMaterial()), ORDER[layer]);
-      const mesh = this.add(new Mesh(shapes.layers[layer], glass.material), ORDER[layer] + 1);
-      return { layer, glass, depth, mesh };
-    });
-
     const { lit, spots } = play.stateAt(0);
     const meshes = new Set([...lit.keys()].filter((mesh) => mesh !== 'spinal-cord'));
     for (const { region } of play.spots) if (region) getRegionMeshes(region).slice(0, 1).forEach((mesh) => meshes.add(mesh));
+
+    this.layers = LAYERS.map((layer) => {
+      const glass = createLayerGlass(this.light, PARTS.length);
+      const fullShape = shapes.layers[layer];
+      const depth = this.add(new Mesh(fullShape, createDepthMaterial()), ORDER[layer]);
+      // Build a layer glass geometry that omits any mesh in `this.lit`, so lit meshes are never drawn twice in glass.
+      const litRanges = [...meshes]
+        .filter((id) => (REGIONS.find((region) => region.meshes.includes(id))?.layer ?? 'white-matter') === layer)
+        .map((id) => {
+          const part = shapes.parts.get(id);
+          if (!part) throw new Error(`The brain model has no mesh named "${id}"`);
+          return part.drawRange;
+        })
+        .sort((a, b) => a.start - b.start);
+      let staticShape: BufferGeometry | null = fullShape;
+      if (litRanges.length > 0) {
+        const srcIndex = fullShape.index!;
+        const kept: number[] = [];
+        let cursor = 0;
+        for (const { start, count } of litRanges) {
+          for (let i = cursor; i < start; i += 1) kept.push(srcIndex.getX(i));
+          cursor = start + count;
+        }
+        for (let i = cursor; i < srcIndex.count; i += 1) kept.push(srcIndex.getX(i));
+        if (kept.length > 0) {
+          staticShape = new BufferGeometry();
+          for (const [name, attribute] of Object.entries(fullShape.attributes)) staticShape.setAttribute(name, attribute);
+          staticShape.setIndex(new BufferAttribute(new Uint32Array(kept), 1));
+          staticShape.boundingSphere = fullShape.boundingSphere;
+        } else {
+          staticShape = null;
+        }
+      }
+      const mesh = this.add(new Mesh(fullShape, glass.material), ORDER[layer] + 1);
+      const staticMesh = staticShape && staticShape !== fullShape ? this.add(new Mesh(staticShape, glass.material), ORDER[layer] + 1) : null;
+      return { layer, glass, depth, mesh, staticMesh, staticShape };
+    });
+
     this.lit = [...meshes].map((id) => {
       const layer = REGIONS.find((region) => region.meshes.includes(id))?.layer ?? 'white-matter';
       const glass = createLitGlass(this.light);
@@ -130,6 +161,8 @@ class BrainPicture {
       if (!shape) throw new Error(`The brain model has no mesh named "${id}"`);
       const depth = this.add(new Mesh(shape, createDepthMaterial()), ORDER[layer] - 0.4);
       const mesh = this.add(new Mesh(shape, glass.material), ORDER[layer] - 0.3);
+      const layerGlass = this.layers.find((entry) => entry.layer === layer)!.glass;
+      const fallback = this.add(new Mesh(shape, layerGlass.material), ORDER[layer] + 1);
       const auras = (['left', 'right'] as const).map((side) => {
         const aura = new Aura(ORDER.aura);
         if (lit.has(id)) {
@@ -141,7 +174,7 @@ class BrainPicture {
       });
       const own = play.spots.filter(({ region }) => region && getRegionMeshes(region)[0] === id).slice(0, MOST_SPOTS);
       own.forEach(({ at, radius }, index) => glass.spots.value[index]!.set(...at, radius));
-      return { id, layer, glass, depth, mesh, auras, spots: own.map(({ ref }) => ref), hasSpots: own.some(({ ref }) => spots.has(ref)) };
+      return { id, layer, glass, depth, mesh, fallback, auras, spots: own.map(({ ref }) => ref), hasSpots: own.some(({ ref }) => spots.has(ref)) };
     });
 
     const cordGlass = createCordGlass(this.light, -0.95, -1.5);
@@ -204,7 +237,8 @@ class BrainPicture {
         }
       }
     }
-    for (const { id, layer, glass, depth, mesh, auras, spots } of this.lit) {
+    const combinedLayers = new Set<Layer>();
+    for (const { id, layer, glass, depth, mesh, fallback, auras, spots } of this.lit) {
       const [left, right] = state.lit.get(id) ?? [0, 0];
       glass.levels.own.value.copy(this.tones.get(state.tones.get(id) ?? ownerOf(id))!);
       glass.halves.value.set(right, left);
@@ -218,14 +252,36 @@ class BrainPicture {
         most = Math.max(most, glass.spotLevels.value[index], glass.spotLosses.value[index]);
       });
       const surface = state.surface.get(id) ?? false;
+      const layerState = state.layers[layer];
+      const layerVisible = layerState.opacity > 0.001;
+      // When the layer is visible and this part is drawn on its surface, combine layer glass and lit colour into one pass.
+      const combined = surface && layerVisible && most > 0.001;
+      if (combined) combinedLayers.add(layer);
+      glass.combineLayer.value = combined ? 1 : 0;
+      glass.layerDensity.value = layerState.density * reveal;
+      glass.layerOpacity.value = layerState.opacity;
+      glass.layerWhole.value = whole > 0 ? 1 : 0;
       mesh.visible = most > 0.001;
       depth.visible = mesh.visible && !surface;
+      fallback.visible = false;
       // The glass clears over a lit mesh, but not over a small place on it: that has to lie on top of the glass.
       mesh.renderOrder = ORDER[layer] + (surface ? (whole > 0 ? 0.5 : 1.5) : -0.3);
       // Around a lit surface the soft light stays behind its layer: it would blur the border to the next part.
       for (const { mesh: halo } of auras) halo.renderOrder = surface ? ORDER[layer] - 0.6 : ORDER.aura;
       auras[0]!.setLight(glass.levels.own.value, look.aura * left * (1 - darkLeft));
       auras[1]!.setLight(glass.levels.own.value, look.aura * right * (1 - darkRight));
+    }
+    for (const { layer, depth, mesh, staticMesh } of this.layers) {
+      const layerVisible = state.layers[layer].opacity > 0.001;
+      depth.visible = layerVisible;
+      const useSplit = layerVisible && combinedLayers.has(layer);
+      mesh.visible = layerVisible && !useSplit;
+      if (staticMesh) staticMesh.visible = useSplit;
+      if (useSplit) {
+        for (const item of this.lit) {
+          if (item.layer === layer) item.fallback.visible = item.glass.combineLayer.value < 0.5;
+        }
+      }
     }
     this.cord.mesh.visible = state.cord > 0.001;
     this.cord.glass.material.opacity = state.cord;
@@ -238,7 +294,12 @@ class BrainPicture {
 
   /** Frees everything on the graphics card. The shapes stay in memory for the next lesson. */
   dispose() {
-    for (const { glass, depth } of [...this.layers, ...this.lit]) {
+    for (const { layer, glass, depth, staticShape } of this.layers) {
+      glass.material.dispose();
+      (depth.material as { dispose: () => void }).dispose();
+      if (staticShape && staticShape !== this.shapes.layers[layer]) staticShape.dispose();
+    }
+    for (const { glass, depth } of this.lit) {
       glass.material.dispose();
       (depth.material as { dispose: () => void }).dispose();
     }

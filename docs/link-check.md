@@ -175,6 +175,18 @@ vì trang web của PMC yêu cầu kiểm tra trình duyệt với truy cập t�
 Lüscher & Malenka lần này chỉ mở được phần tóm tắt. Bản PDF của Schultz, Dayan & Montague 1997 lần này không
 đọc được chữ, nên cảnh 8 dựa vào Schultz 2016, bài có in lại hình của bài 1997.
 
+## Nguồn của cảnh `brain-map` (2026-12-24)
+
+Các trang tải thẳng về đọc; bài PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| BrainFacts, các phần của não | xem `brainfacts-brain-landmarks` | Trọn bài | Bốn thuỳ, thể chai, vùng sâu, thân não và tiểu não |
+| BrainFacts, mạng neuron | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neural-networks-110822> | Trọn bài | Đường nối; ví dụ xem phim: đồi thị, thuỳ chẩm, thái dương, đỉnh, và chẩm gửi ngược về đồi thị |
+| UTHealth, phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Mục 1.1–1.4, một phần 1.5–1.6 | Chất trắng, thể chai, các phần của thân não |
+| UTHealth, phần 2 chương 13 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html> | Phần câu hỏi và đáp án về đồi thị | Đồi thị nhận tín hiệu của mọi giác quan trừ khứu giác |
+| Bài tổng quan về các bó chất trắng, 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/> | Đoạn chia ba kiểu bó sợi | Ba kiểu đường nối: giữa hai nửa, trong một nửa, giữa vỏ não và phần dưới |
+| MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Đoạn nói về việc dùng cả bộ não | Câu cố định "cả bộ não luôn hoạt động" của mọi cảnh trên não 3D |
 ## Nguồn của tab Lịch sử (2026-12-23)
 
 Trang web tải bằng script với tên khách chung chung; bài PMC đọc qua Europe PMC. “Trích đoạn” nghĩa là chỉ đọc những câu và đoạn
@@ -294,3 +306,87 @@ Các trang tải thẳng về đọc; bài PMC đọc qua Europe PMC.
 | UTHealth, phần 2 chương 13 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html> | Phần câu hỏi và đáp án về đồi thị | Đồi thị nhận tín hiệu của mọi giác quan trừ khứu giác |
 | Bài tổng quan về các bó chất trắng, 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/> | Đoạn chia ba kiểu bó sợi | Ba kiểu đường nối: giữa hai nửa, trong một nửa, giữa vỏ não và phần dưới |
 | MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Đoạn nói về việc dùng cả bộ não | Câu cố định "cả bộ não luôn hoạt động" của mọi cảnh trên não 3D |
+
+## Nguồn của cảnh `neurotransmitters` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| UTHealth, phần 1 chương 13 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter13.html> | Các đoạn về glutamate, GABA, glycine và bệnh liên quan | Hai chất có ở khắp nơi |
+| UTHealth, phần 1 chương 12 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter12.html> | Các đoạn giải phẫu của dopamine, noradrenaline, serotonin; đoạn về nhân lục và sự tỉnh táo | Dopamine, serotonin, noradrenaline |
+| UTHealth, phần 1 chương 11 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter11.html> | Các đoạn về nơi có acetylcholine, bảng hai loại thụ thể, tác động lên cơ và tim | Acetylcholine, thụ thể |
+| BrainFacts, các chất dẫn truyền | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2012/classical-neurotransmitters-brain-communicators> | Trọn bài (bài cũ, 2012) | Phần cơ bản, cơ co lại nhờ acetylcholine |
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | PDF: trang 36–37 của sách | Đường dopamine từ não giữa tới vỏ não trước trán |
+
+## Nguồn của cảnh `memory-formation` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | PDF: chương 4, trang 32–37 | Mọi bước; hạch nền, tiểu não và vỏ não trước trán ở bước cuối |
+| UTHealth, phần 4 chương 7 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter07.html> | Các đoạn về loại trí nhớ, H.M., nơi lưu trí nhớ, LTP | Gắn các mảnh, loại trí nhớ khác |
+| UTHealth, phần 4 chương 5 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter05.html> | Các đoạn về đường vào và ra của hồi hải mã | Các mảnh tụ về |
+| BrainFacts, bệnh nhân H.M. | <https://www.brainfacts.org/in-the-lab/tools-and-techniques/2018/the-curious-case-of-patient-hm-082818> | Trọn bài | Hồi hải mã và vùng lân cận; kỹ năng vẫn học được |
+| BrainFacts, hình dạng của ký ức | <https://www.brainfacts.org/thinking-sensing-and-behaving/learning-and-memory/2025/the-shape-of-our-memories-101625> | **Chỉ các câu về ký ức đổi đi khi nhớ lại** | Nhớ lại có thể làm ký ức thay đổi |
+
+## Nguồn của cảnh `fear-response` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| UTHealth, phần 4 chương 6 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html> | Gần trọn chương | Hai đường tới hạch hạnh nhân, đường tới vùng dưới đồi và thân não |
+| BrainFacts, phản ứng sợ | <https://www.brainfacts.org/thinking-sensing-and-behaving/emotions-stress-and-anxiety/2024/how-fear-responses-shape-our-actions-031324> | Trọn lời thoại; không dùng ý sai về cortisol | Cái bóng, ký ức cho lần sau |
+| BrainFacts, stress | <https://www.brainfacts.org/brain-anatomy-and-function/body-systems/2022/stress-the-brain-and-body-102822> | Trọn bài | Tim, hơi thở, cơ; ghi chú về adrenaline |
+| BrainFacts, ra quyết định | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2023/decision-making> | Trọn bài | Vỏ não trước trán đánh giá lại |
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | Các đoạn về hồi hải mã, trang 18–19 của file PDF | Hồi hải mã với ký ức về sự kiện và nơi chốn (bước nhìn lại) |
+
+## Nguồn của cảnh `attention-decision` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| BrainFacts, chú ý | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2022/attention-and-focus-082922> | Trọn bài | Ba bước đầu |
+| BrainFacts, ra quyết định | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2023/decision-making> | Trọn bài | Cân nhắc, đứng chờ |
+| UTHealth, phần 4 chương 9 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter09.html> | Khoảng hai phần ba đầu | Từ kế hoạch tới cử động |
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | PDF: các đoạn về quyết định và chú ý, trang 42–43 và 64–65 | Đối chiếu |
+
+## Nguồn của cảnh `sleep` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | PDF: trang 60–62 | Mọi bước, chu kỳ khoảng 90 phút |
+| BrainFacts, điều hoà giấc ngủ | <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2012/how-is-sleep-regulated> | Trọn bài | Hệ thức tỉnh, nhóm neuron ức chế, REM |
+| BrainFacts, giấc ngủ là gì | <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2022/what-on-earth-is-sleep-102522> | Trọn bài | Sóng não, giấc mơ |
+| BrainFacts, giấc ngủ và trí nhớ | <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2015/the-secret-to-memory-a-good-nights-sleep> | Trọn bài | Phát lại |
+
+## Nguồn của cảnh `brain-lifespan` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| Sách Brain Facts, bản 8 (2018) | <https://www.brainfacts.org/the-brain-facts-book> | PDF: các đoạn về synapse, tỉa bớt, myelin, thiếu niên và già đi ở trang 26–29 của file PDF | Mối nối ở trẻ hai tuổi, tỉa bớt, thứ tự bọc myelin, phần lớn neuron còn lại khi già |
+| BrainFacts, não khi già | <https://www.brainfacts.org/thinking-sensing-and-behaving/aging/2019/how-the-brain-changes-with-age-083019> | Trọn bài | Khi về già; khả năng ngôn ngữ ở tuổi trung niên |
+| BrainFacts, tính dẻo | <https://www.brainfacts.org/thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-plastic-brain-092719> | Trọn bài | Người lớn vẫn thay đổi |
+| BrainFacts, não thiếu niên | <https://www.brainfacts.org/thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-teen-brain-in-a-grown-up-world-041919> | Trọn bài | Tuổi thiếu niên |
+
+## Nguồn của cảnh `brain-disorders` (2026-12-24)
+
+Các trang tải thẳng về đọc.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho bước |
+|---|---|---|---|
+| NHLBI, đột quỵ | <https://www.nhlbi.nih.gov/health/stroke> | Trọn trang giới thiệu, không mở các trang con | Tế bào bắt đầu chết sau vài phút khi thiếu máu; đột quỵ là trường hợp cấp cứu |
+| BrainFacts, các loại đột quỵ | <https://www.brainfacts.org/diseases-and-disorders/injury/2018/what-are-the-different-types-of-stroke-and-how-do-they-affect-the-brain-111918> | Trọn bài | Tắc hoặc vỡ, ảnh hưởng tuỳ chỗ, não tự nối lại |
+| Tổng quan nhồi máu não, 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10968326/> | Qua Europe PMC: tóm tắt, mở đầu, phần 2 tới 2.4, kết luận; không đọc phần thuốc và liệu pháp tế bào | Não luôn cần máu mang oxy và dưỡng chất |
+| BrainFacts, Alzheimer | <https://www.brainfacts.org/diseases-and-disorders/neurodegenerative-disorders/2012/alzheimers-disease> | Trọn bài | Protein vón lại, synapse mất dần, vùng trí nhớ sớm; chưa chứng minh được nguyên nhân |
+| BrainFacts, Parkinson | <https://www.brainfacts.org/diseases-and-disorders/neurodegenerative-disorders/2012/parkinsons-disease> | Trọn bài | Neuron dopamine mất dần; nhiều bệnh khác trông tương tự |
+| UTHealth, phần 3 chương 6 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter06.html> | Phần Parkinson và các đoạn về vỏ vận động | Đường tới hạch nền yếu đi, cử động khó hơn |
+
+Ngoài các bảng trên, mọi cảnh diễn trên não 3D còn dẫn bài của MIT McGovern (<https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/>): đã mở lại, đọc các câu về việc dùng cả bộ não, kể cả khi ngủ.

@@ -5,17 +5,24 @@
  */
 import type { Localized } from '../../i18n/index.ts';
 import { actionPotential } from './scenes/action-potential.ts';
+import { attentionDecision } from './scenes/attention-decision.ts';
+import { brainDisorders } from './scenes/brain-disorders.ts';
+import { brainLifespan } from './scenes/brain-lifespan.ts';
 import { brainMap } from './scenes/brain-map.ts';
 import { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';
 import { excitationInhibition } from './scenes/excitation-inhibition.ts';
 import { glia } from './scenes/glia.ts';
+import { fearResponse } from './scenes/fear-response.ts';
 import { hebbianStdp } from './scenes/hebbian-stdp.ts';
 import { ltpLtd } from './scenes/ltp-ltd.ts';
+import { memoryFormation } from './scenes/memory-formation.ts';
 import { myelin } from './scenes/myelin.ts';
 import { networkFiring } from './scenes/network-firing.ts';
 import { neuronAnatomy } from './scenes/neuron-anatomy.ts';
 import { neuronTypes } from './scenes/neuron-types.ts';
 import { reflexArc } from './scenes/reflex-arc.ts';
+import { neurotransmitters } from './scenes/neurotransmitters.ts';
+import { sleep } from './scenes/sleep.ts';
 import { synapse } from './scenes/synapse.ts';
 import type { LessonScene } from './schema.ts';
 
@@ -56,7 +63,7 @@ const connectionsLearning = defineChapter({
     en: 'See how neurons talk to each other, and how their connections change when we learn.',
     vi: 'Xem các neuron trò chuyện với nhau thế nào, và mối nối giữa chúng thay đổi ra sao khi ta học.',
   },
-  scenes: [synapse, excitationInhibition, networkFiring, ltpLtd, hebbianStdp, dopaminePredictionError],
+  scenes: [synapse, excitationInhibition, neurotransmitters, networkFiring, ltpLtd, hebbianStdp, dopaminePredictionError],
   deeper: ['ltp-ltd', 'hebbian-stdp'],
 });
 
@@ -77,7 +84,7 @@ const everydayBrain = defineChapter({
     en: 'Remembering, being afraid, choosing, sleeping and growing older: what happens in the brain?',
     vi: 'Nhớ, sợ, lựa chọn, ngủ và già đi: chuyện gì diễn ra trong não?',
   },
-  scenes: [],
+  scenes: [memoryFormation, fearResponse, attentionDecision, sleep, brainLifespan, brainDisorders],
 });
 
 export type ChapterId = (typeof brainCells | typeof connectionsLearning | typeof sensingMoving | typeof everydayBrain)['id'];

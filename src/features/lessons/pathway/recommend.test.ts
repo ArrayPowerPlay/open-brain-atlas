@@ -52,8 +52,14 @@ describe('suggestReviews', () => {
     expect(suggestions[0]!.lesson?.id).toBe('ltp-ltd');
     expect(suggestions[1]!.regionId).toBe('amygdala');
     expect(suggestions[1]!.missCount).toBe(1);
-    // No current open lesson text discusses the amygdala, so no lesson link is forced.
-    expect(suggestions[1]!.lesson).toBeNull();
+    expect(suggestions[1]!.lesson?.id).toBe('fear-response');
+  });
+
+  it('forces no lesson on a region that no lesson discusses', () => {
+    const progress: Progress = { 'name-region': { answered: 1, last: 'ventricles', cards: { ventricles: { box: 0, due: 5 } } } };
+    const suggestions = suggestReviews(progress, openChapters, functionQuestions);
+    expect(suggestions.map(({ regionId }) => regionId)).toEqual(['ventricles']);
+    expect(suggestions[0]!.lesson).toBeNull();
   });
 
   it('maps by-function question ids back to their brain regions and links midbrain to dopamine', () => {

@@ -6,6 +6,7 @@
  * invalid routes redirecting to the overview, and overflow checks on small screens.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { chapters } from '../../src/data/lessons/index.ts';
 import { brainCellsQuestions } from '../../src/data/lessons/questions/brain-cells.ts';
 import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts';
 
@@ -96,7 +97,7 @@ test('review link from feedback opens the matching lesson scene', async ({ page 
 });
 
 test('last scene of a chapter shows an optional invitation without hiding Next scene', async ({ page }) => {
-  await page.goto('./#/lessons/myelin');
+  await page.goto(`./#/lessons/${chapters[0]!.scenes.at(-1)!.id}`);
   const invite = page.getByRole('region', { name: 'Finished Chapter 1?' });
   await expect(invite).toBeVisible();
   await expect(invite.getByRole('link', { name: 'Try chapter questions' })).toHaveAttribute(

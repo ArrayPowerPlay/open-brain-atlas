@@ -249,6 +249,7 @@
   }
 
   .notes,
+  .checkInvite,
   .neighbours {
     grid-column: 1 / -1;
   }

@@ -28,14 +28,14 @@ const flicker = (phase: Phase, from: number, to: number): Cue<Phase, Patch>[] =>
   const last = to - 0.19;
   return order.map((patch, index) => {
     const start = from + ((last - from) * index) / (order.length - 1);
-    return { light: `spot:${PATCHES[patch]!}`, side: 'left', in: phase, from: start, to: start + 0.19, level: 0.8 };
+    return { light: `spot:${PATCHES[patch]!}`, side: 'left', surface: true, in: phase, from: start, to: start + 0.19, level: 0.8 };
   });
 };
 /** Lets all patches rise and fall together. */
 const inStep = (phase: Phase, from: number, to: number, times: number): Cue<Phase, Patch>[] =>
   Array.from({ length: times }, (_, index) => {
     const length = (to - from) / times;
-    return { light: PATCHES.map((patch) => `spot:${patch}` as const), side: 'left', in: phase, from: from + index * length, to: from + (index + 0.82) * length, level: 0.95 };
+    return { light: PATCHES.map((patch) => `spot:${patch}` as const), side: 'left', surface: true, in: phase, from: from + index * length, to: from + (index + 0.82) * length, level: 0.95 };
   });
 
 /** From the arousal systems up into the brain. */

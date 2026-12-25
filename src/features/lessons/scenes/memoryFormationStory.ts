@@ -3,7 +3,7 @@
  */
 import { memoryFormation } from '../../../data/lessons/index.ts';
 import { defineStory, strands } from '../brain3d/story.ts';
-import { named, type Stop } from './bundles.ts';
+import { HEARING, named, type Stop } from './bundles.ts';
 
 /** From each piece of the experience to the hippocampus. */
 const CAKE: Stop[] = [{ at: [0.12, -0.05, -0.9], spread: [0.03, 0.05, 0] }, { at: [0.34, -0.08, -0.46], spread: [0.02, 0.04, 0] }, { at: [0.28, -0.15, -0.06], spread: [0, 0.015, 0.02] }];
@@ -31,23 +31,24 @@ const skill = {
 const BESIDE = { azimuth: 98, elevation: 14, width: 2.25, height: 1.7, layers: { cortex: 'faint', 'white-matter': 'hidden', deep: 'faint', 'brainstem-cerebellum': 'faint' }, network: 0.1, narrow: { width: 2 } } as const;
 
 export const memoryFormationStory = defineStory(memoryFormation, {
+  points: HEARING,
   paths: { ...inward, ...outward, ...direct, ...front, ...skill },
   cues: [
-    { light: 'spot:visual', side: 'left', in: 'party', from: 0.2, until: 'bind', to: 1 },
-    { light: 'spot:auditory', side: 'left', in: 'party', from: 0.4, until: 'bind', to: 1 },
-    { light: 'spot:sensory-hand', side: 'left', in: 'party', from: 0.6, until: 'bind', to: 1 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'party', from: 0.2, until: 'bind', to: 1 },
+    { light: 'spot:auditory', side: 'left', surface: true, in: 'party', from: 0.4, until: 'bind', to: 1 },
+    { light: 'spot:sensory-hand', side: 'left', surface: true, in: 'party', from: 0.6, until: 'bind', to: 1 },
 
     { path: named(inward), in: 'gather', from: 0.2, until: 'bind', to: 1, signals: { after: 0.2, stagger: 0.05 } },
     { path: named(inward), in: 'bind', from: 0.2, to: 1, level: 0.3, signals: { after: 0.5, stagger: 0.05 } },
     { light: 'hippocampus', side: 'left', in: 'gather', from: 0.55, until: 'bind', to: 1 },
     { path: named(direct), in: 'bind', from: 0.28, to: 1, level: 0.35, signals: { after: 0.8, stagger: 0.04 } },
 
-    { light: 'spot:auditory', side: 'left', in: 'recall', from: 0.18, until: 'skills', to: 0.2 },
+    { light: 'spot:auditory', side: 'left', surface: true, in: 'recall', from: 0.18, until: 'skills', to: 0.2 },
     { path: named(inward, 'in-song'), in: 'recall', from: 0.22, to: 0.9, signals: { after: 0.2, stagger: 0.05 } },
     { light: 'hippocampus', side: 'left', in: 'recall', from: 0.36, to: 1 },
     { path: named(outward), in: 'recall', from: 0.46, to: 1, signals: { after: 0.2, stagger: 0.04 } },
-    { light: 'spot:visual', side: 'left', in: 'recall', from: 0.66, until: 'skills', to: 0.2 },
-    { light: 'spot:sensory-hand', side: 'left', in: 'recall', from: 0.6, until: 'skills', to: 0.2 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'recall', from: 0.66, until: 'skills', to: 0.2 },
+    { light: 'spot:sensory-hand', side: 'left', surface: true, in: 'recall', from: 0.6, until: 'skills', to: 0.2 },
 
     { path: named(inward), in: 'over-time', from: 0.2, to: 0.7, level: 0.3 },
     { light: 'hippocampus', side: 'left', in: 'over-time', from: 0.2, to: 0.7, level: 0.35 },
@@ -56,8 +57,8 @@ export const memoryFormationStory = defineStory(memoryFormation, {
     { path: named(front), in: 'over-time', from: 0.36, to: 1, level: 0.6, signals: { after: 0.5, stagger: 0.08 } },
 
     { light: 'basal-ganglia', in: 'skills', from: 0.22, to: 1, level: 0.8 },
-    { light: 'cerebellum', in: 'skills', from: 0.4, to: 1, level: 0.7 },
-    { light: 'spot:prefrontal', side: 'left', in: 'skills', from: 0.56, to: 1, level: 0.7 },
+    { light: 'cerebellum', surface: true, in: 'skills', from: 0.4, to: 1, level: 0.7 },
+    { light: 'spot:prefrontal', side: 'left', surface: true, in: 'skills', from: 0.56, to: 1, level: 0.7 },
     { path: named(skill), in: 'skills', from: 0.3, to: 1, signals: { after: 0.3, stagger: 0.05 } },
   ],
   steps: {

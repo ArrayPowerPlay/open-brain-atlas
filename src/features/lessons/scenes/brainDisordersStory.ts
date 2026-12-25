@@ -67,10 +67,11 @@ export const brainDisordersStory = defineStory(brainDisorders, {
     { light: 'spot:clot', side: 'left', in: 'stroke', from: 0.2, to: 1, level: 0.9 },
     { path: named(vessels), in: 'stroke', from: 0.19, to: 1, signals: { after: 0.1, every: 1.4, stagger: 0.28 } },
     { path: named(cut), in: 'stroke', from: 0.2, to: 1, level: 0.12 },
-    { dim: STARVED.slice(1), side: 'left', in: 'stroke', from: 0.4, until: 'place', to: 0.1 },
-    { dim: STARVED[0], side: 'left', in: 'stroke', from: 0.4, until: 'alzheimers', to: 0.1 },
+    { dim: STARVED.slice(1), side: 'left', surface: true, in: 'stroke', from: 0.4, until: 'place', to: 0.1 },
+    { dim: STARVED[0], side: 'left', surface: true, in: 'stroke', from: 0.4, until: 'alzheimers', to: 0.1 },
 
-    { dim: 'spot:broca', side: 'left', in: 'place', from: 0.24, until: 'alzheimers', to: 0.1 },
+    { dim: 'spot:broca', side: 'left', surface: true, in: 'place', from: 0.24, until: 'alzheimers', to: 0.1 },
+    // Most of this area lies in a fold: lit on the surface only, no more than a thin edge of it could be seen from here.
     { dim: 'spot:visual', side: 'left', in: 'place', from: 0.4, until: 'alzheimers', to: 0.1 },
     { path: named(detour), in: 'place', from: 0.62, to: 1, signals: { after: 0.1, speed: 0.9, stagger: 0.08 } },
 
@@ -87,7 +88,7 @@ export const brainDisordersStory = defineStory(brainDisorders, {
     { light: 'basal-ganglia', in: 'parkinsons', from: 0.32, to: 1, level: 0.2 },
     { path: named(nigra), in: 'parkinsons', from: 0.5, to: 1, level: 0.2, signals: { after: 1, speed: 0.6 } },
 
-    { dim: [...STARVED, 'spot:broca'], side: 'left', in: 'three-ways', from: 0.22, to: 1 },
+    { dim: [...STARVED, 'spot:broca'], side: 'left', surface: true, in: 'three-ways', from: 0.22, to: 1 },
     { path: [...named(early), ...named(later)], in: 'three-ways', from: 0.38, to: 1, level: 0.22 },
     { dim: 'hippocampus', side: 'left', in: 'three-ways', from: 0.38, to: 1 },
     { dim: 'spot:nigra', in: 'three-ways', from: 0.56, to: 1 },
@@ -95,8 +96,9 @@ export const brainDisordersStory = defineStory(brainDisorders, {
   steps: {
     healthy: { ...SIDE, drift: 1.4 },
     stroke: { ...SIDE, azimuth: 72, look: [0, 0.08, 0.08], width: 1.9, height: 1.5, drift: 1.2, narrow: { width: 1.7 } },
-    place: { ...SIDE, azimuth: 96, drift: 1.4, narrow: { width: 1.7, height: 2.15 } },
-    alzheimers: { ...SIDE, azimuth: 92, drift: -1.2, layers: SOFT, narrow: { width: 1.7, height: 2.15 } },
+    // No network in these two steps: its triangles go to the area for sight, which stays into the second one.
+    place: { ...SIDE, azimuth: 96, drift: 1.4, network: 0, narrow: { width: 1.7, height: 2.15 } },
+    alzheimers: { ...SIDE, azimuth: 92, drift: -1.2, layers: SOFT, network: 0, narrow: { width: 1.7, height: 2.15 } },
     // From below and in front: from the side, the basal ganglia and the hippocampus hide the substantia nigra.
     parkinsons: { look: [0, -0.02, 0.08], azimuth: 12, elevation: -30, drift: 1.4, width: 1.05, height: 0.85, layers: { ...SOFT, cortex: 'trace' }, network: 0.04, narrow: { width: 0.9 } },
     'three-ways': { ...SIDE, look: [0, 0.08, 0.02], azimuth: 40, elevation: -20, width: 1.95, height: 1.7, drift: 1.4, layers: { ...SOFT, deep: 'trace' }, narrow: { width: 1.8 } },

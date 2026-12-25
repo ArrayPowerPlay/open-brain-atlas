@@ -4,7 +4,7 @@
 import { attentionDecision } from '../../../data/lessons/index.ts';
 import { defineStory, strands } from '../brain3d/story.ts';
 import { AttentionInset } from './AttentionInset.tsx';
-import { mirrored, named, type Stop } from './bundles.ts';
+import { HEARING, mirrored, named, type Stop } from './bundles.ts';
 
 /** Everything that arrives at the same time. */
 const flood = {
@@ -36,34 +36,35 @@ const legs = {
 const SOFT = { cortex: 'faint', 'white-matter': 'hidden', deep: 'faint', 'brainstem-cerebellum': 'faint' } as const;
 
 export const attentionDecisionStory = defineStory(attentionDecision, {
+  points: HEARING,
   paths: { ...flood, ...steer, ...surprise, ...weigh, ...hold, ...legs },
   cues: [
     { path: named(flood), in: 'kerb', from: 0.2, to: 1, signals: { after: 0.1, every: 1, stagger: 0.09 } },
-    { light: 'spot:visual', side: 'left', in: 'kerb', from: 0.36, until: 'search', to: 0.3 },
-    { light: 'spot:auditory', side: 'left', in: 'kerb', from: 0.3, to: 1 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'kerb', from: 0.36, until: 'search', to: 0.3 },
+    { light: 'spot:auditory', side: 'left', surface: true, in: 'kerb', from: 0.3, to: 1 },
 
-    { light: 'spot:lateral-prefrontal', in: 'search', from: 0.2, to: 1 },
+    { light: 'spot:lateral-prefrontal', surface: true, in: 'search', from: 0.2, to: 1 },
     { path: named(steer, 'steer-1', 'steer-2', 'steer-3', 'steer-4', 'steer-right'), in: 'search', from: 0.24, to: 1, signals: { after: 0.1, every: 1.9, stagger: 0.05 } },
-    { light: 'spot:parietal', in: 'search', from: 0.36, to: 1 },
+    { light: 'spot:parietal', surface: true, in: 'search', from: 0.36, to: 1 },
     { path: named(steer, 'steer-sight'), in: 'search', from: 0.46, to: 1, signals: { after: 0.2, stagger: 0.05 } },
-    { light: 'spot:visual', side: 'left', in: 'search', from: 0.62, to: 1, level: 0.7 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'search', from: 0.62, to: 1, level: 0.7 },
 
-    { light: 'spot:auditory', side: 'right', in: 'horn', from: 0.2, to: 0.75 },
+    { light: 'spot:auditory', side: 'right', surface: true, in: 'horn', from: 0.2, to: 0.75 },
     { path: named(surprise, 'surprise-in'), in: 'horn', from: 0.24, to: 0.85, signals: { after: 0.1, stagger: 0.04 } },
-    { light: 'spot:parietal', side: 'right', in: 'horn', from: 0.36, to: 1 },
+    { light: 'spot:parietal', side: 'right', surface: true, in: 'horn', from: 0.36, to: 1 },
     { path: named(surprise, 'surprise-1', 'surprise-2', 'surprise-3', 'surprise-4'), in: 'horn', from: 0.42, to: 1, signals: { after: 0.2, stagger: 0.05 } },
-    { light: 'spot:lateral-prefrontal', side: 'right', in: 'horn', from: 0.56, to: 1 },
+    { light: 'spot:lateral-prefrontal', side: 'right', surface: true, in: 'horn', from: 0.56, to: 1 },
 
     { light: 'amygdala', side: 'left', in: 'weigh', from: 0.24, to: 1, level: 0.8 },
     { light: 'spot:accumbens', side: 'left', in: 'weigh', from: 0.34, until: 'wait', to: 1 },
     { path: named(weigh), in: 'weigh', from: 0.28, to: 1, signals: { after: 0.3, every: 1.8, stagger: 0.06 } },
-    { light: 'prefrontal-cortex', side: 'left', in: 'weigh', from: 0.44, to: 1, level: 0.6 },
+    { light: 'prefrontal-cortex', side: 'left', surface: true, in: 'weigh', from: 0.44, to: 1, level: 0.6 },
 
-    { light: 'spot:lateral-prefrontal', side: 'left', in: 'wait', from: 0.22, until: 'go', to: 0.5 },
+    { light: 'spot:lateral-prefrontal', side: 'left', surface: true, in: 'wait', from: 0.22, until: 'go', to: 0.5 },
     { path: named(hold), in: 'wait', from: 0.28, to: 1, signals: { after: 0.2, every: 1.5, stagger: 0.06 } },
 
     { path: named(legs, 'plan'), in: 'go', from: 0.19, to: 0.7, signals: { after: 0.1, speed: 1, stagger: 0.05 } },
-    { light: 'motor-cortex', side: 'left', in: 'go', from: 0.36, to: 1, level: 0.7 },
+    { light: 'motor-cortex', side: 'left', surface: true, in: 'go', from: 0.36, to: 1, level: 0.7 },
     { path: named(legs, 'legs'), in: 'go', from: 0.38, to: 1, signals: { after: 0.1, speed: 1.3, stagger: 0.08 } },
   ],
   steps: {

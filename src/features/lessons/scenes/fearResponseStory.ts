@@ -31,7 +31,7 @@ export const fearResponseStory = defineStory(fearResponse, {
     { path: named(seen, 'eyes'), in: 'shadow', from: 0.2, to: 1, signals: { after: 0.1, stagger: 0.05 } },
     { light: 'thalamus', side: 'left', in: 'shadow', from: 0.43, until: 'two-ways', to: 1, level: 0.8 },
     { path: named(seen, 'to-cortex'), in: 'shadow', from: 0.42, to: 1, signals: { after: 0.2, stagger: 0.05 } },
-    { light: 'spot:visual', side: 'left', in: 'shadow', from: 0.7, until: 'two-ways', to: 1 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'shadow', from: 0.7, until: 'two-ways', to: 1 },
 
     { path: named(news, 'short'), in: 'two-ways', from: 0.2, to: 1, signals: { after: 0.2, every: 2.4, stagger: 0.05 } },
     { path: named(news, 'long'), in: 'two-ways', from: 0.42, to: 1, signals: { after: 0.2, stagger: 0.05 } },
@@ -45,7 +45,7 @@ export const fearResponseStory = defineStory(fearResponse, {
 
     { light: 'hippocampus', side: 'left', in: 'second-look', from: 0.2, to: 1 },
     { path: named(again, 'context'), in: 'second-look', from: 0.26, to: 1, signals: { after: 0.2, every: 1.8, stagger: 0.05 } },
-    { light: 'prefrontal-cortex', side: 'left', in: 'second-look', from: 0.48, until: 'calm', to: 0.8, level: 0.6 },
+    { light: 'prefrontal-cortex', side: 'left', surface: true, in: 'second-look', from: 0.48, until: 'calm', to: 0.8, level: 0.6 },
     { path: named(again, 'judge'), in: 'second-look', from: 0.52, until: 'calm', to: 0.75, signals: { after: 0.2, stagger: 0.05 } },
 
     { light: 'hippocampus', side: 'left', in: 'calm', from: 0.3, to: 1, level: 0.6 },
@@ -54,8 +54,9 @@ export const fearResponseStory = defineStory(fearResponse, {
   steps: {
     shadow: { look: [0, 0, 0.08], azimuth: 80, elevation: 14, drift: 2, width: 2.5, height: 1.7, layers: SOFT, network: 0.1, narrow: { width: 2.25 } },
     'two-ways': { look: [0, -0.06, -0.24], azimuth: 92, elevation: 6, drift: 1.6, width: 1.9, height: 1.3, layers: { ...SOFT, cortex: 'trace' }, network: 0.05, narrow: { width: 1.7 } },
-    alarm: { look: [0, -0.26, 0], azimuth: 74, elevation: 4, drift: 1.6, width: 1.5, height: 1.15, layers: { ...SOFT, cortex: 'trace' }, network: 0.05, narrow: { width: 1.35, height: 1.72 } },
-    body: { look: [0, -0.42, 0], azimuth: 82, elevation: 3, drift: 1.4, width: 2.1, height: 1.95, layers: SOFT, network: 0.08, cord: true, narrow: { width: 1.6, height: 2.05 } },
+    // No network in these two steps: brainstem, hypothalamus and spinal cord need its triangles.
+    alarm: { look: [0, -0.26, 0], azimuth: 74, elevation: 4, drift: 1.6, width: 1.5, height: 1.15, layers: { ...SOFT, cortex: 'trace' }, network: 0, narrow: { width: 1.35, height: 1.72 } },
+    body: { look: [0, -0.42, 0], azimuth: 82, elevation: 3, drift: 1.4, width: 2.1, height: 1.95, layers: SOFT, network: 0, cord: true, narrow: { width: 1.6, height: 2.05 } },
     'second-look': { look: [0, 0, 0.2], azimuth: 74, elevation: 6, drift: 1.4, width: 1.8, height: 1.4, layers: SOFT, network: 0.08, narrow: { width: 1.75, height: 2.2 } },
     calm: { look: [0, 0, 0.06], azimuth: 84, elevation: 10, drift: 1.2, width: 2.2, height: 1.7, layers: SOFT, network: 0.2, narrow: { width: 1.7, height: 2.15 } },
   },

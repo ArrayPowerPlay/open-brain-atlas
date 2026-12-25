@@ -245,6 +245,20 @@ describe.each(BRAIN_STORIES.map(({ scene, story }) => [scene.id, scene, story] a
     expect([...wrong]).toEqual([]);
   });
 
+  it('changes the way a part is drawn only while the part is dark', () => {
+    const before = new Map<string, { surface: boolean; light: number }>();
+    for (let time = 0; time <= play.duration; time += 1 / 60) {
+      const { lit, dim, spots, dimSpots, surface } = play.stateAt(time);
+      for (const [mesh, now] of surface) {
+        const places = play.spots.filter(({ region }) => region && getRegionMeshes(region)[0] === mesh).map(({ ref }) => Math.max(spots.get(ref)!, dimSpots.get(ref) ?? 0));
+        const light = Math.max(0, ...(lit.get(mesh) ?? []), ...(dim.get(mesh) ?? []), ...places);
+        const last = before.get(mesh);
+        if (last && last.surface !== now) expect(Math.min(last.light, light), `${mesh} at ${time.toFixed(2)} s`).toBeLessThan(0.01);
+        before.set(mesh, { surface: now, light });
+      }
+    }
+  });
+
   it('lets signals only move forward, and changes their place only while they are dark', () => {
     let before = play.stateAt(0).lines.map(({ heads }) => heads.map((head) => ({ ...head })));
     for (const time of frames.slice(1)) {

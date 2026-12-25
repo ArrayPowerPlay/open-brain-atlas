@@ -4,7 +4,7 @@
 import { brainLifespan } from '../../../data/lessons/index.ts';
 import type { Place } from '../brain3d/points.ts';
 import { defineStory, strands, type StoryPath } from '../brain3d/story.ts';
-import { named } from './bundles.ts';
+import { HEARING, named } from './bundles.ts';
 import { LifespanInset } from './LifespanInset.tsx';
 
 /** Places spread over the left half of the cortex. The links between them stand for all connections of the brain. */
@@ -34,6 +34,7 @@ const SOFT = { cortex: 'faint', 'white-matter': 'hidden', deep: 'faint', 'brains
 const WHOLE = { azimuth: 84, elevation: 14, width: 2.25, height: 1.75, layers: SOFT, network: 0.06, narrow: { width: 2, height: 2.55 } } as const;
 
 export const brainLifespanStory = defineStory(brainLifespan, {
+  points: HEARING,
   paths: { ...kept, ...spare, ...fresh, ...early, ...late, ...reward },
   cues: [
     // One after another, as they grow.
@@ -45,27 +46,27 @@ export const brainLifespanStory = defineStory(brainLifespan, {
     }),
     { path: named(kept), in: 'pruning', from: 0.3, to: 1, level: 0.9, signals: { after: 0.3, every: 1.6, stagger: 0.1 } },
 
-    { light: 'spot:visual', side: 'left', in: 'myelin', from: 0.2, to: 0.72 },
-    { light: 'spot:auditory', side: 'left', in: 'myelin', from: 0.24, to: 0.72 },
+    { light: 'spot:visual', side: 'left', surface: true, in: 'myelin', from: 0.2, to: 0.72 },
+    { light: 'spot:auditory', side: 'left', surface: true, in: 'myelin', from: 0.24, to: 0.72 },
     { path: named(early), in: 'myelin', from: 0.2, to: 0.8, signals: { after: 0.2, every: 1.4, speed: 0.95, stagger: 0.05 } },
     { path: named(late), in: 'myelin', from: 0.52, to: 1, signals: { after: 0.3, speed: 0.95, stagger: 0.05 } },
-    { light: 'spot:prefrontal', side: 'left', in: 'myelin', from: 0.7, to: 1 },
+    { light: 'spot:prefrontal', side: 'left', surface: true, in: 'myelin', from: 0.7, to: 1 },
 
     { light: 'basal-ganglia', side: 'left', in: 'teens', from: 0.2, to: 1 },
     { path: named(reward), in: 'teens', from: 0.32, to: 1, signals: { after: 0.2, every: 1.5, speed: 0.95, stagger: 0.06 } },
     // Less light than the basal ganglia: this region is still on its way.
-    { light: 'prefrontal-cortex', side: 'left', in: 'teens', from: 0.46, to: 1, level: 0.35 },
+    { light: 'prefrontal-cortex', side: 'left', surface: true, in: 'teens', from: 0.46, to: 1, level: 0.35 },
 
     { path: named(kept), in: 'adult', from: 0.06, until: 'old-age', to: 0.3, level: 0.6 },
     { path: named(fresh), in: 'adult', from: 0.24, to: 1, level: 1, signals: { after: 0.4, every: 1.3, speed: 0.95, stagger: 0.3 } },
-    { light: 'spot:lateral-prefrontal', side: 'left', in: 'adult', from: 0.3, to: 1, level: 0.6 },
+    { light: 'spot:lateral-prefrontal', side: 'left', surface: true, in: 'adult', from: 0.3, to: 1, level: 0.6 },
 
     // What was learned stays, dimmer like the rest.
     { path: named(fresh), in: 'old-age', from: 0.16, to: 1, level: 0.45 },
     { path: named(kept), in: 'old-age', from: 0.1, to: 1, level: 0.45, signals: { after: 1, every: 2.2, speed: 0.8, stagger: 0.12 } },
-    { light: 'prefrontal-cortex', side: 'left', in: 'old-age', from: 0.2, to: 1, level: 0.4 },
+    { light: 'prefrontal-cortex', side: 'left', surface: true, in: 'old-age', from: 0.2, to: 1, level: 0.4 },
     { light: 'hippocampus', side: 'left', in: 'old-age', from: 0.32, to: 1, level: 0.5 },
-    { light: 'cerebellum', in: 'old-age', from: 0.44, to: 1, level: 0.4 },
+    { light: 'cerebellum', surface: true, in: 'old-age', from: 0.44, to: 1, level: 0.4 },
   ],
   steps: {
     bloom: { ...WHOLE, drift: 1.4 },

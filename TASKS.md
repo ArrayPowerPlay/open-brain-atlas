@@ -184,11 +184,14 @@ Nội dung đã đủ 25 cảnh, câu hỏi cuối 4 chương, 7 tab, tất cả
 Agent chính điều phối, giao subagent làm phần code. Phần dở nằm trong `.work/wt/` trên máy này: **đừng xoá**.
 
 1. **Ghép bản sửa mép vùng não bị rách** (nền sáng: "Chạm và đau" bước 2 và 5, "Cử động bàn tay" bước 3 và 6, "Học một động tác").
-   - Code nằm trong worktree `edges`, **chưa commit**, dựa trên c661911: `openEdge.ts` và test, `brainGlass.ts`, `BrainStage.tsx`, `Lines.tsx`,
-     `brainModel3d.ts`, `handMovementStory.ts`. Xoá file tạm `when-tmp.mjs` trước khi commit.
-   - Subagent đã chạy: lint, build, 3048 unit, E2E `lessons-3d-brain` 52/52 mỗi cỡ, đều qua. Lúc ghi dòng này nó còn chụp ảnh so sánh.
-   - Agent chính **chưa soát** ảnh và code. Mở ảnh trước/sau trong `screenshots/v2-edges/` (sáng và tối, cả cảnh chương 4 và "Khi bạn..." vì dùng
-     chung chất liệu). Đạt thì commit, đưa lên trên `origin/main`, chạy lại kiểm tra, push, chờ Actions xanh, mở web xem. Không đạt thì bỏ, ghi vào đây.
+   - Code nằm trong worktree `edges`, **chưa commit**, dựa trên c661911; subagent đã xong và dọn file tạm. Nguyên nhân: vùng vỏ não là một tấm hở mà
+     code chỉ vẽ mặt trước; nay vẽ cả hai mặt, mép mờ dần (`openEdge.ts`). Đuôi tín hiệu trên nền sáng thon lại thay vì pha cam với xanh, đổi ở **mọi** cảnh não 3D.
+   - Subagent báo: lint, build, 3048 unit, E2E `lessons-3d-brain` 52/52 mỗi cỡ đều qua; số tam giác không đổi (điện thoại cao nhất 148.786).
+   - Agent chính **chưa soát** ảnh và code. Mở `screenshots/v2-edges/`: cùng tên file trong `before/` và `after/`, thêm `zoom6.png`, `zoom8.png`, `pair-when.png`.
+   - Chưa chụp: `hearing-speech` và `neurotransmitters` (xem trước, vì có đốm sáng trên vỏ não), `vision`, `sleep`, `fear-response`, `brain-lifespan`,
+     `brain-map`; bản tiếng Việt; trang Não 3D và Quiz. Chưa chạy E2E của tab Thí nghiệm.
+   - Còn lại: "Học một động tác" khoảng giây 7,5 ở nền sáng, hai bó tín hiệu chồng nhau vẫn ra màu ô-liu. Sửa hẳn phải vẽ thêm một lượt, điện thoại đã sát mức 150 nghìn tam giác.
+   - Đạt thì commit, đưa lên trên `origin/main`, chạy lại kiểm tra, push, chờ Actions xanh, mở web xem. Không đạt thì bỏ, ghi vào đây.
 2. **Đo khung hình trên card đồ hoạ thật** (hai dòng còn mở ở mục 10): build bản cuối rồi chạy `bash .work/tools/gpu-fps.sh dist`. Lệnh mở một cửa sổ
    trên màn hình chủ dự án khoảng 10 phút, nên báo trước; máy phải rảnh (load dưới khoảng 8). Chế độ có cửa sổ chưa chạy lần nào từ khi viết lại script.
    Cột `pixels` cho biết cảnh nào bị giảm độ nét. Có chỗ giật thì sửa. Ghi số thật vào mục 10.

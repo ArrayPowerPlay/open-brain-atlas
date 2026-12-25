@@ -4,7 +4,7 @@
  */
 import type { Point } from '../../drawing/geometry.ts';
 
-/** Colours of glass and light. All come from the tokens, so both themes work. */
+/** Colours of glass and light. All come from the tokens. */
 export const INK = {
   rim: 'var(--glass-rim)',
   glass: 'color-mix(in srgb, var(--glass-body) 34%, var(--color-surface))',

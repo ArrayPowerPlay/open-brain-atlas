@@ -183,7 +183,7 @@ describe.each([
 describe('shared materials', () => {
   it('stay as they were for scenes without a joint or fading glass', () => {
     const lights = createLights();
-    const palette = { glowing: true } as StagePalette;
+    const palette = {} as StagePalette;
     const look = { density: 0.5 } as Parameters<typeof createGlass>[2];
     expect(createGlass(lights, palette, look).defines).toEqual({});
     expect(createHalo(lights, palette, {} as Parameters<typeof createHalo>[2]).defines).toEqual({});

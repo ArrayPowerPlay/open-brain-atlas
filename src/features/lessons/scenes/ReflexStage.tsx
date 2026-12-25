@@ -46,10 +46,10 @@ const SIGNS: readonly Sign[] = [
 /** Colours of the scene: those of every stage, the blue of inhibition, and the shade behind signs. */
 type ScenePalette = StagePalette & Record<'inhibit' | 'shade', StagePalette['signal']>;
 
-/** Returns the colours for the current theme. */
+/** Returns the colours of the scene. */
 function useScenePalette(): ScenePalette {
   const palette = useStagePalette();
-  return useMemo(() => ({ ...palette, inhibit: read('--scene-inhibit'), shade: read(palette.glowing ? '--color-bg' : '--color-text') }), [palette]);
+  return useMemo(() => ({ ...palette, inhibit: read('--scene-inhibit'), shade: read('--color-bg') }), [palette]);
 }
 
 /** How a body looks: its glass, and the soft light around it if it has any. */
@@ -92,15 +92,15 @@ function createSceneLights() {
 }
 
 /** Returns how each body looks in the current colours. On a phone (`light`) the nerves go without their glow. */
-function createLooks({ glowing, body, rim, primary, secondary, signal, signalCore, inhibit }: ScenePalette, light: boolean) {
+function createLooks({ body, rim, primary, secondary, signal, signalCore, inhibit }: ScenePalette, light: boolean) {
   const glass = { body, rim, tint: secondary };
   const flesh = { body: body.clone().lerp(secondary, 0.7), rim: rim.clone().lerp(secondary, 0.6), tint: secondary };
-  const nerve = { body: primary, rim, tint: primary, density: glowing ? 0.55 : 0.75, gloss: 0.5, ...(!light && { halo: { swell: 0.055, strength: 0.26 } }) };
-  const ember = signal.clone().lerp(signalCore, glowing ? 0.12 : 0);
+  const nerve = { body: primary, rim, tint: primary, density: 0.55, gloss: 0.5, ...(!light && { halo: { swell: 0.055, strength: 0.26 } }) };
+  const ember = signal.clone().lerp(signalCore, 0.12);
   return {
-    arm: { ...glass, density: glowing ? 0.2 : 0.22, gloss: 0.6, fades: true },
-    muscle: { ...flesh, density: glowing ? 0.75 : 0.6, gloss: 0.25 },
-    cord: { ...glass, density: glowing ? 0.24 : 0.3 },
+    arm: { ...glass, density: 0.2, gloss: 0.6, fades: true },
+    muscle: { ...flesh, density: 0.75, gloss: 0.25 },
+    cord: { ...glass, density: 0.24 },
     grey: { ...flesh, density: 0.42, gloss: 0.35 },
     brain: { ...glass, density: 0.42 },
     plate: { body: body.clone().lerp(signal, 0.12), rim: rim.clone().lerp(signal, 0.6), tint: signal, density: 0.4, flat: true },
@@ -154,7 +154,7 @@ function Contents({ model, palette, light }: { model: ReflexModel; palette: Scen
       sprite.at = at;
       sprite.size = size;
       sprite.color = palette.signal;
-      sprite.strength = strength * rings * (palette.glowing ? 0.16 : 0.14);
+      sprite.strength = strength * rings * 0.16;
     });
   };
 

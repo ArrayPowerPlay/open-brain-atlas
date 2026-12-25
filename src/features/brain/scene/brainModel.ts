@@ -18,7 +18,6 @@ import {
 import { acceleratedRaycast, MeshBVH, type MeshBVHOptions } from 'three-mesh-bvh';
 import { getRegion, getRegionMeshes, REGION_NAMES, type Layer, type RegionId } from '../../../data/regions/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
-import type { Theme } from '../../../theme/theme.ts';
 import { Aura } from './aura.ts';
 import { createDepthMaterial } from './glassMaterial.ts';
 import { getMeshLook, layerOfMesh, MESH_IDS, regionOfMesh, type MeshLook, type SceneView } from './meshLook.ts';
@@ -51,11 +50,8 @@ const GLOW_INSIDE = 0.34;
 const DENSITY = { around: 0.85, glowing: 0.16, glowingAround: 0.42, shell: 0.12, inside: 0.08 } as const;
 /** How much of its own colour glass has in the glowing mode, and when a region is hovered or marked. */
 const TINT = { none: 0, glowing: 0.3, lit: 1 } as const;
-/** Light on tissue and glass. Light shines on a dark ground; on a light one it is drawn like coloured ink. */
-const LOOK_OF_THEME = {
-  dark: { rimHigh: '--glow-primary', rimLow: '--glow-secondary', rim: 0.5, glassRim: 1.1, aura: 0.1, backlight: 0.36, quiet: 0.5, core: '--scene-signal-core' },
-  light: { rimHigh: '--glass-rim', rimLow: '--glow-secondary', rim: 0.12, glassRim: 0.8, aura: 0.05, backlight: 0.22, quiet: 0.42, core: '--scene-signal' },
-} as const;
+/** Light on tissue and glass: outlines, the aura, the light behind the brain, and the lines of the signals. */
+const LIGHT = { rim: 0.5, glassRim: 1.1, aura: 0.1, backlight: 0.36, quiet: 0.5 } as const;
 /**
  * Drawing order. Solid meshes come first, at 0. Glass is drawn from the inside out, each mesh right after its depth, so
  * every layer has two places. A layer that is peeled off earlier comes later, so it never hides what stays, however faint
@@ -211,7 +207,6 @@ export class BrainModel {
   private signalShare = 1;
   private isShown = false;
   private view: SceneView;
-  private theme: Theme = 'dark';
   /**
    * The region that the aura surrounds, the one it should surround, and how much of its light is there, from 0 to 1.
    * It goes out at the old place before it lights up at the new one.
@@ -233,7 +228,7 @@ export class BrainModel {
     this.parts = [...findMeshes(source)].map(([id, original]) => this.createPart(id, original, getMeshLook(id, view)));
     this.backlight.setPlaces([this.getBounds(null).center], BACKLIGHT_RADIUS);
     this.group.add(this.aura.mesh, this.backlight.mesh);
-    this.updateColors('dark');
+    this.updateColors();
     this.setView(view);
   }
 
@@ -255,15 +250,13 @@ export class BrainModel {
     return { id, mesh, depthMesh, solid, glass, look, current: springsAt(goal), goal, ahead: false, doubleSided: look.doubleSided, ...colors };
   }
 
-  /** Reads the colours of a theme, now in use, again. The parts of a region in `whole` get the colour of that region. */
-  updateColors(theme: Theme, whole: readonly RegionId[] = []) {
-    this.theme = theme;
-    const { rimHigh, rimLow, rim, glassRim } = LOOK_OF_THEME[theme];
-    setScreenColor(this.light.rimHigh.value, new Color(readToken(rimHigh)));
-    setScreenColor(this.light.rimLow.value, new Color(readToken(rimLow)));
+  /** Reads the colours from the tokens. The parts of a region in `whole` get the colour of that region. */
+  updateColors(whole: readonly RegionId[] = []) {
+    setScreenColor(this.light.rimHigh.value, new Color(readToken('--glow-primary')));
+    setScreenColor(this.light.rimLow.value, new Color(readToken('--glow-secondary')));
     setScreenColor(this.light.body.value, new Color(readToken('--glass-body')));
-    this.light.rim.value = rim;
-    this.light.glassRim.value = glassRim;
+    this.light.rim.value = LIGHT.rim;
+    this.light.glassRim.value = LIGHT.glassRim;
     this.colorSignals();
     const muted = readToken('--brain-muted');
     const whiteMatter = readToken('--brain-white-matter');
@@ -399,15 +392,15 @@ export class BrainModel {
     return signals;
   }
 
-  /** Gives the signals the colours of the theme. */
+  /** Gives the signals their colours. */
   private colorSignals() {
     if (!this.signals) return;
     const { colors, quiet } = this.signals;
     setScreenColor(colors.coolA, new Color(readToken('--glow-primary')));
     setScreenColor(colors.coolB, new Color(readToken('--glow-secondary')));
     setScreenColor(colors.signal, new Color(readToken('--scene-signal')));
-    setScreenColor(colors.core, new Color(readToken(LOOK_OF_THEME[this.theme].core)));
-    quiet.value = LOOK_OF_THEME[this.theme].quiet;
+    setScreenColor(colors.core, new Color(readToken('--scene-signal-core')));
+    quiet.value = LIGHT.quiet;
   }
 
   /** Returns places just below the surface of every region, the same ones every time. */
@@ -450,14 +443,14 @@ export class BrainModel {
     const part = goal === 1 && this.parts.find(({ look }) => look.lit === 'selected');
     // On its way out it keeps the colour it had.
     if (part) setScreenColor(this.auraColor, part.mesh.material.color);
-    this.aura.setLight(this.auraColor, LOOK_OF_THEME[this.theme].aura * toShare(this.auraLevel.value));
+    this.aura.setLight(this.auraColor, LIGHT.aura * toShare(this.auraLevel.value));
     return moving || !isInPlace;
   }
 
   /** Fades the light behind the brain in or out. Returns true while it changes. */
   private tickBacklight(delta: number): boolean {
     const moving = this.backlightLevel.step(this.view.glowing ? 1 : 0, delta, AURA_SPEED.backlight);
-    this.backlight.setLight(this.light.body.value, LOOK_OF_THEME[this.theme].backlight * toShare(this.backlightLevel.value));
+    this.backlight.setLight(this.light.body.value, LIGHT.backlight * toShare(this.backlightLevel.value));
     return moving;
   }
 

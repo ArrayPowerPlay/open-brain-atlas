@@ -31,7 +31,7 @@ A free, bilingual (English/Vietnamese) website that helps beginners explore the 
 - **Facts & myths**: surprising facts and common misunderstandings, each with its sources.
 - **Resources**: 48 links for beginners, each with a short summary, filtered by topic, type and level.
 
-It works on phones and computers, in light and dark mode. There is no account, no tracking and no server:
+It works on phones and computers. There is no account, no tracking and no server:
 your progress stays in your own browser.
 
 This is a learning site, not medical advice. Animations and region borders are simplified, and the site says where.
@@ -82,7 +82,7 @@ Trang web miễn phí, song ngữ Anh/Việt, giúp người mới khám phá n�
 - **Sự thật & hiểu nhầm**: những điều bất ngờ và những điều hay bị hiểu sai, mục nào cũng có nguồn.
 - **Tài liệu**: 48 link cho người mới, mỗi link có tóm tắt ngắn, lọc theo chủ đề, loại và độ khó.
 
-Dùng được trên điện thoại và máy tính, có nền sáng và nền tối. Không cần tài khoản, không theo dõi, không có máy chủ:
+Dùng được trên điện thoại và máy tính. Không cần tài khoản, không theo dõi, không có máy chủ:
 tiến độ của bạn chỉ nằm trong trình duyệt của bạn.
 
 Đây là trang để học, không phải lời khuyên y tế. Animation và ranh giới các vùng đã được đơn giản hoá, chỗ nào đơn giản hoá thì web có ghi rõ.

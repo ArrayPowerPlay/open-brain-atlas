@@ -45,10 +45,7 @@ function Contents({ shape, palette, compact }: { shape: NetworkShape; palette: S
   const [lights] = useState(() => createNetworkLights(compact));
   const [screen] = useState(() => new Vector3());
   const [places] = useState(() => createPlaces(shape.strands.length));
-  const inhibit = useMemo(() => {
-    void palette; // The token changes with the theme, as the palette does.
-    return inhibitColor();
-  }, [palette]);
+  const inhibit = useMemo(() => inhibitColor(), []);
 
   const halo = useMemo(() => {
     // The halo shares the vertices of the glass and leaves out the spines.
@@ -82,7 +79,7 @@ function Contents({ shape, palette, compact }: { shape: NetworkShape; palette: S
         sprite.at = ORIGIN;
         sprite.size = 15;
         sprite.color = palette.signal;
-        sprite.strength = togetherAt(time) * (palette.glowing ? 0.2 : 0.1);
+        sprite.strength = togetherAt(time) * 0.2;
         return;
       }
       sprite.at = shape.cells[number]!;

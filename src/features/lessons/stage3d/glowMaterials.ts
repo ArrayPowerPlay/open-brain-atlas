@@ -3,8 +3,7 @@
  * Glass and halo read the attributes that neuronModel.ts writes (`zone`, `along`, `lane`), so any part can light up and
  * signals can run along any branch. Everything that changes over time is in one `Lights` object that materials share.
  *
- * Colours leave the shaders premultiplied. On dark ground most of the light is added to what lies behind; on light
- * ground the same shapes are drawn as tinted glass that covers it, because adding light to white shows nothing.
+ * Colours leave the shaders premultiplied: most of the light is added to the dark ground behind.
  */
 import { CustomBlending, FrontSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector4, type Color, type IUniform, type Texture } from 'three';
 import type { BendLights } from './bend.ts';
@@ -145,7 +144,6 @@ uniform vec3 signalColor;
 uniform vec3 coreColor;
 uniform float density;
 uniform float gloss;
-uniform bool glowing;
 
 float hash(vec3 p) {
   p = fract(p * 0.3183099 + 0.1);
@@ -184,29 +182,16 @@ void main() {
   float heat = heatHere();
   float hot = heat * (0.45 + 0.55 * facing) * (layered ? 0.45 : 1.0);
 
-  if (glowing) {
-    vec3 light = bodyColor * density * (0.2 + 0.95 * grain * facing) + edge * (rim * 1.25 + density * 0.16 * grain) + vec3(0.85, 0.95, 1.0) * shine;
-    light *= level;
-    /* A passing signal should look warm, not white, so it takes over from the cool light. */
-    if (layered) light *= 1.0 - 0.7 * heat;
-    light = mix(light, signalColor * (0.5 + 0.5 * facing), min(hot * 1.15, 0.92)) + coreColor * pow(heat, 8.0) * facing * facing * 0.22;
-    float cover = layered ? rim * 0.2 : clamp(density * 0.7 + rim * 0.35, 0.0, 0.92);
-    #ifdef FADES
-      cover *= min(level, 1.0);
-    #endif
-    gl_FragColor = vec4(light, cover);
-  } else {
-    float strength = clamp(level, 0.0, 2.0);
-    vec3 shade = mix(mix(vec3(1.0), bodyColor, 0.55 + 0.45 * grain), edge * 0.82, clamp(rim * 1.25 + (strength - 1.0) * 0.28, 0.0, 1.0));
-    shade = mix(shade, signalColor, clamp(hot * 1.5, 0.0, 1.0));
-    shade = mix(shade, coreColor, pow(min(heat, 1.0), 6.0) * facing * 0.55);
-    float cover = clamp((density * (0.55 + 0.3 * grain) + rim * 0.95) * mix(0.12, 1.0, min(strength, 1.0)) + hot * 0.7, 0.0, 0.97);
-    float gleam = shine * 0.8 * min(strength, 1.0) * (1.0 - cover);
-    gl_FragColor = vec4(shade * cover + vec3(shine * 0.35 * cover + gleam), min(cover + gleam, 1.0));
-    #ifdef FADES
-      gl_FragColor *= min(level * 1.6, 1.0);
-    #endif
-  }
+  vec3 light = bodyColor * density * (0.2 + 0.95 * grain * facing) + edge * (rim * 1.25 + density * 0.16 * grain) + vec3(0.85, 0.95, 1.0) * shine;
+  light *= level;
+  /* A passing signal should look warm, not white, so it takes over from the cool light. */
+  if (layered) light *= 1.0 - 0.7 * heat;
+  light = mix(light, signalColor * (0.5 + 0.5 * facing), min(hot * 1.15, 0.92)) + coreColor * pow(heat, 8.0) * facing * facing * 0.22;
+  float cover = layered ? rim * 0.2 : clamp(density * 0.7 + rim * 0.35, 0.0, 0.92);
+  #ifdef FADES
+    cover *= min(level, 1.0);
+  #endif
+  gl_FragColor = vec4(light, cover);
 }`;
 
 const HALO_FRAGMENT = /* glsl */ `
@@ -214,7 +199,6 @@ ${SHARED}
 uniform vec3 haloColor;
 uniform vec3 signalColor;
 uniform float strength;
-uniform bool glowing;
 void main() {
   float reach = length(vNormal);
   float facing = abs(dot(vNormal / max(reach, 0.001), normalize(vToEye)));
@@ -222,11 +206,7 @@ void main() {
   float heat = heatHere();
   float light = soft * strength * levelHere();
   float warm = soft * heat * strength * 1.3;
-  if (glowing) gl_FragColor = vec4(haloColor * light * (1.0 - 0.85 * heat) + signalColor * warm, 0.0);
-  else {
-    float cover = clamp(light * 0.8 + warm * 0.9, 0.0, 0.8);
-    gl_FragColor = vec4(mix(haloColor, signalColor, warm / max(light + warm, 0.001)) * cover, cover);
-  }
+  gl_FragColor = vec4(haloColor * light * (1.0 - 0.85 * heat) + signalColor * warm, 0.0);
 }`;
 
 /** How premultiplied colours meet what lies behind them. */
@@ -274,7 +254,6 @@ export function createGlass(lights: Lights, palette: StagePalette, look: GlassLo
       gloss: { value: look.gloss ?? 1 },
       signalColor: { value: palette.signal },
       coreColor: { value: palette.signalCore },
-      glowing: { value: palette.glowing },
     },
   });
 }
@@ -292,7 +271,6 @@ export function createHalo(lights: Lights, palette: StagePalette, { color, swell
       haloColor: { value: color },
       strength: { value: strength },
       signalColor: { value: palette.signal },
-      glowing: { value: palette.glowing },
     },
   });
 }
@@ -309,7 +287,7 @@ export const createDepthMaterial = (lights?: Lights) =>
   });
 
 /** Creates the ground behind the scene for a square that covers the whole picture, whatever the camera does. */
-export const createGround = ({ ground, middle, secondary, glowing }: StagePalette) =>
+export const createGround = ({ ground, middle, secondary }: StagePalette) =>
   new ShaderMaterial({
     depthTest: false,
     depthWrite: false,
@@ -319,14 +297,13 @@ export const createGround = ({ ground, middle, secondary, glowing }: StagePalett
       uniform vec3 ground;
       uniform vec3 middle;
       uniform vec3 accent;
-      uniform float tint;
       void main() {
         float centre = exp(-dot(vSpot * vec2(0.85, 1.1), vSpot * vec2(0.85, 1.1)) * 1.15);
         vec2 aside = vSpot - vec2(0.62, -0.45);
-        vec3 color = mix(ground, middle, centre) + accent * tint * exp(-dot(aside, aside) * 2.2);
+        vec3 color = mix(ground, middle, centre) + accent * 0.07 * exp(-dot(aside, aside) * 2.2);
         /* A trace of noise, or the slow change of colour would show as bands. */
         float noise = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
         gl_FragColor = vec4(color + noise / 180.0, 1.0);
       }`,
-    uniforms: { ground: { value: ground }, middle: { value: middle }, accent: { value: secondary }, tint: { value: glowing ? 0.07 : 0 } },
+    uniforms: { ground: { value: ground }, middle: { value: middle }, accent: { value: secondary } },
   });

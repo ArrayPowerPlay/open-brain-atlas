@@ -11,11 +11,10 @@ import {
 } from 'three';
 import { actionPotential, sceneDuration } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
-import { readToken } from '../../../styles/tokens.ts';
 import { Backdrop, type FarNeuron } from '../stage3d/Backdrop.tsx';
 import { FIELD_OF_VIEW, type Spot } from '../stage3d/cameraPath.ts';
 import { useMoment } from '../stage3d/moment.ts';
-import { useStagePalette, type StagePalette } from '../stage3d/palette.ts';
+import { read, useStagePalette, type StagePalette } from '../stage3d/palette.ts';
 import { project } from '../stage3d/projection.ts';
 import { Sprites, type Sprite } from '../stage3d/Sprites.tsx';
 import { Stage3D, type StageScript } from '../stage3d/Stage3D.tsx';
@@ -53,17 +52,13 @@ interface Tones {
   charge: Color;
 }
 
-/** Returns the colours of the ions and signs in the current theme. */
+/** Returns the colours of the ions and signs. */
 const useTones = (palette: StagePalette) =>
-  useMemo((): Tones => {
-    /** Reads a colour the way palette.ts does. */
-    const read = (name: `--${string}`) => new Color(readToken(name) || '#808080').convertLinearToSRGB();
-    return {
-      sodium: read('--scene-sodium'),
-      potassium: read('--scene-potassium'),
-      charge: palette.glowing ? palette.rim : read('--color-text-muted'),
-    };
-  }, [palette]);
+  useMemo((): Tones => ({
+    sodium: read('--scene-sodium'),
+    potassium: read('--scene-potassium'),
+    charge: palette.rim,
+  }), [palette]);
 
 /** Builds all shapes that never change. */
 function buildShapes(layout: ApLayout, light: boolean) {
@@ -271,7 +266,7 @@ function Contents({ layout, light, palette, panel, places }: ContentsProps) {
       sprite.at = [x, 0, 0.1];
       sprite.size = 2;
       sprite.color = tones[kind];
-      sprite.strength = flowAt(kind, time) * (palette.glowing ? 0.42 : 0.3);
+      sprite.strength = flowAt(kind, time) * 0.42;
     });
 
   return (

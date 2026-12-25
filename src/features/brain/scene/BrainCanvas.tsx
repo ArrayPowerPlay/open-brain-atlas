@@ -24,7 +24,6 @@ import { Loading } from '../../../components/Loading.tsx';
 import type { Layer, RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
-import { useTheme, type Theme } from '../../../theme/theme.ts';
 import styles from './BrainCanvas.module.css';
 import { BrainModel, type Hit } from './brainModel.ts';
 import type { Inset } from './cameraMath.ts';
@@ -54,10 +53,7 @@ const CLICK_TOLERANCE = { mouse: 5, touch: 12 };
  */
 const TURNING = 1e-4;
 /** Lamps: light from everywhere (sky and ground), a warm main lamp and a cool one from the other side. */
-const LAMPS = {
-  dark: { sky: '#eaf0ff', ground: '#5a5480', ambient: 1.25, main: 2.5, side: 0.9 },
-  light: { sky: '#ffffff', ground: '#b3a8b0', ambient: 1.6, main: 2.3, side: 0.8 },
-} as const;
+const LAMPS = { sky: '#eaf0ff', ground: '#5a5480', ambient: 1.25, main: 2.5, side: 0.9 } as const;
 
 /** Least and most pixels drawn per CSS pixel, in each direction. The quality settings may lower the upper limit. */
 const PIXEL_RATIO: [number, number] = [1, 2];
@@ -127,18 +123,17 @@ interface SceneHandle extends BrainCanvasHandle {
 }
 
 /** Soft light that follows the camera, so the side facing the visitor is always well lit. */
-function Lights({ theme }: { theme: Theme }) {
+function Lights() {
   const group = useRef<Group>(null);
-  const { sky, ground, ambient, main, side } = LAMPS[theme];
   useFrame(({ camera }) => {
     group.current?.quaternion.copy(camera.quaternion);
   });
   return (
     <>
-      <hemisphereLight color={sky} groundColor={ground} intensity={ambient} />
+      <hemisphereLight color={LAMPS.sky} groundColor={LAMPS.ground} intensity={LAMPS.ambient} />
       <group ref={group}>
-        <directionalLight color="#fff3e6" intensity={main} position={[-2, 3, 7.7]} />
-        <directionalLight color="#cfdcff" intensity={side} position={[3, 0.5, 4.2]} />
+        <directionalLight color="#fff3e6" intensity={LAMPS.main} position={[-2, 3, 7.7]} />
+        <directionalLight color="#cfdcff" intensity={LAMPS.side} position={[3, 0.5, 4.2]} />
       </group>
     </>
   );
@@ -162,10 +157,8 @@ function createShadowTexture(color: string): CanvasTexture {
 }
 
 /** A soft shadow on an invisible floor. It is only seen from above. */
-function FloorShadow({ y, theme }: { y: number; theme: string }) {
-  // The colour token depends on the theme.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const texture = useMemo(() => createShadowTexture(readToken('--brain-shadow')), [theme]);
+function FloorShadow({ y }: { y: number }) {
+  const texture = useMemo(() => createShadowTexture(readToken('--brain-shadow')), []);
   useEffect(() => () => texture.dispose(), [texture]);
   return (
     <mesh position={[0, y, -0.05]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.6, 2.2, 1]} renderOrder={-1}>
@@ -234,7 +227,6 @@ function Scene({
   const [loadFailed, setLoadFailed] = useState(false);
   const isChangingModel = quality.model !== modelFile && !loadFailed;
   const scene = useModel(firstFile);
-  const { theme } = useTheme();
   const { gl, size, viewport, invalidate, camera, scene: stage } = useThree();
   // The first view is only the starting point; later ones arrive through setView.
   const [model] = useState(() => new BrainModel(scene, view));
@@ -321,9 +313,9 @@ function Scene({
   }, [model, view, wake]);
 
   useEffect(() => {
-    model.updateColors(theme, wholeRegions);
+    model.updateColors(wholeRegions);
     wake();
-  }, [model, theme, wholeRegions, wake]);
+  }, [model, wholeRegions, wake]);
 
   // After setView, so that the markers look for what is visible now.
   useLayoutEffect(() => {
@@ -448,8 +440,8 @@ function Scene({
 
   return (
     <>
-      <Lights theme={theme} />
-      <FloorShadow y={bounds.bottom - 0.03} theme={theme} />
+      <Lights />
+      <FloorShadow y={bounds.bottom - 0.03} />
       <primitive object={model.group} />
       {isChangingModel && (
         // Without the lighter model, the one on screen stays.

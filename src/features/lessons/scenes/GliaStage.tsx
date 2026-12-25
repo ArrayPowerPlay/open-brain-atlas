@@ -61,7 +61,7 @@ function GlassPiece({
     [lights, palette, body, rim, tint, density, gloss],
   );
   const haloMat = useMemo(
-    () => createHalo(lights, palette, { color: rim, swell: halo, strength: palette.glowing ? 0.24 : 0.14 }),
+    () => createHalo(lights, palette, { color: rim, swell: halo, strength: 0.24 }),
     [lights, palette, rim, halo],
   );
   return (
@@ -134,20 +134,20 @@ function Contents({ model, palette }: { model: GliaModel; palette: StagePalette 
   const nutrientMat = useMemo(
     () => createGlass(beadLights, palette, {
       // convertLinearToSRGB matches palette.ts read() so light-mode teal stays vibrant instead of near-black.
-      body: new Color(palette.glowing ? '#2dd4bf' : '#14b8a6').convertLinearToSRGB(),
-      rim: new Color(palette.glowing ? '#ccfbf1' : '#0f766e').convertLinearToSRGB(),
+      body: new Color('#2dd4bf').convertLinearToSRGB(),
+      rim: new Color('#ccfbf1').convertLinearToSRGB(),
       tint: palette.rim,
-      density: palette.glowing ? 0.85 : 0.88,
+      density: 0.85,
       gloss: 1.35,
     }),
     [beadLights, palette],
   );
   const potassiumMat = useMemo(
     () => createGlass(beadLights, palette, {
-      body: new Color(palette.glowing ? '#818cf8' : '#6366f1').convertLinearToSRGB(),
-      rim: new Color(palette.glowing ? '#e0e7ff' : '#4338ca').convertLinearToSRGB(),
+      body: new Color('#818cf8').convertLinearToSRGB(),
+      rim: new Color('#e0e7ff').convertLinearToSRGB(),
       tint: palette.secondary,
-      density: palette.glowing ? 0.85 : 0.88,
+      density: 0.85,
       gloss: 1.25,
     }),
     [beadLights, palette],
@@ -157,7 +157,7 @@ function Contents({ model, palette }: { model: GliaModel; palette: StagePalette 
       body: palette.transmitter,
       rim: palette.signal,
       tint: palette.transmitter,
-      density: palette.glowing ? 0.88 : 0.95,
+      density: 0.88,
       gloss: 1.3,
     }),
     [beadLights, palette],
@@ -206,7 +206,7 @@ function Contents({ model, palette }: { model: GliaModel; palette: StagePalette 
       {/* Star-shaped astrocyte */}
       <GlassPiece geometry={model.astrocyte} lights={lights} palette={palette} body={palette.body} rim={palette.rim} tint={palette.secondary} density={0.42} halo={0.07} />
 
-      {/* Moving ramified microglia (higher density/rim so it has strong volume on both dark & light themes) */}
+      {/* Moving ramified microglia (higher density/rim so it has strong volume) */}
       <group ref={microRef} position={model.microgliaBase}>
         <GlassPiece
           geometry={model.microglia}
@@ -215,7 +215,7 @@ function Contents({ model, palette }: { model: GliaModel; palette: StagePalette 
           body={palette.secondary}
           rim={palette.rim}
           tint={palette.primary}
-          density={palette.glowing ? 0.62 : 0.72}
+          density={0.62}
           halo={0.09}
           gloss={1.2}
         />

@@ -137,25 +137,6 @@ export function ResourcesIcon() {
   );
 }
 
-/** A moon: switch to the dark theme. */
-export function MoonIcon() {
-  return (
-    <Icon>
-      <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z" />
-    </Icon>
-  );
-}
-
-/** A sun: switch to the light theme. */
-export function SunIcon() {
-  return (
-    <Icon>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M18.5 5.5l-1.2 1.2M6.7 17.3l-1.2 1.2" />
-    </Icon>
-  );
-}
-
 /** A triangle: play. */
 export function PlayIcon() {
   return (

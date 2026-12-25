@@ -9,7 +9,6 @@ import { lessonScenes, openChapters, phaseRange } from '../../src/data/lessons/i
 import { PATHWAY_VERSION } from '../../src/features/lessons/pathway/model.ts';
 import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts';
 import { PROGRESS_KEY } from '../../src/features/quiz/state/quizState.ts';
-import { chooseTheme } from './support/theme.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: /^(Timeline|Thanh thời gian)$/ });
 const speed = (page: Page) => page.getByRole('slider', { name: /^(Speed|Tốc độ)$/ });
@@ -247,17 +246,14 @@ test('works when localStorage throws', async ({ page }) => {
   await expect(page.getByRole('complementary', { name: 'Not sure where to start?' })).toBeHidden();
 });
 
-for (const theme of ['dark', 'light'] as const) {
-  test(`overview with pathway panels has no horizontal overflow in ${theme} theme`, async ({ page }) => {
-    await chooseTheme(page, theme);
-    await seedQuizMistakes(page);
-    await page.goto('./#/lessons');
-    await expect(page.getByRole('complementary', { name: 'Not sure where to start?' })).toBeVisible();
-    await expect(page.getByRole('complementary', { name: 'Worth another look' })).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
-}
+test('overview with pathway panels has no horizontal overflow', async ({ page }) => {
+  await seedQuizMistakes(page);
+  await page.goto('./#/lessons');
+  await expect(page.getByRole('complementary', { name: 'Not sure where to start?' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'Worth another look' })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
 
 test('links of the pathway are high enough for a finger, also where a remark lies close to them', async ({ page }) => {
   await seedQuizMistakes(page);

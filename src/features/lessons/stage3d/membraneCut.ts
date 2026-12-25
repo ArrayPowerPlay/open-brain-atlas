@@ -103,7 +103,6 @@ uniform float levels[6];
 uniform vec3 headColor;
 uniform vec3 tailColor;
 uniform vec3 signalColor;
-uniform bool glowing;
 varying float vAcross;
 varying float vReach;
 varying float vAlong;
@@ -126,9 +125,8 @@ void main() {
   heat = min(heat, 1.0);
   float level = levels[5] * mix(0.16, 1.0, smoothstep(0.0, 2.5, reveal - abs(vAlong)));
   vec3 color = mix(headColor * heads + tailColor * tails * 0.3, signalColor * (heads + tails * 0.4), heat * 0.85);
-  float cover = clamp(heads + tails * (glowing ? 0.35 : 0.45), 0.0, 1.0);
-  if (!glowing) color = mix(headColor, signalColor, heat) * heads + tailColor * max(0.0, cover - heads);
-  gl_FragColor = vec4(color, cover * (glowing ? 0.8 : 1.0)) * level;
+  float cover = clamp(heads + tails * 0.35, 0.0, 1.0);
+  gl_FragColor = vec4(color, cover * 0.8) * level;
 }`;
 
 /** Creates the material of a cut membrane. The lights are those of its cell; the last of their levels is its brightness. */
@@ -150,7 +148,6 @@ export function createCutMaterial(lights: Lights, palette: StagePalette, look: {
       headColor: { value: look.head },
       tailColor: { value: look.tail },
       signalColor: { value: palette.signal },
-      glowing: { value: palette.glowing },
     },
   });
 }

@@ -5,11 +5,8 @@
 import { useMemo } from 'react';
 import { Color } from 'three';
 import { readToken } from '../../../styles/tokens.ts';
-import { useTheme } from '../../../theme/theme.ts';
 
 export interface StagePalette {
-  /** On a dark ground things give off light, which is added up. On a light ground they are tinted glass that covers. */
-  glowing: boolean;
   /** Ground of the picture: at its edges and in its middle. */
   ground: Color;
   middle: Color;
@@ -25,19 +22,16 @@ export interface StagePalette {
 /** Reads a colour token without turning it into Three.js's linear colours. */
 export const read = (name: `--${string}`) => new Color(readToken(name) || '#808080').convertLinearToSRGB();
 
-/** Returns the colours for the current theme. The object changes only when the theme does. */
+/** Returns the colours. The object stays the same as long as the component is there. */
 export function useStagePalette(): StagePalette {
-  const { theme } = useTheme();
   return useMemo(() => {
-    const glowing = theme === 'dark';
     const body = read('--glass-body');
     const page = read('--color-bg');
     const surface = read('--color-surface');
     return {
-      glowing,
-      // Deep navy with a blue middle, or paper white with a cool edge.
-      ground: glowing ? page.clone().multiplyScalar(0.62) : page.clone().lerp(body, 0.42),
-      middle: glowing ? surface.clone().lerp(body, 0.24) : surface.clone(),
+      // Deep navy with a blue middle.
+      ground: page.clone().multiplyScalar(0.62),
+      middle: surface.clone().lerp(body, 0.24),
       body,
       rim: read('--glass-rim'),
       primary: read('--glow-primary'),
@@ -46,5 +40,5 @@ export function useStagePalette(): StagePalette {
       signalCore: read('--scene-signal-core'),
       transmitter: read('--scene-transmitter'),
     };
-  }, [theme]);
+  }, []);
 }

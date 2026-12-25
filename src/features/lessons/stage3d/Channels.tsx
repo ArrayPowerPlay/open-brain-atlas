@@ -3,12 +3,11 @@
  */
 import { useEffect, useMemo } from 'react';
 import {
-  Color, CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, OneFactor, OneMinusSrcAlphaFactor, Quaternion,
-  ShaderMaterial, SphereGeometry, Vector3, BufferAttribute, BufferGeometry,
+  CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Matrix4, OneFactor, OneMinusSrcAlphaFactor, Quaternion,
+  ShaderMaterial, SphereGeometry, Vector3, BufferAttribute, BufferGeometry, type Color,
 } from 'three';
-import { readToken } from '../../../styles/tokens.ts';
 import { useMoment } from './moment.ts';
-import type { StagePalette } from './palette.ts';
+import { read, type StagePalette } from './palette.ts';
 
 /** What changes about a channel: how far it is open (0–1) and how bright it is (0–1). */
 export interface ChannelState {
@@ -19,10 +18,9 @@ export interface ChannelState {
 /** Radius of a shut channel, and how far it reaches out of the membrane and into the cell. */
 const SIZE = { radius: 0.082, height: 0.13 } as const;
 
-/** Returns the colour of Na⁺ and its channels in the current theme. */
-export function useSodiumColor(palette: StagePalette): Color {
-  // The token changes with the theme, and so does the palette.
-  return useMemo(() => (palette.glowing, new Color(readToken('--scene-sodium') || '#ff9f63').convertLinearToSRGB()), [palette]);
+/** Returns the colour of Na⁺ and its channels. */
+export function useSodiumColor(): Color {
+  return useMemo(() => read('--scene-sodium'), []);
 }
 
 /** Builds one shut channel that stands upright. `away` is the direction in which a lobe moves when the pore opens. */
@@ -72,7 +70,6 @@ uniform vec3 restColor;
 uniform vec3 openColor;
 uniform vec3 rimColor;
 uniform vec3 coreColor;
-uniform bool glowing;
 varying vec3 vNormal;
 varying vec3 vToEye;
 varying vec2 vState;
@@ -84,7 +81,7 @@ void main() {
   float rim = pow(1.0 - abs(dot(normal, toEye)), 2.4);
   float shine = pow(max(dot(normal, normalize(toEye + normalize(vec3(-0.45, 0.8, 0.55)))), 0.0), 40.0);
   vec3 color = mix(restColor, openColor, vState.x) * light * (1.0 - 0.45 * vInner * (1.0 - vState.x));
-  color = mix(color, rimColor, rim * (glowing ? 0.55 : 0.35)) + shine * 0.35;
+  color = mix(color, rimColor, rim * 0.55) + shine * 0.35;
   /* An open pore glows from within. */
   color = mix(color, coreColor, vInner * vState.x * 0.6);
   float cover = mix(0.25, 1.0, vState.y);
@@ -138,10 +135,10 @@ interface ChannelsProps {
 
 /** Draws the channels. Draw them after the depth of the membrane, which hides those on the far side. */
 export function Channels({ spots, palette, update, order, light = false }: ChannelsProps) {
-  const sodium = useSodiumColor(palette);
+  const sodium = useSodiumColor();
   const group = useMemo(() => new ChannelGroup(spots, light), [spots, light]);
   const material = useMemo(() => {
-    const { rim, secondary, signalCore, glowing } = palette;
+    const { rim, secondary, signalCore } = palette;
     return new ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -152,11 +149,10 @@ export function Channels({ spots, palette, update, order, light = false }: Chann
       blendSrc: OneFactor,
       blendDst: OneMinusSrcAlphaFactor,
       uniforms: {
-        restColor: { value: sodium.clone().lerp(secondary, glowing ? 0.2 : 0.15) },
+        restColor: { value: sodium.clone().lerp(secondary, 0.2) },
         openColor: { value: sodium },
-        rimColor: { value: glowing ? rim : sodium.clone().multiplyScalar(0.6) },
+        rimColor: { value: rim },
         coreColor: { value: signalCore },
-        glowing: { value: glowing },
       },
     });
   }, [palette, sodium]);

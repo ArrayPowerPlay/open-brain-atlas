@@ -87,15 +87,11 @@ export function addSpread(material: ShaderMaterial, spread: Spread, coldColor: C
     float cold = spreadHere().y;
     light = mix(light, coldColor * (0.12 + 0.5 * facing * facing + 0.75 * rim), cold * 0.9);
     gl_FragColor = vec4(light, cover);`);
-    source = replace(source, 'float cover = clamp((density', `
-    float cold = spreadHere().y;
-    shade = mix(shade, coldColor, cold * (0.45 + 0.4 * rim));
-    float cover = clamp(cold * 0.4 + (density`);
   } else {
-    source = replace(source, 'if (glowing) gl_FragColor', `
+    source = replace(source, 'gl_FragColor', `
   float cold = spreadHere().y;
   vec3 haloHere = mix(haloColor, coldColor, cold);
-  if (glowing) gl_FragColor`).replaceAll('haloColor * light', 'haloHere * light').replace('mix(haloColor, signalColor', 'mix(haloHere, signalColor');
+  gl_FragColor`).replace('haloColor * light', 'haloHere * light');
   }
   material.fragmentShader = source;
 }

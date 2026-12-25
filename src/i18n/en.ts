@@ -11,8 +11,6 @@ export const en = {
   'site.reload': 'Reload page',
 
   'settings.switchLanguage': 'Switch to Vietnamese',
-  'settings.useDarkTheme': 'Switch to dark theme',
-  'settings.useLightTheme': 'Switch to light theme',
 
   // Each short label is shown on phones and must be the start of the full label.
   'nav.label': 'Main',

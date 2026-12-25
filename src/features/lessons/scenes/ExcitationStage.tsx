@@ -59,26 +59,26 @@ export interface ScenePalette extends StagePalette {
   shade: Color;
 }
 
-/** Returns the colours for the current theme. */
+/** Returns the colours of the scene. */
 export function useScenePalette(): ScenePalette {
   const palette = useStagePalette();
-  return useMemo(() => ({ ...palette, inhibit: read('--scene-inhibit'), shade: read(palette.glowing ? '--color-bg' : '--color-text') }), [palette]);
+  return useMemo(() => ({ ...palette, inhibit: read('--scene-inhibit'), shade: read('--color-bg') }), [palette]);
 }
 
 /** Draws all inputs of one kind, in the colour of that kind. */
 function Inputs({ kind, shape, lengths, palette, play }: { play: ExcitationPlay; kind: InputKind; shape: BufferGeometry; lengths: readonly number[]; palette: ScenePalette }) {
   const [lights] = useState(createLights);
   const materials = useMemo(() => {
-    const { glowing, signal, inhibit, signalCore, body } = palette;
+    const { signal, inhibit, signalCore, body } = palette;
     const color = kind === 'excitatory' ? signal : inhibit;
-    const own = { ...palette, signal: color.clone().lerp(signalCore, glowing ? 0.3 : 0) };
+    const own = { ...palette, signal: color.clone().lerp(signalCore, 0.3) };
     const look = {
-      body: color.clone().lerp(body, glowing ? 0.18 : 0),
-      rim: color.clone().lerp(signalCore, glowing ? 0.28 : 0),
+      body: color.clone().lerp(body, 0.18),
+      rim: color.clone().lerp(signalCore, 0.28),
       tint: color.clone().lerp(palette.secondary, 0.35),
-      density: glowing ? 0.5 : 0.72,
+      density: 0.5,
     };
-    return { depth: createDepthMaterial(), glass: createGlass(lights, own, look), halo: createHalo(lights, own, { color, swell: 0.2, strength: glowing ? 0.13 : 0.08 }) };
+    return { depth: createDepthMaterial(), glass: createGlass(lights, own, look), halo: createHalo(lights, own, { color, swell: 0.2, strength: 0.13 }) };
   }, [lights, kind, palette]);
   useEffect(() => () => Object.values(materials).forEach((material) => material.dispose()), [materials]);
   useMoment((time) => {

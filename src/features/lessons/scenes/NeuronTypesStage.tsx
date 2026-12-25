@@ -106,26 +106,26 @@ function CellMesh({
   const [showUniform] = useState<IUniform<number>>(() => ({ value: 1 }));
   const haloGeom = useMemo(() => limbHaloGeometry(cell.glass, cell.limbs), [cell]);
   const materials = useMemo(() => {
-    const { body, rim, primary, secondary, glowing } = palette;
+    const { body, rim, primary, secondary } = palette;
     const milk = rim.clone().lerp(secondary, 0.5);
     const depth = createDepthMaterial();
     const glass = withShow(createGlass(lights, palette, {
       body: body.clone().lerp(primary, 0.25),
       rim: rim.clone().lerp(primary, 0.4),
       tint: secondary,
-      density: glowing ? 0.34 : 0.5,
+      density: 0.34,
     }), showUniform);
     const halo = withShow(createHalo(lights, palette, {
       color: primary,
       swell: 0.22,
-      strength: glowing ? 0.095 : 0.07,
+      strength: 0.095,
     }), showUniform);
     const myelin = cell.myelin
       ? withShow(createGlass(lights, palette, {
-        body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(palette.signalCore, 0.45),
+        body: milk.clone().multiplyScalar(0.8),
         rim: milk,
         tint: secondary,
-        density: glowing ? 0.15 : 0.25,
+        density: 0.15,
       }), showUniform)
       : undefined;
     return { depth, glass, halo, myelin };
@@ -204,37 +204,37 @@ function Contents({ model, palette, detail }: { model: TypesModel; palette: Stag
   const [probeShowU] = useState<IUniform<number>>(() => ({ value: 0 }));
 
   const sharedMats = useMemo(() => {
-    const { body, rim, primary, secondary, signal, signalCore, glowing } = palette;
+    const { body, rim, primary, secondary, signal, signalCore } = palette;
     const violet = secondary.clone().lerp(body, 0.3);
     const nuclei = withZoneShows(createGlass(nucleiLights, palette, {
       body: violet,
-      rim: secondary.clone().lerp(signalCore, glowing ? 0.35 : 0),
+      rim: secondary.clone().lerp(signalCore, 0.35),
       tint: secondary,
-      density: glowing ? 0.92 : 1,
+      density: 0.92,
     }), nucleiShows);
     const skinOuter = withSkinDent(withShow(createGlass(skinLights, palette, {
       body: body.clone().lerp(secondary, 0.32),
       rim: rim.clone().lerp(secondary, 0.35),
       tint: secondary,
-      density: glowing ? 0.42 : 0.62,
+      density: 0.42,
     }), skinShowU), skinPressU);
     const skinInner = withSkinDent(withShow(createGlass(skinLights, palette, {
       body: body.clone().lerp(primary, 0.22),
       rim: rim.clone().lerp(primary, 0.25),
       tint: secondary,
-      density: glowing ? 0.28 : 0.46,
+      density: 0.28,
     }), skinShowU), skinPressU);
     const muscle = withShow(createGlass(muscleLights, palette, {
       body: body.clone().lerp(primary, 0.3),
       rim: rim.clone().lerp(primary, 0.38),
       tint: secondary,
-      density: glowing ? 0.42 : 0.62,
+      density: 0.42,
     }), muscleShowU);
     const probe = withShow(createGlass(probeLights, palette, {
       body: signal.clone().lerp(signalCore, 0.25),
       rim: signalCore,
       tint: signal,
-      density: glowing ? 0.68 : 0.82,
+      density: 0.68,
     }), probeShowU);
     const depth = createDepthMaterial();
     const skinDepth = withSkinDent(createDepthMaterial(), skinPressU);

@@ -185,10 +185,10 @@ Làm đúng thứ tự, mỗi phần xong thì đăng. Chỗ nào khác với `C
 
 ### 16.1 Bỏ hẳn nền trắng (chủ dự án đã đồng ý)
 Lý do: đang chạy animation ở "Bài học" hoặc "Thí nghiệm" mà đổi màu thì hình bị loé trắng (ảnh 3), và nền trắng không thêm lợi ích gì.
-- [ ] Chỉ còn nền tối. Gỡ nút đổi màu, token và nhánh code của nền sáng, chữ giao diện và test liên quan. Test của riêng nền sáng thì xoá cùng tính năng; test hành vi khác đang
+- [x] Chỉ còn nền tối. Gỡ nút đổi màu, token và nhánh code của nền sáng, chữ giao diện và test liên quan. Test của riêng nền sáng thì xoá cùng tính năng; test hành vi khác đang
       chạy trên nền sáng (ví dụ đo màu não ở Quiz) thì chuyển sang nền tối, không bỏ
-- [ ] Ai từng chọn nền sáng (`oba-theme` trong `localStorage`) thì mở ra là nền tối, không lỗi, không chớp màu khi tải trang (`index.html`)
-- [ ] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng
+- [x] Ai từng chọn nền sáng (`oba-theme` trong `localStorage`) thì mở ra là nền tối, không lỗi, không chớp màu khi tải trang (`index.html`)
+- [x] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng (không có; ảnh README còn nút đổi màu cũ, chụp lại khi xong mục 16)
 
 ### 16.2 Vẽ lại hai bàn tay
 - [ ] "Chạm và đau" (`scenes/insets/TouchHand.tsx`, ảnh 1): bàn tay đang ghép từ các ống quanh một khối vuông nên trông dị. Vẽ thành một hình liền: ngón có độ dài và độ thuôn
@@ -276,3 +276,4 @@ giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì h
 - 25/12 12:15: Ghép bản sửa mép vùng não bị rách (c19a1f9). Chủ dự án hỏi chữ đã dễ hiểu cho người thường chưa: soát lại chữ của 25 cảnh, câu hỏi cuối chương và 5 thí nghiệm, giải thích từ khó ngay tại chỗ, đổi tên cảnh thành "Xung điện (điện thế hoạt động)" (6531b78). Actions xanh cả hai lần. Đã mở web thật xem đủ 7 tab, sáng/tối, Việt/Anh, máy tính/điện thoại: không lỗi, không tràn. Chưa đo được khung hình trên card thật. Chủ dự án bỏ mốc dừng 90% hạn mức phiên.
 - 25/12 13:20: Đo trên card thật thấy Não 3D chậm vì 800 nghìn tam giác mỗi khung. Thêm bản mô hình nhẹ cho điện thoại và máy yếu; máy mạnh giữ nguyên. Lint, build, 3056 unit qua, E2E quiz/webgl/shell qua. Lúc đổi mô hình trên card thật độ sáng không nhảy. Dừng vì hết hạn mức phiên.
 - 25/12: Bản não nhẹ (217bdb0) đã lên web, Actions xanh. Chủ dự án xem bản 2, thấy ổn, góp ý và chốt mục 16 (bỏ nền trắng, vẽ lại hai bàn tay, bài đọc 500–900 chữ, bấm từ khó). Chưa sửa code, phiên sau làm.
+- 25/12 15:35: Bỏ nền trắng (16.1): lint, build, unit qua; hình trên nền tối trùng khít bản cũ. Đang làm: hai bàn tay (hình xong, chờ test), bài đọc mẫu về giấc ngủ (đã soát khoa học, đang sửa), hai lỗi nhỏ và ghi nhớ mức chất lượng (agent Gemini). Chủ dự án cho dùng hết hạn mức tuần này.

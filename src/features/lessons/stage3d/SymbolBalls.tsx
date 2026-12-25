@@ -114,7 +114,6 @@ void main() {
 const FRAGMENT = /* glsl */ `
 uniform sampler2D signs;
 uniform float count;
-uniform bool glowing;
 uniform bool solid;
 uniform vec3 ground;
 varying vec2 vCorner;
@@ -132,7 +131,7 @@ void main() {
   if (vLook.w > 0.5) {
     if (solid) discard;
     float mark = signHere(vCorner) * strength;
-    float mist = glowing ? exp(-away * away * 3.0) * 0.1 * strength : 0.0;
+    float mist = exp(-away * away * 3.0) * 0.1 * strength;
     gl_FragColor = vec4(vTone * (mark + mist), mark);
     return;
   }
@@ -148,17 +147,12 @@ void main() {
   float gathered = pow(max(dot(normal, normalize(vec3(0.35, -0.8, 0.45))), 0.0), 5.0);
   float mark = signHere(vCorner) * inside;
   vec3 color;
-  if (glowing) {
-    color = vTone * (0.2 + 0.14 * above + 0.3 * gathered) + mix(vTone, vec3(1.0), 0.3 * above) * rim * 1.05 + vec3(1.0) * gleam * 0.55;
-    color = mix(color, mix(vTone, vec3(1.0), 0.84), mark);
-  } else {
-    color = mix(vec3(1.0), vTone, 0.17 + 0.13 * (1.0 - above) + 0.75 * rim) + vec3(1.0) * gleam * 0.5;
-    color = mix(color, vTone * 0.82, mark);
-  }
-  color = mix(ground, color, clamp(level, 0.0, 1.0)) * (glowing ? max(level, 1.0) : 1.0);
+  color = vTone * (0.2 + 0.14 * above + 0.3 * gathered) + mix(vTone, vec3(1.0), 0.3 * above) * rim * 1.05 + vec3(1.0) * gleam * 0.55;
+  color = mix(color, mix(vTone, vec3(1.0), 0.84), mark);
+  color = mix(ground, color, clamp(level, 0.0, 1.0)) * max(level, 1.0);
   float around = max(0.0, 1.0 - (away - 1.0) / ${(ROOM - 1).toFixed(1)});
-  float halo = (1.0 - inside) * around * around * around * (glowing ? 0.36 : 0.2) * level;
-  gl_FragColor = vec4(color * inside + vTone * halo, inside + (glowing ? 0.0 : halo)) * strength;
+  float halo = (1.0 - inside) * around * around * around * 0.36 * level;
+  gl_FragColor = vec4(color * inside + vTone * halo, inside) * strength;
 }`;
 
 /** The balls of one group, and the buffers that hand them to the graphics card. */
@@ -235,7 +229,7 @@ export function SymbolBalls({ count, palette, symbols, update, order }: SymbolBa
             blendSrc: OneFactor,
             blendDst: OneMinusSrcAlphaFactor,
             uniforms: {
-              signs: { value: signs }, count: { value: symbols.length }, glowing: { value: palette.glowing }, solid: { value: solid },
+              signs: { value: signs }, count: { value: symbols.length }, solid: { value: solid },
               ground: { value: palette.middle },
             },
           }),

@@ -11,7 +11,7 @@ import { isVerticalFrame } from './ConductionStage.tsx';
 
 const color = new Color('white');
 /** Colours do not matter here. */
-const palette = new Proxy({}, { get: (_, name) => (name === 'glowing' ? true : color) }) as StagePalette;
+const palette = new Proxy({}, { get: () => color }) as StagePalette;
 
 describe('an axon that changes', () => {
   it('shares its thickness between the glass, the halo and the depth', () => {

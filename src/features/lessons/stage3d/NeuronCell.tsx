@@ -40,17 +40,17 @@ export function NeuronCell({ model, lights, nucleusLights, palette, adapt }: Neu
   }, [model]);
 
   const materials = useMemo(() => {
-    const { body, rim, primary, secondary, signalCore, glowing } = palette;
+    const { body, rim, primary, secondary, signalCore } = palette;
     const violet = secondary.clone().lerp(body, 0.3);
     const milk = rim.clone().lerp(secondary, 0.5);
     const made = {
       depth: createDepthMaterial(),
-      cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: glowing ? 0.34 : 0.5 }),
-      halo: createHalo(lights, palette, { color: primary, swell: 0.24, strength: glowing ? 0.1 : 0.075 }),
-      nucleus: createGlass(nucleusLights, palette, { body: violet, rim: secondary.clone().lerp(signalCore, glowing ? 0.35 : 0), tint: secondary, density: glowing ? 0.95 : 1 }),
-      nucleolus: createGlass(nucleusLights, palette, { body: glowing ? signalCore : secondary, rim: glowing ? signalCore : secondary, tint: secondary, density: glowing ? 0.8 : 1 }),
-      myelin: createGlass(lights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.15 : 0.26 }),
-      myelinHalo: createHalo(lights, palette, { color: secondary, swell: 0.16, strength: glowing ? 0.045 : 0.04 }),
+      cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: 0.34 }),
+      halo: createHalo(lights, palette, { color: primary, swell: 0.24, strength: 0.1 }),
+      nucleus: createGlass(nucleusLights, palette, { body: violet, rim: secondary.clone().lerp(signalCore, 0.35), tint: secondary, density: 0.95 }),
+      nucleolus: createGlass(nucleusLights, palette, { body: signalCore, rim: signalCore, tint: secondary, density: 0.8 }),
+      myelin: createGlass(lights, palette, { body: milk.clone().multiplyScalar(0.8), rim: milk, tint: secondary, density: 0.15 }),
+      myelinHalo: createHalo(lights, palette, { color: secondary, swell: 0.16, strength: 0.045 }),
     };
     adapt?.(made.cell);
     adapt?.(made.halo);

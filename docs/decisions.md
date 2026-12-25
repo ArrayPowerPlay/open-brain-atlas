@@ -436,3 +436,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Vỏ não giữ phần tam giác lớn nhất**, vì nếp nhăn là thứ người xem nhìn. Hướng bề mặt lưu mịn hơn bản bài học để ánh bóng không bị vằn khi lại gần.
 - **Vẫn vẽ hai lượt (độ sâu rồi màu) cho phần trong suốt.** Bỏ lượt độ sâu thì các nếp phía sau chồng lên nhau và hình sẽ khác.
 - **Máy yếu chỉ tải bản nhẹ.** Máy bắt đầu ở "full" mà đo thấy chậm thì tải bản nhẹ ở nền rồi chỉ thay hình khối, còn camera, màu, ánh sáng và tín hiệu chạy tiếp. Tải lỗi thì giữ bản đang có. Trong lúc chờ không hạ chất lượng thêm.
+
+## Chỉ còn nền tối (2026-12-25)
+
+- **Vì sao:** đổi màu lúc animation đang chạy thì hình bị loé trắng, và nền trắng không thêm lợi ích gì. Chủ dự án đã đồng ý bỏ hẳn. Các mục cũ nói về nền sáng không còn áp dụng.
+- **Hình trên nền tối giữ y như cũ:** so ảnh trước và sau ở Não 3D, Quiz, 25 bài học, các thí nghiệm và các tab đọc. Phần thân trang trùng khít, trừ vài điểm ảnh ở hai thí nghiệm lệch tối đa 3/255.
+- **Không xoá lựa chọn `oba-theme` cũ trong trình duyệt:** không còn code nào đọc nó, còn xoá thì phải thêm code cho trường hợp trình duyệt chặn lưu trữ.
+- **Thêm thẻ `color-scheme`** để trình duyệt vẽ nền tối ngay cả khi CSS chưa tải xong.
+- **E2E đo não bằng độ đục của hình 3D**, thay cho "màu rực" vốn cần nền sáng. Bóng đổ dưới não che chưa tới một phần ba nên không bị tính là não.

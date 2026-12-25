@@ -74,14 +74,14 @@ function dimSignals(lights: Lights, share: number) {
 
 /** Creates the glass of an axon and of its myelin, each with its halo. */
 export function createFibreMaterials(lights: Lights, sheathLights: Lights, palette: StagePalette) {
-  const { body, rim, primary, secondary, signalCore, glowing } = palette;
+  const { body, rim, primary, secondary } = palette;
   const milk = rim.clone().lerp(secondary, 0.5);
   return {
     depth: createDepthMaterial(),
-    cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: glowing ? 0.4 : 0.5 }),
-    halo: createHalo(lights, palette, { color: primary, swell: 0.26, strength: glowing ? 0.12 : 0.075 }),
-    myelin: createGlass(sheathLights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.13 : 0.22 }),
-    myelinHalo: createHalo(sheathLights, palette, { color: secondary, swell: 0.2, strength: glowing ? 0.06 : 0.04 }),
+    cell: createGlass(lights, palette, { body: body.clone().lerp(primary, 0.25), rim: rim.clone().lerp(primary, 0.4), tint: secondary, density: 0.4 }),
+    halo: createHalo(lights, palette, { color: primary, swell: 0.26, strength: 0.12 }),
+    myelin: createGlass(sheathLights, palette, { body: milk.clone().multiplyScalar(0.8), rim: milk, tint: secondary, density: 0.13 }),
+    myelinHalo: createHalo(sheathLights, palette, { color: secondary, swell: 0.2, strength: 0.06 }),
   };
 }
 
@@ -140,13 +140,13 @@ function Glia({ glia, palette }: { glia: MyelinModel['glia']; palette: StagePale
   useMoment((time) => lightUp(lights, gliaBrightness(time), ARMS_FADE * Math.min(1, revealAt(time) / 12)));
   const nucleus = useMemo(() => createBall([glia.at[0] - 0.05, glia.at[1] + 0.02, glia.at[2] + 0.1], glia.size * 0.42), [glia]);
   const materials = useMemo(() => {
-    const { body, rim, secondary, signalCore, glowing } = palette;
+    const { body, rim, secondary, signalCore } = palette;
     const violet = secondary.clone().lerp(body, 0.35);
     return {
       depth: createDepthMaterial(),
-      cell: createGlass(lights, palette, { body: violet, rim: secondary.clone().lerp(rim, 0.35), tint: secondary, density: glowing ? 0.28 : 0.42 }),
-      halo: createHalo(lights, palette, { color: secondary, swell: 0.2, strength: glowing ? 0.1 : 0.06 }),
-      nucleus: createGlass(lights, palette, { body: violet, rim: secondary.clone().lerp(signalCore, glowing ? 0.35 : 0), tint: secondary, density: glowing ? 0.95 : 1 }),
+      cell: createGlass(lights, palette, { body: violet, rim: secondary.clone().lerp(rim, 0.35), tint: secondary, density: 0.28 }),
+      halo: createHalo(lights, palette, { color: secondary, swell: 0.2, strength: 0.1 }),
+      nucleus: createGlass(lights, palette, { body: violet, rim: secondary.clone().lerp(signalCore, 0.35), tint: secondary, density: 0.95 }),
     };
   }, [palette, lights]);
   useEffect(() => () => nucleus.dispose(), [nucleus]);
@@ -163,7 +163,7 @@ function Glia({ glia, palette }: { glia: MyelinModel['glia']; palette: StagePale
 
 /** Draws both axons, the cell, the channels with their ions, and the lights. */
 function Contents({ model, palette, compact }: { model: MyelinModel; palette: StagePalette; compact: boolean }) {
-  const sodium = useSodiumColor(palette);
+  const sodium = useSodiumColor();
   const { channels, sites, axons } = model;
   const bulbs = useMemo(() => (['bare', 'wrapped'] as const).flatMap((axon) => axons[axon].bulbs.map(({ x, y, z }) => ({ axon, at: [x, y, z] as const }))), [axons]);
   // At a node the channels stand so close that only every other one gets an ion; more would hide the node.

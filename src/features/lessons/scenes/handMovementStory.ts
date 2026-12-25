@@ -52,7 +52,7 @@ export const handMovementStory = defineStory(handMovement, {
     { light: 'spot:motor-hand', side: 'left', in: 'muscle', from: 0.2, to: 0.8, level: 0.7 },
 
     { path: names('feel', 3), in: 'feedback', from: 0.17, to: 1, signals: { after: 0.1, every: 1.6, speed: 0.95, stagger: 0.05 } },
-    // In step with `feel`: both bundles share the way up the arm, where orange over blue would look olive on a light ground.
+    // In step with `feel`: both bundles share the way up the arm, so that neither lights up over the other.
     { path: names('adjust', 3), in: 'feedback', from: 0.17, to: 1, signals: { after: 0.1, every: 1.6, speed: 0.95, stagger: 0.05 } },
     { light: 'cerebellum', side: 'right', surface: true, in: 'feedback', from: 0.46, to: 1, level: 0.75 },
     { light: 'somatosensory-cortex', side: 'left', in: 'feedback', from: 0.52, to: 1, level: 0.6 },

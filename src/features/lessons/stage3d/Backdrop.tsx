@@ -34,7 +34,7 @@ function FarNeurons({ places, palette }: { places: readonly FarNeuron[]; palette
   const mesh = useMemo(() => {
     const { cell, myelin } = growNeuron({ seed: 21, detail: 'far', axon: [[2.4, 0.2, 0], [6, 1, 0.5], [11, 0.2, 0]], terminals: 3 });
     myelin.dispose();
-    const material = createHalo(lights, palette, { color: palette.glowing ? palette.primary : palette.rim, swell: 0.34, strength: palette.glowing ? 0.06 : 0.09 });
+    const material = createHalo(lights, palette, { color: palette.primary, swell: 0.34, strength: 0.06 });
     const instances = new InstancedMesh(cell, material, places.length);
     places.forEach(({ at, turn, size }, index) => {
       instances.setMatrixAt(index, new Matrix4().compose(new Vector3(...at), new Quaternion().setFromEuler(new Euler(0.3 * index, 0, turn)), new Vector3(size, size, size)));
@@ -83,7 +83,7 @@ export function Backdrop({ palette, farNeurons, dust, centre, room }: BackdropPr
       const sprite = sprites[index]!;
       sprite.at = [home[0] + Math.sin(time * 0.21 + phase) * 0.4, home[1] + Math.sin(time * 0.16 + phase * 2) * 0.35 + time * 0.012, home[2]];
       sprite.size = size;
-      sprite.strength = strength * (0.75 + 0.25 * Math.sin(time * 0.8 + phase * 3)) * (palette.glowing ? 1 : 0.5);
+      sprite.strength = strength * (0.75 + 0.25 * Math.sin(time * 0.8 + phase * 3));
       sprite.color = violet ? palette.secondary : palette.primary;
     });
 

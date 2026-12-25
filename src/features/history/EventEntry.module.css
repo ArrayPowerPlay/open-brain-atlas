@@ -51,16 +51,13 @@
   /* Faces are in the upper part of a portrait. */
   object-fit: cover;
   object-position: 50% 22%;
+  /* White paper would be the brightest thing on the dark page. */
+  filter: brightness(0.86);
   transition: scale var(--duration-slow) var(--ease);
 }
 
 .picture:hover img {
   scale: 1.04;
-}
-
-/* White paper would be the brightest thing on a dark page. */
-:global([data-theme='dark']) .picture img {
-  filter: brightness(0.86);
 }
 
 .enlarge {

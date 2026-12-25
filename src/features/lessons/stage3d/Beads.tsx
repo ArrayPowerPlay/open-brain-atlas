@@ -51,7 +51,6 @@ void main() {
 }`;
 
 const FRAGMENT = /* glsl */ `
-uniform bool glowing;
 uniform sampler2D symbols;
 varying vec2 vCorner;
 varying vec4 vTone;
@@ -75,25 +74,20 @@ void main() {
     /* Read outside of any branch on the distance, or the picture would be grainy at the edge. */
     vec2 place = vec2((clamp(vCorner.x, -0.98, 0.98) * 0.5 + 0.5 + floor(vSymbol + 0.5)) / ${SYMBOLS.length}.0, clamp(vCorner.y, -0.98, 0.98) * 0.5 + 0.5);
     float mark = texture2D(symbols, place).a;
-    if (glowing) {
-      color = vTone.rgb * (0.2 + 0.14 * above + 0.3 * gathered) + mix(vTone.rgb, vec3(1.0), 0.3 * above) * rim * 1.05 + vec3(gleam * 0.55);
-      color = mix(color, mix(vTone.rgb, vec3(1.0), 0.84), mark);
-    } else {
-      color = mix(vec3(1.0), vTone.rgb, 0.17 + 0.13 * (1.0 - above) + 0.75 * rim) + vec3(gleam * 0.5);
-      color = mix(color, vTone.rgb * 0.82, mark);
-    }
+    color = vTone.rgb * (0.2 + 0.14 * above + 0.3 * gathered) + mix(vTone.rgb, vec3(1.0), 0.3 * above) * rim * 1.05 + vec3(gleam * 0.55);
+    color = mix(color, mix(vTone.rgb, vec3(1.0), 0.84), mark);
   } else {
     float lit = 0.62 + 0.38 * dot(normal, normalize(vec3(-0.35, 0.65, 0.65)));
     float shine = pow(max(dot(normal, normalize(vec3(-0.38, 0.62, 0.7))), 0.0), 26.0);
-    color = vTone.rgb * lit * (glowing ? 1.12 : 1.0);
-    color = mix(color, vec3(1.0), shine * 0.8 + (glowing ? 0.5 * height * height : 0.0));
+    color = vTone.rgb * lit * 1.12;
+    color = mix(color, vec3(1.0), shine * 0.8 + 0.5 * height * height);
     /* The edge catches the light, as on wet glass. */
-    color += vTone.rgb * pow(1.0 - height, 3.0) * (glowing ? 0.35 : -0.25);
+    color += vTone.rgb * pow(1.0 - height, 3.0) * 0.35;
   }
   float cover = ball * (named ? 1.0 : 0.9);
   float away = clamp((1.8 - distance) / 0.8, 0.0, 1.0);
-  float halo = (1.0 - ball) * away * away * (glowing ? 0.34 : 0.16);
-  gl_FragColor = vec4(color * cover + vTone.rgb * halo, cover + (glowing ? 0.0 : halo)) * vTone.a;
+  float halo = (1.0 - ball) * away * away * 0.34;
+  gl_FragColor = vec4(color * cover + vTone.rgb * halo, cover) * vTone.a;
 }`;
 
 /** Writes all symbols next to each other. The balls take only the transparency from here, the colour is their own. */
@@ -194,9 +188,9 @@ export function Beads({ count, palette, update, order }: BeadsProps) {
         blending: CustomBlending,
         blendSrc: OneFactor,
         blendDst: OneMinusSrcAlphaFactor,
-        uniforms: { glowing: { value: palette.glowing }, symbols: { value: symbols.texture } },
+        uniforms: { symbols: { value: symbols.texture } },
       }),
-    [palette, symbols],
+    [symbols],
   );
   useEffect(() => {
     let gone = false;

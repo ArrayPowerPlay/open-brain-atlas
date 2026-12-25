@@ -1,10 +1,9 @@
 /**
- * End-to-end tests for the site frame: tabs, history, language, theme and small screens.
+ * End-to-end tests for the site frame: tabs, history, language, dark ground and small screens.
  */
 import { expect, test } from '@playwright/test';
 import { mainNavigation, moreButton, showTab } from './support/navigation.ts';
 import { LOW_SCREENS, waitForStillScene } from './support/scene.ts';
-import { chooseTheme } from './support/theme.ts';
 
 /** Every tab in navigation order: its hash, and something that is only there once its content has loaded. */
 const TAB_CONTENTS = {
@@ -90,34 +89,37 @@ for (const [locale, lang] of [['vi-VN', 'vi'], ['en-GB', 'en'], ['fr-FR', 'en']]
   });
 }
 
-test('the site starts dark whatever the system prefers, and a chosen theme is remembered', async ({ page }) => {
-  const html = page.locator('html');
-  for (const colorScheme of ['light', 'dark'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('./#/facts');
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-  }
+for (const chosen of [undefined, 'light']) {
+  test.describe(`with ${chosen ? 'the light ground of an earlier version still chosen' : 'nothing chosen'}`, () => {
+    test.use({ colorScheme: 'light' });
+    test.beforeEach(async ({ page }) => {
+      if (chosen) await page.addInitScript((value) => localStorage.setItem('oba-theme', value), chosen);
+    });
 
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await expect(html).toHaveAttribute('data-theme', 'light');
-  await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'dark');
-});
+    test('the page is dark before the application code runs', async ({ page }) => {
+      await page.route('**/*.js', (route) => route.abort());
+      await page.goto('./');
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 16, 36)');
+      await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+      await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#0a1024');
+      // The browser paints its own empty page dark as well, while the style sheet is still on its way.
+      await expect(page.locator('meta[name=color-scheme]')).toHaveAttribute('content', 'dark');
+    });
 
-for (const [chosen, background, toolbar] of [
-  [undefined, 'rgb(10, 16, 36)', '#0a1024'],
-  ['light', 'rgb(242, 245, 244)', '#f2f5f4'],
-] as const) {
-  test(`the page has its colours before the application code runs, chosen theme: ${chosen ?? 'none'}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: chosen ? 'dark' : 'light' });
-    if (chosen) await chooseTheme(page, chosen);
-    await page.route('**/*.js', (route) => route.abort());
-    await page.goto('./');
-    await expect(page.locator('body')).toHaveCSS('background-color', background);
-    await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', toolbar);
+    test('the site opens dark, stays so and has no other ground to offer', async ({ page }) => {
+      const problems: string[] = [];
+      page.on('pageerror', (error) => problems.push(error.message));
+      page.on('console', (message) => {
+        if (message.type() === 'error') problems.push(message.text());
+      });
+      await page.goto('./#/facts');
+      await expect(page.locator(TAB_CONTENTS['#/facts']).first()).toBeAttached();
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 16, 36)');
+      await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#0a1024');
+      await expect(page.getByRole('banner').getByRole('button', { name: 'Switch to Vietnamese' })).toBeVisible();
+      await expect(page.getByRole('banner').getByRole('button', { name: /theme/i })).toHaveCount(0);
+      expect(problems).toEqual([]);
+    });
   });
 }
 

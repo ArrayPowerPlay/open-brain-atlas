@@ -8,7 +8,6 @@ import { neuronAnatomy, phaseRange } from '../../src/data/lessons/index.ts';
 import { anatomyModel, partAt } from '../../src/features/lessons/scenes/anatomyStage.ts';
 import type { CameraPose } from '../../src/features/lessons/stage3d/cameraPath.ts';
 import { createCamera, placeCamera } from '../../src/features/lessons/stage3d/projection.ts';
-import { chooseTheme } from './support/theme.ts';
 import { largestDifference } from './support/pixels.ts';
 import { withoutWebGL } from './support/webgl.ts';
 
@@ -182,14 +181,6 @@ test.describe('with a finger', () => {
     await expect.poll(async () => (await view(page)).azimuth).toBeLessThan(azimuth - 0.3);
     await expect(back(page)).toBeVisible();
   });
-});
-
-test('the colours follow the theme at once', async ({ page }) => {
-  await chooseTheme(page, 'dark');
-  await openPaused(page);
-  const dark = await stage(page).screenshot();
-  await page.getByRole('button', { name: /light/i }).click();
-  await expect.poll(async () => largestDifference(page, dark, await stage(page).screenshot())).toBeGreaterThan(150);
 });
 
 test('without 3D graphics the flat drawing teaches the same steps, and Three.js is not loaded', async ({ page }) => {

@@ -1,5 +1,5 @@
 /**
- * A small remembered user preference (such as language or theme), shared by all components without a provider.
+ * A small remembered user preference (such as the language), shared by all components without a provider.
  * The chosen value lives in localStorage. Until one is chosen, a default is used, which may be detected from the browser.
  */
 import { useSyncExternalStore } from 'react';

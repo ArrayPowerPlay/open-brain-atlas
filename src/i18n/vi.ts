@@ -11,8 +11,6 @@ export const vi: Record<MessageKey, string> = {
   'site.reload': 'Tải lại trang',
 
   'settings.switchLanguage': 'Chuyển sang tiếng Anh',
-  'settings.useDarkTheme': 'Chuyển sang giao diện tối',
-  'settings.useLightTheme': 'Chuyển sang giao diện sáng',
 
   'nav.label': 'Menu chính',
   'nav.brain': 'Não 3D',

@@ -48,7 +48,6 @@ uniform vec3 calm;
 uniform vec3 changing;
 uniform vec3 signal;
 uniform vec3 core;
-uniform bool glowing;
 varying float vAcross;
 varying float vAlong;
 varying float vLight;
@@ -68,12 +67,10 @@ void main() {
   vec3 hot = signal;
   if (vKind.x > 1.5) { quiet = calm; hot = calm; stroke = smoothstep(0.62, 0.5, abs(fract(vAlong * 16.0) - 0.5) * 2.0); }
   else if (vKind.x > 0.5) { quiet = changing; hot = changing; stroke = smoothstep(0.5, 0.3, abs(fract(vAlong * 30.0) - 0.5) * 2.0); }
-  /* Light adds up on a dark ground. On a light one, orange over blue would turn olive, so there the tail gets thinner inside the line instead of paler. */
-  float warmth = glowing ? lit : smoothstep(0.0, 0.12, lit) * smoothstep(-0.14, 0.14, 0.62 * lit - abs(vAcross));
-  vec3 color = mix(quiet, mix(hot, core, thread * lit), warmth);
-  float alpha = ((glowing ? 0.5 : 0.62) * (thread + 0.32 * haze) * stroke + lit * (thread + 0.5 * haze)) * vLight;
+  vec3 color = mix(quiet, mix(hot, core, thread * lit), lit);
+  float alpha = (0.5 * (thread + 0.32 * haze) * stroke + lit * (thread + 0.5 * haze)) * vLight;
   alpha = clamp(alpha, 0.0, 1.0);
-  gl_FragColor = vec4(color * alpha, glowing ? alpha * 0.55 : alpha);
+  gl_FragColor = vec4(color * alpha, alpha * 0.55);
 }`;
 
 const STROKES: Record<PathKind, number> = { plain: 0, excite: 0, modulate: 1, inhibit: 2 };
@@ -121,9 +118,9 @@ export function Lines({ play, palette, order }: { play: BrainPlay; palette: Stag
       material: new ShaderMaterial({
         vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, premultipliedAlpha: true, depthWrite: false, depthTest: false, side: 2,
         uniforms: {
-          ...own, width: { value: 0.028 * SCALE }, glowing: { value: palette.glowing },
+          ...own, width: { value: 0.028 * SCALE },
           cool: { value: palette.primary }, calm: { value: read('--scene-inhibit') }, changing: { value: palette.transmitter },
-          signal: { value: palette.signal }, core: { value: palette.glowing ? palette.signalCore : palette.signal },
+          signal: { value: palette.signal }, core: { value: palette.signalCore },
         },
       }),
     };

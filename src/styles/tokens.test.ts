@@ -1,17 +1,14 @@
 /**
- * Checks that the two theme blocks in tokens.css stay in step with each other and with the toolbar colour,
- * that every token in use exists, and that text and edges stand out enough in both (WCAG 2 AA).
+ * Checks that the page background in tokens.css is also the toolbar colour of index.html, that every token in use
+ * exists, and that text and edges stand out enough (WCAG 2 AA).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { THEME_COLORS } from '../theme/theme.ts';
+import indexHtml from '../../index.html?raw';
 import css from './tokens.css?raw';
 
-/** Returns the custom properties declared in the block that belongs to one theme. */
-function themeTokens(theme: string): Map<string, string> {
-  const block = css.split(`[data-theme='${theme}'] {`)[1]?.split('\n}')[0] ?? '';
-  return new Map([...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name = '', value = '']) => [name, value]));
-}
+/** Every custom property of the site with its value. */
+const tokens = new Map([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name = '', value = '']) => [name, value]));
 
 /** Returns the WCAG relative luminance of a colour written as #rrggbb. */
 function luminance(hex: string): number {
@@ -85,18 +82,13 @@ describe('design tokens', () => {
     expect(missing).toEqual([]);
   });
 
-  it('defines the same names in the light and dark theme', () => {
-    const light = [...themeTokens('light').keys()];
-    expect(light).toContain('--color-text');
-    expect([...themeTokens('dark').keys()]).toEqual(light);
+  it('uses the page background for the browser toolbar and is dark from the first paint', () => {
+    expect(indexHtml).toContain(`<meta name="theme-color" content="${tokens.get('--color-bg')}" />`);
+    expect(indexHtml).toContain('<meta name="color-scheme" content="dark" />');
+    expect(css).toContain('color-scheme: dark;');
   });
 
-  it.each(['light', 'dark'] as const)('uses the %s page background for the browser toolbar', (theme) => {
-    expect(themeTokens(theme).get('--color-bg')).toBe(THEME_COLORS[theme]);
-  });
-
-  it.each(['light', 'dark'] as const)('keeps text and edges readable in the %s theme', (theme) => {
-    const tokens = themeTokens(theme);
+  it('keeps text and edges readable', () => {
     const tooWeak = PAIRS.flatMap(([front, grounds, least]) =>
       grounds
         .map((ground) => ({ pair: `${front} on ${ground}`, ratio: contrast(tokens.get(front) ?? '', tokens.get(ground) ?? '') }))
@@ -108,11 +100,9 @@ describe('design tokens', () => {
   describe('brain regions', () => {
     const regions = [...css.matchAll(/(--region-\d+):\s*(#[\da-f]{6});/g)].map(([, name = '', color = '']) => ({ name, color }));
 
-    it('stand out from the page in both themes', () => {
+    it('stand out from the page', () => {
       expect(regions).toHaveLength(20);
-      const ratios = (theme: string) => regions.map(({ color }) => contrast(color, themeTokens(theme).get('--color-bg') ?? ''));
-      expect(Math.min(...ratios('light'))).toBeGreaterThanOrEqual(1.74);
-      expect(Math.min(...ratios('dark'))).toBeGreaterThanOrEqual(3.5);
+      expect(Math.min(...regions.map(({ color }) => contrast(color, tokens.get('--color-bg') ?? '')))).toBeGreaterThanOrEqual(3.5);
     });
 
     it('can be told from each other', () => {

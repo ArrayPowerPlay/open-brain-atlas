@@ -1,5 +1,4 @@
-/* Design tokens: every colour, size, space and duration used by the site.
-   The two theme blocks must define the same names. */
+/* Design tokens: every colour, size, space and duration used by the site. The ground is always dark. */
 
 :root {
   /* Type. Both families have full Vietnamese diacritics. */
@@ -54,7 +53,7 @@
   --layer-header: 10;
   --layer-overlay: 20;
 
-  /* Brain regions: the same muted colours in both themes, at least 1.75:1 on light and 3.5:1 on dark.
+  /* Brain regions: muted colours, at least 3.5:1 on the page.
      Neighbours in this list look clearly different. Always pair a colour with a name or outline. */
   --region-1: #7c9381;
   --region-2: #e29fc1;
@@ -100,78 +99,7 @@
   }
 }
 
-:root,
-[data-theme='light'] {
-  color-scheme: light;
-
-  --color-bg: #f2f5f4;
-  --color-surface: #ffffff;
-  --color-surface-muted: #e4ebea;
-  --color-text: #16262b;
-  --color-text-muted: #4e6066;
-  --color-border: #d3dcdb;
-  /* For edges of controls: 3:1 against the background. */
-  --color-border-strong: #7a8a8e;
-
-  --color-accent: #0b6470;
-  --color-accent-hover: #084d57;
-  --color-accent-soft: #d9eaea;
-  --color-on-accent: #ffffff;
-  --color-focus: #0b6470;
-
-  /* Quiz results. Always add an icon or text; colour is not the only signal. */
-  --color-correct: #1b7341;
-  --color-correct-soft: #ddf0e3;
-  --color-wrong: #b3372f;
-  --color-wrong-soft: #f9e2df;
-
-  /* Ideas of the past that were partly right, or are still debated. The other two use the quiz colours. */
-  --color-partly: #7d4e00;
-  --color-partly-soft: #f8e9cd;
-  --color-debated: #5a48b4;
-  --color-debated-soft: #e7e3f8;
-
-  /* 3D brain: regions that are not in focus, white matter, and the soft shadow below. */
-  --brain-muted: #d8cfc9;
-  --brain-white-matter: #efe8dd;
-  --brain-shadow: #40555b;
-
-  /* Things that shine, for the 3D brain, lesson scenes and experiments. The warm signal that travels through them is
-     --scene-signal with its core. Plain colours, because Three.js cannot read transparent ones: the material or drawing
-     sets how see-through a glass body is. */
-  --glow-primary: #0f9fc0;
-  --glow-secondary: #7b6fd6;
-  --glass-body: #b9d3ea;
-  --glass-rim: #3f7fb5;
-  /* Light behind the brain or a scene. It fades to nothing, so it lies on any ground: the page or a card. */
-  --stage-depth: radial-gradient(ellipse 60% 55% at 50% 48%, #ffffff, transparent);
-
-  /* Lesson scenes: cool cells, warm signals. Ions always carry their symbol as well. */
-  --scene-cell: #c6cfe6;
-  --scene-cell-light: #e6ebf7;
-  --scene-cell-edge: #6a78a8;
-  --scene-target: #cfe0d8;
-  --scene-target-light: #e9f3ee;
-  --scene-target-edge: #5f8c78;
-  --scene-glia: #ebdcc3;
-  --scene-glia-edge: #a78951;
-  --scene-signal: #ef8a1d;
-  --scene-signal-core: #fff3d6;
-  --scene-inhibit: #3f63bd;
-  --scene-sodium: #b84f12;
-  --scene-potassium: #0f7a72;
-  --scene-calcium: #7a4fb0;
-  --scene-magnesium: #4a5b63;
-  --scene-lamp: #f7c948;
-  --scene-juice: #d8492f;
-  --scene-transmitter: #c23b7e;
-  --scene-on-ion: #ffffff;
-
-  --shadow-raised: 0 1px 2px rgb(22 38 43 / 8%), 0 4px 12px rgb(22 38 43 / 6%);
-  --shadow-overlay: 0 2px 6px rgb(22 38 43 / 8%), 0 16px 40px rgb(22 38 43 / 14%);
-}
-
-[data-theme='dark'] {
+:root {
   color-scheme: dark;
 
   --color-bg: #0a1024;
@@ -180,6 +108,7 @@
   --color-text: #e9eefb;
   --color-text-muted: #a9b5d3;
   --color-border: #344274;
+  /* For edges of controls: 3:1 against the background. */
   --color-border-strong: #6f7ead;
 
   --color-accent: #66d0e6;
@@ -188,28 +117,36 @@
   --color-on-accent: #052330;
   --color-focus: #66d0e6;
 
+  /* Quiz results. Always add an icon or text; colour is not the only signal. */
   --color-correct: #77cc94;
   --color-correct-soft: #14392f;
   --color-wrong: #f0948a;
   --color-wrong-soft: #472433;
 
+  /* Ideas of the past that were partly right, or are still debated. The other two use the quiz colours. */
   --color-partly: #f2c178;
   --color-partly-soft: #40311f;
   --color-debated: #b9b0ff;
   --color-debated-soft: #2b2a5e;
 
+  /* 3D brain: regions that are not in focus, white matter, and the soft shadow below. */
   --brain-muted: #8d8a8b;
   --brain-white-matter: #d9d2c8;
   --brain-shadow: #03060f;
 
+  /* Things that shine, for the 3D brain, lesson scenes and experiments. The warm signal that travels through them is
+     --scene-signal with its core. Plain colours, because Three.js cannot read transparent ones: the material or drawing
+     sets how see-through a glass body is. */
   --glow-primary: #5fdcff;
   --glow-secondary: #a59bff;
   --glass-body: #3a5fae;
   --glass-rim: #a8dcff;
+  /* Light behind the brain or a scene. It fades to nothing, so it lies on any ground: the page or a card. */
   --stage-depth:
     radial-gradient(ellipse 34% 30% at 66% 64%, color-mix(in srgb, var(--glow-secondary) 10%, transparent), transparent),
     radial-gradient(ellipse 50% 50% at 50% 50%, #1f3370, transparent);
 
+  /* Lesson scenes: cool cells, warm signals. Ions always carry their symbol as well. */
   --scene-cell: #3f4a73;
   --scene-cell-light: #5a679a;
   --scene-cell-edge: #93a2dc;

@@ -7,14 +7,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CatmullRomCurve3, Color, TubeGeometry, Vector3, type Group } from 'three';
 import { dopaminePredictionError } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
-import { readToken } from '../../../styles/tokens.ts';
 import { mix, scatter } from '../drawing/motion.ts';
 import { Backdrop, type FarNeuron } from '../stage3d/Backdrop.tsx';
 import type { Spot } from '../stage3d/cameraPath.ts';
 import { createDepthMaterial, createGlass, createHalo, createLights, setLights, type Lights } from '../stage3d/glowMaterials.ts';
 import { useMoment } from '../stage3d/moment.ts';
 import { NeuronCell } from '../stage3d/NeuronCell.tsx';
-import { useStagePalette, type StagePalette } from '../stage3d/palette.ts';
+import { read, useStagePalette, type StagePalette } from '../stage3d/palette.ts';
 import { createTrainLights, firstFrom } from '../stage3d/pulseTrain.ts';
 import { Sprites, type Sprite } from '../stage3d/Sprites.tsx';
 import { Stage3D, type StageScript } from '../stage3d/Stage3D.tsx';
@@ -60,12 +59,7 @@ function setLevel({ levels }: Lights, level: number) {
 }
 
 /** Colours of the lamp and the juice. */
-const useSignColors = (palette: StagePalette) =>
-  useMemo(() => {
-    /** Reads a token the way palette.ts does. It changes with the theme, and so does the palette. */
-    const read = (name: `--${string}`) => new Color(readToken(name) || '#808080').convertLinearToSRGB();
-    return { palette, lamp: read('--scene-lamp'), juice: read('--scene-juice') };
-  }, [palette]);
+const useSignColors = () => useMemo(() => ({ lamp: read('--scene-lamp'), juice: read('--scene-juice') }), []);
 
 /** Draws the lamp and the drop. */
 function SignThings({ model, palette, colors }: { model: DopamineModel; palette: StagePalette; colors: { lamp: Color; juice: Color } }) {
@@ -75,17 +69,17 @@ function SignThings({ model, palette, colors }: { model: DopamineModel; palette:
   const juice = useRef<Group>(null);
   const wire = useMemo(() => createWire(), []);
   const materials = useMemo(() => {
-    const { body, rim, primary, secondary, signalCore, glowing } = palette;
+    const { body, rim, primary, secondary, signalCore } = palette;
     const edge = rim.clone().lerp(primary, 0.35);
     return {
       depth: createDepthMaterial(),
-      lamp: createGlass(lights.lamp, palette, { body: body.clone().lerp(colors.lamp, 0.35), rim: edge.clone().lerp(colors.lamp, 0.25), tint: secondary, density: glowing ? 0.16 : 0.2 }),
-      lampHalo: createHalo(lights.lamp, palette, { color: colors.lamp, swell: 0.3, strength: glowing ? 0.07 : 0.06 }),
-      base: createGlass(lights.base, palette, { body: body.clone().lerp(rim, 0.25), rim: edge, tint: secondary, density: glowing ? 0.75 : 0.9 }),
-      wire: createGlass(lights.wire, palette, { body: colors.lamp, rim: colors.lamp.clone().lerp(signalCore, glowing ? 0.5 : 0), tint: colors.lamp, density: 1 }),
-      drop: createGlass(lights.drop, palette, { body: body.clone().lerp(colors.juice, 0.2), rim: edge, tint: secondary, density: glowing ? 0.12 : 0.16 }),
+      lamp: createGlass(lights.lamp, palette, { body: body.clone().lerp(colors.lamp, 0.35), rim: edge.clone().lerp(colors.lamp, 0.25), tint: secondary, density: 0.16 }),
+      lampHalo: createHalo(lights.lamp, palette, { color: colors.lamp, swell: 0.3, strength: 0.07 }),
+      base: createGlass(lights.base, palette, { body: body.clone().lerp(rim, 0.25), rim: edge, tint: secondary, density: 0.75 }),
+      wire: createGlass(lights.wire, palette, { body: colors.lamp, rim: colors.lamp.clone().lerp(signalCore, 0.5), tint: colors.lamp, density: 1 }),
+      drop: createGlass(lights.drop, palette, { body: body.clone().lerp(colors.juice, 0.2), rim: edge, tint: secondary, density: 0.12 }),
       dropHalo: createHalo(lights.drop, palette, { color: primary, swell: 0.2, strength: 0.06 }),
-      juice: createGlass(lights.juice, palette, { body: colors.juice, rim: colors.juice.clone().lerp(signalCore, glowing ? 0.12 : 0.08), tint: colors.juice, density: 0.92 }),
+      juice: createGlass(lights.juice, palette, { body: colors.juice, rim: colors.juice.clone().lerp(signalCore, 0.12), tint: colors.juice, density: 0.92 }),
     };
   }, [palette, colors, lights]);
   useEffect(() => () => wire.dispose(), [wire]);
@@ -141,7 +135,7 @@ function Contents({ model, palette, detail }: { model: DopamineModel; palette: S
   const { neuron, bulbs, releases, places, turn } = model;
   const train = useMemo(() => createTrainLights(SPIKES, COURSE, neuron.reach.terminals + 0.6), [neuron]);
   const [nucleusLights] = useState(createLights);
-  const colors = useSignColors(palette);
+  const colors = useSignColors();
   useEffect(() => () => train.dispose(), [train]);
   const hillock = useMemo<Spot>(() => {
     const { x, y, z } = neuron.axonAt(1.5).applyAxisAngle(new Vector3(0, 0, 1), turn);
@@ -169,9 +163,9 @@ function Contents({ model, palette, detail }: { model: DopamineModel; palette: S
     set(body!, [0, 0, 0.2], 2.5, palette.signal, charge * 0.55);
     set(spark!, hillock, 1.3, palette.signal, charge * 0.4);
     const [x, y, z] = places.lamp;
-    set(lamp!, [x, y + 0.2, z], 3.1, colors.lamp, shining * (palette.glowing ? 0.34 : 0.3));
+    set(lamp!, [x, y + 0.2, z], 3.1, colors.lamp, shining * 0.34);
     set(wire!, [x, y + 0.24, z + 0.3], 0.75, colors.lamp, shining * 0.85);
-    set(drop!, [places.drop[0], places.drop[1], places.drop[2] - 0.7], 2.3, colors.juice, glowing * (palette.glowing ? 0.24 : 0.24));
+    set(drop!, [places.drop[0], places.drop[1], places.drop[2] - 0.7], 2.3, colors.juice, glowing * 0.24);
   };
 
   /** Lets the air around each bulb glow while there is dopamine. */
@@ -181,7 +175,7 @@ function Contents({ model, palette, detail }: { model: DopamineModel; palette: S
       moveTo(sprite, at[0], at[1], at[2]);
       sprite.size = 0.95;
       sprite.color = palette.transmitter;
-      sprite.strength = dopamineAt(time, along) * (palette.glowing ? 0.42 : 0.3);
+      sprite.strength = dopamineAt(time, along) * 0.42;
     });
 
   /** Lets messengers leave the bulbs, drift away and fade. */

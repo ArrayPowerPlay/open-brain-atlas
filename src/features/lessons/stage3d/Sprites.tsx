@@ -33,7 +33,6 @@ void main() {
 }`;
 
 const FRAGMENT = /* glsl */ `
-uniform bool glowing;
 uniform float core;
 varying vec2 vCorner;
 varying vec4 vTone;
@@ -42,8 +41,8 @@ void main() {
   if (distance > 1.0 || vTone.a <= 0.0) discard;
   float fade = 1.0 - distance;
   float light = (fade * fade * 0.55 + smoothstep(core, core * 0.45, distance)) * vTone.a;
-  vec3 color = mix(vTone.rgb, vec3(1.0), glowing ? smoothstep(core, 0.0, distance) * 0.55 : 0.0);
-  gl_FragColor = glowing ? vec4(color * light, 0.0) : vec4(color * min(light, 1.0), min(light, 1.0));
+  vec3 color = mix(vTone.rgb, vec3(1.0), smoothstep(core, 0.0, distance) * 0.55);
+  gl_FragColor = vec4(color * light, 0.0);
 }`;
 
 /** The lights of one group and the buffers that hand them to the graphics card. */
@@ -92,7 +91,6 @@ interface SpritesProps {
 
 /** Draws a group of lights that is set anew for every moment. */
 export function Sprites({ count, palette, update, core = 0.25, hideable = true, order }: SpritesProps) {
-  // A new palette needs no new buffers: `update` sets the colours.
   const [cloud] = useState(() => new Cloud(count, palette.primary));
   const material = useMemo(
     () =>
@@ -106,9 +104,9 @@ export function Sprites({ count, palette, update, core = 0.25, hideable = true, 
         blending: CustomBlending,
         blendSrc: OneFactor,
         blendDst: OneMinusSrcAlphaFactor,
-        uniforms: { glowing: { value: palette.glowing }, core: { value: core } },
+        uniforms: { core: { value: core } },
       }),
-    [palette, core, hideable],
+    [core, hideable],
   );
   useEffect(() => () => cloud.geometry.dispose(), [cloud]);
   useEffect(() => () => material.dispose(), [material]);

@@ -2,9 +2,8 @@
  * End-to-end tests for the 3D brain page, using the real model in the real browser.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { largestDifference, measureBrain, measureGrid, readPixelStats } from './support/pixels.ts';
+import { largestDifference, measureBrain, measureGrid, measureSolidity, readPixelStats } from './support/pixels.ts';
 import { LOW_SCREENS, overlap, waitForStillScene } from './support/scene.ts';
-import { chooseTheme } from './support/theme.ts';
 
 test.describe.configure({ timeout: 90_000 });
 
@@ -20,7 +19,7 @@ async function open(page: Page, hash = '#/') {
 
 /**
  * Shows the brain in the colours of its regions instead of glowing, as after turning the glowing mode off. For tests that
- * measure the picture: only this one comes to rest, and only its colours tell the brain from the ground.
+ * measure the picture: only this one comes to rest, and only this one is solid.
  */
 async function showColours(page: Page) {
   await page.addInitScript(() => localStorage.setItem('oba-brain-glow', 'off'));
@@ -187,16 +186,15 @@ for (const language of ['en-US', 'vi-VN']) {
       });
 
       test('covers no part of the brain, and stays in place beside an open panel', async ({ page }) => {
-        await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
         await open(page);
         const boxes = [await place(toggle(page)), await place(note(page))];
-        await toggle(page).click(); // Only the colours of the regions can be measured.
-        /** Expects nothing but ground, or the grey shadow of the brain, where button and remark lie. */
+        await toggle(page).click(); // Only the solid brain can be measured.
+        /** Expects nothing but ground, or the soft shadow of the brain, where button and remark lie. */
         const expectNoBrain = async (when: string) => {
           await waitForStillScene(page);
           await toggle(page).evaluate((element) => (element.style.opacity = '0'));
           for (const clip of boxes) {
-            expect((await readPixelStats(page, await page.screenshot({ clip }))).vividness, when).toBeLessThan(40);
+            expect(await measureSolidity(page, clip), when).toBeLessThan(0.3);
           }
           await toggle(page).evaluate((element) => (element.style.opacity = ''));
         };
@@ -345,7 +343,6 @@ test('a slow device changes to the lighter model without losing the picture, the
     await held;
     await route.continue();
   });
-  await chooseTheme(page, 'light');
   await page.goto('./#/region/motor-cortex');
   const frame = page.locator('[data-model]');
   await expect(frame).toHaveAttribute('data-quality', 'balanced', { timeout: 80_000 });
@@ -602,21 +599,17 @@ for (const [width, height] of [[1024, 600], [1366, 650]] as const) {
   test(`the hint keeps clear of the brain in a window of ${width} by ${height}`, async ({ page, isMobile }) => {
     test.skip(isMobile, 'The size is set here, so one project is enough');
     await page.setViewportSize({ width, height });
-    await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
     await showColours(page);
     await open(page);
     const hint = page.getByText('Drag to rotate');
     const clip = await hint.boundingBox();
     if (!clip) throw new Error('There is no hint');
-    await hint.evaluate((element) => (element.style.color = 'transparent'));
-    const stats = await readPixelStats(page, await page.screenshot({ clip }));
-    // Only the grey shadow of the brain may reach this far.
-    expect(stats.vividness).toBeLessThan(40);
+    // Only the soft shadow of the brain may reach this far.
+    expect(await measureSolidity(page, clip)).toBeLessThan(0.3);
   });
 }
 
 test('the controls stay readable in front of an enlarged brain', async ({ page }) => {
-  await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
   await showColours(page);
   await open(page);
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Zoom in' }).click();
@@ -624,9 +617,12 @@ test('the controls stay readable in front of an enlarged brain', async ({ page }
   for (const control of [page.getByText('Peel layers:'), page.getByRole('button', { name: 'About the model' })]) {
     const box = await control.boundingBox();
     if (!box) throw new Error('A control is missing');
-    // Without the rounded corners.
+    // The plain surface alone, without its words and rounded corners. The folds of a brain behind it would add many colours.
+    await control.evaluate((element) => {
+      for (const part of [element, ...element.querySelectorAll<HTMLElement>('*')]) Object.assign((part as HTMLElement).style, { color: 'transparent', transition: 'none' });
+    });
     const clip = { x: box.x + 6, y: box.y + 6, width: box.width - 12, height: box.height - 12 };
-    expect((await readPixelStats(page, await page.screenshot({ clip }))).vividness).toBeLessThan(40);
+    expect((await readPixelStats(page, await page.screenshot({ clip }))).distinctColours).toBeLessThanOrEqual(2);
   }
 });
 
@@ -707,7 +703,6 @@ for (const [width, height] of LOW_SCREENS) {
 
     test('shows a large brain clear of its controls', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
-      await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
       await showColours(page);
       await open(page);
       const brain = await measureBrain(page);
@@ -724,7 +719,6 @@ for (const [width, height] of LOW_SCREENS) {
 
     test('puts the panel beside the brain', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'The size is set here, so one project is enough');
-      await chooseTheme(page, 'light'); // The measurement tells the brain from its ground by vivid colours.
       await showColours(page);
       await open(page, '#/region/motor-cortex');
       await expect(title(page)).toBeVisible();

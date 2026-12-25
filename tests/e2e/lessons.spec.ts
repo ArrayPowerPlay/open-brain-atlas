@@ -6,7 +6,6 @@ import { dopaminePredictionError, hebbianStdp, ltpLtd, lessonScenes, openChapter
 import { MAX_FRAME_SECONDS } from '../../src/features/lessons/clock/clock.ts';
 import { CROSSING, TESTS } from '../../src/features/lessons/scenes/plasticityModel.ts';
 import { CALCIUM_DEPARTURES, CALCIUM_SECONDS } from '../../src/features/lessons/scenes/synapseModel.ts';
-import { chooseTheme } from './support/theme.ts';
 import { withoutWebGL } from './support/webgl.ts';
 
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
@@ -727,51 +726,45 @@ for (const scene of [hebbianStdp, dopaminePredictionError]) {
   });
 }
 
-for (const theme of ['light', 'dark'] as const) {
-  test.describe(`${theme} theme`, () => {
-    test.beforeEach(({ page }) => chooseTheme(page, theme));
-
-    test('the numbers in the menu of scenes have enough contrast, also while hovered', async ({ page }) => {
-      await page.goto('./#/lessons/synapse');
-      await showMenu(page);
-      const links = menu(page).locator('ol').getByRole('link');
-      await expect(links).toHaveCount(openChapters[1]!.scenes.length);
-      for (const index of [2, 3]) {
-        for (const hovered of [false, true]) {
-          if (hovered) await links.nth(index).hover();
-          else await page.mouse.move(0, 0);
-          const ratio = () =>
-            links.nth(index).evaluate((link) => {
-              const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-              /** Paints colours over each other and returns the luminance of the result. */
-              const luminance = (...colors: [color: string, alpha: number][]) => {
-                for (const [color, alpha] of colors) {
-                  context.globalAlpha = alpha;
-                  context.fillStyle = color;
-                  context.fillRect(0, 0, 1, 1);
-                }
-                const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
-                  const share = value / 255;
-                  return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
-                });
-                return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!;
-              };
-              const number = getComputedStyle(link.querySelector('span')!);
-              const ground: [string, number][] = [
-                [getComputedStyle(document.body).backgroundColor, 1],
-                [getComputedStyle(link.closest('nav > div > div')!).backgroundColor, 1],
-                [getComputedStyle(link).backgroundColor, 1],
-              ];
-              const back = luminance(...ground);
-              const front = luminance(...ground, [number.color, Number(number.opacity)]);
-              return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05);
+test('the numbers in the menu of scenes have enough contrast, also while hovered', async ({ page }) => {
+  await page.goto('./#/lessons/synapse');
+  await showMenu(page);
+  const links = menu(page).locator('ol').getByRole('link');
+  await expect(links).toHaveCount(openChapters[1]!.scenes.length);
+  for (const index of [2, 3]) {
+    for (const hovered of [false, true]) {
+      if (hovered) await links.nth(index).hover();
+      else await page.mouse.move(0, 0);
+      const ratio = () =>
+        links.nth(index).evaluate((link) => {
+          const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+          /** Paints colours over each other and returns the luminance of the result. */
+          const luminance = (...colors: [color: string, alpha: number][]) => {
+            for (const [color, alpha] of colors) {
+              context.globalAlpha = alpha;
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+            }
+            const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
+              const share = value / 255;
+              return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
             });
-          await expect.poll(ratio, { message: `link ${index + 1}, hovered: ${hovered}` }).toBeGreaterThanOrEqual(4.5);
-        }
-      }
-    });
-  });
-}
+            return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!;
+          };
+          const number = getComputedStyle(link.querySelector('span')!);
+          const ground: [string, number][] = [
+            [getComputedStyle(document.body).backgroundColor, 1],
+            [getComputedStyle(link.closest('nav > div > div')!).backgroundColor, 1],
+            [getComputedStyle(link).backgroundColor, 1],
+          ];
+          const back = luminance(...ground);
+          const front = luminance(...ground, [number.color, Number(number.opacity)]);
+          return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05);
+        });
+      await expect.poll(ratio, { message: `link ${index + 1}, hovered: ${hovered}` }).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
 
 test('a source opens in a new tab, so the scene stays open', async ({ page, context }) => {
   // The page behind the link is not needed, and tests must not depend on other sites.

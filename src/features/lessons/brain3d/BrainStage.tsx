@@ -49,14 +49,11 @@ const DUST = { centre: [0, 0, 0], room: [11, 6.5, 11] } as const;
 const ORDER: Record<Layer | 'network' | 'lines' | 'cord' | 'aura', number> = {
   network: 0.2, deep: 1, cord: 3.4, 'brainstem-cerebellum': 4, 'white-matter': 6, cortex: 8, lines: 9.5, aura: 10,
 };
-/**
- * Light on a dark ground, and coloured glass on a light one. `resting` is how far the outlines step back from what is lit.
- * `thin` below 1 makes faint layers easier to see and leaves clear and dense glass as it is: on a light ground they would vanish.
- */
-const LOOKS = {
-  dark: { rim: '--glow-primary', low: '--glow-secondary', glassRim: 1.05, resting: 0.5, glow: 1, aura: 0.09, core: '--scene-signal-core', quiet: 0.42, thin: 1 },
-  light: { rim: '--glass-rim', low: '--glow-secondary', glassRim: 0.85, resting: 0.3, glow: 0, aura: 0.06, core: '--scene-signal', quiet: 0.42, thin: 0.7 },
-} as const;
+/** Light of the outlines: how strong it is, and how far it steps back from what is lit. */
+const OUTLINES = { strength: 1.05, resting: 0.5 } as const;
+/** Strength of the soft light around what is lit, and of the quiet lines of the network. */
+const AURA = 0.09;
+const QUIET = 0.42;
 /** Share of the network of fine lines that is drawn. */
 const NETWORK = { full: 1, light: 0.4 } as const;
 /** Speed of the signals in the network: slower than those of the story, which must stand out. */
@@ -110,7 +107,6 @@ class BrainPicture {
   private readonly cord;
   private readonly network;
   private readonly tones = new Map<string, Vector3>();
-  private look: (typeof LOOKS)[keyof typeof LOOKS] = LOOKS.dark;
 
   /** Prepares everything that the story will ever show. */
   constructor(private readonly shapes: BrainShapes, private readonly play: BrainPlay, compact: boolean) {
@@ -194,6 +190,7 @@ class BrainPicture {
     // Brings every line to its full strength at once; from here on the scene time rules.
     this.network.tick(60);
     this.group.add(this.network.group);
+    this.paint();
   }
 
   /** Adds a mesh at its place in the drawing order. */
@@ -204,26 +201,22 @@ class BrainPicture {
     return mesh;
   }
 
-  /** Reads the colours of the theme. */
-  paint(glowing: boolean) {
-    this.look = LOOKS[glowing ? 'dark' : 'light'];
-    this.light.rimHigh.value.copy(screenColor(this.look.rim));
-    this.light.rimLow.value.copy(screenColor(this.look.low));
+  /** Reads the colours from the tokens. */
+  private paint() {
+    this.light.rimHigh.value.copy(screenColor('--glow-primary'));
+    this.light.rimLow.value.copy(screenColor('--glow-secondary'));
     this.light.body.value.copy(screenColor('--glass-body'));
     for (const id of [...REGIONS.map((region) => region.id), 'white-matter' as const]) {
       const token = id === 'white-matter' ? '--brain-white-matter' : REGION_NAMES[id].color;
       this.tones.set(id, screenColor(token));
-    }
-    for (const { glass } of this.lit) {
-      glass.glow.value = this.look.glow;
     }
     this.cord.glass.color.value.copy(screenColor('--glow-primary'));
     const { colors, quiet } = this.network;
     colors.coolA.copy(screenColor('--glow-primary'));
     colors.coolB.copy(screenColor('--glow-secondary'));
     colors.signal.copy(screenColor('--scene-signal'));
-    colors.core.copy(screenColor(this.look.core));
-    quiet.value = this.look.quiet;
+    colors.core.copy(screenColor('--scene-signal-core'));
+    quiet.value = QUIET;
   }
 
   /** Shows a moment. `distance` is how far away the camera is. */
@@ -231,11 +224,10 @@ class BrainPicture {
     const state = this.play.stateAt(time);
     // The brain lights up when the lesson opens, and steps back while a part of it is in the spotlight.
     const reveal = 0.2 + 0.8 * ramp(time, -0.4, 1.8);
-    const { look } = this;
-    this.light.glassRim.value = look.glassRim * reveal * (1 - look.resting * state.spotlight);
+    this.light.glassRim.value = OUTLINES.strength * reveal * (1 - OUTLINES.resting * state.spotlight);
     for (const { layer, glass, depth, mesh } of this.layers) {
       const { density } = state.layers[layer];
-      const opacity = state.layers[layer].opacity ** look.thin;
+      const opacity = state.layers[layer].opacity;
       depth.visible = mesh.visible = opacity > 0.001;
       glass.material.opacity = opacity;
       glass.levels.density.value = density * reveal;
@@ -270,7 +262,7 @@ class BrainPicture {
       glass.sheet.value = open && !surface ? 1 : 0;
       glass.combineLayer.value = combined ? 1 : 0;
       glass.layerDensity.value = layerState.density * reveal;
-      glass.layerOpacity.value = layerState.opacity ** look.thin;
+      glass.layerOpacity.value = layerState.opacity;
       glass.layerWhole.value = whole > 0 ? 1 : 0;
       mesh.visible = most > 0.001;
       depth.visible = mesh.visible && !surface;
@@ -279,8 +271,8 @@ class BrainPicture {
       mesh.renderOrder = surface ? ORDER[layer] + (whole > 0 ? 0.5 : 1.5) : order + (open ? 0.005 : 0.1);
       // Around a lit surface the soft light stays behind its layer: it would blur the border to the next part.
       for (const { mesh: halo } of auras) halo.renderOrder = surface ? ORDER[layer] - 0.6 : ORDER.aura;
-      auras[0]!.setLight(glass.levels.own.value, look.aura * left * (1 - darkLeft));
-      auras[1]!.setLight(glass.levels.own.value, look.aura * right * (1 - darkRight));
+      auras[0]!.setLight(glass.levels.own.value, AURA * left * (1 - darkLeft));
+      auras[1]!.setLight(glass.levels.own.value, AURA * right * (1 - darkRight));
     }
     for (const { layer, depth, mesh, staticMesh } of this.layers) {
       const layerVisible = state.layers[layer].opacity > 0.001;
@@ -326,7 +318,6 @@ class BrainPicture {
 function Brain({ shapes, play, palette, compact }: { shapes: BrainShapes; play: BrainPlay; palette: StagePalette; compact: boolean }) {
   const [picture] = useState(() => new BrainPicture(shapes, play, compact));
   const distance = useRef(20);
-  useMemo(() => picture.paint(palette.glowing), [picture, palette]);
   useEffect(() => () => picture.dispose(), [picture]);
   useFrame(({ camera }) => {
     distance.current = camera.position.length();

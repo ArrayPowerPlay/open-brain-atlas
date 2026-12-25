@@ -3,7 +3,7 @@
  * own, and every strand carries the signals of the cell it belongs to. See networkShape.ts for the attributes.
  *
  * Excitatory cells are cyan glass with a warm heart and warm signals, inhibitory ones blue glass with blue signals.
- * Colours leave the shaders premultiplied: on dark ground light is added, on light ground tinted glass covers.
+ * Colours leave the shaders premultiplied: most of the light is added to the dark ground behind.
  */
 import { Color, CustomBlending, InstancedBufferAttribute, InstancedBufferGeometry, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector4, type IUniform } from 'three';
 import { readToken } from '../../../styles/tokens.ts';
@@ -35,7 +35,7 @@ export function setNetworkLights({ cells, held }: NetworkLights, time: number) {
   cells.value.forEach((cell, number) => cell.set(flashOf(number, time), frontOf(number, time), frontOf(number, time, 1), levelOf(number, time)));
 }
 
-/** Returns the colour of inhibition for the current theme. */
+/** Returns the colour of inhibition. */
 export const inhibitColor = () => new Color(readToken('--scene-inhibit') || '#86a8ff').convertLinearToSRGB();
 
 /** Returns how much is left of a point next to the chart, the same as `clearOfChart` in networkStage.ts. */
@@ -88,7 +88,6 @@ varying float vWay;
 uniform float held;
 #endif
 uniform vec3 inhibitColor;
-uniform bool glowing;
 varying vec3 vNormal;
 varying vec3 vToEye;
 varying vec3 vPlace;
@@ -157,23 +156,11 @@ void main() {
   /* A faint light in the heart of the cell shows its kind even at rest. */
   float heart = facing * facing * exp(-abs(vWay) * 7.0);
 
-  if (glowing) {
-    vec3 light = bodyColor * density * (0.2 + 0.95 * grain * facing) + edge * (rim * 1.25 + density * 0.16 * grain) + vec3(0.85, 0.95, 1.0) * shine;
-    light += hotColor * heart * 0.2 * (1.0 - quieted);
-    light = mix(light, light * 0.45 + inhibitColor * (0.1 + rim * 0.5), quieted * 0.75) * level;
-    light = mix(light, hotColor * (0.5 + 0.5 * facing), min(hot * 1.15, 0.92)) + coreColor * pow(heat, 8.0) * facing * facing * 0.22;
-    gl_FragColor = vec4(light, clamp(density * 0.7 + rim * 0.35, 0.0, 0.92)) * vClear;
-  } else {
-    float strength = clamp(level, 0.0, 2.0);
-    vec3 shade = mix(mix(vec3(1.0), bodyColor, 0.55 + 0.45 * grain), edge * 0.82, clamp(rim * 1.25 + (strength - 1.0) * 0.28, 0.0, 1.0));
-    shade = mix(shade, hotColor, heart * 0.22);
-    shade = mix(shade, inhibitColor, quieted * 0.4);
-    shade = mix(shade, hotColor, clamp(hot * 1.5, 0.0, 1.0));
-    shade = mix(shade, coreColor, pow(heat, 6.0) * facing * 0.4);
-    float cover = clamp((density * (0.55 + 0.3 * grain) + rim * 0.95) * mix(0.3, 1.0, min(strength, 1.0)) + hot * 0.7, 0.0, 0.97);
-    float gleam = shine * 0.8 * min(strength, 1.0) * (1.0 - cover);
-    gl_FragColor = vec4(shade * cover + vec3(shine * 0.35 * cover + gleam), min(cover + gleam, 1.0)) * vClear;
-  }
+  vec3 light = bodyColor * density * (0.2 + 0.95 * grain * facing) + edge * (rim * 1.25 + density * 0.16 * grain) + vec3(0.85, 0.95, 1.0) * shine;
+  light += hotColor * heart * 0.2 * (1.0 - quieted);
+  light = mix(light, light * 0.45 + inhibitColor * (0.1 + rim * 0.5), quieted * 0.75) * level;
+  light = mix(light, hotColor * (0.5 + 0.5 * facing), min(hot * 1.15, 0.92)) + coreColor * pow(heat, 8.0) * facing * facing * 0.22;
+  gl_FragColor = vec4(light, clamp(density * 0.7 + rim * 0.35, 0.0, 0.92)) * vClear;
 }`;
 
 const HALO_FRAGMENT = /* glsl */ `
@@ -195,11 +182,7 @@ void main() {
   vec3 calm = mix(haloColor, inhibitColor, quieted);
   float light = soft * strength * levelHere() * (1.0 + quieted * 1.4);
   float warm = soft * heat * strength * 2.4;
-  if (glowing) gl_FragColor = vec4(calm * light * (1.0 - 0.85 * heat) + hotColor * warm, 0.0) * vClear;
-  else {
-    float cover = clamp(light * 0.8 + warm * 0.6, 0.0, 0.8);
-    gl_FragColor = vec4(mix(calm, hotColor, warm / max(light + warm, 0.001)) * cover, cover) * vClear;
-  }
+  gl_FragColor = vec4(calm * light * (1.0 - 0.85 * heat) + hotColor * warm, 0.0) * vClear;
 }`;
 
 /** How premultiplied colours meet what lies behind them. */
@@ -222,9 +205,9 @@ export interface LiveShaders {
 
 /** Creates the glass and the halo of the network. `lights` are the uniforms that the vertex shaders read. */
 export function createNetworkMaterials(lights: Record<string, IUniform>, palette: StagePalette, inhibit: Color, live?: LiveShaders) {
-  const { body, rim, primary, secondary, signal, signalCore, glowing } = palette;
-  const hotColors = [signal, glowing ? inhibit.clone().lerp(primary, 0.12) : inhibit];
-  const shared = { ...lights, inhibitColor: { value: inhibit }, glowing: { value: glowing }, hotColors: { value: hotColors } };
+  const { body, rim, primary, secondary, signal, signalCore } = palette;
+  const hotColors = [signal, inhibit.clone().lerp(primary, 0.12)];
+  const shared = { ...lights, inhibitColor: { value: inhibit }, hotColors: { value: hotColors } };
   const own = live && { vertexShader: live.limb, defines: { LIVE: '' } };
   return {
     glass: new ShaderMaterial({
@@ -235,11 +218,11 @@ export function createNetworkMaterials(lights: Record<string, IUniform>, palette
       uniforms: {
         ...shared,
         swell: { value: 0 },
-        bodyColors: { value: [body.clone().lerp(primary, 0.25), body.clone().lerp(inhibit, glowing ? 0.4 : 0.35)] },
+        bodyColors: { value: [body.clone().lerp(primary, 0.25), body.clone().lerp(inhibit, 0.4)] },
         rimColors: { value: [rim.clone().lerp(primary, 0.4), inhibit.clone().lerp(rim, 0.2)] },
         tintColor: { value: secondary },
         coreColor: { value: signalCore },
-        density: { value: glowing ? 0.36 : 0.52 },
+        density: { value: 0.36 },
       },
     }),
     halo: new ShaderMaterial({
@@ -247,7 +230,7 @@ export function createNetworkMaterials(lights: Record<string, IUniform>, palette
       vertexShader: VERTEX,
       ...own,
       fragmentShader: HALO_FRAGMENT,
-      uniforms: { ...shared, swell: { value: 0.2 }, haloColors: { value: [primary, inhibit] }, strength: { value: glowing ? 0.12 : 0.08 } },
+      uniforms: { ...shared, swell: { value: 0.2 }, haloColors: { value: [primary, inhibit] }, strength: { value: 0.12 } },
     }),
   };
 }
@@ -318,7 +301,7 @@ export function createSigns(
   geometry.setAttribute('spot', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((place) => [...place, shape.radius * (live?.signSize ?? 0.66)])), 4));
   geometry.setAttribute('sign', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((_, cell) => [cell, isMinus(cell) ? 1 : 0])), 2));
   geometry.instanceCount = shape.cells.length;
-  const { glowing, ground, signal, signalCore, middle } = palette;
+  const { ground, signal, signalCore } = palette;
   const material = new ShaderMaterial({
     ...PREMULTIPLIED,
     vertexShader: live?.sign ?? SIGN_VERTEX,
@@ -326,8 +309,8 @@ export function createSigns(
     uniforms: {
       ...lights,
       lift: { value: shape.radius * 3.5 },
-      discColor: { value: glowing ? ground : middle },
-      inkColors: { value: glowing ? [signal.clone().lerp(signalCore, 0.45), inhibit.clone().lerp(signalCore, 0.35)] : [signal.clone().multiplyScalar(0.66), inhibit] },
+      discColor: { value: ground },
+      inkColors: { value: [signal.clone().lerp(signalCore, 0.45), inhibit.clone().lerp(signalCore, 0.35)] },
     },
   });
   return { geometry, material };

@@ -88,7 +88,7 @@ function Cells({ shapes, palette, tones }: PartProps) {
   const [glia] = useState(createLights);
 
   const materials = useMemo(() => {
-    const { body, rim, primary, secondary, glowing } = palette;
+    const { body, rim, primary, secondary } = palette;
     const blue = { body: body.clone().lerp(primary, 0.22), rim: rim.clone().lerp(primary, 0.35), tint: secondary };
     const violet = { body: body.clone().lerp(secondary, 0.35), rim: rim.clone().lerp(secondary, 0.45), tint: primary.clone().lerp(secondary, 0.35) };
     const warm = { body: body.clone().lerp(tones.glia, 0.7), rim: rim.clone().lerp(tones.glia, 0.9), tint: tones.glia.clone().lerp(secondary, 0.25) };
@@ -97,20 +97,20 @@ function Cells({ shapes, palette, tones }: PartProps) {
       material.side = 1;
       return material;
     };
-    const density = glowing ? 0.3 : 0.42;
+    const density = 0.3;
     return {
       senderWall: wall(createGlass(sender, palette, { ...blue, density: density * 0.8, gloss: 0 })),
       senderFront: createGlass(senderFront, palette, { ...blue, density: density * 0.55, gloss: 0.7 }),
-      senderHalo: createHalo(sender, palette, { color: primary, swell: 0.42, strength: glowing ? 0.1 : 0.06 }),
-      senderCut: createCutMaterial(sender, palette, { head: glowing ? rim.clone().lerp(primary, 0.25) : rim.clone(), tail: glowing ? primary : body }),
+      senderHalo: createHalo(sender, palette, { color: primary, swell: 0.42, strength: 0.1 }),
+      senderCut: createCutMaterial(sender, palette, { head: rim.clone().lerp(primary, 0.25), tail: primary }),
       receiverWall: wall(createGlass(receiver, palette, { ...violet, density: density * 0.8, gloss: 0 })),
       receiverFront: createGlass(receiverFront, palette, { ...violet, density: density * 0.55, gloss: 0.7 }),
-      receiverHalo: createHalo(receiver, palette, { color: secondary, swell: 0.42, strength: glowing ? 0.1 : 0.06 }),
-      receiverCut: createCutMaterial(receiver, palette, { head: glowing ? rim.clone().lerp(secondary, 0.4) : secondary.clone().lerp(rim, 0.4), tail: glowing ? secondary : body }),
+      receiverHalo: createHalo(receiver, palette, { color: secondary, swell: 0.42, strength: 0.1 }),
+      receiverCut: createCutMaterial(receiver, palette, { head: rim.clone().lerp(secondary, 0.4), tail: secondary }),
       depth: createDepthMaterial(),
-      glia: createGlass(glia, palette, { ...warm, density: glowing ? 0.44 : 0.55 }),
-      gliaHalo: createHalo(glia, palette, { color: tones.glia, swell: 0.34, strength: glowing ? 0.17 : 0.09 }),
-      nucleus: createGlass(glia, palette, { body: warm.rim, rim: warm.rim, tint: secondary, density: glowing ? 0.55 : 0.9 }),
+      glia: createGlass(glia, palette, { ...warm, density: 0.44 }),
+      gliaHalo: createHalo(glia, palette, { color: tones.glia, swell: 0.34, strength: 0.17 }),
+      nucleus: createGlass(glia, palette, { body: warm.rim, rim: warm.rim, tint: secondary, density: 0.55 }),
     };
   }, [palette, tones, sender, receiver, senderFront, receiverFront, glia]);
   useDisposal(materials);
@@ -299,8 +299,8 @@ function Vesicles({ shapes, palette }: Omit<PartProps, 'tones'>) {
   const [docked] = useState(createLights);
   const [pockets] = useState(() => new Pockets());
   const materials = useMemo(() => {
-    const { rim, secondary, transmitter, body, glowing } = palette;
-    const look = { body: body.clone().lerp(transmitter, 0.35), rim: glowing ? rim : rim.clone().lerp(secondary, 0.4), tint: secondary, density: glowing ? 0.2 : 0.3 };
+    const { rim, secondary, transmitter, body } = palette;
+    const look = { body: body.clone().lerp(transmitter, 0.35), rim, tint: secondary, density: 0.2 };
     return { waiting: createGlass(waiting, palette, look), docked: createGlass(docked, palette, { ...look, density: look.density * 0.7 }) };
   }, [palette, waiting, docked]);
   useDisposal(materials);
@@ -396,10 +396,10 @@ function Proteins({ kind, shapes, palette, color }: { kind: ProteinKind; shapes:
     [depth, glass],
   );
   const materials = useMemo(() => {
-    const { rim, glowing, signalCore } = palette;
+    const { signalCore } = palette;
     return {
       depth: createDepthMaterial(),
-      glass: createGlass(lights, palette, { body: color, rim: glowing ? color.clone().lerp(signalCore, 0.45) : color.clone().lerp(rim, 0.3), tint: color, density: glowing ? 0.6 : 0.9 }),
+      glass: createGlass(lights, palette, { body: color, rim: color.clone().lerp(signalCore, 0.45), tint: color, density: 0.6 }),
     };
   }, [palette, lights, color]);
   useDisposal(materials);

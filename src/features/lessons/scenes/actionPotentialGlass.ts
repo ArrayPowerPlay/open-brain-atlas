@@ -24,7 +24,6 @@ export const createWeather = (): Weather => ({ warmth: { value: new Float32Array
 const WARMTH = /* glsl */ `
 uniform float warmth[${SAMPLED.count}];
 uniform float level;
-uniform bool glowing;
 uniform vec3 bodyColor;
 uniform vec3 rimColor;
 uniform vec3 tintColor;
@@ -75,16 +74,9 @@ void main() {
   float heat = heatOf(warm);
   float cold = clamp(-warm * 6.0, 0.0, 1.0);
   vec3 color;
-  if (glowing) {
-    color = bodyColor * (0.2 + 0.5 * light) + mix(tintColor, rimColor, light) * (rim * 0.6 * (0.35 + light) + 0.05) + vec3(0.8, 0.93, 1.0) * gleam * 0.6;
-    color = mix(color, tintColor * (0.16 + 0.5 * light * light), cold * 0.5) * level;
-    color = mix(color, signalColor * (0.16 + 0.55 * light * light + rim * 0.5) + coreColor * gleam * 0.55, heat * 0.9) * focus(vPlace.y);
-  } else {
-    color = mix(bodyColor, vec3(1.0), 0.25 + 0.6 * light * light) - (vec3(1.0) - rimColor) * rim * 0.45;
-    color = mix(color, tintColor, cold * 0.35);
-    color = mix(color, signalColor + (vec3(1.0) - signalColor) * light * 0.45, heat * 0.85) + vec3(gleam * 0.3);
-    color = mix(vec3(0.97), color, clamp(level, 0.35, 1.0));
-  }
+  color = bodyColor * (0.2 + 0.5 * light) + mix(tintColor, rimColor, light) * (rim * 0.6 * (0.35 + light) + 0.05) + vec3(0.8, 0.93, 1.0) * gleam * 0.6;
+  color = mix(color, tintColor * (0.16 + 0.5 * light * light), cold * 0.5) * level;
+  color = mix(color, signalColor * (0.16 + 0.55 * light * light + rim * 0.5) + coreColor * gleam * 0.55, heat * 0.9) * focus(vPlace.y);
   gl_FragColor = vec4(color, 1.0) * cover;
 }`;
 
@@ -128,19 +120,10 @@ void main() {
   /* Things far down the axon sink into the ground. */
   float near = 1.0 - smoothstep(13.0, 27.0, abs(vPlace.x));
   vec3 edge = mix(tintColor, rimColor, smoothstep(-0.7, 0.5, normal.y));
-  if (glowing) {
-    vec3 light = bodyColor * vDensity * (0.35 + 0.75 * facing) + edge * rim * (0.35 + vDensity) + vec3(0.85, 0.95, 1.0) * shine * (0.3 + vDensity);
-    light = mix(light, light * 0.8 + tintColor * 0.12 * vDensity, cold) * level;
-    light = mix(light, signalColor * (vDensity * vDensity * 0.75 + rim * 0.55), heat * 0.85) * focus(vPlace.y);
-    gl_FragColor = vec4(light, clamp(vDensity * 0.85 + rim * 0.3, 0.0, 0.95)) * near;
-  } else {
-    vec3 shade = mix(mix(vec3(1.0), bodyColor, 0.75), edge, clamp(rim * 1.1 + (vDensity > 0.8 ? 0.6 : 0.0), 0.0, 1.0));
-    /* The wide thin walls take on less colour than the cut, or the whole picture would turn beige. */
-    shade = mix(shade, signalColor, heat * clamp(0.12 + vDensity * 1.3, 0.0, 0.85));
-    shade = mix(shade, tintColor, cold * 0.2);
-    float cover = clamp(vDensity * 0.95 + rim * 0.75 + heat * 0.12, 0.0, 0.95) * near * mix(0.45, 1.0, min(level, 1.0));
-    gl_FragColor = vec4(shade * cover + vec3(shine * 0.4 * near), min(cover + shine * 0.4 * near, 1.0));
-  }
+  vec3 light = bodyColor * vDensity * (0.35 + 0.75 * facing) + edge * rim * (0.35 + vDensity) + vec3(0.85, 0.95, 1.0) * shine * (0.3 + vDensity);
+  light = mix(light, light * 0.8 + tintColor * 0.12 * vDensity, cold) * level;
+  light = mix(light, signalColor * (vDensity * vDensity * 0.75 + rim * 0.55), heat * 0.85) * focus(vPlace.y);
+  gl_FragColor = vec4(light, clamp(vDensity * 0.85 + rim * 0.3, 0.0, 0.95)) * near;
 }`;
 
 const PROTEIN_VERTEX = /* glsl */ `
@@ -189,17 +172,10 @@ void main() {
   /* The walls of the pore light up while ions stream through. */
   float pore = exp(-dot(vPlace.xz, vPlace.xz) * 2.2) * vState.z;
   float bright = vState.y;
-  if (glowing) {
-    vec3 body = mix(bodyColor, vTone, 0.7);
-    vec3 light = body * (0.13 + 0.17 * facing + 0.07 * coil) + mix(vTone, rimColor, 0.25) * rim * 1.15 + vec3(0.9, 0.96, 1.0) * shine;
-    light = light * bright + vTone * pore * 0.55;
-    gl_FragColor = vec4(light, clamp(0.55 + rim * 0.35, 0.0, 0.95));
-  } else {
-    vec3 shade = mix(mix(vec3(1.0), vTone, 0.42 + 0.08 * coil), vTone * 0.85, clamp(rim * 1.1, 0.0, 1.0));
-    shade = mix(shade, vTone, clamp(pore * 0.8, 0.0, 0.7));
-    float cover = clamp(0.72 + rim * 0.25, 0.0, 0.96) * mix(0.35, 1.0, min(bright, 1.0));
-    gl_FragColor = vec4(shade * cover + vec3(shine * 0.5), min(cover + shine * 0.5, 1.0));
-  }
+  vec3 body = mix(bodyColor, vTone, 0.7);
+  vec3 light = body * (0.13 + 0.17 * facing + 0.07 * coil) + mix(vTone, rimColor, 0.25) * rim * 1.15 + vec3(0.9, 0.96, 1.0) * shine;
+  light = light * bright + vTone * pore * 0.55;
+  gl_FragColor = vec4(light, clamp(0.55 + rim * 0.35, 0.0, 0.95));
 }`;
 
 const MIST_FRAGMENT = /* glsl */ `
@@ -211,9 +187,9 @@ void main() {
   /* The light is stronger on the inside, where the voltage is measured, than outside. */
   float soft = exp(-vAcross * vAcross * (vAcross > 0.0 ? 7.0 : 3.2)) - 0.04;
   float near = 1.0 - smoothstep(10.0, 24.0, abs(vPlace.x));
-  float light = max(soft, 0.0) * heat * near * (glowing ? 0.4 : 0.34);
+  float light = max(soft, 0.0) * heat * near * 0.4;
   if (light < 0.002) discard;
-  gl_FragColor = vec4(signalColor * light, glowing ? 0.0 : light);
+  gl_FragColor = vec4(signalColor * light, 0.0);
 }`;
 
 const MIST_VERTEX = /* glsl */ `
@@ -239,7 +215,6 @@ const PREMULTIPLIED = {
 export function createMaterials(weather: Weather, palette: StagePalette) {
   const uniforms = {
     ...weather,
-    glowing: { value: palette.glowing },
     bodyColor: { value: palette.body },
     rimColor: { value: palette.rim },
     tintColor: { value: palette.secondary },

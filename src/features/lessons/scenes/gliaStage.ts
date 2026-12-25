@@ -814,7 +814,7 @@ export function levelsAt(time: number): number[] {
   const myelin = mix(0.46, 0.92, Math.max(ov * 0.85, tg * 0.8)) + ol * (0.46 + breath(2));
   const astro = mix(0.44, 0.96, Math.max(ov, tg * 0.85)) + Math.max(as, sy) * (0.46 + breath(3));
   const vessel = mix(0.4, 0.86, Math.max(ov * 0.75, tg * 0.65)) + as * (0.45 + breath(4));
-  // Microglia stays stronger so it has clear volume & rim in both dark and light themes.
+  // Microglia stays stronger so it has clear volume & rim.
   const micro = mix(0.6, 1.08, Math.max(ov, tg * 0.85)) + mi * (0.48 + breath(5));
   return [neuron, oligo, myelin, astro, vessel, micro];
 }

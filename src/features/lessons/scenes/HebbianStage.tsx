@@ -128,13 +128,13 @@ function Neuron({ side, shapes, palette, play }: PartProps & { side: Side }) {
   }, [model]);
   useEffect(() => () => halo.dispose(), [halo]);
   const materials = useMemo(() => {
-    const { glowing, rim, secondary, primary, signalCore } = palette;
+    const { rim, secondary, primary } = palette;
     const milk = rim.clone().lerp(secondary, 0.5);
     return {
       depth: createDepthMaterial(),
-      cell: addGatherings(createGlass(lights, palette, { ...looks(palette)[side], density: glowing ? 0.34 : 0.5 }), gatherings),
-      halo: addGatherings(createHalo(lights, palette, { color: side === 'sender' ? primary : secondary, swell: 0.22, strength: glowing ? 0.1 : 0.07 }), gatherings),
-      myelin: createGlass(lights, palette, { body: glowing ? milk.clone().multiplyScalar(0.8) : milk.clone().lerp(signalCore, 0.45), rim: milk, tint: secondary, density: glowing ? 0.15 : 0.26 }),
+      cell: addGatherings(createGlass(lights, palette, { ...looks(palette)[side], density: 0.34 }), gatherings),
+      halo: addGatherings(createHalo(lights, palette, { color: side === 'sender' ? primary : secondary, swell: 0.22, strength: 0.1 }), gatherings),
+      myelin: createGlass(lights, palette, { body: milk.clone().multiplyScalar(0.8), rim: milk, tint: secondary, density: 0.15 }),
     };
   }, [palette, lights, gatherings, side]);
   useDisposal(materials);
@@ -161,12 +161,12 @@ const [towards, middle, FORWARD] = [new Vector3(), new Vector3(), new Vector3(0,
 /** Draws both nuclei, and the letters of the neurons in front of them. */
 function Middles({ shapes, palette, play, compact }: PartProps & { compact: boolean }) {
   const [lights] = useState(createLights);
-  const ink = useMemo(() => read(palette.glowing ? '--scene-signal-core' : '--color-text'), [palette]);
+  const ink = useMemo(() => read('--scene-signal-core'), []);
   const materials = useMemo(() => {
-    const { body, secondary, signalCore, glowing } = palette;
+    const { body, secondary, signalCore } = palette;
     return {
       nuclei: createGlass(lights, palette, {
-        body: secondary.clone().lerp(body, 0.3), rim: secondary.clone().lerp(signalCore, glowing ? 0.35 : 0), tint: secondary, density: glowing ? 0.9 : 0.8,
+        body: secondary.clone().lerp(body, 0.3), rim: secondary.clone().lerp(signalCore, 0.35), tint: secondary, density: 0.9,
       }),
     };
   }, [palette, lights]);
@@ -270,19 +270,19 @@ function Heads({ shapes, palette, play }: PartProps) {
   const [gatherings] = useState(createGatherings);
   const [lights] = useState(() => ({ senderBack: createLights(), senderFront: createLights(), receiverBack: createLights(), receiverFront: createLights() }));
   const materials = useMemo(() => {
-    const { glowing, rim, primary, secondary, body } = palette;
+    const { rim, primary, secondary } = palette;
     const look = looks(palette);
     /** Creates the four materials of one side. */
     const create = (side: Side) => {
       const [back, front] = [lights[`${side}Back`], lights[`${side}Front`]];
-      const wall = addGrowth(createGlass(back, palette, { ...look[side], density: glowing ? 0.26 : 0.36, gloss: 0 }), growth);
+      const wall = addGrowth(createGlass(back, palette, { ...look[side], density: 0.26, gloss: 0 }), growth);
       wall.side = 1;
       const [head, tail] = side === 'sender' ? [rim.clone().lerp(primary, 0.25), primary] : [rim.clone().lerp(secondary, 0.4), secondary];
       return {
         wall,
-        front: addVeil(addGrowth(createGlass(front, palette, { ...look[side], density: glowing ? 0.34 : 0.5, gloss: 0.8 }), growth), VEIL),
-        halo: addVeil(addGrowth(createHalo(front, palette, { color: side === 'sender' ? primary : secondary, swell: 0.45, strength: glowing ? 0.13 : 0.07 }), growth), VEIL),
-        cut: createCutMaterial(back, palette, { head: glowing || side === 'receiver' ? head : rim.clone(), tail: glowing ? tail : body }),
+        front: addVeil(addGrowth(createGlass(front, palette, { ...look[side], density: 0.34, gloss: 0.8 }), growth), VEIL),
+        halo: addVeil(addGrowth(createHalo(front, palette, { color: side === 'sender' ? primary : secondary, swell: 0.45, strength: 0.13 }), growth), VEIL),
+        cut: createCutMaterial(back, palette, { head, tail }),
       };
     };
     const receiver = create('receiver');
@@ -354,8 +354,8 @@ function Vesicles({ shapes, palette, play }: PartProps) {
   const [lights] = useState(createLights);
   const { waiting } = shapes;
   const materials = useMemo(() => {
-    const { rim, secondary, transmitter, body, glowing } = palette;
-    return { glass: createGlass(lights, palette, { body: body.clone().lerp(transmitter, 0.35), rim: glowing ? rim : rim.clone().lerp(secondary, 0.4), tint: secondary, density: glowing ? 0.2 : 0.3 }) };
+    const { rim, secondary, transmitter, body } = palette;
+    return { glass: createGlass(lights, palette, { body: body.clone().lerp(transmitter, 0.35), rim, tint: secondary, density: 0.2 }) };
   }, [palette, lights]);
   useDisposal(materials);
   const ball = useMemo(() => createBall(VESICLE, shapes.vesicle), [shapes]);
@@ -431,11 +431,11 @@ function Receptors({ shapes, palette, play }: PartProps) {
     [depth, glass],
   );
   const materials = useMemo(() => {
-    const { rim, glowing, signalCore, primary } = palette;
+    const { signalCore, primary } = palette;
     const color = read('--scene-target-edge').lerp(primary, 0.25);
     return {
       depth: createDepthMaterial(),
-      glass: createGlass(lights, palette, { body: color, rim: glowing ? color.clone().lerp(signalCore, 0.45) : color.clone().lerp(rim, 0.3), tint: color, density: glowing ? 0.6 : 0.9 }),
+      glass: createGlass(lights, palette, { body: color, rim: color.clone().lerp(signalCore, 0.45), tint: color, density: 0.6 }),
     };
   }, [palette, lights]);
   useDisposal(materials);
@@ -456,7 +456,7 @@ function Receptors({ shapes, palette, play }: PartProps) {
 const DASH = { width: 0.085, period: 0.52 } as const;
 
 /** Draws the outline that bulb and spine had at first, as a dashed line on top of everything. */
-function FirstOutline({ shapes, palette, play }: PartProps) {
+function FirstOutline({ shapes, play }: Pick<PartProps, 'shapes' | 'play'>) {
   const geometry = useMemo(() => {
     const [position, reach, index] = [[] as number[], [] as number[], [] as number[]];
     for (const side of ['sender', 'receiver'] as const) {
@@ -492,11 +492,11 @@ function FirstOutline({ shapes, palette, play }: PartProps) {
             float cover = (1.0 - smoothstep(0.3 - soft, 0.3 + soft, place)) * strength;
             gl_FragColor = vec4(color * cover, cover);
           }`,
-        uniforms: { strength, color: { value: read(palette.glowing ? '--scene-signal-core' : '--color-text') } },
+        uniforms: { strength, color: { value: read('--scene-signal-core') } },
         transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, side: DoubleSide,
         blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
       }),
-    [palette, strength],
+    [strength],
   );
   useEffect(() => () => material.dispose(), [material]);
   useMoment((time) => {
@@ -513,7 +513,7 @@ function Glows({ palette, play }: Pick<PartProps, 'palette' | 'play'>) {
       sprite.at = at;
       sprite.size = scale * 2.8;
       sprite.color = palette.signal;
-      sprite.strength = play.firingAt(index === 0 ? 'sender' : 'receiver', time) * (palette.glowing ? 0.42 : 0.35);
+      sprite.strength = play.firingAt(index === 0 ? 'sender' : 'receiver', time) * 0.42;
     });
   return <Sprites count={2} palette={palette} update={update} core={0.001} hideable={false} order={-6.5} />;
 }
@@ -534,7 +534,7 @@ export function HebbianWorld({ compact, ...parts }: PartProps & { compact: boole
         <Heads {...parts} />
         <Vesicles {...parts} />
         <Receptors {...parts} />
-        <FirstOutline {...parts} />
+        <FirstOutline shapes={parts.shapes} play={parts.play} />
       </group>
     </>
   );

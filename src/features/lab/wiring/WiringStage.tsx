@@ -90,10 +90,7 @@ function Contents({ shape, palette, simulation, chosen }: ContentsProps) {
   const [lifts] = useState(() => Array.from({ length: NETWORK_CELLS }, () => createFollower(1)));
   const last = useRef(0);
   const drawn = useRef(new Uint8Array(variants + shape.parts.strands.length).fill(2));
-  const inhibit = useMemo(() => {
-    void palette; // The token changes with the theme, as the palette does.
-    return inhibitColor();
-  }, [palette]);
+  const inhibit = useMemo(() => inhibitColor(), []);
   const materials = useMemo(() => createWiringMaterials(lights, palette, inhibit, shape), [lights, palette, inhibit, shape]);
   useEffect(() => () => lights.dispose(), [lights]);
   useEffect(() => () => [glass, halo].forEach(({ geometry }) => geometry.dispose()), [glass, halo]);

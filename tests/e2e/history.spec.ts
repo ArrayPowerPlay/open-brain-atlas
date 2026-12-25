@@ -3,7 +3,6 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { showTab } from './support/navigation.ts';
-import { chooseTheme } from './support/theme.ts';
 
 const EVENTS = 24;
 
@@ -195,12 +194,11 @@ test('the signal glides after the page while scrolling, without a jump, and then
 });
 
 for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1024, 768], [1440, 900]] as const) {
-  for (const [locale, theme] of [['en-US', 'light'], ['vi-VN', 'dark']] as const) {
-    test.describe(`${width} by ${height} in ${locale}, ${theme}`, () => {
+  for (const locale of ['en-US', 'vi-VN']) {
+    test.describe(`${width} by ${height} in ${locale}`, () => {
       test.use({ locale, viewport: { width, height } });
       test('fits with everything open, and controls are finger-sized', async ({ page, isMobile }) => {
         test.skip(isMobile !== width < 900, 'Small sizes belong to phones');
-        await chooseTheme(page, theme);
         await page.goto('./#/history');
         await expect(page.getByRole('article')).toHaveCount(EVENTS);
         expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(0);

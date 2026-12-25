@@ -1,4 +1,4 @@
-/* Styles for ChapterCheckPage: open, airy layout matching the glowing lessons theme on both dark and light backgrounds. */
+/* Styles for ChapterCheckPage: open, airy layout matching the glowing lessons. */
 
 .page {
   position: relative;
@@ -33,10 +33,6 @@
   width: 100%;
   height: auto;
   overflow: hidden;
-}
-
-[data-theme='light'] .artBackdrop {
-  opacity: 0.14;
 }
 
 .heading {

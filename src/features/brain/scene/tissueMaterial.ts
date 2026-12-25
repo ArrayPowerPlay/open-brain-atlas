@@ -19,7 +19,7 @@ export interface TissueLight {
   glassRim: { value: number };
 }
 
-/** Creates the shared values. Colours are set later, with the theme. */
+/** Creates the shared values. Colours are set later. */
 export function createTissueLight(): TissueLight {
   return {
     rimHigh: { value: new Vector3() },

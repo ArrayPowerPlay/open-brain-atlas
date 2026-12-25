@@ -58,7 +58,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 ### Ngôn ngữ và màu
 - Lần đầu vào: theo ngôn ngữ trình duyệt, không phải tiếng Việt thì hiện tiếng Anh. Có nút đổi, có ghi nhớ.
 - Tên vùng ở bản tiếng Việt kèm tên tiếng Anh: "Hồi hải mã (Hippocampus)".
-- Sáng/tối: lần đầu luôn là **nền tối**, không theo hệ thống. Có nút đổi, có ghi nhớ, không chớp màu khi tải trang.
+- **Chỉ có nền tối**, không theo hệ thống, không có nút đổi. Không chớp màu khi tải trang.
 
 ## Công nghệ
 - React + TypeScript (strict) + Vite. Three.js qua React Three Fiber và drei.
@@ -70,11 +70,11 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 ## Thiết kế
 - Tối giản, thoáng, thân thiện. Não 3D là nhân vật chính, giao diện lùi lại phía sau.
 - **Hình ảnh là thứ quan trọng nhất.** Phong cách: nền xanh đậm, vật thể trong suốt phát sáng, có chiều sâu, tín hiệu chạy dọc
-  sợi trục. Tự dựng hình, không dùng lại ảnh có bản quyền. Không có đầu người hay hộp sọ. Nền sáng vẫn phải đẹp.
+  sợi trục. Tự dựng hình, không dùng lại ảnh có bản quyền. Không có đầu người hay hộp sọ.
 - **Chuẩn hình ảnh cho mọi bài học, thí nghiệm và animation là cảnh "Cấu tạo neuron" 3D** (chủ dự án rất ưng). Cảnh nào cũng phải đẹp ngang
   cảnh đó, dùng chung `src/features/lessons/stage3d/`. Cảnh có đồ thị hay nhãn vẫn phải dễ đọc, nhưng không được là hình phẳng.
 - **Animation phải mượt**: vị trí và tốc độ liên tục, tăng giảm tốc êm, không khựng, vòng lặp không lộ chỗ nối. Chủ dự án tự duyệt chuyển động.
-- Ánh sáng mềm, một màu nhấn. Màu các vùng phân biệt được ở cả nền sáng lẫn tối.
+- Ánh sáng mềm, một màu nhấn. Màu các vùng phân biệt được trên nền tối.
 - Vài animation bắt mắt là tốt, nhưng mỗi cái phải giúp hiểu hoặc định hướng. Không loè loẹt, không nhồi nhét.
 - Khai báo màu, cỡ chữ, khoảng cách bằng token chung, không viết giá trị rải rác.
 - Dùng tốt trên điện thoại và bàn phím. Chữ đủ tương phản. Màu không phải tín hiệu duy nhất.
@@ -102,7 +102,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 
 ## Kiểm tra bằng mắt (bắt buộc)
 - Xong giao diện nào thì chạy web, chụp màn hình bằng Playwright và **mở ảnh ra xem**. Test pass chưa phải là đẹp.
-- Xem đủ: sáng/tối, Anh/Việt, máy tính 1440px và điện thoại 390px, trạng thái hover/đang chọn/bảng mở.
+- Xem đủ: Anh/Việt, máy tính 1440px và điện thoại 390px, trạng thái hover/đang chọn/bảng mở.
 - Chỉnh từng phần tử: căn lề, khoảng cách, chữ tràn, nhãn đè nhau, tương phản, vùng bấm.
 - Với animation, chụp nhiều thời điểm và ở tốc độ chậm.
 

@@ -188,7 +188,7 @@ Lý do: đang chạy animation ở "Bài học" hoặc "Thí nghiệm" mà đổ
 - [x] Chỉ còn nền tối. Gỡ nút đổi màu, token và nhánh code của nền sáng, chữ giao diện và test liên quan. Test của riêng nền sáng thì xoá cùng tính năng; test hành vi khác đang
       chạy trên nền sáng (ví dụ đo màu não ở Quiz) thì chuyển sang nền tối, không bỏ
 - [x] Ai từng chọn nền sáng (`oba-theme` trong `localStorage`) thì mở ra là nền tối, không lỗi, không chớp màu khi tải trang (`index.html`)
-- [x] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng (không có; ảnh README còn nút đổi màu cũ, chụp lại khi xong mục 16)
+- [x] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng (không có ảnh nền sáng; đã chụp lại vì ảnh cũ còn nút đổi màu)
 
 ### 16.2 Vẽ lại hai bàn tay
 - [x] "Chạm và đau" (`scenes/insets/TouchHand.tsx`, ảnh 1): bàn tay đang ghép từ các ống quanh một khối vuông nên trông dị. Vẽ thành một hình liền: ngón có độ dài và độ thuôn

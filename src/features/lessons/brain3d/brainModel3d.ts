@@ -4,6 +4,7 @@
  */
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial, Vector3, type Object3D, type Raycaster } from 'three';
 import { CONTEXT_MESHES, REGIONS, type Layer } from '../../../data/regions/index.ts';
+import { FAR } from './openEdge.ts';
 import type { Place } from './points.ts';
 
 /** Files of the lesson model, made by scripts/model/slim.mjs. */
@@ -65,6 +66,8 @@ function join(source: Object3D, ids: readonly string[]) {
   shape.setAttribute('normal', new BufferAttribute(normal, 3));
   shape.setAttribute('color', new BufferAttribute(color, 3));
   shape.setAttribute('part', new BufferAttribute(part, 1));
+  // Filled in by measureEdge (openEdge.ts) for the parts that a lesson lights.
+  shape.setAttribute('inward', new BufferAttribute(new Float32Array(points).fill(FAR), 1));
   shape.setIndex(new BufferAttribute(index, 1));
   shape.computeBoundingSphere();
   const slices = ranges.map(({ id, start, count }) => {

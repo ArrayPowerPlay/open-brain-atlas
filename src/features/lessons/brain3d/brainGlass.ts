@@ -2,8 +2,10 @@
  * The materials of the brain in lessons. They are the glass of the 3D brain page (brain/scene/tissueMaterial.ts) with a
  * few lines added: light that falls on the left or right half only, on a small place, or on single meshes of a layer.
  */
-import { Vector2, Vector3, Vector4, type MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three';
+import { DoubleSide, Vector2, Vector3, Vector4, type MeshBasicMaterial, type MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three';
+import { createDepthMaterial } from '../../brain/scene/glassMaterial.ts';
 import { createTissueGlass, type GlassLevels, type TissueLight } from '../../brain/scene/tissueMaterial.ts';
+import { EDGE } from './openEdge.ts';
 
 /** Most named places that light up on one mesh in one lesson. */
 export const MOST_SPOTS = 6;
@@ -73,7 +75,33 @@ export interface LitGlass {
   layerOpacity: { value: number };
   /** 1 when the whole mesh is lit/dimmed (layer glass goes over it), 0 for spot-only (spot goes over layer glass). */
   layerWhole: { value: number };
+  /**
+   * 1 for an open sheet of cortex seen through clear glass: both of its sides are drawn, and its light fades out along the
+   * cut. With the front alone, every triangle that turns away would leave a hole with a torn edge. 0 for closed parts, and
+   * for light on the surface of a layer, which ends where the next region begins.
+   */
+  sheet: { value: number };
 }
+
+/**
+ * How far the border of an open sheet steps back behind the rest of it, in units of the model. Only its depth does, not its
+ * place in the picture. A sheet lies in folds: without this, a soft border in front of another fold would leave a pale gap.
+ */
+const STEP_BACK = 0.5;
+/**
+ * Hands the distance to the cut on to the fragments and moves the depth of the border. Colour and depth of a lit part both
+ * use these lines, so that they agree.
+ */
+const INWARD = {
+  declare: '#include <common>\nattribute float inward;\nvarying float vInward;\nuniform float sheet;',
+  project: /* glsl */ `#include <project_vertex>
+vInward = inward;
+if (sheet > 0.5) {
+  float back = ${STEP_BACK.toFixed(2)} * max(0.0, 1.0 - inward / ${EDGE.toFixed(4)}) * length(modelMatrix[0].xyz);
+  vec4 behind = projectionMatrix * vec4(mvPosition.xyz + normalize(mvPosition.xyz) * back, 1.0);
+  gl_Position.z = behind.z / behind.w * gl_Position.w;
+}`,
+};
 
 /** Creates the material of a mesh that lights up. Where no light falls on it, nothing is drawn unless `combineLayer` is 1. */
 export function createLitGlass(light: TissueLight): LitGlass {
@@ -88,11 +116,17 @@ export function createLitGlass(light: TissueLight): LitGlass {
   const layerDensity = { value: 0 };
   const layerOpacity = { value: 0 };
   const layerWhole = { value: 0 };
+  const sheet = { value: 0 };
+  // The shader decides which side shows. Changing `side` later would take another program, and a moment to prepare it.
+  material.side = DoubleSide;
   extend(material, 'lesson-lit', (shader) => {
-    Object.assign(shader.uniforms, { halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole });
+    Object.assign(shader.uniforms, { halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole, sheet });
+    shader.vertexShader = swap(shader.vertexShader, '#include <common>', INWARD.declare);
+    shader.vertexShader = swap(shader.vertexShader, '#include <project_vertex>', INWARD.project);
+    shader.fragmentShader = swap(shader.fragmentShader, 'void main() {', 'void main() {\n  if (sheet < 0.5 && !gl_FrontFacing) discard;');
     shader.fragmentShader = swap(
       shader.fragmentShader, 'uniform float density;',
-      `uniform float density;\nuniform vec2 halves;\nuniform vec4 spots[${MOST_SPOTS}];\nuniform float spotLevels[${MOST_SPOTS}];\nuniform vec2 lossHalves;\nuniform float spotLosses[${MOST_SPOTS}];\nuniform float glow;\nuniform float combineLayer;\nuniform float layerDensity;\nuniform float layerOpacity;\nuniform float layerWhole;`,
+      `uniform float density;\nuniform vec2 halves;\nuniform vec4 spots[${MOST_SPOTS}];\nuniform float spotLevels[${MOST_SPOTS}];\nuniform vec2 lossHalves;\nuniform float spotLosses[${MOST_SPOTS}];\nuniform float glow;\nuniform float combineLayer;\nuniform float layerDensity;\nuniform float layerOpacity;\nuniform float layerWhole;\nuniform float sheet;\nvarying float vInward;`,
     );
     shader.fragmentShader = swap(shader.fragmentShader, FINISH, /* glsl */ `
 float shown = mix(halves.x, halves.y, ${HALF});
@@ -104,6 +138,7 @@ for (int index = 0; index < ${MOST_SPOTS}; index += 1) {
   loss = 1.0 - (1.0 - loss) * (1.0 - (1.0 - smoothstep(1.0, 1.3, away)) * spotLosses[index]);
 }
 shown = max(shown, loss);
+if (sheet > 0.5) shown *= smoothstep(0.0, ${(0.7 * EDGE).toFixed(4)}, vInward);
 vec4 layerGlass = vec4(0.0);
 if (combineLayer > 0.5) {
   float clear = mix(max(halves.x, lossHalves.x), max(halves.y, lossHalves.y), ${HALF});
@@ -126,7 +161,8 @@ if (shown <= 0.001) {
   float outline = pow(tissueEdge, 2.1);
   vec3 dark = mix(rich * rich * 0.2, rich * 0.96, pow(turned, 2.6)) * mix(0.4, 1.0, tissueRidge)
     + (0.6 * rich + 0.4) * (0.95 * outline + 0.42 * glint) * (0.4 + 0.6 * tissueRidge);
-  vec3 bright = mix(rich * 0.5, rich * 1.12, turned) * mix(0.62, 1.0, tissueRidge) * (1.0 - 0.4 * outline) + 0.3 * glint;
+  // An open sheet shows the insides of its folds, which would look like dirt on a light ground.
+  vec3 bright = mix(rich * 0.5, rich * 1.12, turned) * mix(mix(0.62, 0.86, sheet), 1.0, tissueRidge) * (1.0 - 0.4 * outline) + 0.3 * glint;
   vec3 color = min(mix(bright, dark, glow), 1.0);
   if (loss > 0.001) {
     // Matt and hatched, with stripes that lie in the brain and turn with it.
@@ -145,7 +181,27 @@ if (shown <= 0.001) {
 }`);
   });
   levels.solidity.value = 0;
-  return { material, levels, halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole };
+  return { material, levels, halves, spots, spotLevels, lossHalves, spotLosses, glow, combineLayer, layerDensity, layerOpacity, layerWhole, sheet };
+}
+
+/**
+ * Creates the invisible depth of a lit part, so that only its nearest surface shows. On an open sheet it counts both sides,
+ * and its border steps back in the same way. `open` tells whether the part is such a sheet, see measureEdge.
+ */
+export function createLitDepth({ sheet }: LitGlass, open: boolean): MeshBasicMaterial {
+  const material = createDepthMaterial();
+  material.side = DoubleSide;
+  material.forceSinglePass = true;
+  // The depth of a border is steep. An offset that grows with the slope would let the fold behind it show through as a line.
+  if (open) Object.assign(material, { polygonOffsetFactor: 0, polygonOffsetUnits: 4 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.sheet = sheet;
+    shader.vertexShader = swap(shader.vertexShader, '#include <common>', INWARD.declare);
+    shader.vertexShader = swap(shader.vertexShader, '#include <project_vertex>', INWARD.project);
+    shader.fragmentShader = swap(shader.fragmentShader, 'void main() {', 'uniform float sheet;\nvoid main() {\n  if (sheet < 0.5 && !gl_FrontFacing) discard;');
+  };
+  material.customProgramCacheKey = () => 'lesson-lit-depth';
+  return material;
 }
 
 /** Creates the glass of the spinal cord. It fades out downwards, between the two heights of the model. */

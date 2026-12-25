@@ -22,11 +22,12 @@ import { useMoment } from '../stage3d/moment.ts';
 import { useStagePalette, type StagePalette } from '../stage3d/palette.ts';
 import { Sprites, type Sprite } from '../stage3d/Sprites.tsx';
 import { Stage3D, type StageScript } from '../stage3d/Stage3D.tsx';
-import { createCordGlass, createLayerGlass, createLitGlass, MOST_SPOTS } from './brainGlass.ts';
+import { createCordGlass, createLayerGlass, createLitDepth, createLitGlass, MOST_SPOTS } from './brainGlass.ts';
 import { brainShapes, MODEL_FILES, PARTS, surfaceOf, type BrainShapes } from './brainModel3d.ts';
 import styles from './BrainStage.module.css';
 import { Inset } from './Inset.tsx';
 import { Lines } from './Lines.tsx';
+import { measureEdge } from './openEdge.ts';
 import { SCALE, type BrainPlay, type StoryInset } from './story.ts';
 
 /** Neurons out of focus, all around, because the camera turns further here than in other lessons. */
@@ -157,13 +158,18 @@ class BrainPicture {
       return { layer, glass, depth, mesh, staticMesh, staticShape };
     });
 
-    this.lit = [...meshes].map((id) => {
+    this.lit = [...meshes].map((id, number) => {
       const layer = REGIONS.find((region) => region.meshes.includes(id))?.layer ?? 'white-matter';
       const glass = createLitGlass(this.light);
       const shape = shapes.parts.get(id);
       if (!shape) throw new Error(`The brain model has no mesh named "${id}"`);
-      const depth = this.add(new Mesh(shape, createDepthMaterial()), ORDER[layer] - 0.4);
-      const mesh = this.add(new Mesh(shape, glass.material), ORDER[layer] - 0.3);
+      const open = measureEdge(shape);
+      // Every open sheet is drawn on its own, depth and light together, see `show`.
+      const order = ORDER[layer] - 0.4 + (open ? 0.01 * number : 0);
+      const depth = this.add(new Mesh(shape, createLitDepth(glass, open)), order);
+      const mesh = this.add(new Mesh(shape, glass.material), order);
+      // The border of a sheet steps back behind its folds, but it must not vanish behind the parts inside the brain.
+      if (open) depth.onBeforeRender = (renderer) => renderer.clearDepth();
       const layerGlass = this.layers.find((entry) => entry.layer === layer)!.glass;
       const fallback = this.add(new Mesh(shape, layerGlass.material), ORDER[layer] + 1);
       const auras = (['left', 'right'] as const).map((side) => {
@@ -177,7 +183,7 @@ class BrainPicture {
       });
       const own = play.spots.filter(({ region }) => region && getRegionMeshes(region)[0] === id).slice(0, MOST_SPOTS);
       own.forEach(({ at, radius }, index) => glass.spots.value[index]!.set(...at, radius));
-      return { id, layer, glass, depth, mesh, fallback, auras, spots: own.map(({ ref }) => ref), hasSpots: own.some(({ ref }) => spots.has(ref)) };
+      return { id, layer, open, order, glass, depth, mesh, fallback, auras, spots: own.map(({ ref }) => ref), hasSpots: own.some(({ ref }) => spots.has(ref)) };
     });
 
     const cordGlass = createCordGlass(this.light, -0.95, -1.5);
@@ -242,7 +248,7 @@ class BrainPicture {
       }
     }
     const combinedLayers = new Set<Layer>();
-    for (const { id, layer, glass, depth, mesh, fallback, auras, spots } of this.lit) {
+    for (const { id, layer, open, order, glass, depth, mesh, fallback, auras, spots } of this.lit) {
       const [left, right] = state.lit.get(id) ?? [0, 0];
       glass.levels.own.value.copy(this.tones.get(state.tones.get(id) ?? ownerOf(id))!);
       glass.halves.value.set(right, left);
@@ -261,6 +267,7 @@ class BrainPicture {
       // When the layer is visible and this part is drawn on its surface, combine layer glass and lit colour into one pass.
       const combined = surface && layerVisible && most > 0.001;
       if (combined) combinedLayers.add(layer);
+      glass.sheet.value = open && !surface ? 1 : 0;
       glass.combineLayer.value = combined ? 1 : 0;
       glass.layerDensity.value = layerState.density * reveal;
       glass.layerOpacity.value = layerState.opacity ** look.thin;
@@ -269,7 +276,7 @@ class BrainPicture {
       depth.visible = mesh.visible && !surface;
       fallback.visible = false;
       // The glass clears over a lit mesh, but not over a small place on it: that has to lie on top of the glass.
-      mesh.renderOrder = ORDER[layer] + (surface ? (whole > 0 ? 0.5 : 1.5) : -0.3);
+      mesh.renderOrder = surface ? ORDER[layer] + (whole > 0 ? 0.5 : 1.5) : order + (open ? 0.005 : 0.1);
       // Around a lit surface the soft light stays behind its layer: it would blur the border to the next part.
       for (const { mesh: halo } of auras) halo.renderOrder = surface ? ORDER[layer] - 0.6 : ORDER.aura;
       auras[0]!.setLight(glass.levels.own.value, look.aura * left * (1 - darkLeft));

@@ -34,6 +34,23 @@
   grid-column: 1 / -1;
 }
 
+.count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.count span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.count output {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-semibold);
+}
+
 /* Looks like the options of a switch, because it does the same. */
 .menu {
   display: grid;
@@ -137,6 +154,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* With one more button, the row is just wide enough for all of them. */
+.close {
+  gap: var(--space-1);
 }
 
 .link {

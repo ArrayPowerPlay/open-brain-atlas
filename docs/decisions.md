@@ -402,3 +402,19 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Đổi lựa chọn thì ánh sáng và camera chuyển dần** trên cùng một não, không chạy lại từ đầu. Nếu đang tạm dừng thì hình tự chạy tiếp, để hình luôn khớp với chữ.
 - **Trên điện thoại, chữ nằm ngay dưới hình, phần chỉnh nằm sau**, vì thí nghiệm này là một câu chuyện để đọc.
 - Bấm thẳng vào một vùng trên hình để xem vùng đó có mặt ở đâu thì chưa làm; hiện chọn trong danh sách "Xem".
+
+## Thí nghiệm "Tự nối mạng neuron" (2026-12-25)
+
+- **Vì sao chọn:** bốn thí nghiệm trước chỉ chỉnh thông số của thứ có sẵn. Ở đây người xem tự dựng một mạng, chưa nơi nào trên trang có, và gắn với cảnh "Mạng neuron" và "Kích thích và ức chế".
+- **Sáu neuron, tối đa 10 kết nối.** Đủ để tạo chuỗi, chỗ tách, chỗ gặp, vòng lặp và chỗ bị chặn, mà mỗi neuron vẫn đủ to để bấm bằng ngón tay. Neuron 1 là nơi bắt đầu, neuron 6 là đích.
+- **Nối bằng cách chạm neuron gửi rồi chạm neuron nhận, hoặc kéo từ neuron này sang neuron kia; làm lại thì gỡ.** Mỗi neuron là một nút HTML thật đặt trên hình, nên bàn phím và trình đọc màn hình dùng được như nhau, có 3D hay không.
+- **Còn chỉnh được:** neuron nào là ức chế, và cần một hay hai tín hiệu để phát xung.
+- **Mô hình:** mỗi neuron cộng các tín hiệu tới gần nhau rồi quên dần; ức chế trừ mạnh hơn; phát xung xong thì nghỉ. Mọi kết nối mất thời gian như nhau, để kết quả chỉ tuỳ cách nối. Neuron chờ một chút rồi mới phát xung, nên tín hiệu tới cùng lúc luôn được cộng đủ.
+- **Mạng im thì neuron 1 tự được kích thích lại**, vì thế nối xong là thấy kết quả. Khi tín hiệu đang chạy vòng thì không kích thích thêm, để thấy vòng tự giữ hoạt động.
+- **Hình dùng lại neuron và chất liệu của cảnh "Mạng neuron"**, dựng sẵn mọi neuron ở cả hai loại và mọi đường nối, rồi chỉ vẽ phần đang dùng. Nhờ đó nối, gỡ hay đổi loại là chuyển dần, không khựng.
+- Không có đồ thị: mạng cần trọn khung hình để bấm, nhất là trên điện thoại.
+- **Kết nối là nhân vật chính:** sợi nối dày và sáng gấp đôi sợi nhánh, sợi nhánh ngắn lại và mờ dần về ngọn, cả sáu neuron nằm trọn trong khung. Chọn một neuron thì neuron đó sáng lên, các neuron khác lùi lại.
+- **Ánh sáng trên thân chảy liền sang sợi nhánh và sợi nối**, không còn ranh ở cổ. Bài "Mạng neuron" không dùng phần này, nên hình bài đó giữ nguyên từng điểm ảnh.
+- **Chỉ gọi là vòng tự duy trì khi tín hiệu đã quay lại cùng một neuron hai lần**, vì có mạng chỉ quay một vòng rồi bị chính neuron ức chế trong vòng dập tắt. Thử thách "dập tắt vòng" chỉ tính khi người xem có đổi neuron ức chế sau đó.
+- **Bấm "Gửi tín hiệu" liên tục thì lần kích thích sau chờ tín hiệu trước đi hết** (1,8 giây), để không đốm sáng nào biến mất giữa đường.
+- Nút sao chép link ở đây chỉ có biểu tượng, vì hàng nút đã có thêm "Gửi tín hiệu".

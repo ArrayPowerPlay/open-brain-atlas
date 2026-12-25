@@ -8,8 +8,9 @@ import { createPairing } from './pairing/live.ts';
 import { initialSettings } from './settings.ts';
 import { createStimulation } from './stimulation/live.ts';
 import { createWhen } from './when/live.ts';
+import { createWiring } from './wiring/live.ts';
 
-const CREATE = { stimulate: createStimulation, myelin: createConduction, teach: createPairing, when: createWhen };
+const CREATE = { stimulate: createStimulation, myelin: createConduction, teach: createPairing, network: createWiring, when: createWhen };
 
 describe.each(experiments.map(({ id }) => id))('what %s says', (id) => {
   const experiment = experiments.find((item) => item.id === id) as LabExperiment;

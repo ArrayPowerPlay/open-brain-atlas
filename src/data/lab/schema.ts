@@ -43,7 +43,15 @@ export interface MenuParam<Id extends string = string> extends BaseParam<Id> {
   groups: readonly { label?: Localized; options: readonly { value: number; label: Localized }[] }[];
 }
 
-export type LabParam<Id extends string = string> = RangeParam<Id> | ChoiceParam<Id> | PiecesParam<Id> | MenuParam<Id>;
+/** Connections between numbered cells, which are made in the picture itself. links.ts says how they become one number. */
+export interface LinksParam<Id extends string = string> extends BaseParam<Id> {
+  kind: 'links';
+  cells: number;
+  /** Most connections at once, so that the picture stays clear. */
+  most: number;
+}
+
+export type LabParam<Id extends string = string> = RangeParam<Id> | ChoiceParam<Id> | PiecesParam<Id> | MenuParam<Id> | LinksParam<Id>;
 
 /** A value for every setting of an experiment. */
 export type LabSettings<Param extends string = string> = Record<Param, number>;

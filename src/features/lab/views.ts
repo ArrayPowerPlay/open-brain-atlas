@@ -11,11 +11,14 @@ import { createStimulation } from './stimulation/live.ts';
 import { StimulationFlat } from './stimulation/StimulationFlat.tsx';
 import { createWhen } from './when/live.ts';
 import { WhenFlat } from './when/WhenFlat.tsx';
+import { createWiring } from './wiring/live.ts';
+import { WiringFlat } from './wiring/WiringFlat.tsx';
 import { defineView, type RunningView } from './view.tsx';
 
 export const views: Record<ExperimentId, (settings: LabSettings) => RunningView> = {
   stimulate: defineView(createStimulation, lazy(() => import('./stimulation/StimulationStage.tsx')), StimulationFlat),
   myelin: defineView(createConduction, lazy(() => import('./conduction/ConductionStage.tsx')), ConductionFlat),
   teach: defineView(createPairing, lazy(() => import('./pairing/PairingStage.tsx')), PairingFlat),
+  network: defineView(createWiring, lazy(() => import('./wiring/WiringStage.tsx')), WiringFlat),
   when: defineView(createWhen, lazy(() => import('./when/WhenStage.tsx')), WhenFlat),
 };

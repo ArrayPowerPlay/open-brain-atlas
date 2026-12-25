@@ -5,11 +5,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { experiments, type LabExperiment } from '../../../src/data/lab/index.ts';
+import { countLinks } from '../../../src/data/lab/links.ts';
 import { locateScene } from '../../../src/data/lessons/index.ts';
 import { resolveSource } from '../../../src/data/sources.ts';
 
 /** Experiments with one explanation for everything that can happen. `when` tells stories instead; its own tests check them. */
-const FOLDERS = { stimulate: 'stimulation', myelin: 'conduction', teach: 'pairing' } as const;
+const FOLDERS = { stimulate: 'stimulation', myelin: 'conduction', teach: 'pairing', network: 'wiring' } as const;
 
 /** Collects every pair of texts in a piece of content. */
 function texts(value: unknown): { en: string; vi: string }[] {
@@ -35,6 +36,7 @@ describe.each(experiments.map((experiment) => [experiment.id, experiment as LabE
         if (param.kind === 'range') expect((value! - param.min) % param.step === 0 && value! >= param.min && value! <= param.max).toBe(true);
         else if (param.kind === 'choice') expect(param.options.map((option) => option.value)).toContain(value);
         else if (param.kind === 'menu') expect(param.groups.flatMap(({ options }) => options.map((option) => option.value))).toContain(value);
+        else if (param.kind === 'links') expect(countLinks(value!)).toBeLessThanOrEqual(param.most);
         else expect(value! >= 0 && value! < 2 ** param.count).toBe(true);
       }
     }

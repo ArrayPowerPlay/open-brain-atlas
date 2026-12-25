@@ -1,0 +1,30 @@
+/* Styles for WiringFlat. */
+
+.board {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.board svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--scene-cell-edge);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.brake {
+  fill: var(--glass-body);
+  stroke: var(--scene-inhibit);
+  stroke-width: 3;
+}
+
+.cold {
+  fill: var(--scene-inhibit);
+}

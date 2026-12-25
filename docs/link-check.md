@@ -414,3 +414,12 @@ vì trang PMC đòi kiểm tra trình duyệt; vì vậy chỉ dùng cho điều
 | Preston & Eichenbaum 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3789138/> | **Chỉ tóm tắt** | Nhớ lại: vỏ não trước trán và hồi hải mã cùng làm việc, bối cảnh |
 | Olszewska et al. 2021 | <https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.630829/full> | Các đoạn về hệ nghe và hệ vận động | Luyện tập làm đổi liên kết giữa nghe và cử động |
 | MIT McGovern 2024 | <https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/> | Các đoạn về việc dùng cả bộ não | Câu cố định; khi ngủ cả bộ não vẫn hoạt động |
+
+## Nguồn của thí nghiệm `network` ("Tự nối mạng neuron", 2026-12-25)
+
+Các con số trong thí nghiệm là số minh hoạ; nguồn chỉ được dùng cho nguyên lý.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho |
+|---|---|---|---|
+| UTHealth, phần mở đầu | <https://nba.uth.tmc.edu/neuroscience/m/s1/introduction.html> | Các đoạn về cộng dồn tín hiệu, "Micronetwork motifs" và mạch lặp ở CA3 | Chuỗi, chỗ tách và chỗ gặp, chặn bằng ức chế, vòng tự duy trì; một tín hiệu thường chưa đủ; tới 10.000 neuron nối vào |
+| Scholarpedia: Synfire chains | <http://www.scholarpedia.org/article/Synfire_chains> | Các đoạn mở đầu, "Activity in synfire chains", "Criticism". Sáng 25/12 có lúc trang lỗi 502; thử lại thì mở được và đã đọc lại | Tín hiệu tới cùng lúc truyền được từ lớp này sang lớp kế |

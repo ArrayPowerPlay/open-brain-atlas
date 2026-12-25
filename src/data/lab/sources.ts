@@ -33,6 +33,11 @@ export const STDP_OVERVIEW: SourceLink = {
   publisher: 'Scholarpedia (Sjöström & Gerstner, 2010)',
   url: 'http://www.scholarpedia.org/article/Spike-timing_dependent_plasticity',
 };
+export const SYNFIRE_CHAINS: SourceLink = {
+  title: 'Synfire chains',
+  publisher: 'Scholarpedia (Abeles, 2009)',
+  url: 'http://www.scholarpedia.org/article/Synfire_chains',
+};
 
 /** Shortens the entries of the two sites that explain most of "When you…". */
 const page = (publisher: string, base: string) => (title: string, path: string): SourceLink => ({ title, publisher, url: base + path });

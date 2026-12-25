@@ -3,6 +3,7 @@
  * value: anything that the controls could not set themselves is replaced by the usual value.
  */
 import type { LabExperiment, LabParam, LabSettings } from '../../data/lab/index.ts';
+import { countLinks } from '../../data/lab/links.ts';
 
 type WithParams = Pick<LabExperiment, 'params'>;
 
@@ -18,6 +19,8 @@ function isAllowed(param: LabParam, value: number): boolean {
       return param.options.some((option) => option.value === value);
     case 'menu':
       return param.groups.some(({ options }) => options.some((option) => option.value === value));
+    case 'links':
+      return value < 2 ** (param.cells * (param.cells - 1)) && countLinks(value) <= param.most;
     case 'pieces':
       return value >= 0 && value < 2 ** param.count;
   }
@@ -29,7 +32,7 @@ export function parseSettings(experiment: WithParams, query: string | undefined)
   return Object.fromEntries(
     experiment.params.map((param) => {
       const text = given.get(param.id) ?? '';
-      const value = /^(?:0|[1-9]\d{0,3})$/.test(text) ? Number(text) : NaN;
+      const value = /^(?:0|[1-9]\d{0,9})$/.test(text) ? Number(text) : NaN;
       return [param.id, isAllowed(param, value) ? value : param.initial];
     }),
   );

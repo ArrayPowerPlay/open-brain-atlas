@@ -7,7 +7,7 @@ import { Loading } from '../../../components/Loading.tsx';
 import { useI18n } from '../../../i18n/index.ts';
 import { supportsWebGL } from '../../brain/scene/webgl.ts';
 import type { Clock } from '../../lessons/clock/clock.ts';
-import type { RunningView } from '../view.tsx';
+import type { HandsOn, RunningView } from '../view.tsx';
 import styles from './ExperimentPage.module.css';
 
 /** On these screens the picture is small and uses its narrow layout. */
@@ -23,7 +23,7 @@ function subscribe(onChange: () => void) {
 /** Returns whether the screen needs the narrow layout. */
 const isCompact = () => window.matchMedia(COMPACT_QUERY).matches;
 
-interface PictureProps {
+interface PictureProps extends HandsOn {
   view: RunningView;
   clock: Clock;
   /** Called once the picture can be seen. Must be stable. */
@@ -31,19 +31,19 @@ interface PictureProps {
 }
 
 /** Renders the flat drawing with a word about why it is there. */
-function FlatPicture({ view, clock, compact, onReady }: PictureProps & { compact: boolean }) {
+function FlatPicture({ view, clock, compact, onReady, settings, onChange }: PictureProps & { compact: boolean }) {
   const { t } = useI18n();
   useEffect(onReady, [onReady]);
   return (
     <>
-      {view.renderFlat({ clock, compact })}
+      {view.renderFlat({ clock, compact, settings, onChange })}
       <p className={styles.flatNote}>{t('lab.flat')}</p>
     </>
   );
 }
 
 /** Renders the picture. */
-export function Picture({ view, clock, onReady }: PictureProps) {
+export function Picture({ view, clock, onReady, settings, onChange }: PictureProps) {
   const { t } = useI18n();
   const compact = useSyncExternalStore(subscribe, isCompact);
   const [failed, setFailed] = useState(false);
@@ -51,11 +51,11 @@ export function Picture({ view, clock, onReady }: PictureProps) {
   return (
     <div className={`${styles.picture} ${flat ? styles.flat : ''}`}>
       {flat ? (
-        <FlatPicture view={view} clock={clock} compact={compact} onReady={onReady} />
+        <FlatPicture view={view} clock={clock} compact={compact} onReady={onReady} settings={settings} onChange={onChange} />
       ) : (
         <ErrorBoundary onFail={() => setFailed(true)}>
           <Suspense fallback={<div className={styles.loading}><Loading message={t('lab.loading')} /></div>}>
-            {view.renderStage({ clock, compact, onReady })}
+            {view.renderStage({ clock, compact, onReady, settings, onChange })}
           </Suspense>
         </ErrorBoundary>
       )}

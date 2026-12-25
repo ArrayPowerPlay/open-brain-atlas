@@ -154,6 +154,11 @@ export function ExperimentPage({ experiment, query }: ExperimentPageProps) {
 
   useEffect(() => simulation.set(settings), [simulation, settings]);
   useEffect(() => clock.subscribe(() => simulation.advance(clock.getTime())), [clock, simulation]);
+  /** Takes over what the visitor has set. Where that would stay invisible while the picture stands still, it goes on. */
+  const adjust = (next: LabSettings) => {
+    change(next);
+    if (simulation.goTo || simulation.send) clock.play();
+  };
   const started = useRef(false);
   /** Starts the experiment with its first picture. Later pictures change nothing. */
   const start = useCallback(() => {
@@ -176,19 +181,14 @@ export function ExperimentPage({ experiment, query }: ExperimentPageProps) {
         <p>{pick(experiment.intro)}</p>
       </header>
       <div className={`${styles.bench} ${simulation.goTo ? styles.story : ''}`}>
-        <Picture view={view} clock={clock} onReady={start} />
+        <Picture view={view} clock={clock} onReady={start} settings={settings} onChange={adjust} />
         <SettingsPanel
           experiment={experiment}
           settings={settings}
-          onChange={(next) => {
-            change(next);
-            // What a story shows next would stay invisible while the picture stands still.
-            if (simulation.goTo) clock.play();
-          }}
+          onChange={adjust}
           onReset={() => {
-            change(initialSettings(experiment));
+            adjust(initialSettings(experiment));
             simulation.reset?.();
-            if (simulation.goTo) clock.play();
           }}
           clock={clock}
           simulation={simulation}

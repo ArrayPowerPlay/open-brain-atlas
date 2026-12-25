@@ -256,5 +256,5 @@ it('takes only values from a link that the controls offer', () => {
 });
 
 it('stays the last experiment, so that the lab opens with the first one', () => {
-  expect(experiments.map(({ id }) => id)).toEqual(['stimulate', 'myelin', 'teach', 'when']);
+  expect(experiments.map(({ id }) => id)).toEqual(['stimulate', 'myelin', 'teach', 'network', 'when']);
 });

@@ -52,6 +52,8 @@ const CLEFT = 0.07;
 const NEAR = 1.75;
 /** How far around the cell body the surfaces of all limbs melt into each other. */
 const BODY_MELT = 0.5;
+/** Distances from the body between which `along` changes from that distance to the length of the dendrite. */
+const ROOT = [0.3, 0.8] as const;
 /** How deep inside a limb the surface of the body is not needed. */
 const COVERED = 0.24;
 
@@ -103,6 +105,9 @@ const piecesOf = (limbs: readonly Pick<Limb, 'points' | 'radii'>[]): Piece[] =>
     }),
   );
 
+/** Returns the body of a cell, without its limbs, as one piece. */
+const bodyPiece = ({ body: { from, to, start, end } }: Cell): Piece => piecesOf([{ points: [from, to], radii: [start, end] }])[0]!;
+
 /** Returns the distance from a point to a piece, negative inside. */
 function toPiece(point: Vector3, piece: Piece): number {
   const px = point.x - piece.x;
@@ -120,9 +125,9 @@ class Surface {
   private readonly pieces: readonly Piece[];
   private readonly body: Piece;
 
-  constructor({ body }: Cell, limbs: readonly Limb[]) {
+  constructor(cell: Cell, limbs: readonly Limb[]) {
     this.pieces = piecesOf(limbs);
-    this.body = piecesOf([{ points: [body.from, body.to], radii: [body.start, body.end] }])[0]!;
+    this.body = bodyPiece(cell);
   }
 
   /** Returns the pieces that matter in a neighbourhood. */
@@ -202,15 +207,63 @@ function growDendrite(random: Random, { start, direction, length, radius, way, f
   }
 }
 
+/** One cell of a network that is to be grown. */
+export interface CellPlan {
+  /** Decides the shape of the dendrites. */
+  seed: number;
+  inhibitory: boolean;
+  /** Whether it has more branches, because it is seen from near. */
+  close: boolean;
+  centre: Vector3;
+  /** Length of its dendrites, 1 if left out. */
+  reach?: number;
+}
+
+/** How finely the parts are drawn, in sides and in lengths of the cell's own units. */
+export interface Detail {
+  body: readonly [across: number, down: number];
+  tipSides: number;
+  sides: number;
+  stemSides: number;
+  step: number;
+  strandSides: number;
+  strandStep: number;
+  /** Share of the places along the dendrites that carry a spine. */
+  spines: number;
+  /** How thick the strands and their endings are, 1 if left out. */
+  strandSize?: number;
+}
+
+/** A network that is to be grown. */
+export interface NetworkPlan {
+  cells: readonly CellPlan[];
+  links: readonly Link[];
+  /** Size of a cell. */
+  scale: number;
+  detail: Detail;
+  /**
+   * For cells of which several stand in one place and only one is shown at a time. Links between the same two places then
+   * share one line, every strand gets a `zone` of its own behind those of the cells, and the body keeps no trace of the
+   * strands, which may be missing. The light on the body runs on into its dendrites, because these cells are seen from near.
+   */
+  exchangeable?: boolean;
+}
+
+/** Places of a part in the index of the geometry. */
+export type Range = readonly [start: number, end: number];
+
+/** A grown network, and where each part is in its geometry. */
+export interface GrownNetwork extends NetworkShape {
+  parts: { cells: readonly Range[]; strands: readonly Range[]; spines: readonly Range[] };
+}
+
 /** Grows the body and the dendrites of one cell. */
-function growCell(cell: number, centre: Vector3, step: number): Cell {
-  const random = createRandom(cell * 31 + 5);
-  const inhibitory = isInhibitory(cell);
-  const close = VISITED.includes(cell);
+function growCell({ seed, inhibitory, close, centre, reach = 1 }: CellPlan, step: number): Cell {
+  const random = createRandom(seed * 31 + 5);
   const dendrites: Limb[] = [];
   /** Adds a dendrite that leaves the body in a direction. */
   const sprout = (direction: Vector3, length: number, radius: number, forks: number, from = 0.5) =>
-    growDendrite(random, { start: direction.normalize().clone().multiplyScalar(from), direction, length, radius, way: 0, forks }, step, dendrites);
+    growDendrite(random, { start: direction.normalize().clone().multiplyScalar(from), direction, length: length * reach, radius, way: 0, forks }, step, dendrites);
   if (inhibitory) {
     // Many thin ones to all sides, evenly spread by the golden angle.
     for (let item = 0; item < 7; item += 1) {
@@ -283,23 +336,54 @@ class CellWriter {
   private readonly mesh: Mesh;
   private readonly cell: Cell;
   private readonly number: number;
-  private readonly surface: Surface;
+  private readonly own: Surface;
+  private surface: Surface;
   private readonly scale: number;
+  /** Number that the next vertices get. */
+  private zone: number;
+  /** The body without its limbs. */
+  private readonly plain: Piece;
+  private readonly seamless: boolean;
 
-  /** `surface` is that of the cell with all its limbs, strands included. */
-  constructor(mesh: Mesh, cell: Cell, number: number, surface: Surface, scale: number) {
+  /** `surface` is that of the cell with all its limbs, strands included. With `seamless`, light runs from the body into the dendrites without an edge. */
+  constructor(mesh: Mesh, cell: Cell, number: number, surface: Surface, scale: number, seamless: boolean) {
     this.mesh = mesh;
     this.cell = cell;
     this.number = number;
     this.surface = surface;
+    this.own = surface;
     this.scale = scale;
+    this.zone = number;
+    this.plain = bodyPiece(cell);
+    this.seamless = seamless;
+  }
+
+  /** Lets the next limbs melt into another surface and carry another number. Without arguments, the cell's own again. */
+  belongTo(zone = this.number, surface = this.own) {
+    this.zone = zone;
+    this.surface = surface;
+  }
+
+  /** Returns how far outside the plain body a place is. */
+  private fromBody(point: Vector3): number {
+    return Math.max(0, toPiece(point, this.plain));
+  }
+
+  /**
+   * Returns the value of `along` for a place on the body or a dendrite. Without an edge, that is the distance from the
+   * plain body at first, so that both have the same light where they melt into one another.
+   */
+  private alongAt(point: Vector3, along: number): number {
+    if (!this.seamless || along > 0) return along;
+    const away = this.fromBody(point);
+    return mix(-away, along, ease(clamp01((away - ROOT[0]) / (ROOT[1] - ROOT[0]))));
   }
 
   /** Adds a vertex given in the cell's own units. */
   private add(point: Vector3, normal: Vector3, along: number, aura = normal) {
     const { centre, tilt, inhibitory } = this.cell;
     const turned = (direction: Vector3) => direction.clone().applyQuaternion(tilt);
-    this.mesh.add(turned(point).multiplyScalar(this.scale).add(centre), turned(normal), this.number, along, inhibitory ? 1 : 0, turned(aura));
+    this.mesh.add(turned(point).multiplyScalar(this.scale).add(centre), turned(normal), this.zone, along, inhibitory ? 1 : 0, turned(aura));
   }
 
   /** Adds the body as a ball that is pulled onto the common surface. */
@@ -316,7 +400,7 @@ class CellWriter {
       const depth = this.surface.depthInLimb(point);
       covered.push(depth > COVERED);
       const normal = settle(this.surface.near(point, 0.4), point, outward);
-      this.add(point, normal, 0, normal.clone().multiplyScalar(1 - ease(clamp01(depth / COVERED))));
+      this.add(point, normal, this.alongAt(point, 0), normal.clone().multiplyScalar(1 - ease(clamp01(depth / COVERED))));
     }
     const corners = ball.index!.array;
     for (let corner = 0; corner < corners.length; corner += 3) {
@@ -326,8 +410,8 @@ class CellWriter {
     ball.dispose();
   }
 
-  /** Adds a limb. Its end is rounded off, or has the shape of an `ending`. */
-  addLimb({ points, radii, along }: Limb, sides: number, ending?: keyof typeof ENDINGS) {
+  /** Adds a limb. Its end is rounded off, or has the shape of an `ending`, which can be larger than usual. */
+  addLimb({ points, radii, along }: Limb, sides: number, ending?: keyof typeof ENDINGS, size = 1) {
     let previous: number | undefined;
     let axis: Vector3 | undefined;
     /** Adds one ring of vertices around the middle line. */
@@ -338,13 +422,14 @@ class CellWriter {
       // Far from the cell a strand touches nothing, so its surface needs no melting.
       const measure = free ? undefined : this.surface.near(centre, radius);
       const start = this.mesh.zone.length;
-      const fade = ease(clamp01((way - 0.4) / 0.5));
+      // The halo of a limb takes over from that of the body.
+      const fade = ease(clamp01(this.seamless ? this.fromBody(centre) / 0.4 : (way - 0.4) / 0.5));
       for (let side = 0; side < sides; side += 1) {
         const angle = (side / sides) * Math.PI * 2;
         const outward = axis.clone().multiplyScalar(Math.cos(angle)).addScaledVector(second, Math.sin(angle));
         const point = centre.clone().addScaledVector(outward, radius);
         const leaning = outward.clone().multiplyScalar(Math.sqrt(1 - lean ** 2)).addScaledVector(tangent, lean);
-        this.add(point, measure ? settle(measure, point, outward) : leaning, value, leaning.clone().multiplyScalar(fade));
+        this.add(point, measure ? settle(measure, point, outward) : leaning, ending ? value : this.alongAt(point, value), leaning.clone().multiplyScalar(fade));
       }
       if (previous !== undefined) this.mesh.bridge(previous, start, sides);
       previous = start;
@@ -353,11 +438,11 @@ class CellWriter {
     const end = points[last]!;
     const tangent = tangentAt(points, last);
     points.forEach((point, index) => {
-      if (ending && point.distanceTo(end) < 0.45) return;
+      if (ending && point.distanceTo(end) < 0.45 * size) return;
       addRing(point, tangentAt(points, index), radii[index]!, along[index]!, point.length(), 0, ending !== undefined && point.length() > 2.3);
     });
     if (ending) {
-      for (const [before, radius, lean] of ENDINGS[ending]) addRing(end.clone().addScaledVector(tangent, -before), tangent, radius, 1, 9, lean, true);
+      for (const [before, radius, lean] of ENDINGS[ending]) addRing(end.clone().addScaledVector(tangent, -before * size), tangent, radius * size, 1, 9, lean, true);
     } else {
       for (const share of [0.6, 0.98]) addRing(end.clone().addScaledVector(tangent, radii[last]! * share), tangent, radii[last]! * Math.sqrt(1 - share ** 2), along[last]!, 9, share);
     }
@@ -391,13 +476,11 @@ class CellWriter {
   }
 }
 
-/** Grows the network. */
-function growNetwork(detail: 'full' | 'light'): NetworkShape {
-  const layout = LAYOUT[detail];
-  const { scale } = layout;
-  const { body, tipSides, sides, stemSides, step, strandSides, strandStep, spines } = DETAIL[detail];
-  const centres = placeCells(layout);
-  const cells = centres.map((centre, cell) => growCell(cell, centre, step));
+/** Grows a network from a plan. */
+export function growNetwork({ cells: plans, links, scale, detail, exchangeable = false }: NetworkPlan): GrownNetwork {
+  const { body, tipSides, sides, stemSides, step, strandSides, strandStep, spines, strandSize = 1 } = detail;
+  const centres = plans.map(({ centre }) => centre);
+  const cells = plans.map((plan) => growCell(plan, step));
 
   /** Turns a place in the scene into the units of a cell, and back. */
   const intoCell = ({ centre, tilt }: Cell, place: Vector3) => place.clone().sub(centre).divideScalar(scale).applyQuaternion(tilt.clone().invert());
@@ -405,42 +488,67 @@ function growNetwork(detail: 'full' | 'light'): NetworkShape {
 
   const dendrites = cells.map((cell) => new Surface(cell, cell.dendrites));
   const taken: Vector3[] = [];
-  const strands = LINKS.map(({ from, to }) => {
-    const curve = routeStrand(centres[from]!, centres[to]!, centres.filter((_, cell) => cell !== from && cell !== to), taken);
+  const routes = new Map<string, Vector3[]>();
+  const strands = links.map(({ from, to }, link) => {
+    const [start, end] = [centres[from]!, centres[to]!];
+    const name = exchangeable ? [...start.toArray(), ...end.toArray()].join() : String(link);
+    const known = routes.get(name);
+    const route = known ?? routeStrand(start, end, centres.filter((centre) => !centre.equals(start) && !centre.equals(end)), taken).getSpacedPoints(120);
+    routes.set(name, route);
     // Stop where the strand is about to touch the other cell: at its body or at the inner part of a dendrite.
     const receiver = cells[to]!;
     const measure = dendrites[to]!.near(new Vector3(), 9);
-    const route = curve.getSpacedPoints(120);
     const touch = route.findIndex((point, index) => {
       if (index < 45) return false;
       const place = intoCell(receiver, point);
       return place.length() < NEAR && measure(place) < CLEFT;
     });
     const points = route.slice(0, Math.max(45, touch));
-    taken.push(points[Math.floor(points.length * 0.4)]!, points[Math.floor(points.length * 0.6)]!);
+    if (!known) taken.push(points[Math.floor(points.length * 0.4)]!, points[Math.floor(points.length * 0.6)]!);
     return { from, to, points };
   });
 
   const mesh = new Mesh();
+  const parts: { cells: Range[]; strands: Range[]; spines: Range[] } = { cells: [], strands: [], spines: [] };
+  /** Lets something be drawn, and returns where it is in the index. */
+  const record = (draw: () => void): Range => {
+    const start = mesh.index.length;
+    draw();
+    return [start, mesh.index.length];
+  };
   const writers = cells.map((cell, number) => {
     const roots = strands
+      .map(({ from, points }, link) => ({ from, points, link }))
       .filter(({ from }) => from === number)
-      .map(({ points }): Limb => {
+      .map(({ points, link }): { limb: Limb; link: number } => {
         const line = smoothLine(points.filter((_, index) => index % 6 === 0 || index === points.length - 1).map((point) => intoCell(cell, point)), strandStep);
         return {
-          points: line,
-          radii: line.map((point) => 0.1 + 0.26 * Math.exp(-Math.max(0, point.length() - 0.8) / 0.3)),
-          along: line.map((_, index) => index / (line.length - 1)),
+          link,
+          limb: {
+            points: line,
+            radii: line.map((point) => 0.1 * strandSize + 0.26 * Math.exp(-Math.max(0, point.length() - 0.8) / 0.3)),
+            along: line.map((_, index) => index / (line.length - 1)),
+          },
         };
       });
-    const writer = new CellWriter(mesh, cell, number, new Surface(cell, [...cell.dendrites, ...roots]), scale);
-    writer.addBody(body);
-    cell.dendrites.forEach((limb) => writer.addLimb(limb, limb.along[0] === 0 ? stemSides : limb.radii.at(-1)! < 0.03 ? tipSides : sides));
-    roots.forEach((limb) => writer.addLimb(limb, strandSides, cell.inhibitory ? 'plate' : 'ball'));
+    const writer = new CellWriter(mesh, cell, number, new Surface(cell, [...cell.dendrites, ...(exchangeable ? [] : roots.map(({ limb }) => limb))]), scale, exchangeable);
+    parts.cells[number] = record(() => {
+      writer.addBody(body);
+      cell.dendrites.forEach((limb) => writer.addLimb(limb, limb.along[0] === 0 ? stemSides : limb.radii.at(-1)! < 0.03 ? tipSides : sides));
+    });
+    for (const { limb, link } of roots) {
+      if (exchangeable) writer.belongTo(cells.length + link, new Surface(cell, [limb]));
+      parts.strands[link] = record(() => writer.addLimb(limb, strandSides, cell.inhibitory ? 'plate' : 'ball', strandSize));
+    }
+    writer.belongTo();
     return writer;
   });
   const limbs = mesh.index.length;
-  if (spines > 0) writers.forEach((writer, number) => !isInhibitory(number) && writer.addSpines(createRandom(number + 900), spines));
+  writers.forEach((writer, number) => {
+    parts.spines[number] = record(() => {
+      if (spines > 0 && !cells[number]!.inhibitory) writer.addSpines(createRandom(number + 900), spines);
+    });
+  });
 
   /** Returns a place as plain numbers. */
   const spot = ({ x, y, z }: Vector3): Spot => [x, y, z];
@@ -451,14 +559,22 @@ function growNetwork(detail: 'full' | 'light'): NetworkShape {
     cells: cells.map((cell) => spot(outOfCell(cell, new Vector3(0, cell.inhibitory ? 0 : 0.02, 0)))),
     radius: scale * 0.86,
     strands,
+    parts,
   };
+}
+
+/** Returns what the network of the lesson is grown from. */
+function planOf(detail: 'full' | 'light'): NetworkPlan {
+  const layout = LAYOUT[detail];
+  const cells = placeCells(layout).map((centre, cell) => ({ seed: cell, inhibitory: isInhibitory(cell), close: VISITED.includes(cell), centre }));
+  return { cells, links: LINKS, scale: layout.scale, detail: DETAIL[detail] };
 }
 
 const shapes = new Map<string, NetworkShape>();
 
 /** Returns the network, grown on the first call: the full one, or the upright light one for narrow pictures. */
 export function networkShape(detail: 'full' | 'light'): NetworkShape {
-  const shape = shapes.get(detail) ?? growNetwork(detail);
+  const shape = shapes.get(detail) ?? growNetwork(planOf(detail));
   shapes.set(detail, shape);
   return shape;
 }

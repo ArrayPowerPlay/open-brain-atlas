@@ -13,14 +13,14 @@ import type { NetworkShape } from './networkShape.ts';
 import { CHART_FADE, flashOf, frontOf, heldAt, levelOf, PANEL } from './networkStage.ts';
 
 /** What changes from moment to moment. All materials share it. */
-export interface NetworkLights {
+export type NetworkLights = {
   /** For each cell: light of its latest spike, front of its latest signal, front of the one before, and brightness. */
   cells: IUniform<Vector4[]>;
   /** How strongly inhibition holds the excitatory cells back (0–1). */
   held: IUniform<number>;
   /** Left edge of the chart on the screen, from -1 to 1. Everything fades out before it. */
   chart: IUniform<number>;
-}
+};
 
 /** Creates the lights of a quiet network. */
 export const createNetworkLights = (compact: boolean): NetworkLights => ({
@@ -73,8 +73,20 @@ void main() {
   vClear = clearOfChart(gl_Position);
 }`;
 
+/* With LIVE, every place says itself how far it is held back, and a strand ends where it has grown to. `vWay` is `vAlong`
+   as the light of the body counts it: in a live strand it starts at the surface of the body and not in its middle. */
 const SHARED = /* glsl */ `
+#ifdef LIVE
+varying float held;
+varying float grown;
+varying float vWay;
+/* These strands are seen from near, so the front of a signal is softer. */
+#define FRONT 150.0
+#else
+#define vWay vAlong
+#define FRONT 500.0
 uniform float held;
+#endif
 uniform vec3 inhibitColor;
 uniform bool glowing;
 varying vec3 vNormal;
@@ -89,24 +101,24 @@ varying float vClear;
 /* Heat of one signal here: a round front and a fading tail. It grows out of the light of the cell body. */
 float signalHeat(float front) {
   float behind = front - vAlong;
-  float shape = behind < 0.0 ? exp(-behind * behind * 500.0) : exp(-behind / 0.13);
+  float shape = behind < 0.0 ? exp(-behind * behind * FRONT) : exp(-behind / 0.13);
   return shape * smoothstep(0.02, 0.2, front) * smoothstep(-0.02, 0.06, vAlong);
 }
 
 /* Heat of this spot: the whole cell body flashes, the light fades along the dendrites, and signals run in the strands. */
 float heatHere() {
-  float body = vCell.x * (vAlong > 0.0 ? exp(-vAlong * 9.0) : exp(vAlong * 0.75));
+  float body = vCell.x * (vWay > 0.0 ? exp(-vWay * 9.0) : exp(vWay * 0.75));
   return min(max(body, max(signalHeat(vCell.y), signalHeat(vCell.z))), 1.0);
 }
 
 /* Brightness: that of the cell, less in the depth of the room, and less in the strands, so that the cells stand out. */
 float levelHere() {
-  return vCell.w * mix(1.15, 0.42, smoothstep(-3.5, 5.0, vDepth)) * mix(1.0, 0.62, smoothstep(0.03, 0.2, vAlong));
+  return vCell.w * mix(1.15, 0.42, smoothstep(-3.5, 5.0, vDepth)) * mix(1.0, 0.62, smoothstep(0.03, 0.2, vWay));
 }
 
 /* How much inhibition holds this spot back. */
 float heldHere() {
-  return held * (1.0 - vInhibits) * (vAlong > 0.0 ? exp(-vAlong * 4.0) : exp(vAlong * 0.6));
+  return held * (1.0 - vInhibits) * (vWay > 0.0 ? exp(-vWay * 4.0) : exp(vWay * 0.6));
 }`;
 
 const GLASS_FRAGMENT = /* glsl */ `
@@ -119,6 +131,9 @@ uniform vec3 coreColor;
 uniform float density;
 
 void main() {
+#ifdef LIVE
+  if (vAlong > grown) discard;
+#endif
   int kind = vInhibits > 0.5 ? 1 : 0;
   vec3 bodyColor = kind == 1 ? bodyColors[1] : bodyColors[0];
   vec3 rimColor = kind == 1 ? rimColors[1] : rimColors[0];
@@ -140,7 +155,7 @@ void main() {
   float hot = heat * (0.45 + 0.55 * facing);
   float quieted = heldHere();
   /* A faint light in the heart of the cell shows its kind even at rest. */
-  float heart = facing * facing * exp(-abs(vAlong) * 7.0);
+  float heart = facing * facing * exp(-abs(vWay) * 7.0);
 
   if (glowing) {
     vec3 light = bodyColor * density * (0.2 + 0.95 * grain * facing) + edge * (rim * 1.25 + density * 0.16 * grain) + vec3(0.85, 0.95, 1.0) * shine;
@@ -167,6 +182,9 @@ uniform vec3 haloColors[2];
 uniform vec3 hotColors[2];
 uniform float strength;
 void main() {
+#ifdef LIVE
+  if (vAlong > grown) discard;
+#endif
   vec3 haloColor = vInhibits > 0.5 ? haloColors[1] : haloColors[0];
   vec3 hotColor = vInhibits > 0.5 ? hotColors[1] : hotColors[0];
   float reach = length(vNormal);
@@ -194,15 +212,25 @@ const PREMULTIPLIED = {
   depthWrite: false,
 } as const;
 
-/** Creates the glass and the halo of the network. */
-export function createNetworkMaterials(lights: NetworkLights, palette: StagePalette, inhibit: Color) {
+/** Takes the place of the vertex shaders for a network with lights of another kind, and sets LIVE in the others. */
+export interface LiveShaders {
+  limb: string;
+  sign: string;
+  /** Size of a sign, given the radius of a cell body as 1. */
+  signSize: number;
+}
+
+/** Creates the glass and the halo of the network. `lights` are the uniforms that the vertex shaders read. */
+export function createNetworkMaterials(lights: Record<string, IUniform>, palette: StagePalette, inhibit: Color, live?: LiveShaders) {
   const { body, rim, primary, secondary, signal, signalCore, glowing } = palette;
   const hotColors = [signal, glowing ? inhibit.clone().lerp(primary, 0.12) : inhibit];
   const shared = { ...lights, inhibitColor: { value: inhibit }, glowing: { value: glowing }, hotColors: { value: hotColors } };
+  const own = live && { vertexShader: live.limb, defines: { LIVE: '' } };
   return {
     glass: new ShaderMaterial({
       ...PREMULTIPLIED,
       vertexShader: VERTEX,
+      ...own,
       fragmentShader: GLASS_FRAGMENT,
       uniforms: {
         ...shared,
@@ -217,6 +245,7 @@ export function createNetworkMaterials(lights: NetworkLights, palette: StagePale
     halo: new ShaderMaterial({
       ...PREMULTIPLIED,
       vertexShader: VERTEX,
+      ...own,
       fragmentShader: HALO_FRAGMENT,
       uniforms: { ...shared, swell: { value: 0.2 }, haloColors: { value: [primary, inhibit] }, strength: { value: glowing ? 0.12 : 0.08 } },
     }),
@@ -278,18 +307,21 @@ void main() {
 }`;
 
 /** Creates the plus and minus signs inside the cells, all in one piece. They always face the viewer. */
-export function createSigns(lights: NetworkLights, palette: StagePalette, inhibit: Color, shape: NetworkShape) {
+export function createSigns(
+  lights: Record<string, IUniform>, palette: StagePalette, inhibit: Color, shape: Pick<NetworkShape, 'cells' | 'radius'>,
+  isMinus: (cell: number) => boolean = isInhibitory, live?: LiveShaders,
+) {
   const plane = new PlaneGeometry(1, 1);
   const geometry = new InstancedBufferGeometry();
   geometry.index = plane.index;
   geometry.setAttribute('position', plane.getAttribute('position'));
-  geometry.setAttribute('spot', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((place) => [...place, shape.radius * 0.66])), 4));
-  geometry.setAttribute('sign', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((_, cell) => [cell, isInhibitory(cell) ? 1 : 0])), 2));
+  geometry.setAttribute('spot', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((place) => [...place, shape.radius * (live?.signSize ?? 0.66)])), 4));
+  geometry.setAttribute('sign', new InstancedBufferAttribute(new Float32Array(shape.cells.flatMap((_, cell) => [cell, isMinus(cell) ? 1 : 0])), 2));
   geometry.instanceCount = shape.cells.length;
   const { glowing, ground, signal, signalCore, middle } = palette;
   const material = new ShaderMaterial({
     ...PREMULTIPLIED,
-    vertexShader: SIGN_VERTEX,
+    vertexShader: live?.sign ?? SIGN_VERTEX,
     fragmentShader: SIGN_FRAGMENT,
     uniforms: {
       ...lights,

@@ -37,6 +37,8 @@ export interface Simulation {
   /** Starts a training, for experiments that have one. */
   train?: () => void;
   isTraining?: () => boolean;
+  /** Sends one more signal, for experiments in which the visitor can. */
+  send?: () => void;
   /** Jumps to a step, for experiments that tell a story. */
   goTo?: (step: number) => void;
   /** Takes back what has built up, for experiments in which something does. */

@@ -147,7 +147,7 @@ for (const locale of ['en-US', 'vi-VN']) {
     test.use({ locale });
     test('picture and settings are in sight together, and nothing runs over the edge', async ({ page, isMobile }) => {
       test.skip(!isMobile, 'Wide screens have them side by side');
-      for (const id of ['stimulate', 'myelin', 'teach', 'when']) {
+      for (const id of ['stimulate', 'myelin', 'teach', 'network', 'when']) {
         await open(page, `/${id}`);
         await expect(page.locator(`[data-experiment="${id}"]`)).toBeVisible();
         const bar = (await page.getByRole('navigation', { name: /^(Main|Menu chính)$/ }).boundingBox())!.y;
@@ -241,7 +241,7 @@ test.describe('a phone held sideways, 740 by 360', () => {
   test.use({ viewport: { width: 740, height: 360 } });
   test('shows the whole picture at once, and keeps it there while the settings scroll past', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'The size is set here, so one project is enough');
-    for (const id of ['stimulate', 'myelin', 'teach', 'when']) {
+    for (const id of ['stimulate', 'myelin', 'teach', 'network', 'when']) {
       await open(page, `/${id}`);
       await expect(page.locator(`[data-experiment="${id}"]`)).toBeVisible();
       await expect(page.locator('[data-shown]')).toBeInViewport({ ratio: 0.99 });

@@ -7,13 +7,19 @@ import type { Drawing3DProps } from '../lessons/scenes/types.ts';
 import type { Clock } from '../lessons/clock/clock.ts';
 import type { Simulation } from './simulation.ts';
 
+/** The settings, for pictures in which the visitor can change something. */
+export interface HandsOn {
+  settings: LabSettings;
+  onChange: (settings: LabSettings) => void;
+}
+
 /** What every picture in 3D gets. */
-export interface StageProps<Kind extends Simulation> extends Drawing3DProps {
+export interface StageProps<Kind extends Simulation> extends Drawing3DProps, HandsOn {
   simulation: Kind;
 }
 
 /** What every flat drawing gets. */
-export interface FlatProps<Kind extends Simulation> {
+export interface FlatProps<Kind extends Simulation> extends HandsOn {
   clock: Clock;
   simulation: Kind;
   /** Whether the screen is small. */
@@ -23,7 +29,7 @@ export interface FlatProps<Kind extends Simulation> {
 /** A running experiment and how to show it. */
 export interface RunningView {
   simulation: Simulation;
-  renderStage: (props: Drawing3DProps) => ReactNode;
+  renderStage: (props: Drawing3DProps & HandsOn) => ReactNode;
   renderFlat: (props: Omit<FlatProps<Simulation>, 'simulation'>) => ReactNode;
 }
 

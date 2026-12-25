@@ -136,9 +136,16 @@ export interface StoryLabel<Phase extends string, Point extends string = PointId
   wideOnly?: true;
 }
 
-/** An extra picture in the corner: SVG in a box of 200 by 200 that depends on the time only. */
+/** What the drawing of an extra picture gets: the moment, and whether the picture is small, as on phones. */
+export interface InsetDrawingProps {
+  time: number;
+  compact: boolean;
+}
+
+/** An extra picture in the corner: SVG in a box of 200 by 200, or another height, that depends on the time only. */
 export interface StoryInset<Phase extends string> {
-  Drawing: ComponentType<{ time: number }>;
+  Drawing: ComponentType<InsetDrawingProps>;
+  height?: number;
   when: Window<Phase>;
 }
 
@@ -148,7 +155,8 @@ export interface BrainStory<Phase extends string = string, Label extends string 
   paths: Readonly<Record<string, StoryPath<Point>>>;
   cues: readonly Cue<Phase, Point>[];
   steps: Readonly<Record<Phase, StoryStep>>;
-  labels: Readonly<Record<Label, StoryLabel<Phase, Point>>>;
+  /** The labels on the brain. `'inset'` marks one that the extra picture writes itself. */
+  labels: Readonly<Record<Label, StoryLabel<Phase, Point> | 'inset'>>;
   inset?: StoryInset<Phase>;
   /** A line of text that stands in the picture during the whole lesson. The words belong to the data, see brainNotes.ts. */
   caption?: Localized;
@@ -499,7 +507,8 @@ export function playStory<Phase extends string>(scene: { phases: readonly Pick<S
     ),
   ) as [ReturnType<typeof createCameraPath>, ReturnType<typeof createCameraPath>];
 
-  const labelWindows = new Map(Object.entries<StoryLabel<Phase, string>>(story.labels).map(([id, { when, wideOnly }]) => [id, { wideOnly, ranges: (Array.isArray(when) ? (when as readonly Window<Phase>[]) : [when as Window<Phase>]).map(resolve) }]));
+  const labels = Object.entries<StoryLabel<Phase, string> | 'inset'>(story.labels).filter((entry): entry is [string, StoryLabel<Phase, string>] => entry[1] !== 'inset');
+  const labelWindows = new Map(labels.map(([id, { when, wideOnly }]) => [id, { wideOnly, ranges: (Array.isArray(when) ? (when as readonly Window<Phase>[]) : [when as Window<Phase>]).map(resolve) }]));
   const flatAt = perStep(({ flat }) => (flat === 'back' ? 1 : 0), 0.8);
 
   return {
@@ -516,7 +525,7 @@ export function playStory<Phase extends string>(scene: { phases: readonly Pick<S
       const pose = (compact ? narrow : wide)(time, aspect * (1 - share));
       return { ...pose, aside: share / 2 };
     },
-    labels: Object.entries<StoryLabel<Phase, string>>(story.labels).map(([id, { side, at }]) => ({ id, side, at: placeOf(at) })),
+    labels: labels.map(([id, { side, at }]) => ({ id, side, at: placeOf(at) })),
     labelAt: (id, time, compact) => {
       const label = labelWindows.get(id);
       if (!label || (compact && label.wideOnly)) return 0;

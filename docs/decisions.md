@@ -455,3 +455,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 
 - **Nguyên nhân quiz trên điện thoại dừng lệch vài điểm ảnh:** trong Chromium, một lệnh `scrollTo(0, 0)` không huỷ hẳn lần cuộn êm đang chạy; khung hình sau vẫn cộng nốt phần còn lại. `src/lib/scrollToTop.ts` cuộn về đầu ngay rồi chốt lại ở khung hình kế tiếp.
 - **Vẫn dùng cuộn êm của trình duyệt**, không tự viết hoạt ảnh cuộn.
+
+## Bàn tay và các hình phụ của bài học (2026-12-25)
+
+- **Bàn tay dựng từ khung xương bằng hàm thuần**, các xương hoà vào nhau thành một đường viền liền. Vẫn là SVG: không thêm thư viện hay khung WebGL thứ hai.
+- **"Cử động bàn tay" nhìn từ mắt chính người đang cầm cốc**, cùng phía với não nhìn từ sau, nên trái và phải khớp nhau. Trước đây tay vẽ như của người đối diện.
+- **Góc gập lúc nắm được tính bằng cách gập từng đốt tới khi chạm cốc.** Cốc thuỷ tinh không quai để thấy các ngón phía sau.
+- **Đường phóng to nối đầu dây thần kinh và sợi cơ với cẳng tay**, vì cơ gập ngón nằm ở đó. Nhãn vẫn nằm ở `labels` của cảnh, đánh dấu `'inset'` trong story.
+- **Chữ trong hình phụ trên điện thoại cao ít nhất 12 điểm ảnh**, nên khung hình phụ có bề rộng tối thiểu ở mọi bài.
+- **Hình phụ luôn được vẽ lại cả khung** (một lớp gần như trong suốt đổi theo thời gian), để trình duyệt không để sót đường viền mảnh khi chỉ vẽ lại một phần.

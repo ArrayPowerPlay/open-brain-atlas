@@ -83,6 +83,8 @@ export const handMovement = defineScene({
     toHand: { en: 'To the right hand', vi: 'Tới bàn tay phải' },
     sensory: { en: 'Somatosensory cortex', vi: 'Vỏ não cảm giác thân thể' },
     cerebellum: { en: 'Cerebellum', vi: 'Tiểu não' },
+    nerveEnding: { en: 'Nerve ending', vi: 'Đầu dây thần kinh' },
+    muscleFibre: { en: 'Arm muscle fibre', vi: 'Sợi cơ ở cẳng tay' },
   },
   simplified: [
     ...BRAIN_NOTES,

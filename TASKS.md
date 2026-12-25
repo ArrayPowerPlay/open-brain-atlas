@@ -191,11 +191,11 @@ Lý do: đang chạy animation ở "Bài học" hoặc "Thí nghiệm" mà đổ
 - [x] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng (không có; ảnh README còn nút đổi màu cũ, chụp lại khi xong mục 16)
 
 ### 16.2 Vẽ lại hai bàn tay
-- [ ] "Chạm và đau" (`scenes/insets/TouchHand.tsx`, ảnh 1): bàn tay đang ghép từ các ống quanh một khối vuông nên trông dị. Vẽ thành một hình liền: ngón có độ dài và độ thuôn
+- [x] "Chạm và đau" (`scenes/insets/TouchHand.tsx`, ảnh 1): bàn tay đang ghép từ các ống quanh một khối vuông nên trông dị. Vẽ thành một hình liền: ngón có độ dài và độ thuôn
       đúng, có khớp, ngón cái mọc ra từ gốc bàn tay, cổ tay liền. Vẫn là tay trái nhìn từ mu bàn tay; đường thần kinh, thụ thể ở đầu ngón, chỗ gai đâm phải khớp hình mới
-- [ ] "Cử động bàn tay" (`scenes/insets/GripHand.tsx`, ảnh 2): vẽ lại cùng kiểu, thêm ngón cái (đang thiếu), tay nắm quanh cốc tự nhiên từ lúc mở tới lúc đóng.
+- [x] "Cử động bàn tay" (`scenes/insets/GripHand.tsx`, ảnh 2): vẽ lại cùng kiểu, thêm ngón cái (đang thiếu), tay nắm quanh cốc tự nhiên từ lúc mở tới lúc đóng.
       Đầu dây thần kinh và sợi cơ ở dưới phải có nhãn Việt/Anh và cho thấy chúng thuộc về bàn tay
-- [ ] Rà các hình phụ khác (`insets/`) xem có chỗ nào sai hình tương tự. Xem ảnh nhiều thời điểm ở 1440px và 390px
+- [x] Rà các hình phụ khác (`insets/`) xem có chỗ nào sai hình tương tự. Xem ảnh nhiều thời điểm ở 1440px và 390px
 
 ### 16.3 Bài đọc đầy đủ dưới mỗi bài học
 Chủ dự án thấy nội dung quá ngắn, "không học được gì" (ví dụ giấc ngủ REM chỉ có hai câu). Thứ tự trang mới:
@@ -278,3 +278,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 25/12 15:35: Bỏ nền trắng (16.1): lint, build, unit qua; hình trên nền tối trùng khít bản cũ. Đang làm: hai bàn tay (hình xong, chờ test), bài đọc mẫu về giấc ngủ (đã soát khoa học, đang sửa), hai lỗi nhỏ và ghi nhớ mức chất lượng (agent Gemini). Chủ dự án cho dùng hết hạn mức tuần này.
 - 25/12 15:45: Bỏ nền trắng (86d1f8a) đã lên web, Actions xanh, đã mở 8 trang trên web thật ở hai cỡ màn hình, cả khi trình duyệt còn nhớ nền trắng: nền tối, không lỗi. Ghi nhớ mức chất lượng của não 3D: đã ghép, push cùng dòng này.
 - 25/12 15:55: Sửa hai điểm nhỏ đã biết: quiz trên điện thoại không về đúng đầu trang khi bấm tiếp lúc trang còn đang cuộn êm (đã tái hiện 5/5, sửa xong 40/40 qua), và hàng nút ở "Tự nối mạng neuron" nằm gọn một hàng khi xoay ngang.
+- 25/12 16:10: Vẽ lại hai bàn tay và hình tai (16.2), đã xem đủ 11 hình phụ ở 390px: ổn. Lint, build, unit của bài học qua; E2E bốn bài liên quan qua ở hai cỡ. Đang làm: bài đọc mẫu về giấc ngủ và bấm từ khó.

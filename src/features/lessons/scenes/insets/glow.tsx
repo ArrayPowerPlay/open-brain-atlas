@@ -2,7 +2,9 @@
  * Building blocks for the small extra pictures of the lessons on the 3D brain: bodies of glowing glass and points of
  * light, in SVG. Everything is drawn from its properties only, so that the same moment always gives the same picture.
  */
+import { useId } from 'react';
 import type { Point } from '../../drawing/geometry.ts';
+import type { Layers } from './handShape.ts';
 
 /** Colours of glass and light. All come from the tokens. */
 export const INK = {
@@ -27,42 +29,44 @@ export function Glow({ x, y, size, strength, color = INK.signal, core = true }: 
   );
 }
 
-/** One stroke of a body: its path and its thickness. */
-export interface Limb {
-  d: string;
-  width: number;
-  /** Fills the area that the stroke runs around. */
-  filled?: true;
+/** Writes a name in an extra picture. On phones the whole picture is drawn smaller, so the letters are larger there. */
+export function Name({ x, y, text, compact }: Point & { text: string; compact: boolean }) {
+  return <text x={x} y={y} fontSize={compact ? 20 : 11.5} style={{ fill: 'var(--color-text)', fontWeight: 'var(--weight-medium)' }}>{text}</text>;
+}
+
+interface GlassBodyProps {
+  layers: Layers;
+  /** Share of light inside the body. */
+  lit?: number;
+  /** Where the light falls from the upper left to the lower right, in the units of the picture. */
+  light: { from: Point; to: Point };
+  /** How much of the ground shows through, from 0 to 1. */
+  clear?: number;
 }
 
 /**
- * A body of glass that is made of thick round strokes, which melt into one outline. `lit` is the share of light in it.
+ * A body of glass with a shape of its own. Light gathers in its rim, so the rim is bright and the middle dark. The inner
+ * layers are moved away from the light: that makes the lit edge broad and the far edge, in violet, thin.
  */
-export function GlassLimbs({ limbs, lit = 0, color = INK.shine }: { limbs: readonly Limb[]; lit?: number; color?: string }) {
-  const layer = (stroke: string, widthOf: (width: number) => number, opacity: number) => (
-    <g stroke={stroke} opacity={opacity}>
-      {limbs.map(({ d, width, filled }) => <path key={d} d={d} strokeWidth={widthOf(width)} fill={filled ? stroke : 'none'} />)}
-    </g>
-  );
+export function GlassBody({ layers: { outline, inner }, lit = 0, light: { from, to }, clear = 0 }: GlassBodyProps) {
+  const id = useId();
   return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      {layer(INK.rim, (width) => width + 7, 0.14)}
-      {layer(INK.rim, (width) => width + 2.4, 0.9)}
-      {layer(INK.glass, (width) => width, 1)}
-      {layer(color, (width) => width * 0.6, 0.12 + 0.2 * lit)}
+    <g strokeLinejoin="round">
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={from.x} y1={from.y} x2={to.x} y2={to.y}>
+          <stop offset="0" stopColor={INK.rim} />
+          <stop offset="0.55" stopColor={INK.shine} />
+          <stop offset="1" stopColor={INK.second} />
+        </linearGradient>
+      </defs>
+      {[11, 7, 4].map((width) => <path key={width} d={outline} fill="none" stroke={INK.shine} strokeWidth={width} opacity={0.06 + 0.03 * lit} />)}
+      <path d={outline} fill={INK.glass} opacity={1 - clear} />
+      <path d={outline} fill={`url(#${id})`} opacity={0.62 + 0.12 * lit} />
+      {inner.map((d, depth) => <path key={depth} d={d} fill={INK.glass} opacity={0.27 - 0.08 * lit} transform={`translate(${0.22 * (depth + 1)} ${0.28 * (depth + 1)})`} />)}
+      <path d={outline} fill="none" stroke={INK.rim} strokeWidth={1.3} opacity={0.92} />
     </g>
   );
 }
-
-/** Returns a place on a cubic curve, with `share` from 0 to 1. */
-export function onCubic([a, b, c, d]: readonly [Point, Point, Point, Point], share: number): Point {
-  const rest = 1 - share;
-  const blend = (key: 'x' | 'y') => a[key] * rest ** 3 + 3 * b[key] * rest * rest * share + 3 * c[key] * rest * share * share + d[key] * share ** 3;
-  return { x: blend('x'), y: blend('y') };
-}
-
-/** Writes a cubic curve as an SVG path. */
-export const cubicPath = ([a, b, c, d]: readonly [Point, Point, Point, Point]) => `M${a.x} ${a.y}C${b.x} ${b.y} ${c.x} ${c.y} ${d.x} ${d.y}`;
 
 /** Returns how far a trip has come, from 0 to 1, and how bright its light is. It is dark before the start and after the end. */
 export function trip(time: number, start: number, seconds: number): { share: number; strength: number } {

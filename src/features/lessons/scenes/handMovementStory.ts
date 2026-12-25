@@ -79,6 +79,8 @@ export const handMovementStory = defineStory(handMovement, {
     toHand: { at: [-0.5, -1.25, -0.1], side: 'below', when: { in: 'muscle', from: 0.26, to: 1 } },
     sensory: { at: [0.43, 0.57, -0.12], side: 'above', when: { in: 'feedback', from: 0.54, to: 1 } },
     cerebellum: { at: [-0.42, -0.44, -0.5], side: 'below', when: { in: 'feedback', from: 0.48, to: 1 } },
+    nerveEnding: 'inset',
+    muscleFibre: 'inset',
   },
-  inset: { Drawing: GripHand, when: { in: 'muscle', from: 0.08, until: 'feedback', to: 1 } },
+  inset: { Drawing: GripHand, height: 250, when: { in: 'muscle', from: 0.08, until: 'feedback', to: 1 } },
 });

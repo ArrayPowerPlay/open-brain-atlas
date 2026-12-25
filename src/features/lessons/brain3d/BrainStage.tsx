@@ -372,7 +372,7 @@ export default function BrainStage({ scene, play, inset, caption, clock, compact
       clock={clock} script={script} labels={labels} name={pick(scene.title)} description={pick(scene.description)} light={compact} onReady={onReady}
       overlay={
         <>
-          {inset && <Inset clock={clock} play={play} Drawing={inset.Drawing} compact={compact} />}
+          {inset && <Inset clock={clock} play={play} inset={inset} compact={compact} />}
           {caption && <p className={styles.caption}>{pick(caption)}</p>}
         </>
       }

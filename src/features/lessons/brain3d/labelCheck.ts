@@ -14,7 +14,9 @@ const NEAR = 0.05;
  * that is dense or lies on the same layer. The ray starts at the camera, in the coordinates of the stage.
  */
 export function problemWith(shapes: BrainShapes, story: BrainStory, play: BrainPlay, id: string, time: number, ray: Raycaster): string | undefined {
-  const { at } = story.labels[id]!;
+  const label = story.labels[id]!;
+  if (label === 'inset') return `${id} is written in the extra picture and has no place on the brain`;
+  const { at } = label;
   if (typeof at !== 'string') return undefined;
   const { region, at: place } = resolvePoint(story, at);
   if (!region) return undefined;

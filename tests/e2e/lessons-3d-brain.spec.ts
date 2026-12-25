@@ -77,7 +77,7 @@ for (const { scene, story } of BRAIN_STORIES) {
         }
       }
       expect(wrong).toEqual([]);
-      const expected = Object.entries(story.labels).filter(([, { wideOnly }]) => !(isMobile && wideOnly));
+      const expected = Object.entries(story.labels).filter(([, label]) => label !== 'inset' && !(isMobile && label.wideOnly));
       expect(seen.size).toBeGreaterThanOrEqual(Math.ceil(expected.length * 0.8));
       // Phones get the light copy. The large model of the 3D brain page is far too heavy for a lesson.
       expect(new Set(models)).toEqual(new Set([isMobile ? 'brain-lesson-light.glb' : 'brain-lesson.glb']));

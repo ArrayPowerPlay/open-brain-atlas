@@ -18,9 +18,6 @@ function dotsFrom(x: number, y: number) {
 export function ThrowTarget({ time }: { time: number }) {
   return (
     <>
-      {/* Next to nothing, but it changes all the time and covers everything: so the browser repaints the picture as a whole.
-          When only the box around a ball is painted anew, its edge can leave a hairline on the rings. */}
-      <rect width="200" height="200" fill={INK.rim} opacity={0.004 + 0.002 * Math.sin(time * 1.3)} />
       <circle cx={MIDDLE.x} cy={MIDDLE.y} r="78" fill={INK.rim} opacity="0.1" />
       {[72, 54, 36, 18].map((radius, ring) => (
         <circle key={radius} cx={MIDDLE.x} cy={MIDDLE.y} r={radius} fill={ring === 3 ? INK.signal : INK.shine} fillOpacity={ring === 3 ? 0.55 : 0.1} stroke={ring === 3 ? INK.signal : INK.rim} strokeWidth="2" strokeOpacity="0.8" />

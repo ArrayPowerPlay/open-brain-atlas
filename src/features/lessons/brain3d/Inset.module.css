@@ -5,7 +5,8 @@
   top: var(--space-3);
   right: var(--space-3);
   width: calc(30% - var(--space-4));
-  aspect-ratio: 1;
+  /* A phone on its side has a low stage. The drawing then gets smaller inside the sheet. */
+  max-height: calc(100% - 2 * var(--space-2));
   padding: var(--space-3);
   pointer-events: none;
 }
@@ -35,8 +36,9 @@
 .compact {
   top: var(--space-2);
   right: var(--space-2);
-  width: calc(36% - var(--space-2));
-  padding: var(--space-2);
+  /* Never so small that the words in it are hard to read. */
+  width: max(36% - var(--space-2), 8.25rem);
+  padding: var(--space-1);
 }
 
 .compact::before {

@@ -126,8 +126,8 @@ export function FlatBrain({ scene, play, inset, caption, time, compact }: FlatBr
       })}
       {caption && <Label text={pick(caption)} at={{ x: 10, y: height - 10 }} />}
       {inset && insetStrength > 0 && (
-        <svg x={width * 0.72} y={8} width={width * 0.26} height={width * 0.26} viewBox="0 0 200 200" opacity={insetStrength}>
-          <inset.Drawing time={time} />
+        <svg x={width * 0.72} y={8} width={width * 0.26} height={(width * 0.26 * (inset.height ?? 200)) / 200} viewBox={`0 0 200 ${inset.height ?? 200}`} opacity={insetStrength}>
+          <inset.Drawing time={time} compact={compact} />
         </svg>
       )}
     </>

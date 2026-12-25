@@ -464,3 +464,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Đường phóng to nối đầu dây thần kinh và sợi cơ với cẳng tay**, vì cơ gập ngón nằm ở đó. Nhãn vẫn nằm ở `labels` của cảnh, đánh dấu `'inset'` trong story.
 - **Chữ trong hình phụ trên điện thoại cao ít nhất 12 điểm ảnh**, nên khung hình phụ có bề rộng tối thiểu ở mọi bài.
 - **Hình phụ luôn được vẽ lại cả khung** (một lớp gần như trong suốt đổi theo thời gian), để trình duyệt không để sót đường viền mảnh khi chỉ vẽ lại một phần.
+
+## Bài đọc dưới bài học và nghĩa của từ khó (2026-12-25)
+
+- **Mỗi bài đọc là một file tải riêng**, chỉ tải khi mở đúng bài học đó. Bài mẫu là `sleep`; chờ chủ dự án duyệt độ dài và giọng văn rồi mới viết 24 bài còn lại.
+- **Từ khó được tự dò theo một danh sách chung** (`src/data/glossary/`), không phải đánh dấu tay trong câu chữ. Một test ghi rõ từ nào được gạch chân ở từng bài.
+- **Khung hình và bài đọc đánh dấu riêng**, mỗi nơi chỉ ở lần gặp đầu tiên. Từ được giải thích ngay tại chỗ thì khai `explainedIn` để không gạch.
+- **Khung nghĩa dùng popover có sẵn của trình duyệt**, không thêm thư viện. Mở nghĩa trong lúc cảnh đang chạy thì cảnh tạm dừng và không tự chạy lại, để người xem không bị mất bước.
+- **Cảnh 3D tạm dừng khi cả khung hình khuất màn hình** và chạy tiếp khi quay lại. Trước đó cảnh vẫn vẽ ngầm lúc người xem đọc bài bên dưới, làm trang chậm.

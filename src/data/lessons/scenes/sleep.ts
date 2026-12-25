@@ -4,7 +4,10 @@
  */
 import { BRAIN_NOTES } from '../brainNotes.ts';
 import { defineScene } from '../schema.ts';
-import { BF_SLEEP_MEMORY, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, BRAIN_FACTS_BOOK, WHOLE_BRAIN_ACTIVE } from '../sources.ts';
+import {
+  BF_SLEEP_MEMORY, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, BRAIN_FACTS_BOOK, FUNCTIONS_OF_SLEEP, NEURAL_CORRELATES_OF_DREAMING, NHLBI_SLEEP_STAGES,
+  REM_SLEEP_CORE, WHOLE_BRAIN_ACTIVE,
+} from '../sources.ts';
 
 export const sleep = defineScene({
   id: 'sleep',
@@ -94,5 +97,9 @@ export const sleep = defineScene({
       vi: 'Sóng não và biểu đồ cả đêm là hình vẽ, không phải bản ghi thật. Hình bỏ qua các giai đoạn ngủ nông, và vị trí các nhóm neuron nhỏ chỉ là gần đúng.',
     },
   ],
-  sources: [BRAIN_FACTS_BOOK, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, BF_SLEEP_MEMORY, WHOLE_BRAIN_ACTIVE],
+  sources: [
+    BRAIN_FACTS_BOOK, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, BF_SLEEP_MEMORY, WHOLE_BRAIN_ACTIVE, NHLBI_SLEEP_STAGES,
+    // Papers for those who want to go deeper than the article.
+    FUNCTIONS_OF_SLEEP, 'rasch-born-sleep-memory', REM_SLEEP_CORE, NEURAL_CORRELATES_OF_DREAMING,
+  ],
 });

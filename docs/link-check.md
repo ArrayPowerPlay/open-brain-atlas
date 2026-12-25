@@ -444,3 +444,22 @@ Các trang tải thẳng về đọc; hai bài PMC đọc qua Europe PMC. "Các 
 | UTHealth 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Các đoạn về đường nối, học động tác, giả thuyết | `hand-movement`, `cerebellum-learning` |
 | BrainFacts, tiểu não | <https://www.brainfacts.org/archives/2012/the-cerebellum> | Trọn bài | `cerebellum-learning` |
 | Gordon 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10172144/> | Tóm tắt và mở đầu | `hand-movement`, `cerebellum-learning` |
+
+## Nguồn của bài đọc `sleep` và danh sách từ khó (2026-12-25)
+
+Ba bài BrainFacts về giấc ngủ (đã có ở mục cảnh `sleep`) được đọc lại trọn bài. Bài trên PMC đọc qua Europe PMC. Trang NINDS về giấc ngủ từ chối truy cập tự động nên không dùng.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| NHLBI, các giai đoạn ngủ | <https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep> | Trọn trang | Một đêm, REM |
+| Fraigne và cộng sự 2015 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4448509/> | Từ đầu tới hết phần rối loạn hành vi trong REM, gần hết phần hướng nghiên cứu | REM, vì sao cơ bị chặn |
+| Simon và cộng sự 2022 (PNAS) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9636951/> | Trọn bài | Trí nhớ, điều chưa chắc |
+| Rasch và cộng sự 2007 (Science) | <https://doi.org/10.1126/science.1138581> | Chỉ tóm tắt (toàn văn không mở tự do) | Thí nghiệm mùi hương |
+| Cordi & Rasch 2021 | <https://doi.org/10.1016/j.conb.2020.06.002> | Chỉ tóm tắt (toàn văn không mở tự do) | Điều chưa chắc |
+| Hu và cộng sự 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7144680/> | Chỉ tóm tắt | Điều chưa chắc |
+| Miao và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11156584/> | Tóm tắt và phần mở đầu | Điều chưa chắc |
+| UW–Madison, tin về giấc mơ | <https://news.wisc.edu/research-shows-hot-zone-thats-active-during-dreaming/> | Trọn bài | Điều chưa chắc |
+| Siclari và cộng sự 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5462120/> | Chỉ tóm tắt | "Đọc thêm" |
+| Salvesen và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11009489/> | Tóm tắt và phần mở đầu | Điều chưa chắc |
+
+Nghĩa của các vùng não trong danh sách từ khó rút gọn từ trang của vùng đó (nguồn ở các mục vùng não). Đã mở lại và đối chiếu các đoạn liên quan: BrainFacts "Major Brain Landmarks", "Mapping the Brain", "Synapses and Neurotransmission", "Classical Neurotransmitters"; QBI "Lobes of the brain"; UTHealth phần 2 chương 1, 5, 15. Mở lại sau lần soát: UTHealth phần 4 chương 1 (vùng dưới đồi) và chương 9 (vỏ não trước trán), BrainFacts "The Anatomy of Emotions" (thuỳ đảo). Toàn văn hai bài tổng quan về thuỳ đảo (PMC6032992) và vỏ não trước trán (PMC2907136) không mở được qua Europe PMC, nên không dùng làm nguồn cho hai từ này.

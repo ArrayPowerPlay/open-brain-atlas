@@ -1,0 +1,134 @@
+/**
+ * Tests for the list of difficult words and for how they are found in the texts of the lessons.
+ */
+import { describe, expect, it } from 'vitest';
+import { createMarker, TERMS } from '../../../src/data/glossary/index.ts';
+import { ARTICLE_LESSONS, loadArticle, sectionTexts } from '../../../src/data/lessons/articles/index.ts';
+import { lessonScenes } from '../../../src/data/lessons/index.ts';
+import { isRegionId } from '../../../src/data/regions/index.ts';
+import { resolveSource } from '../../../src/data/sources.ts';
+import type { Language } from '../../../src/i18n/index.ts';
+import { checkId, checkText, checkUrl, findDuplicates } from './checks.ts';
+
+/** Returns the ids marked in some texts, in order. */
+const marked = (language: Language, texts: string[], lesson = 'any-lesson') => {
+  const mark = createMarker(language, lesson);
+  return texts.flatMap((text) => mark(text)).flatMap(({ term }) => (term ? [term.id] : []));
+};
+
+describe('list of difficult words', () => {
+  it('has the words the owner of the site asked for', () => {
+    const names = TERMS.map(({ name }) => name.vi);
+    expect(names).toEqual(expect.arrayContaining(['Thuỳ đảo', 'Vỏ não hồi đai', 'Cầu não', 'Hành não', 'Não giữa', 'Vỏ não thị giác sơ cấp']));
+  });
+
+  it('is complete: a short meaning in both languages, with sources and a region that exists', () => {
+    expect(findDuplicates(TERMS.map(({ id }) => id))).toEqual([]);
+    expect(TERMS.flatMap(({ id, meaning, name, sources, region }) => [
+      ...checkId(id),
+      ...checkText(`${id}.meaning`, meaning, { minLength: 40, maxLength: 210, minSentences: 1, maxSentences: 2 }),
+      ...(name.en && name.vi ? [] : [`${id} has no name`]),
+      ...(region === undefined || isRegionId(region) ? [] : [`${id} links to an unknown region`]),
+      ...sources.flatMap((source) => checkUrl(id, resolveSource(source).url)),
+    ])).toEqual([]);
+  });
+
+  it.each(['en', 'vi'] as const)('writes no form twice (%s)', (language) => {
+    expect(findDuplicates(TERMS.flatMap(({ forms }) => forms[language].map((form) => form.toLowerCase())))).toEqual([]);
+  });
+
+  it('only names lessons that exist', () => {
+    const lessons = lessonScenes.map(({ id }) => id as string);
+    expect(TERMS.flatMap(({ explainedIn }) => explainedIn ?? []).filter((id) => !lessons.includes(id))).toEqual([]);
+  });
+});
+
+describe('finding difficult words', () => {
+  it('returns the whole text in pieces and keeps the letters as they are written', () => {
+    const pieces = createMarker('vi', 'x')('Hành não và cầu não.');
+    expect(pieces.map(({ text }) => text)).toEqual(['Hành não', ' và ', 'cầu não', '.']);
+    expect(pieces.map(({ term }) => term?.id)).toEqual(['medulla', undefined, 'pons', undefined]);
+  });
+
+  it('marks a word once, however many texts follow', () => {
+    expect(marked('en', ['The pons. The pons.', 'Pons and medulla.'])).toEqual(['pons', 'medulla']);
+  });
+
+  it('skips words that the lesson explains itself', () => {
+    expect(marked('en', ['A synapse.'], 'synapse')).toEqual([]);
+    expect(marked('en', ['A synapse.'], 'sleep')).toEqual(['synapse']);
+  });
+
+  it('prefers the longer name', () => {
+    expect(marked('vi', ['Vỏ não hồi đai và vỏ não vận động'])).toEqual(['cingulate-cortex', 'motor-cortex']);
+    expect(marked('vi', ['vùng dưới đồi thị'])).toEqual(['hypothalamus']);
+  });
+
+  it.each([
+    ['vi', 'Hai bán cầu não'],
+    ['vi', 'Nửa não giữa hai khe'],
+    ['vi', 'Yêu cầu não làm việc'],
+    ['vi', 'Vỏ não thị giác'],
+    ['vi', 'Sóng nãox'],
+    ['en', 'The visual cortex responds'],
+    ['en', 'Neocortex, corpontal'],
+    ['en', 'A motor neuron, between two interneurons'],
+    ['vi', 'Neuron vận động'],
+  ] as const)('does not take part of another expression for a term (%s: %s)', (language, text) => {
+    expect(marked(language, [text])).toEqual([]);
+  });
+});
+
+/** Which words are marked in the steps of each lesson. Read the sentence before you add a line: is it really that word? */
+const IN_STEPS: Readonly<Record<string, readonly string[]>> = {
+  'action-potential': ['neuron'],
+  myelin: ['neuron'],
+  glia: ['neuron'],
+  synapse: ['neuron'],
+  'excitation-inhibition': ['neuron'],
+  'ltp-ltd': ['neuron'],
+  'hebbian-stdp': ['neuron'],
+  'neuron-types': ['cerebellum', 'cortex'],
+  neurotransmitters: ['brainstem', 'cortex', 'midbrain', 'pons', 'neuron'],
+  'network-firing': ['cortex', 'neuron'],
+  'dopamine-prediction-error': ['midbrain', 'neuron'],
+  'reflex-arc': ['brainstem', 'cortex'],
+  'touch-pain': ['brainstem', 'cingulate-cortex', 'insula', 'medulla', 'midbrain', 'somatosensory-cortex'],
+  vision: ['primary-visual-cortex'],
+  'hearing-speech': ['brainstem', 'midbrain', 'motor-cortex', 'thalamus'],
+  'hand-movement': ['basal-ganglia', 'brainstem', 'cerebellum', 'medulla', 'midbrain', 'motor-cortex', 'pons', 'prefrontal-cortex', 'somatosensory-cortex', 'thalamus'],
+  'cerebellum-learning': ['basal-ganglia', 'cerebellum', 'medulla', 'motor-cortex', 'pons', 'thalamus', 'neuron'],
+  'memory-formation': ['basal-ganglia', 'cerebellum', 'cortex', 'hippocampus', 'prefrontal-cortex', 'neuron'],
+  'fear-response': ['amygdala', 'brainstem', 'cortex', 'hippocampus', 'hypothalamus', 'prefrontal-cortex'],
+  'attention-decision': ['motor-cortex', 'prefrontal-cortex'],
+  sleep: ['brain-waves', 'brainstem', 'cortex', 'hippocampus', 'hypothalamus', 'rem-sleep', 'neuron'],
+  'brain-lifespan': ['prefrontal-cortex', 'neuron'],
+  'brain-disorders': ['basal-ganglia', 'synapse', 'neuron'],
+};
+
+/** Words that only one language uses: Vietnamese writes "dải vỏ não này" for the strip for touch, and "neuron" where English has "interneurons". */
+const ONLY_IN: Readonly<Record<Language, Readonly<Record<string, readonly string[]>>>> = { en: {}, vi: { 'touch-pain': ['cortex'], 'reflex-arc': ['neuron'] } };
+
+describe('difficult words in the lessons', () => {
+  /** Returns the ids marked in the steps of a lesson, sorted. */
+  const inSteps = (scene: (typeof lessonScenes)[number], language: Language) =>
+    marked(language, scene.phases.map(({ text }) => text[language]), scene.id).sort();
+
+  it.each(['en', 'vi'] as const)('are exactly the expected ones in the steps (%s)', (language) => {
+    const found = lessonScenes.map((scene) => [scene.id, inSteps(scene, language)] as const).filter(([, ids]) => ids.length > 0);
+    const expected = Object.entries(IN_STEPS).map(([id, ids]) => [id, [...ids, ...(ONLY_IN[language][id] ?? [])].sort()]);
+    expect(Object.fromEntries(found)).toEqual(Object.fromEntries(expected));
+  });
+
+  it('can be opened in the lessons where the owner of the site met them', () => {
+    const scenes = Object.fromEntries(lessonScenes.map((scene) => [scene.id, inSteps(scene, 'vi')]));
+    expect(scenes['touch-pain']).toEqual(expect.arrayContaining(['insula', 'cingulate-cortex', 'medulla', 'midbrain']));
+    expect(scenes['hand-movement']).toEqual(expect.arrayContaining(['midbrain', 'pons', 'medulla']));
+    expect(scenes['vision']).toContain('primary-visual-cortex');
+  });
+
+  it.each(ARTICLE_LESSONS)('are the same in both languages of the article of %s', async (id) => {
+    const texts = (await loadArticle(id))!.sections.flatMap(sectionTexts);
+    expect(marked('vi', texts.map(({ vi }) => vi), id).sort()).toEqual(marked('en', texts.map(({ en }) => en), id).sort());
+  });
+});

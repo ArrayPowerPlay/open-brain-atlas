@@ -70,6 +70,32 @@ export const BF_DECISIONS = brainFacts('Decision-Making', 'thinking-sensing-and-
 export const BF_SLEEP_REGULATION = brainFacts('How Is Sleep Regulated?', 'thinking-sensing-and-behaving/sleep/2012/how-is-sleep-regulated');
 export const BF_WHAT_IS_SLEEP = brainFacts('What on Earth Is Sleep?', 'thinking-sensing-and-behaving/sleep/2022/what-on-earth-is-sleep-102522');
 export const BF_SLEEP_MEMORY = brainFacts("The Secret to Memory: A Good Night's Sleep", 'thinking-sensing-and-behaving/sleep/2015/the-secret-to-memory-a-good-nights-sleep');
+export const NHLBI_SLEEP_STAGES: SourceLink = {
+  title: 'How Sleep Works: Sleep Phases and Stages',
+  publisher: 'National Heart, Lung, and Blood Institute (NIH)',
+  url: 'https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep',
+};
+export const REM_SLEEP_CORE = article('REM Sleep at its Core – Circuits, Neurotransmitters, and Pathophysiology', 'Frontiers in Neurology (Fraigne et al., 2015)', 4448509);
+export const FUNCTIONS_OF_SLEEP = article('The functions of sleep: A cognitive neuroscience perspective', 'PNAS (Simon et al., 2022)', 9636951);
+export const DREAMS_AND_SENSES = article('Influencing dreams through sensory stimulation: A systematic review', 'Sleep Medicine Reviews (Salvesen et al., 2024)', 11009489);
+export const DREAMING_HOT_ZONE: SourceLink = {
+  title: 'Research shows “hot zone” that’s active during dreaming',
+  publisher: 'University of Wisconsin–Madison',
+  url: 'https://news.wisc.edu/research-shows-hot-zone-thats-active-during-dreaming/',
+};
+export const NEURAL_CORRELATES_OF_DREAMING = article('The neural correlates of dreaming', 'Nature Neuroscience (Siclari et al., 2017)', 5462120);
+export const BRAIN_CLEARANCE = article('Brain clearance is reduced during sleep and anesthesia', 'Nature Neuroscience (Miao et al., 2024)', 11156584);
+export const TMR_META_ANALYSIS = article('Promoting memory consolidation during sleep: A meta-analysis of targeted memory reactivation', 'Psychological Bulletin (Hu et al., 2020)', 7144680);
+export const ODOR_CUES: SourceLink = {
+  title: 'Odor cues during slow-wave sleep prompt declarative memory consolidation',
+  publisher: 'Science (Rasch et al., 2007), abstract',
+  url: 'https://doi.org/10.1126/science.1138581',
+};
+export const SLEEP_MEMORY_ROBUST: SourceLink = {
+  title: 'How robust are sleep-mediated memory benefits?',
+  publisher: 'Current Opinion in Neurobiology (Cordi & Rasch, 2021), abstract',
+  url: 'https://doi.org/10.1016/j.conb.2020.06.002',
+};
 export const BF_AGEING = brainFacts('How the Brain Changes With Age', 'thinking-sensing-and-behaving/aging/2019/how-the-brain-changes-with-age-083019');
 export const BF_PLASTIC_BRAIN = brainFacts('The Plastic Brain', 'thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-plastic-brain-092719');
 export const BF_TEEN_BRAIN = brainFacts('The Teen Brain in a Grown-Up World', 'thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-teen-brain-in-a-grown-up-world-041919');

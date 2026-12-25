@@ -1,5 +1,5 @@
 /**
- * One open scene: where it stands among the others, its player, its notes, and the ways to its neighbours.
+ * One open scene: where it stands among the others, its player, its article, its notes, and the ways to its neighbours.
  */
 import { useState } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
@@ -8,6 +8,7 @@ import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
 import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { ArticleSection } from '../article/ArticleSection.tsx';
 import { consumeResumeTime } from '../pathway/pathwayState.ts';
 import { ScenePlayer } from '../player/ScenePlayer.tsx';
 import { chapterCheckHref, sceneHref } from '../sceneHref.ts';
@@ -120,6 +121,7 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
           initialTime={initialTime}
           onSpeedChange={onSpeedChange}
         />
+        <ArticleSection scene={scene} />
         <SceneNotes scene={scene} />
         {position === chapter.scenes.length && hasChapterCheck(chapter.id) && (
           <section className={styles.checkInvite} aria-label={t('lessons.check.inviteTitle', { number: chapterNumber })}>

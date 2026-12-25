@@ -1,0 +1,111 @@
+/* Styles for TermButton. */
+
+/* Looks like the text around it, apart from the dotted line. */
+.word {
+  position: relative;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--color-accent) 2px;
+  text-underline-offset: 0.28em;
+  cursor: help;
+}
+
+/* A larger area for fingers. It takes no room in the text. */
+.word::after {
+  position: absolute;
+  inset: -0.6rem -0.375rem;
+  content: '';
+}
+
+.word:hover,
+.word[aria-expanded='true'] {
+  color: var(--color-accent);
+}
+
+.card {
+  position: absolute;
+  inset: auto;
+  overflow: auto;
+  width: min(21rem, 100vw - 2 * var(--space-3));
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  overscroll-behavior: contain;
+}
+
+.card:popover-open {
+  /* Out of sight until it has its place. */
+  opacity: 0;
+}
+
+.card[data-open='true'] {
+  opacity: 1;
+  animation: appear var(--duration-fast) var(--ease);
+}
+
+/* The whole card is new on the screen; a ring around it would add nothing. */
+.card:focus {
+  outline: none;
+}
+
+.name {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+}
+
+.name span {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.region {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-weight: var(--weight-medium);
+}
+
+.sources {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.region + .sources {
+  margin-top: 0;
+}
+
+.sources ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources a {
+  color: inherit;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

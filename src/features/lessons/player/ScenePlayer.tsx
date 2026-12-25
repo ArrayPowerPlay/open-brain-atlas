@@ -31,12 +31,41 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
     return created;
   });
 
+  const player = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  /** True while the player is scrolled out of sight. */
+  const away = useRef(false);
+  /** True if the scene should go on when the player comes back into sight. */
+  const goOn = useRef(false);
+
   /** Starts the scene with its first picture. Later pictures change nothing. */
   const start = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    clock.play();
+    if (away.current) goOn.current = true;
+    else clock.play();
+  }, [clock]);
+
+  /** Holds the scene while a word is explained, or its step would be gone. Also keeps it from starting under the open card. */
+  const hold = useCallback(() => {
+    started.current = true;
+    clock.pause();
+  }, [clock]);
+
+  // While the visitor reads further down, the scene waits: nothing is missed, and drawing it unseen would make the page jerky.
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      away.current = !entries.at(-1)!.isIntersecting;
+      if (away.current && clock.isPlaying()) {
+        goOn.current = true;
+        clock.pause();
+      } else if (!away.current && goOn.current) {
+        goOn.current = false;
+        clock.play();
+      }
+    });
+    observer.observe(player.current!);
+    return () => observer.disconnect();
   }, [clock]);
 
   useEffect(() => {
@@ -68,10 +97,10 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
   }, [clock, scene]);
 
   return (
-    <div className={styles.player}>
+    <div ref={player} className={styles.player}>
       <Stage clock={clock} scene={scene} drawing={drawing} onReady={start} />
       <Controls clock={clock} scene={scene} onSpeedChange={onSpeedChange} />
-      <Caption clock={clock} scene={scene} />
+      <Caption clock={clock} scene={scene} onOpenWord={hold} />
     </div>
   );
 }

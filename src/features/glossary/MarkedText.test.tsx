@@ -1,0 +1,94 @@
+/**
+ * Tests for difficult words in a text: opening and closing the meaning, focus, and the text itself.
+ * jsdom has no popovers; tests/unit/setup.ts stands in for them, and tests/e2e/reading.spec.ts repeats this in a browser.
+ */
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMarker } from '../../data/glossary/index.ts';
+import { MarkedText } from './MarkedText.tsx';
+
+const TEXT = 'It runs (through the pons, the medulla) and on to the cortex.';
+
+/** Shows the text with a control after it. */
+function show(text = TEXT, onOpen?: () => void) {
+  return render(
+    <>
+      <p data-testid="text">
+        <MarkedText pieces={createMarker('en', 'any')(text)} onOpen={onOpen} />
+      </p>
+      <button type="button">Elsewhere</button>
+    </>,
+  );
+}
+
+const word = (name: string) => screen.getByRole('button', { name });
+/** The open card. Its attribute comes from the component, so this also tests that it knows. */
+const openCard = () => document.querySelector<HTMLElement>('[role="dialog"][data-open="true"]');
+
+beforeEach(() => localStorage.clear());
+
+describe('MarkedText', () => {
+  it.each([TEXT, 'Pons/medulla', 'pons', '“Pons”, medulla.', 'No such word here.'])('keeps the text as it is: %s', (text) => {
+    show(text);
+    expect(screen.getByTestId('text')).toHaveTextContent(text, { normalizeWhitespace: false });
+  });
+
+  it('keeps punctuation on the line of its word', () => {
+    show();
+    expect(word('pons').parentElement).toHaveTextContent(/^pons,$/);
+    expect(word('medulla').parentElement).toHaveTextContent(/^medulla\)$/);
+  });
+
+  it('opens the meaning with a link to the region, and closes it with a second press', async () => {
+    const onOpen = vi.fn();
+    show(TEXT, onOpen);
+    expect(word('pons')).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(word('pons'));
+    expect(word('pons')).toHaveAttribute('aria-expanded', 'true');
+    expect(openCard()).toHaveFocus();
+    expect(openCard()).toHaveAccessibleName('Pons');
+    expect(openCard()).toHaveAccessibleDescription(/middle part of the brainstem/);
+    expect(openCard()!.querySelector('a[href^="#"]')).toHaveAttribute('href', '#/region/pons');
+    expect(onOpen).toHaveBeenCalledOnce();
+    await userEvent.click(word('pons'));
+    expect(openCard()).toBeNull();
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it('has no link to a region for a word that is not one region', async () => {
+    show();
+    await userEvent.click(word('cortex'));
+    expect(openCard()!.querySelector('a[href^="#"]')).toBeNull();
+  });
+
+  it.each(['{Enter}', ' '])('opens with the key "%s" and gives the focus back on Escape', async (key) => {
+    show();
+    word('medulla').focus();
+    await userEvent.keyboard(key);
+    expect(openCard()).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    expect(openCard()).toBeNull();
+    expect(word('medulla')).toHaveFocus();
+  });
+
+  it('closes on a press elsewhere, and leaves the focus on the control that was pressed', async () => {
+    show();
+    await userEvent.click(word('pons'));
+    await userEvent.click(screen.getByRole('button', { name: 'Elsewhere' }));
+    expect(openCard()).toBeNull();
+    expect(screen.getByRole('button', { name: 'Elsewhere' })).toHaveFocus();
+    await userEvent.click(word('pons'));
+    await userEvent.click(screen.getByTestId('text'));
+    expect(openCard()).toBeNull();
+    expect(word('pons')).toHaveFocus();
+  });
+
+  it('shows one meaning at a time', async () => {
+    show();
+    await userEvent.click(word('pons'));
+    await userEvent.click(word('medulla'));
+    expect(openCard()).toHaveAccessibleName('Medulla');
+    expect(document.querySelectorAll('[data-open="true"]')).toHaveLength(1);
+  });
+});

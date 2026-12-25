@@ -1,0 +1,182 @@
+/* Styles for ArticleSection: one calm column of text, with a list of its parts beside it on wide screens. */
+
+.article {
+  /* About 65 characters a line at the size of the text. */
+  --reading-width: 38rem;
+
+  margin-top: var(--space-8);
+}
+
+/* A quiet label: the titles of the sections below are the ones to read. */
+.article h2 {
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+}
+
+.placeholder {
+  min-height: 100vh;
+}
+
+.text {
+  max-width: var(--reading-width);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+}
+
+.minutes {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.text section {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.text section + section {
+  margin-top: var(--space-8);
+}
+
+.text h3 {
+  font-size: var(--text-xl);
+}
+
+/* It only takes the focus from the list of parts, which has just scrolled to it. */
+.text h3:focus {
+  outline: none;
+}
+
+.box {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--glass-rim) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--glow-primary) 7%, var(--color-surface));
+}
+
+.boxTitle {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.list strong {
+  font-weight: var(--weight-semibold);
+}
+
+.sources {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.sources summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  list-style: none;
+  cursor: pointer;
+}
+
+.sources summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources summary:hover {
+  color: var(--color-text);
+}
+
+.sources summary svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: rotate var(--duration-fast) var(--ease);
+}
+
+.sources[open] summary svg {
+  rotate: 180deg;
+}
+
+.sources ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+}
+
+.sources li span:last-child {
+  display: block;
+}
+
+.contents {
+  display: none;
+}
+
+@media (width >= 72rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, var(--reading-width)) minmax(0, 15rem);
+    gap: var(--space-8);
+  }
+
+  .contents {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    display: block;
+    align-self: start;
+    margin-top: var(--space-8);
+    font-size: var(--text-sm);
+  }
+
+  .contents p {
+    font-weight: var(--weight-semibold);
+  }
+
+  .contents ol {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    border-left: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .contents button {
+    width: 100%;
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    color: var(--color-text-muted);
+    background: none;
+    font: inherit;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .contents button:hover {
+    color: var(--color-text);
+  }
+}
+
+/* Phones held sideways: the page is a grid there, see ../scene-page/ScenePage.module.css. */
+@media (height <= 500px) and (width >= 35rem) {
+  .article {
+    grid-column: 1 / -1;
+  }
+}

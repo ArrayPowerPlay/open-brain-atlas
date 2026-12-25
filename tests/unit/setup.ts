@@ -19,6 +19,57 @@ window.ResizeObserver ??= class {
   disconnect() {}
 };
 
+/** jsdom has no layout, so nothing ever scrolls out of sight. */
+window.IntersectionObserver ??= class {
+  /** Does nothing. */
+  observe() {}
+  /** Does nothing. */
+  disconnect() {}
+} as unknown as typeof IntersectionObserver;
+
+/**
+ * jsdom has no popovers. This stand-in covers what the site uses: `popovertarget` buttons, one open popover at a time that
+ * closes on Escape or a press elsewhere, and the `toggle` event. How it looks and where it stands is tested in the browser.
+ */
+if (!('showPopover' in HTMLElement.prototype)) {
+  const TOGGLE = 'data-popover-open';
+  const current = () => document.querySelector<HTMLElement>(`[${TOGGLE}]`);
+
+  /** Opens or closes a popover and reports it. */
+  const setOpen = (popover: HTMLElement, open: boolean) => {
+    if (popover.hasAttribute(TOGGLE) === open) return;
+    popover.toggleAttribute(TOGGLE, open);
+    // The style sheet of jsdom hides every popover, open or not.
+    popover.style.display = open ? 'block' : '';
+    // Browsers report it a moment later, too, when the focus has settled.
+    queueMicrotask(() => popover.dispatchEvent(Object.assign(new Event('toggle'), { newState: open ? 'open' : 'closed' })));
+  };
+
+  Object.assign(HTMLElement.prototype, {
+    /** Closes any other popover first. */
+    showPopover(this: HTMLElement) {
+      const other = current();
+      if (other && other !== this) setOpen(other, false);
+      setOpen(this, true);
+    },
+    /** Does nothing if it is closed. */
+    hidePopover(this: HTMLElement) {
+      setOpen(this, false);
+    },
+  });
+  document.addEventListener('click', ({ target }) => {
+    const pressed = target as Element;
+    const id = pressed.closest('[popovertarget]')?.getAttribute('popovertarget');
+    const popover = id ? document.getElementById(id) : null;
+    const open = current();
+    if (popover) popover[popover === open ? 'hidePopover' : 'showPopover']();
+    else if (open && !open.contains(pressed)) open.hidePopover();
+  });
+  document.addEventListener('keydown', ({ key }) => {
+    if (key === 'Escape') current()?.hidePopover();
+  });
+}
+
 afterEach(() => {
   cleanup();
 });

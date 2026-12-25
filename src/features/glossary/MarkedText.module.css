@@ -1,0 +1,5 @@
+/* Styles for MarkedText. */
+
+.word {
+  white-space: nowrap;
+}

@@ -21,7 +21,12 @@ const LOADERS: Readonly<Record<string, () => Promise<LessonArticle>>> = {
   'hearing-speech': () => import('./hearing-speech.ts').then(({ article }) => article),
   'hand-movement': () => import('./hand-movement.ts').then(({ article }) => article),
   'cerebellum-learning': () => import('./cerebellum-learning.ts').then(({ article }) => article),
+  'memory-formation': () => import('./memory-formation.ts').then(({ article }) => article),
+  'fear-response': () => import('./fear-response.ts').then(({ article }) => article),
+  'attention-decision': () => import('./attention-decision.ts').then(({ article }) => article),
   sleep: () => import('./sleep.ts').then(({ article }) => article),
+  'brain-lifespan': () => import('./brain-lifespan.ts').then(({ article }) => article),
+  'brain-disorders': () => import('./brain-disorders.ts').then(({ article }) => article),
 };
 
 /** Lessons that have an article. */

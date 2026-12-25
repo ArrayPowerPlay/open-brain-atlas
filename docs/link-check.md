@@ -670,3 +670,82 @@ BrainFacts về mạng thần kinh và UTHealth 1.13: đã ghi ở mục bài đ
 | Milner 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5380689/> | Tóm tắt và các đoạn về bệnh nhân D.F. | Bàn tay biết, điều chưa chắc |
 | Roelfsema 2023 | <https://doi.org/10.1016/j.neuron.2023.03.016> | Chỉ tóm tắt (qua Europe PMC) | Điều chưa chắc |
 | Gardner và cộng sự 2026 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13581216/> | Tóm tắt và vài đoạn mở đầu | Điều chưa chắc |
+## Nguồn của bài đọc `memory-formation` (2026-12-25)
+
+Bài trên PMC đọc qua Europe PMC. Các bài không mở tự do chỉ đọc tóm tắt, và bài viết chỉ dùng điều tóm tắt nói.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| UTHealth 4.7 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter07.html> | Từ đầu tới hết phần các chất và gen liên quan tới nhớ lâu | Tấm ảnh bị xé nhỏ, H.M., sên biển |
+| BrainFacts, bệnh nhân H.M. | <https://www.brainfacts.org/in-the-lab/tools-and-techniques/2018/the-curious-case-of-patient-hm-082818> | Trọn bài | H.M. |
+| Hirst và cộng sự 2015 | <https://doi.org/10.1037/xge0000055> | Chỉ tóm tắt | Tin chắc mà vẫn sai |
+| Loftus 1997 (Scientific American) | <https://staff.washington.edu/eloftus/Articles/sciam.htm> | Từ đầu tới phần tưởng tượng làm tăng niềm tin | Biển báo |
+| Roediger & Karpicke 2006 | <https://doi.org/10.1111/j.1467-9280.2006.01693.x> | Chỉ tóm tắt | Tự nhớ lại |
+| Moscovitch & Gilboa 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9720899/> | Tóm tắt, mở đầu và các đoạn về ký ức lâu năm | Điều còn tranh luận |
+| Nader và cộng sự 2000 (Nature) | <https://doi.org/10.1038/35021052> | Chỉ tóm tắt | Điều còn tranh luận |
+| Stemerding và cộng sự 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8831535/> | Tóm tắt và phần mở đầu | Điều còn tranh luận |
+
+## Nguồn của bài đọc `fear-response` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| UTHealth 4.6 | <https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html> | Trọn phần chữ | Cái ống nước, bốn màu và tiếng còi |
+| BrainFacts, stress | <https://www.brainfacts.org/brain-anatomy-and-function/body-systems/2022/stress-the-brain-and-body-102822> | Trọn bài | Máu dồn đi đâu |
+| Bechara và cộng sự 1995 (Science) | <https://doi.org/10.1126/science.7652558> | Chỉ tóm tắt | Bốn màu và tiếng còi |
+| Feinstein và cộng sự 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3030206/> | Chỉ tóm tắt (Europe PMC trả lỗi 500 cho toàn văn) | SM |
+| Feinstein và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3739474/> | Từ đầu tới hết phần bàn luận và phần lớn cách làm | SM và khí carbonic |
+| Pessoa & Adolphs 2010 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3025529/> | Chỉ tóm tắt (toàn văn lỗi 500) | Chuyện còn chưa rõ |
+| Méndez-Bértolo và cộng sự 2016 | <https://doi.org/10.1038/nn.4324> | Chỉ tóm tắt | Chuyện còn chưa rõ |
+| LeDoux 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3939902/> | Chỉ tóm tắt (toàn văn lỗi 500) | Chuyện còn chưa rõ |
+
+Bài BrainFacts "How Fear Responses Shape Our Actions" cũng được mở lại nhưng không dùng cho bài này, vì có lỗi về cortisol (xem `docs/lessons-plan.md`, 4.2).
+
+## Nguồn của bài đọc `attention-decision` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, chú ý | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2022/attention-and-focus-082922> | Trọn bài | Khỉ đột |
+| Simons 2010 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3563049/> | Phần chính của bài | Khỉ đột |
+| Drew và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612/> | Chỉ tóm tắt (toàn văn lỗi 500) | Khỉ đột |
+| Wood & Cowan 1995 | <https://doi.org/10.1037/0278-7393.21.1.255> | Chỉ tóm tắt, qua Europe PMC (trang của APA chặn truy cập tự động) | Tên mình |
+| Dux và cộng sự 2006 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2527865/> | Chỉ tóm tắt (toàn văn lỗi 500) | Hai việc cùng lúc |
+| Garner & Dux 2015 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4655506/> | Chỉ tóm tắt | Hai việc cùng lúc |
+| Simons và cộng sự 2016 (đã có trong tab Tài liệu) | <https://www.psychologicalscience.org/publications/brain-training.html> | Chỉ tóm tắt, qua Europe PMC | Hai việc cùng lúc |
+| Shadlen & Newsome 2001 | <https://doi.org/10.1152/jn.2001.86.4.1916> | Chỉ tóm tắt | Quyết định lớn dần lên |
+| BrainFacts, ra quyết định | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2023/decision-making> | Trọn bài | Quyết định lớn dần lên |
+| Watts và cộng sự 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075/> | Chỉ tóm tắt (toàn văn lỗi 500) | Viên kẹo |
+| Michaelson & Munakata 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7197218/> | Chỉ tóm tắt (toàn văn lỗi 500) | Viên kẹo |
+| Sperber và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11581930/> | Chỉ tóm tắt | Viên kẹo |
+| Kidd và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3730121/> | Chỉ tóm tắt (toàn văn lỗi 500) | Viên kẹo |
+| University of Rochester 2012 | <https://rochester.edu/news/email.php?refno=4622> | Trọn thông cáo | Viên kẹo: 12 phút và 3 phút |
+
+## Nguồn của bài đọc `brain-lifespan` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| National Eye Institute, dự án Prakash | <https://www.nei.nih.gov/about/our-impact/nei-research-initiatives/international-vision-research/project-prakash-enlightens-our-understanding-vision> | Gần trọn bài | Học nhìn |
+| BrainFacts, não tuổi teen | <https://www.brainfacts.org/thinking-sensing-and-behaving/childhood-and-adolescence/2019/the-teen-brain-in-a-grown-up-world-041919> | Trọn bài | Đèn vàng |
+| Woollett & Maguire 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/> | Gần trọn bài | Taxi London |
+| Hartshorne & Germine 2015 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/> | Chỉ tóm tắt (toàn văn lỗi 500) | Nhiều đỉnh cao |
+| MIT News 2015 | <https://news.mit.edu/2015/brain-peaks-at-different-ages-0306> | Phần lớn bài | Nhiều đỉnh cao |
+| BrainFacts, não lớn lúc nào | <https://www.brainfacts.org/thinking-sensing-and-behaving/aging/2018/when-the-brain-starts-adulting-112018> | Trọn bài | Nhiều đỉnh cao, não lớn hẳn |
+| BrainFacts, não khi có tuổi | <https://www.brainfacts.org/thinking-sensing-and-behaving/aging/2019/how-the-brain-changes-with-age-083019> | Trọn bài | Nhiều đỉnh cao, neuron mới |
+| Mousley và cộng sự 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12647875/> | Tóm tắt, mở đầu, một phần bàn luận và phần hạn chế | Não lớn hẳn lúc nào |
+| Sorrells và cộng sự 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6179355/> | Chỉ tóm tắt | Neuron mới |
+| Moreno-Jiménez và cộng sự 2019 | <https://doi.org/10.1038/s41591-019-0375-9> | Chỉ tóm tắt | Neuron mới |
+| Dumitru và cộng sự 2025 | <https://doi.org/10.1126/science.adu9575> | Chỉ tóm tắt, qua Europe PMC | Neuron mới |
+
+## Nguồn của bài đọc `brain-disorders` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| NHLBI, đột quỵ là gì | <https://www.nhlbi.nih.gov/health/stroke> | Trọn trang | Con đường bị chặn |
+| BrainFacts, các loại đột quỵ | <https://www.brainfacts.org/diseases-and-disorders/injury/2018/what-are-the-different-types-of-stroke-and-how-do-they-affect-the-brain-111918> | Trọn bài | Con đường bị chặn, đường vòng, còn đi tìm |
+| Salaudeen và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10968326/> | Tóm tắt và phần mở đầu | Vùng quanh ổ đột quỵ |
+| Hippius & Neundörfer 2003 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3181715/> | Từ đầu tới đoạn bệnh được đặt tên | Bà Auguste |
+| BrainFacts, bệnh Alzheimer | <https://www.brainfacts.org/diseases-and-disorders/neurodegenerative-disorders/2012/alzheimers-disease> | Trọn phần chính | Bà Auguste, còn đi tìm |
+| Guzmán-Vélez và cộng sự 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4175156/> | Chỉ tóm tắt (toàn văn lỗi 500) | Cảm xúc vẫn ở lại |
+| James Parkinson 1817 (Project Gutenberg) | <https://www.gutenberg.org/ebooks/23777> | Lời tựa, định nghĩa, các ca I–VI | Vị bác sĩ quan sát |
+| University of Bristol 2017 | <https://www.bristol.ac.uk/news/2017/april/james-parkinson.html> | Trọn bài | Vị bác sĩ quan sát |
+| BrainFacts, bệnh Parkinson | <https://www.brainfacts.org/diseases-and-disorders/neurodegenerative-disorders/2012/parkinsons-disease> | Trọn phần chính | Parkinson, còn đi tìm |
+| UTHealth 3.6 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter06.html> | Các đoạn về hạch nền và bệnh Parkinson | Chiếc phanh, còn đi tìm |

@@ -612,3 +612,168 @@ export const BINDING_UNSOLVED = article(
   'PLoS Computational Biology (Gardner et al., 2026)',
   13581216,
 );
+/* Articles: memory-formation */
+export const FLASHBULB_MEMORIES: SourceLink = {
+  title: 'A ten-year follow-up of a study of memory for the attack of September 11, 2001: Flashbulb memories and memories for flashbulb events',
+  publisher: 'Journal of Experimental Psychology: General (Hirst et al., 2015)',
+  url: 'https://doi.org/10.1037/xge0000055',
+};
+export const FALSE_MEMORIES: SourceLink = {
+  title: 'Creating False Memories',
+  publisher: 'Scientific American (Loftus, 1997), on the author’s university page',
+  url: 'https://staff.washington.edu/eloftus/Articles/sciam.htm',
+};
+export const TEST_ENHANCED_LEARNING: SourceLink = {
+  title: 'Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention',
+  publisher: 'Psychological Science (Roediger & Karpicke, 2006)',
+  url: 'https://doi.org/10.1111/j.1467-9280.2006.01693.x',
+};
+export const SYSTEMS_CONSOLIDATION = article(
+  'Has the concept of systems consolidation outlived its usefulness? Identification and evaluation of premises underlying systems consolidation',
+  'Faculty Reviews (Moscovitch & Gilboa, 2022)',
+  9720899,
+);
+export const RECONSOLIDATION_IN_RATS: SourceLink = {
+  title: 'Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval',
+  publisher: 'Nature (Nader et al., 2000)',
+  url: 'https://doi.org/10.1038/35021052',
+};
+export const RECONSOLIDATION_REPLICATION = article(
+  'Demarcating the boundary conditions of memory reconsolidation: An unsuccessful replication',
+  'Scientific Reports (Stemerding et al., 2022)',
+  8831535,
+);
+
+/* Articles: fear-response */
+export const HORN_AND_COLOURS: SourceLink = {
+  title: 'Double dissociation of conditioning and declarative knowledge relative to the amygdala and hippocampus in humans',
+  publisher: 'Science (Bechara et al., 1995)',
+  url: 'https://doi.org/10.1126/science.7652558',
+};
+export const FEARLESS_PATIENT = article('The human amygdala and the induction and experience of fear', 'Current Biology (Feinstein et al., 2011)', 3030206);
+export const PANIC_WITHOUT_AMYGDALA = article('Fear and panic in humans with bilateral amygdala damage', 'Nature Neuroscience (Feinstein et al., 2013)', 3739474);
+export const AMYGDALA_MANY_ROADS = article(
+  'Emotion processing and the amygdala: from a ‘low road’ to ‘many roads’ of evaluating biological significance',
+  'Nature Reviews Neuroscience (Pessoa & Adolphs, 2010)',
+  3025529,
+);
+export const FAST_AMYGDALA_PATHWAY: SourceLink = {
+  title: 'A fast pathway for fear in human amygdala',
+  publisher: 'Nature Neuroscience (Méndez-Bértolo et al., 2016)',
+  url: 'https://doi.org/10.1038/nn.4324',
+};
+export const COMING_TO_TERMS_WITH_FEAR = article('Coming to terms with fear', 'PNAS (LeDoux, 2014)', 3939902);
+
+/* Articles: attention-decision */
+export const GORILLA_AGAIN = article(
+  'Monkeying around with the gorillas in our midst: familiarity with an inattentional-blindness task does not improve the detection of unexpected events',
+  'i-Perception (Simons, 2010)',
+  3563049,
+);
+export const GORILLA_RADIOLOGISTS = article(
+  'The invisible gorilla strikes again: Sustained inattentional blindness in expert observers',
+  'Psychological Science (Drew et al., 2013)',
+  3964612,
+);
+export const OWN_NAME: SourceLink = {
+  title: 'The cocktail party phenomenon revisited: How frequent are attention shifts to one’s name in an irrelevant auditory channel?',
+  publisher: 'Journal of Experimental Psychology: Learning, Memory, and Cognition (Wood & Cowan, 1995)',
+  url: 'https://doi.org/10.1037/0278-7393.21.1.255',
+};
+export const TWO_TASKS_BOTTLENECK = article('Isolation of a central bottleneck of information processing with time-resolved fMRI', 'Neuron (Dux et al., 2006)', 2527865);
+export const MULTITASKING_TRAINING = article(
+  'Training conquers multitasking costs by dividing task representations in the frontoparietal-subcortical system',
+  'PNAS (Garner & Dux, 2015)',
+  4655506,
+);
+export const MOVING_DOTS: SourceLink = {
+  title: 'Neural basis of a perceptual decision in the parietal cortex (area LIP) of the rhesus monkey',
+  publisher: 'Journal of Neurophysiology (Shadlen & Newsome, 2001)',
+  url: 'https://doi.org/10.1152/jn.2001.86.4.1916',
+};
+export const MARSHMALLOW_REPLICATION = article(
+  'Revisiting the Marshmallow Test: A Conceptual Replication Investigating Links Between Early Delay of Gratification and Later Outcomes',
+  'Psychological Science (Watts et al., 2018)',
+  6050075,
+);
+export const MARSHMALLOW_SAME_DATA = article(
+  'Same Data Set, Different Conclusions: Preschool Delay of Gratification Predicts Later Behavioral Outcomes in a Preregistered Study',
+  'Psychological Science (Michaelson & Munakata, 2020)',
+  7197218,
+);
+export const MARSHMALLOW_ADULTS = article(
+  'Delay of gratification and adult outcomes: The Marshmallow Test does not reliably predict adult functioning',
+  'Child Development (Sperber et al., 2024)',
+  11581930,
+);
+export const RATIONAL_SNACKING = article(
+  'Rational snacking: Young children’s decision-making on the marshmallow task is moderated by beliefs about environmental reliability',
+  'Cognition (Kidd et al., 2013)',
+  3730121,
+);
+export const MARSHMALLOW_TRUST: SourceLink = {
+  title: 'The Marshmallow Study Revisited',
+  publisher: 'University of Rochester (2012)',
+  url: 'https://rochester.edu/news/email.php?refno=4622',
+};
+
+/* Articles: brain-lifespan */
+export const PROJECT_PRAKASH: SourceLink = {
+  title: 'Project Prakash Enlightens Our Understanding of Vision',
+  publisher: 'National Eye Institute (NIH)',
+  url: 'https://www.nei.nih.gov/about/our-impact/nei-research-initiatives/international-vision-research/project-prakash-enlightens-our-understanding-vision',
+};
+export const TAXI_TRAINEES = article(
+  'Acquiring “the Knowledge” of London’s Layout Drives Structural Brain Changes',
+  'Current Biology (Woollett & Maguire, 2011)',
+  3268356,
+);
+export const COGNITIVE_PEAKS = article(
+  'When does cognitive functioning peak? The asynchronous rise and fall of different cognitive abilities across the life span',
+  'Psychological Science (Hartshorne & Germine, 2015)',
+  4441622,
+);
+export const MIT_COGNITIVE_PEAKS: SourceLink = {
+  title: 'The rise and fall of cognitive skills',
+  publisher: 'MIT News (2015)',
+  url: 'https://news.mit.edu/2015/brain-peaks-at-different-ages-0306',
+};
+export const BF_BRAIN_ADULTING = brainFacts('When the Brain Starts Adulting', 'thinking-sensing-and-behaving/aging/2018/when-the-brain-starts-adulting-112018');
+export const BRAIN_TURNING_POINTS = article('Topological turning points across the human lifespan', 'Nature Communications (Mousley et al., 2025)', 12647875);
+export const NO_NEW_NEURONS_IN_ADULTS = article(
+  'Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults',
+  'Nature (Sorrells et al., 2018)',
+  6179355,
+);
+export const NEW_NEURONS_IN_ADULTS: SourceLink = {
+  title: 'Adult hippocampal neurogenesis is abundant in neurologically healthy subjects and drops sharply in patients with Alzheimer’s disease',
+  publisher: 'Nature Medicine (Moreno-Jiménez et al., 2019)',
+  url: 'https://doi.org/10.1038/s41591-019-0375-9',
+};
+export const DIVIDING_CELLS_IN_ADULTS: SourceLink = {
+  title: 'Identification of proliferating neural progenitors in the adult human hippocampus',
+  publisher: 'Science (Dumitru et al., 2025)',
+  url: 'https://doi.org/10.1126/science.adu9575',
+};
+
+/* Articles: brain-disorders */
+export const DISCOVERY_OF_ALZHEIMERS = article(
+  'The discovery of Alzheimer’s disease',
+  'Dialogues in Clinical Neuroscience (Hippius & Neundörfer, 2003)',
+  3181715,
+);
+export const FEELINGS_WITHOUT_MEMORY = article(
+  'Feelings without memory in Alzheimer disease',
+  'Cognitive and Behavioral Neurology (Guzmán-Vélez et al., 2014)',
+  4175156,
+);
+export const SHAKING_PALSY: SourceLink = {
+  title: 'An Essay on the Shaking Palsy',
+  publisher: 'James Parkinson, 1817 (Project Gutenberg)',
+  url: 'https://www.gutenberg.org/ebooks/23777',
+};
+export const JAMES_PARKINSON: SourceLink = {
+  title: 'The Enlightened Mr Parkinson',
+  publisher: 'University of Bristol (2017)',
+  url: 'https://www.bristol.ac.uk/news/2017/april/james-parkinson.html',
+};

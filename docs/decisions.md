@@ -471,4 +471,4 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Từ khó được tự dò theo một danh sách chung** (`src/data/glossary/`), không phải đánh dấu tay trong câu chữ. Một test ghi rõ từ nào được gạch chân ở từng bài.
 - **Khung hình và bài đọc đánh dấu riêng**, mỗi nơi chỉ ở lần gặp đầu tiên. Từ được giải thích ngay tại chỗ thì khai `explainedIn` để không gạch.
 - **Khung nghĩa dùng popover có sẵn của trình duyệt**, không thêm thư viện. Mở nghĩa trong lúc cảnh đang chạy thì cảnh tạm dừng và không tự chạy lại, để người xem không bị mất bước.
-- **Cảnh 3D tạm dừng khi cả khung hình khuất màn hình** và chạy tiếp khi quay lại. Trước đó cảnh vẫn vẽ ngầm lúc người xem đọc bài bên dưới, làm trang chậm.
+- **Cảnh 3D tạm dừng khi cả khung hình khuất màn hình** và chạy tiếp khi quay lại. Trước đó cảnh vẫn vẽ ngầm lúc người xem đọc bài bên dưới, làm trang chậm. Theo dõi từng phần của khung hình chứ không theo dõi cả khung: khi điện thoại xoay ngang, khung là `display: contents` nên không có kích thước, và trình duyệt luôn coi nó là khuất.

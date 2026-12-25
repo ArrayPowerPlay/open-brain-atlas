@@ -33,7 +33,7 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
 
   const player = useRef<HTMLDivElement>(null);
   const started = useRef(false);
-  /** True while the player is scrolled out of sight. */
+  /** True while every part of the player is scrolled out of sight. */
   const away = useRef(false);
   /** True if the scene should go on when the player comes back into sight. */
   const goOn = useRef(false);
@@ -54,8 +54,11 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
 
   // While the visitor reads further down, the scene waits: nothing is missed, and drawing it unseen would make the page jerky.
   useEffect(() => {
+    // Its parts are watched, not the player: on phones held sideways it has no box of its own (see ScenePlayer.module.css).
+    const inSight = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
-      away.current = !entries.at(-1)!.isIntersecting;
+      for (const { target, isIntersecting } of entries) inSight[isIntersecting ? 'add' : 'delete'](target);
+      away.current = inSight.size === 0;
       if (away.current && clock.isPlaying()) {
         goOn.current = true;
         clock.pause();
@@ -64,8 +67,17 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
         clock.play();
       }
     });
-    observer.observe(player.current!);
-    return () => observer.disconnect();
+    const parts = player.current!;
+    /** Watches every part. Those already watched stay as they are. */
+    const watch = () => [...parts.children].forEach((part) => observer.observe(part));
+    watch();
+    // The picture is replaced when the 3D stage fails.
+    const replaced = new MutationObserver(watch);
+    replaced.observe(parts, { childList: true });
+    return () => {
+      replaced.disconnect();
+      observer.disconnect();
+    };
   }, [clock]);
 
   useEffect(() => {

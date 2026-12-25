@@ -93,6 +93,29 @@ test('the scene waits while the reader is down in the article, and goes on when 
   await expect(pause).toBeVisible();
 });
 
+/** A phone held sideways and upright. */
+const SIDEWAYS = { width: 844, height: 390 };
+const UPRIGHT = { width: 390, height: 844 };
+
+for (const [name, first, turned] of [
+  ['held sideways', SIDEWAYS, SIDEWAYS],
+  ['turned sideways', UPRIGHT, SIDEWAYS],
+  ['turned upright', SIDEWAYS, UPRIGHT],
+] as const) {
+  test(`the scene starts, waits and goes on in the same way on a phone ${name}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Only phones are turned.');
+    const pause = page.getByRole('button', { name: 'Pause', exact: true });
+    await page.setViewportSize(first);
+    await page.goto('./#/lessons/sleep');
+    await expect(pause).toBeVisible();
+    await page.setViewportSize(turned);
+    await article(page).getByRole('heading', { level: 3 }).last().scrollIntoViewIfNeeded();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveCount(1);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(pause).toBeVisible();
+  });
+}
+
 test('the list of parts scrolls to a section', async ({ page, isMobile }) => {
   test.skip(isMobile, 'There is no room for the list on phones.');
   await page.goto('./#/lessons/sleep');

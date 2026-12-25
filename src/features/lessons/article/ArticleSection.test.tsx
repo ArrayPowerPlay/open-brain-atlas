@@ -5,7 +5,9 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadArticle } from '../../../data/lessons/articles/index.ts';
+import { glia } from '../../../data/lessons/index.ts';
 import LessonsPage from '../LessonsPage.tsx';
+import { ArticleSection } from './ArticleSection.tsx';
 
 /** Opens a lesson and waits for its article. */
 async function open(scene: string) {
@@ -32,10 +34,10 @@ describe('article below a lesson', () => {
     ]);
   });
 
-  it('is not mentioned in lessons without one', async () => {
-    await open('glia');
-    expect(screen.getByRole('heading', { name: 'Simplified here' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'In more detail' })).not.toBeInTheDocument();
+  it('is not mentioned in lessons without one', () => {
+    // Every published lesson has an article, so this uses a lesson that is still being written.
+    const { container } = render(<ArticleSection scene={{ ...glia, id: 'still-being-written' }} />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('names the sources of every section and how long it takes to read', async () => {

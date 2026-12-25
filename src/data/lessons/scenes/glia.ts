@@ -3,7 +3,7 @@
  * Every scientific claim comes from brainfacts-neurons-glia, UTH_CELL_TYPES, and allen-lyons-glia.
  */
 import { defineScene } from '../schema.ts';
-import { UTH_CELL_TYPES } from '../sources.ts';
+import { GLIA_COUNTS, UTH_CELL_TYPES } from '../sources.ts';
 
 export const glia = defineScene({
   id: 'glia',
@@ -102,5 +102,5 @@ export const glia = defineScene({
       vi: 'Vi bào đệm ở đây di chuyển và nuốt mảnh vụn nhanh hơn thật rất nhiều, hình dáng cũng được vẽ đơn giản. Trong phôi thai, chúng có nguồn gốc khác với neuron và các tế bào đệm khác.',
     },
   ],
-  sources: ['brainfacts-neurons-glia', UTH_CELL_TYPES, 'allen-lyons-glia'],
+  sources: ['brainfacts-neurons-glia', GLIA_COUNTS, UTH_CELL_TYPES, 'allen-lyons-glia'],
 });

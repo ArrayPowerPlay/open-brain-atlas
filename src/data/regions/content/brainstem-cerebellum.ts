@@ -40,13 +40,13 @@ export const brainstemCerebellumContent: readonly RegionContent[] = [
     basics: {
       en: [
         'The cerebellum does not start movements. Using signals from the senses and the cortex, it compares what your body is doing with what was planned, and helps adjust the commands. Many of the cortex’s messages reach it through the pons.',
-        'In one experiment, people threw balls while wearing glasses that shifted their view. They missed at first, then adjusted. People with cerebellar damage did not adjust in the same way.',
+        'In one experiment, people threw balls while wearing glasses that shifted their view. They missed at first, then adjusted. Many people with damage to certain parts of the cerebellum did not adjust in the same way.',
         'Damage can make walking unsteady, movements jerky, or a hand tremble more as it nears its target. The effects appear on the same side of the body as the damage, unlike with the cerebral cortex.',
         'It takes up about a tenth of the brain’s volume, yet holds more than half of its neurons. What it does beyond movement is a young and active field of research, and some findings are still preliminary.',
       ],
       vi: [
         'Tiểu não không phải nơi khởi động cử động. Dựa vào tín hiệu từ giác quan và vỏ não, tiểu não so sánh việc cơ thể đang làm với điều đã định, rồi giúp chỉnh lại lệnh cử động. Nhiều thông tin từ vỏ não tới đây qua cầu não.',
-        'Trong một thí nghiệm, người tham gia ném bóng khi đeo kính làm lệch hình ảnh. Lúc đầu họ ném trượt, sau đó quen dần. Người bị tổn thương tiểu não thì không quen được như vậy.',
+        'Trong một thí nghiệm, người tham gia ném bóng khi đeo kính làm lệch hình ảnh. Lúc đầu họ ném trượt, sau đó quen dần. Nhiều người bị tổn thương ở một số phần của tiểu não thì không quen được như vậy.',
         'Tổn thương ở đây có thể khiến người bệnh đi đứng loạng choạng, cử động giật cục, hoặc tay run mạnh hơn khi sắp chạm tới vật. Bên nào của tiểu não bị tổn thương thì bên đó của cơ thể bị ảnh hưởng, khác với vỏ đại não.',
         'Tiểu não chiếm khoảng một phần mười thể tích não nhưng chứa hơn một nửa số neuron. Ngoài vận động, tiểu não còn làm gì là hướng nghiên cứu mới và sôi động, và một số kết quả chỉ mới là bước đầu.',
       ],

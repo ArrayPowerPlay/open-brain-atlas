@@ -749,3 +749,95 @@ Bài BrainFacts "How Fear Responses Shape Our Actions" cũng được mở lại
 | University of Bristol 2017 | <https://www.bristol.ac.uk/news/2017/april/james-parkinson.html> | Trọn bài | Vị bác sĩ quan sát |
 | BrainFacts, bệnh Parkinson | <https://www.brainfacts.org/diseases-and-disorders/neurodegenerative-disorders/2012/parkinsons-disease> | Trọn phần chính | Parkinson, còn đi tìm |
 | UTHealth 3.6 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter06.html> | Các đoạn về hạch nền và bệnh Parkinson | Chiếc phanh, còn đi tìm |
+## Nguồn của bài đọc `neuron-anatomy` (2026-12-25)
+
+Các chương UTHealth đọc những đoạn nói về ý được dùng, không đọc hết chương. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, neuron và tế bào đệm | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neurons-and-glia-113022> | Trọn bài | Một tế bào dài tới tận bàn chân |
+| UTHealth 3.1 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter01.html> | Các đoạn liên quan: neuron vận động | Một tế bào dài tới tận bàn chân |
+| UTHealth, mở đầu | <https://nba.uth.tmc.edu/neuroscience/m/s1/introduction.html> | Các đoạn liên quan: cộng dồn, ngưỡng, hội tụ | Một tế bào dài tới tận bàn chân, Hàng nghìn tiếng nói |
+| UTHealth 1.8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Gần trọn chương | Hàng nghìn tiếng nói |
+| UTHealth 1.6 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter06.html> | Mục 6.4 về cộng dồn | Hàng nghìn tiếng nói |
+| UTHealth 1.3 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter03.html> | Nửa đầu chương: tín hiệu lan truyền | Những chuyến hàng |
+| Guillaud và cộng sự 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7531239/> | Mở đầu, phần khung tế bào, đầu phần protein vận chuyển | Những chuyến hàng |
+| Nagano & Araki 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8236635/> | Tóm tắt, mở đầu, phần vận chuyển trong sợi trục | Những chuyến hàng |
+| Maday và cộng sự 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4269290/> | Chỉ tóm tắt | Những chuyến hàng |
+| Ghosh 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7769101/> | Phần về thuốc nhuộm đen và cuộc tranh luận với Cajal | Thuốc nhuộm |
+| García-Lorenzo và cộng sự 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12568619/> | Mở đầu, đầu mục 2 | Thuốc nhuộm |
+| NobelPrize.org, Golgi và Cajal | <https://www.nobelprize.org/prizes/medicine/1906/article/> | Trọn bài | Thuốc nhuộm |
+| Sorrells và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8018729/> | Chỉ tóm tắt | Người lớn có còn sinh neuron mới |
+| Karolinska Institutet, tin về neuron mới | <https://news.ki.se/new-research-confirms-that-neurons-form-in-the-adult-brain> | Trọn bài | Người lớn có còn sinh neuron mới |
+
+## Nguồn của bài đọc `neuron-types` (2026-12-25)
+
+Các chương UTHealth đọc những đoạn liên quan. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| UTHealth 2.2 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter02.html> | Các đoạn liên quan: neuron cảm giác bậc một | Vuốt ve chú mèo |
+| UTHealth 1.8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Gần trọn chương | Vuốt ve chú mèo, Hàng xóm sát vách |
+| UTHealth 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Các đoạn liên quan: các tế bào ở vỏ tiểu não | Người khổng lồ |
+| Busch & Hansel 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11999696/> | Tóm tắt, mở đầu, một phần kết quả và phương pháp | Người khổng lồ |
+| Aponte và cộng sự 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3049940/> | Tóm tắt, kết quả với hai loại neuron, một phần bàn luận | Hàng xóm sát vách |
+| Allen Institute, neuron rosehip | <https://alleninstitute.org/news/scientists-identify-a-new-kind-of-human-brain-cell> | Trọn bài | Hai nhóm cùng tìm ra |
+| Siletti và cộng sự 2023 | <https://doi.org/10.1126/science.add7046> | Chỉ tóm tắt (toàn văn không mở tự do) | Bao nhiêu loại |
+| Scientific American, bản đồ não người | <https://www.scientificamerican.com/article/this-is-the-largest-map-of-the-human-brain-ever-made/> | Trọn bài | Bao nhiêu loại |
+| QBI, các loại neuron | <https://qbi.uq.edu.au/brain/brain-anatomy/types-neurons> | Trọn trang | Bao nhiêu loại |
+
+## Nguồn của bài đọc `action-potential` (2026-12-25)
+
+Các chương UTHealth đọc những đoạn liên quan. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Adrian, bài giảng Nobel 1932 | <https://www.nobelprize.org/prizes/medicine/1932/adrian/lecture/> | Trọn bài | Chạm nhẹ và ấn mạnh, Một sợi thần kinh |
+| The Transmitter, "The neural code at 100" | <https://www.thetransmitter.org/history-of-neuroscience/the-neural-code-at-100/> | Trọn bài | Một sợi thần kinh |
+| UTHealth, mở đầu | <https://nba.uth.tmc.edu/neuroscience/m/s1/introduction.html> | Các đoạn liên quan: ngưỡng, xung điện | Chạm nhẹ và ấn mạnh, Nửa xung |
+| UTHealth 2.2 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter02.html> | Các đoạn liên quan: thích nghi, cảm nhận ở lông | Một sợi thần kinh |
+| UTHealth 1.2 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter02.html> | Mục 2.1 tới 2.9 | Nửa xung, Các cổng không mở được |
+| UTHealth 1.3 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter03.html> | Nửa đầu chương | Các cổng không mở được |
+| Körner và cộng sự 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8996304/> | Tóm tắt, mở đầu, các đoạn về dùng thuốc tê | Các cổng không mở được |
+| Johansson & Birznieks 2004 | <https://doi.org/10.1038/nn1177> | Chỉ tóm tắt (toàn văn không mở tự do) | Nhịp có phải là tất cả |
+| Saal và cộng sự 2009 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6666033/> | Chỉ tóm tắt | Nhịp có phải là tất cả |
+| Mackevicius và cộng sự 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3752122/> | Chỉ tóm tắt | Nhịp có phải là tất cả |
+
+## Nguồn của bài đọc `myelin` (2026-12-25)
+
+Các chương UTHealth đọc những đoạn liên quan. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| UTHealth 2.4 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter04.html> | Bảng tốc độ sợi thần kinh, mục 4.3 | Va trước, nhức sau |
+| UTHealth 2.7 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter07.html> | Các đoạn liên quan: đau nhanh và đau chậm | Va trước, nhức sau |
+| BrainFacts, tổng quan về myelin | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2015/myelin> | Trọn bài | Đặt nhầm tên, Khi myelin bị mất |
+| UTHealth 1.8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Gần trọn chương | Đặt nhầm tên |
+| Sampaio-Baptista & Johansen-Berg 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5766826/> | Tóm tắt, mở đầu, các khung về chụp não, một phần bằng chứng ở người | Đặt nhầm tên, Luyện tập |
+| Marner và cộng sự 2003 | <https://doi.org/10.1002/cne.10714> | Chỉ tóm tắt | Đặt nhầm tên |
+| Chorghay và cộng sự 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6251003/> | Các đoạn liên quan: đúng lúc, định vị âm thanh, hạn chế của ảnh chụp | Đúng lúc, Luyện tập |
+| Suminaite và cộng sự 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6772175/> | Từ đầu tới phần về kênh kali | Đúng lúc |
+| Scholz và cộng sự 2009 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2770457/> | Trọn phần chính | Luyện tập |
+| McKenzie và cộng sự 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6324726/> | Chỉ tóm tắt | Luyện tập |
+| Yeung và cộng sự 2014 | <https://doi.org/10.1016/j.cell.2014.10.011> | Chỉ tóm tắt | Luyện tập |
+
+## Nguồn của bài đọc `glia` (2026-12-25)
+
+Bài trên PMC đọc qua Europe PMC. Hai bài về lịch sử chỉ đọc các đoạn nói về Virchow và tên gọi.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Mahmoud và cộng sự 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6406900/> | Tóm tắt, mở đầu, đầu mục 2: ai thu lại glutamate | Nghĩ xong rồi, ai dọn |
+| von Bartheld và cộng sự 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5063692/> | Chỉ tóm tắt | Nghĩ xong rồi, ai dọn |
+| UTHealth 1.8 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter08.html> | Gần trọn chương | Nghĩ xong rồi, ai dọn |
+| Kettenmann và cộng sự 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11920685/> | Các đoạn liên quan: Virchow và năm 1856 | Nghĩ xong rồi, ai dọn |
+| Kettenmann 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11584505/> | Các đoạn liên quan: tên gọi "glia" | Nghĩ xong rồi, ai dọn |
+| Pfrieger & Barres 1997 | <https://doi.org/10.1126/science.277.5332.1684> | Chỉ tóm tắt (toàn văn không mở tự do) | Neuron sống một mình |
+| Ullian và cộng sự 2001 | <https://doi.org/10.1126/science.291.5504.657> | Chỉ tóm tắt (toàn văn không mở tự do) | Neuron sống một mình |
+| BrainFacts, vi bào đệm | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2016/recasting-microglia-042116> | Trọn bài | Người gác không ngồi yên, Hai cuộc tranh luận |
+| Han và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3700554/> | Chỉ tóm tắt | Tế bào người trong não chuột |
+| Đại học Rochester, tin về nghiên cứu này | <https://www.urmc.rochester.edu/news/story/support-cells-found-in-human-brain-make-mice-smarter> | Trọn bài | Tế bào người trong não chuột |
+| Brown và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12778394/> | Chỉ tóm tắt | Hai cuộc tranh luận |
+| The Transmitter, vi bào đệm có tỉa synapse không | <https://www.thetransmitter.org/spectrum/microglias-pruning-function-called-into-question/> | Gần trọn bài | Hai cuộc tranh luận |
+| Fiacco & McCarthy 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5761435/> | Chỉ tóm tắt | Hai cuộc tranh luận |
+| de Ceglia và cộng sự 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10550825/> | Tóm tắt, đầu phần kết quả, đầu phần bàn luận | Hai cuộc tranh luận |

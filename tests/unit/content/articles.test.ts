@@ -12,6 +12,10 @@ import { checkId, checkText, checkUrl, findDuplicates } from './checks.ts';
 const WORDS = { min: 500, max: 900 };
 
 describe('articles below the lessons', () => {
+  it('are there for every lesson, in the order of the lessons', () => {
+    expect(ARTICLE_LESSONS).toEqual(lessonScenes.map(({ id }) => id));
+  });
+
   it('belong to lessons that exist', () => {
     expect(ARTICLE_LESSONS.filter((id) => !lessonScenes.some((scene) => scene.id === id))).toEqual([]);
     expect(loadArticle('no-such-lesson')).toBeUndefined();

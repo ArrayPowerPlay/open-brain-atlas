@@ -479,3 +479,5 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Mỗi bài qua hai agent:** người viết mở nguồn rồi mới viết và ghi bảng ý → nguồn → câu gốc; người soát tự đối chiếu lại rồi sửa thẳng vào bài. Bài gốc nào chỉ đọc được tóm tắt thì chỉ viết điều tóm tắt nói, và `docs/link-check.md` ghi rõ.
 - **Mẹo tìm điểm mù dùng hai dấu cách nhau 10 cm**, không theo 6–8 inch của trang nguồn: điểm mù nằm lệch khoảng 16°, nên ở khoảng cách đó chấm biến mất khi giấy cách mắt chừng 35 cm, vừa tầm tay của mọi người.
 - **Số synapse ức chế lấy từ một bài đếm trực tiếp** (hồi hải mã chuột cống) thay cho con số của một giáo trình, vì con số ấy dễ bị hiểu là của cả neuron.
+- **Mọi bài học đều có bài đọc**, có unit test giữ. Test "bài học không có bài đọc" nay dùng một bài học giả, vì không còn bài thật nào thiếu. E2E mở một bài ở mỗi chương thay vì cả 25, vì vẽ đủ 25 cảnh 3D bằng phần mềm quá lâu.
+- **Tế bào hình sao dọn phần lớn glutamate** (theo hai bài tổng quan), khác với một trang giáo trình; bài `glia` bỏ trang đó khỏi nguồn. Cảnh `glia` có thêm nguồn đếm tế bào năm 2016 cho ý "xấp xỉ số neuron".

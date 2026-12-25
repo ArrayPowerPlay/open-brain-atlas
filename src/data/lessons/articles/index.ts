@@ -7,6 +7,11 @@ import type { LessonArticle } from './schema.ts';
 export * from './schema.ts';
 
 const LOADERS: Readonly<Record<string, () => Promise<LessonArticle>>> = {
+  'neuron-anatomy': () => import('./neuron-anatomy.ts').then(({ article }) => article),
+  'neuron-types': () => import('./neuron-types.ts').then(({ article }) => article),
+  'action-potential': () => import('./action-potential.ts').then(({ article }) => article),
+  myelin: () => import('./myelin.ts').then(({ article }) => article),
+  glia: () => import('./glia.ts').then(({ article }) => article),
   synapse: () => import('./synapse.ts').then(({ article }) => article),
   'excitation-inhibition': () => import('./excitation-inhibition.ts').then(({ article }) => article),
   neurotransmitters: () => import('./neurotransmitters.ts').then(({ article }) => article),

@@ -2,7 +2,8 @@
  * End-to-end tests for reading: the article below a lesson, and difficult words that show their meaning when pressed.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { lessonScenes, phaseRange, touchPain, vision } from '../../src/data/lessons/index.ts';
+import { chapters, lessonScenes, phaseRange, touchPain, vision } from '../../src/data/lessons/index.ts';
+import { loadArticle } from '../../src/data/lessons/articles/index.ts';
 import { LANGUAGE_STORAGE_KEY } from '../../src/i18n/index.ts';
 
 /** Opens a lesson in Vietnamese, as for a visitor who chose the language before. */
@@ -55,10 +56,15 @@ test('a visitor reads the article of the sleep lesson, opens its sources and cha
   await expect(article(page).getByRole('heading', { level: 3, name: 'Ngày học, đêm ôn lại' })).toBeVisible();
 });
 
-test('a lesson without an article looks as before', async ({ page }) => {
-  await page.goto('./#/lessons/glia');
-  await expect(page.getByRole('heading', { name: 'Simplified here' })).toBeVisible();
-  await expect(article(page)).toHaveCount(0);
+// One lesson of each chapter: drawing all 25 scenes takes too long here, and unit tests check that no article is missing.
+test('going from lesson to lesson shows the article of each', async ({ page }) => {
+  await page.goto('./#/lessons');
+  for (const { scenes } of chapters) {
+    const { id } = scenes[0]!;
+    const text = (await loadArticle(id))!;
+    await page.evaluate((hash) => { window.location.hash = hash; }, `#/lessons/${id}`);
+    await expect(article(page).getByRole('heading', { level: 3 }), id).toHaveText(text.sections.map(({ title }) => title.en));
+  }
 });
 
 test('the article keeps lines short, text large and the page inside the screen', async ({ page }) => {

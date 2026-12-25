@@ -200,13 +200,13 @@ Lý do: đang chạy animation ở "Bài học" hoặc "Thí nghiệm" mà đổ
 ### 16.3 Bài đọc đầy đủ dưới mỗi bài học
 Chủ dự án thấy nội dung quá ngắn, "không học được gì" (ví dụ giấc ngủ REM chỉ có hai câu). Thứ tự trang mới:
 video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm hiểu kỹ hơn"** (mới) → "Đã đơn giản hoá" → "Đọc thêm".
-- [~] Bài đọc dài **500–900 chữ mỗi ngôn ngữ**, chia mục nhỏ. Không viết dài hơn: ai muốn sâu nữa thì đọc paper đã gắn link ở "Đọc thêm"
+- [x] Bài đọc dài **500–900 chữ mỗi ngôn ngữ**, chia mục nhỏ. Không viết dài hơn: ai muốn sâu nữa thì đọc paper đã gắn link ở "Đọc thêm"
 - [x] Nội dung nằm trong file dữ liệu có schema, có test giữ độ dài và đủ hai ngôn ngữ. Chữ dễ đọc trên nền tối: đủ tương phản, cỡ chữ và giãn dòng thoáng, dòng không quá dài
-- [~] Mọi ý khoa học có nguồn đã mở đọc thật, ghi nguồn theo từng mục. Agent khác soát lại (chủ dự án không phải người trong ngành nên không tự soát được). Giọng văn theo
+- [x] Mọi ý khoa học có nguồn đã mở đọc thật, ghi nguồn theo từng mục. Agent khác soát lại (chủ dự án không phải người trong ngành nên không tự soát được). Giọng văn theo
       `.work/writing-style.md`
 - [x] **Làm mẫu bài "Não làm gì khi ngủ" trước**, gồm: một đêm ngủ diễn ra thế nào, ngủ sâu, giấc ngủ REM (não và cơ thể lúc đó, vì sao hay mơ, vì sao cơ bị chặn), giấc ngủ và
       trí nhớ, điều khoa học còn chưa chắc. **(đã đăng; chủ dự án xem và cho làm tiếp 25/12)**
-- [~] 24 bài còn lại, theo từng chương, sau khi bài mẫu được duyệt
+- [x] 24 bài còn lại, theo từng chương, sau khi bài mẫu được duyệt
 
 ### 16.4 Bấm từ khó hiện nghĩa (chủ dự án giao agent quyết, đã chọn làm)
 - [x] Từ khó có gạch chân chấm, bấm vào hiện 1–2 câu giải thích, kèm link tới vùng não nếu có. Mỗi bài chỉ đánh dấu lần đầu từ xuất hiện. Dùng được bằng bàn phím và điện thoại
@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
-1. Mục 16: 16.1, 16.2, 16.4 và bài mẫu 16.3 đã xong. Chủ dự án đã cho làm tiếp (25/12, 21:15). **Đang viết 24 bài còn lại**: đề bài ở `.work/briefs/v3-articles.md`, sáu worktree `.work/wt/art1`–`art6`, mỗi nơi có `.work/progress.md`. Viết xong thì agent khác soát, rồi ghép và đăng theo từng chương.
+1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Việc còn lại: đợi Actions xanh rồi mở web thật kiểm tra; nhờ chủ dự án thử mẹo điểm mù (bài `vision`) và xem chuyển động bàn tay. Gợi ý chưa làm: thêm từ khó (sợi trục, sợi nhánh, thụ thể, dopamine, GABA, glutamate, myelin...).
 2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
 3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
@@ -284,3 +284,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 25/12 21:20: Bài đọc mẫu, từ khó và hai bàn tay đã lên web (ff51ea4), đã kiểm trên web thật ở hai cỡ và khi xoay ngang. Bắt đầu viết 24 bài đọc còn lại, sáu agent song song.
 - 25/12 21:54: Xong bài đọc của chương 2 và chương 3 (14 bài), đã soát khoa học (1 lỗi nặng, 17 vừa, đều đã sửa) và xem ảnh ở hai cỡ. Đang soát: chương 1 và chương 4. Khi đủ 25 bài: test "lessons without one" (unit và `reading.spec`) phải đổi, vì không còn bài nào thiếu bài đọc.
 - 25/12 21:57: Xong bài đọc của chương 4 (5 bài), đã soát khoa học (0 lỗi nặng, 6 vừa, 7 nhẹ, đều đã sửa) và xem ảnh. Còn chương 1 đang soát.
+- 25/12 22:18: Xong bài đọc của chương 1 (5 bài: 0 lỗi nặng, 3 vừa, 14 nhẹ, đều đã sửa), đủ 25/25 bài. Lần đăng chương 2 và 3 bị Actions chặn vì một E2E cũ (`a slow device remembers...`) xem danh sách tải trước khi trang kịp tải mô hình; đã cho test đợi hình vẽ xong. Unit test của trang bài học nay đợi bài đọc tải xong.

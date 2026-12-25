@@ -777,3 +777,176 @@ export const JAMES_PARKINSON: SourceLink = {
   publisher: 'University of Bristol (2017)',
   url: 'https://www.bristol.ac.uk/news/2017/april/james-parkinson.html',
 };
+/* Articles: neuron-anatomy */
+export const ANTEROGRADE_TRANSPORT = article(
+  'Anterograde Axonal Transport in Neuronal Homeostasis and Disease',
+  'Frontiers in Molecular Neuroscience (Guillaud et al., 2020)',
+  7531239,
+);
+export const LOCAL_TRANSLATION = article(
+  'Axonal Transport and Local Translation of mRNA in Neurodegenerative Diseases',
+  'Frontiers in Molecular Neuroscience (Nagano & Araki, 2021)',
+  8236635,
+);
+export const AXONAL_TRANSPORT = article('Axonal transport: cargo-specific mechanisms of motility and regulation', 'Neuron (Maday et al., 2014), abstract', 4269290);
+export const GOLGI_LIFE = article(
+  'Camillo Golgi (1843–1926): scientist extraordinaire and pioneer figure of modern neurology',
+  'Anatomy & Cell Biology (Ghosh, 2020)',
+  7769101,
+);
+export const CAJAL_LEGACY = article(
+  'Cajal’s legacy in the digital era: from neuroscience foundations to deep learning',
+  'Frontiers in Neuroanatomy (García-Lorenzo et al., 2025)',
+  12568619,
+);
+export const GOLGI_NOBEL: SourceLink = {
+  title: 'How Golgi Shared the 1906 Nobel Prize in Physiology or Medicine with Cajal',
+  publisher: 'NobelPrize.org',
+  url: 'https://www.nobelprize.org/prizes/medicine/1906/article/',
+};
+export const ADULT_NEUROGENESIS_DOUBTS = article(
+  'Positive Controls in Adults and Children Support That Very Few, If Any, New Neurons Are Born in the Adult Human Hippocampus',
+  'Journal of Neuroscience (Sorrells et al., 2021), abstract',
+  8018729,
+);
+export const NEURAL_PROGENITORS: SourceLink = {
+  title: 'New research confirms that neurons form in the adult brain',
+  publisher: 'Karolinska Institutet',
+  url: 'https://news.ki.se/new-research-confirms-that-neurons-form-in-the-adult-brain',
+};
+
+/* Articles: neuron-types */
+export const HUMAN_PURKINJE_CELLS = article(
+  'Non-allometric expansion and enhanced compartmentalization of Purkinje cell dendrites in the human cerebellum',
+  'eLife (Busch & Hansel, 2025)',
+  11999696,
+);
+export const AGRP_FEEDING = article(
+  'AGRP neurons are sufficient to orchestrate feeding behavior rapidly and without training',
+  'Nature Neuroscience (Aponte et al., 2011)',
+  3049940,
+);
+export const ROSEHIP_NEWS: SourceLink = {
+  title: 'Scientists identify a new kind of human brain cell',
+  publisher: 'Allen Institute',
+  url: 'https://alleninstitute.org/news/scientists-identify-a-new-kind-of-human-brain-cell',
+};
+export const HUMAN_CELL_ATLAS: SourceLink = {
+  title: 'Transcriptomic diversity of cell types across the adult human brain',
+  publisher: 'Science (Siletti et al., 2023), abstract',
+  url: 'https://doi.org/10.1126/science.add7046',
+};
+export const HUMAN_CELL_ATLAS_NEWS: SourceLink = {
+  title: 'This Is the Largest Map of the Human Brain Ever Made',
+  publisher: 'Scientific American',
+  url: 'https://www.scientificamerican.com/article/this-is-the-largest-map-of-the-human-brain-ever-made/',
+};
+
+/* Articles: action-potential */
+export const ADRIAN_LECTURE: SourceLink = {
+  title: 'The Activity of the Nerve Fibres (Nobel Lecture, 1932)',
+  publisher: 'NobelPrize.org (Edgar Adrian)',
+  url: 'https://www.nobelprize.org/prizes/medicine/1932/adrian/lecture/',
+};
+export const NEURAL_CODE_AT_100: SourceLink = {
+  title: 'The neural code at 100',
+  publisher: 'The Transmitter',
+  url: 'https://www.thetransmitter.org/history-of-neuroscience/the-neural-code-at-100/',
+};
+export const LOCAL_ANESTHETICS = article(
+  'Sodium Channels and Local Anesthetics—Old Friends With New Perspectives',
+  'Frontiers in Pharmacology (Körner et al., 2022)',
+  8996304,
+);
+export const FIRST_SPIKES: SourceLink = {
+  title: 'First spikes in ensembles of human tactile afferents code complex spatial fingertip events',
+  publisher: 'Nature Neuroscience (Johansson & Birznieks, 2004), abstract',
+  url: 'https://doi.org/10.1038/nn1177',
+};
+export const TACTILE_INFORMATION = article(
+  'Information about complex fingertip parameters in individual human tactile afferent neurons',
+  'Journal of Neuroscience (Saal et al., 2009), abstract',
+  6666033,
+);
+export const SPIKE_TIMING_TOUCH = article(
+  'Millisecond precision spike timing shapes tactile perception',
+  'Journal of Neuroscience (Mackevicius et al., 2012), abstract',
+  3752122,
+);
+
+/* Articles: myelin */
+export const BF_MYELIN = brainFacts('Myelin: An Overview', 'brain-anatomy-and-function/anatomy/2015/myelin');
+export const WHITE_MATTER_ADULT = article('White Matter Plasticity in the Adult Brain', 'Neuron (Sampaio-Baptista & Johansen-Berg, 2017)', 5766826);
+export const JUGGLING_WHITE_MATTER = article('Training induces changes in white-matter architecture', 'Nature Neuroscience (Scholz et al., 2009)', 2770457);
+export const NEW_MYELIN_LEARNING = article('Motor skill learning requires active central myelination', 'Science (McKenzie et al., 2014), abstract', 6324726);
+export const MYELIN_TURNOVER: SourceLink = {
+  title: 'Dynamics of oligodendrocyte generation and myelination in the human brain',
+  publisher: 'Cell (Yeung et al., 2014), abstract',
+  url: 'https://doi.org/10.1016/j.cell.2014.10.011',
+};
+/** Men and women aged 18 to 93: about 176,000 and 149,000 km at the age of 20, and 45 per cent less at 80. */
+export const MYELINATED_FIBRE_LENGTH: SourceLink = {
+  title: 'Marked loss of myelinated nerve fibers in the human brain with age',
+  publisher: 'Journal of Comparative Neurology (Marner et al., 2003), abstract',
+  url: 'https://doi.org/10.1002/cne.10714',
+};
+
+/* Articles: glia */
+export const GLUTAMATE_UPTAKE = article(
+  'Astrocytes Maintain Glutamate Homeostasis in the CNS by Controlling the Balance between Glutamate Uptake and Release',
+  'Cells (Mahmoud et al., 2019)',
+  6406900,
+);
+/** Its abstract says that the whole human brain holds about as many glia as neurons, not ten times more. */
+export const GLIA_COUNTS = article(
+  'The Search for True Numbers of Neurons and Glial Cells in the Human Brain: A Review of 150 Years of Cell Counting',
+  'Journal of Comparative Neurology (von Bartheld et al., 2016), abstract',
+  5063692,
+);
+export const VIRCHOW_GLIA = article(
+  'Rudolf Virchow and the discovery of the Müller cell',
+  'Graefe’s Archive for Clinical and Experimental Ophthalmology (Kettenmann, 2024)',
+  11584505,
+);
+export const GLIA_AROUND_1900 = article('The Concept of Neuroglia – the State of the Art Circa 1900', 'Glia (Kettenmann et al., 2025)', 11920685);
+export const SYNAPTIC_EFFICACY_GLIA: SourceLink = {
+  title: 'Synaptic efficacy enhanced by glial cells in vitro',
+  publisher: 'Science (Pfrieger & Barres, 1997), abstract',
+  url: 'https://doi.org/10.1126/science.277.5332.1684',
+};
+export const SYNAPSE_NUMBER_GLIA: SourceLink = {
+  title: 'Control of synapse number by glia',
+  publisher: 'Science (Ullian et al., 2001), abstract',
+  url: 'https://doi.org/10.1126/science.291.5504.657',
+};
+export const BF_MICROGLIA = brainFacts('Recasting Microglia', 'brain-anatomy-and-function/cells-and-circuits/2016/recasting-microglia-042116');
+export const HUMAN_GLIA_IN_MICE = article(
+  'Forebrain engraftment by human glial progenitor cells enhances synaptic plasticity and learning in adult mice',
+  'Cell Stem Cell (Han et al., 2013), abstract',
+  3700554,
+);
+export const HUMAN_GLIA_NEWS: SourceLink = {
+  title: 'Support Cells Found in Human Brain Make Mice Smarter',
+  publisher: 'University of Rochester Medical Center',
+  url: 'https://www.urmc.rochester.edu/news/story/support-cells-found-in-human-brain-make-mice-smarter',
+};
+export const MICROGLIA_DISPENSABLE = article(
+  'Microglia are dispensable for experience-dependent refinement of mouse visual circuitry',
+  'Nature Neuroscience (Brown et al., 2024), abstract',
+  12778394,
+);
+export const MICROGLIA_PRUNING_DEBATE: SourceLink = {
+  title: 'Microglia’s pruning function called into question',
+  publisher: 'The Transmitter',
+  url: 'https://www.thetransmitter.org/spectrum/microglias-pruning-function-called-into-question/',
+};
+export const GLIOTRANSMISSION_DOUBTS = article(
+  'Multiple Lines of Evidence Indicate That Gliotransmission Does Not Occur under Physiological Conditions',
+  'Journal of Neuroscience (Fiacco & McCarthy, 2018), abstract',
+  5761435,
+);
+export const GLUTAMATE_ASTROCYTES = article(
+  'Specialized astrocytes mediate glutamatergic gliotransmission in the CNS',
+  'Nature (de Ceglia et al., 2023)',
+  10550825,
+);

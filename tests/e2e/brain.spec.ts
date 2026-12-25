@@ -416,6 +416,8 @@ test('a slow device remembers its lowered quality across reload and skips brain.
 
   const models = watchModels(page);
   await page.reload();
+  // The page names its model before it asks for the file, so wait for the finished picture before looking at the downloads.
+  await waitForStillScene(page);
   const frame = page.locator('[data-model]');
   await expect(frame).toHaveAttribute('data-quality', 'light');
   await expect(frame).toHaveAttribute('data-model', 'models/brain-medium.glb');

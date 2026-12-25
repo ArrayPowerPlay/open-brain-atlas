@@ -179,14 +179,35 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [x] Cập nhật README, ảnh chụp, `CREDITS.md`
 - [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
 
-## Việc tiếp theo (ghi 25/12 07:35, phiên sau làm từ đây)
-Đây là các phần cuối agent phải làm; sau đó chỉ còn chủ dự án duyệt và sửa lần cuối. Agent chính điều phối, giao subagent chạy song song.
-Chi tiết kỹ thuật nằm ở cuối `.work/handoff.md`. Phần đang dở nằm trong worktree ở `.work/wt/` trên máy này, chưa commit: **đừng xoá**.
-Trước khi bắt đầu, xem có phiên nào khác đang làm không: phiên tối 24/12 có hẹn tự chạy lúc 08:14 ngày 25/12. Làm lần lượt, xong thì xoá dòng.
+## Việc tiếp theo (ghi 25/12 10:50, phiên sau làm từ đây)
+Nội dung đã đủ 25 cảnh, câu hỏi cuối 4 chương, 7 tab, tất cả đã lên web. Còn các bước cuối dưới đây, làm lần lượt, xong thì xoá dòng.
+Agent chính điều phối, giao subagent làm phần code. Phần dở nằm trong `.work/wt/` trên máy này: **đừng xoá**.
 
-1. **Mục 14:** trọn bộ kiểm tra, đo lại tốc độ tải và tốc độ khung hình (hai dòng còn mở ở mục 10), cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
+1. **Ghép bản sửa mép vùng não bị rách** (nền sáng: "Chạm và đau" bước 2 và 5, "Cử động bàn tay" bước 3 và 6, "Học một động tác").
+   - Code nằm trong worktree `edges`, **chưa commit**, dựa trên c661911: `openEdge.ts` và test, `brainGlass.ts`, `BrainStage.tsx`, `Lines.tsx`,
+     `brainModel3d.ts`, `handMovementStory.ts`. Xoá file tạm `when-tmp.mjs` trước khi commit.
+   - Subagent đã chạy: lint, build, 3048 unit, E2E `lessons-3d-brain` 52/52 mỗi cỡ, đều qua. Lúc ghi dòng này nó còn chụp ảnh so sánh.
+   - Agent chính **chưa soát** ảnh và code. Mở ảnh trước/sau trong `screenshots/v2-edges/` (sáng và tối, cả cảnh chương 4 và "Khi bạn..." vì dùng
+     chung chất liệu). Đạt thì commit, đưa lên trên `origin/main`, chạy lại kiểm tra, push, chờ Actions xanh, mở web xem. Không đạt thì bỏ, ghi vào đây.
+2. **Đo khung hình trên card đồ hoạ thật** (hai dòng còn mở ở mục 10): build bản cuối rồi chạy `bash .work/tools/gpu-fps.sh dist`. Lệnh mở một cửa sổ
+   trên màn hình chủ dự án khoảng 10 phút, nên báo trước; máy phải rảnh (load dưới khoảng 8). Chế độ có cửa sổ chưa chạy lần nào từ khi viết lại script.
+   Cột `pixels` cho biết cảnh nào bị giảm độ nét. Có chỗ giật thì sửa. Ghi số thật vào mục 10.
+3. **Đo lại tốc độ tải trên web thật:** `bash .work/tools/slot.sh node .work/tools/load-speed.mjs live`. Lần đo trước chương 3 (9 Mbit/s): 3,54 MB,
+   giao diện hiện sau 0,8 giây, não hiện sau 4,6 giây (máy tính) và 4,3 giây (điện thoại).
+4. **Xem lần cuối cả 7 tab trên web thật** (sáng/tối, Việt/Anh, máy tính/điện thoại), rồi báo chủ dự án kèm ảnh và danh sách duyệt dưới đây.
 
-**Chủ dự án duyệt, rồi sửa lần cuối:** chuyển động các cảnh và thí nghiệm mới, tab Lịch sử; độ đậm mới của não trong suốt ở nền sáng; giọng văn mới Việt và Anh.
+**Chủ dự án duyệt, rồi sửa lần cuối:**
+- Chuyển động của mọi bài học và thí nghiệm: từ c5b92e6 vẽ đủ khung hình nên mượt hơn bản đã duyệt. Cả tab Lịch sử.
+- 5 cảnh mới của chương 3 và thí nghiệm "Tự nối mạng neuron" (`#/lab/network`).
+- Độ đậm của não trong suốt ở nền sáng; giọng văn mới Việt và Anh.
+- Đốm sáng tròn ở vùng nghe trong "Trí nhớ", "Chú ý", "Não theo tuổi"; "Chú ý" giây 31–36 (một đoạn đường chấm hồng bị che);
+  "Khi não gặp trục trặc" giây 18–22 (mảng sọc nhỏ hơn trước).
+
+**Điểm nhỏ đã biết, chưa sửa:** nút ở "Tự nối mạng neuron" xuống hai hàng khi điện thoại xoay ngang (740×360); laptop yếu có màn hình thường không được
+giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
+
+**Lưu ý khi chạy kiểm tra:** việc nặng đi qua `.work/tools/slot.sh` và đặt `timeout` bên trong nó. Khi máy quá tải, vài unit test (`gliaStage`, `HistoryPage`,
+`dopamineStage`) có thể quá 5 giây; chạy lại riêng thì qua, đừng nới test.
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
@@ -236,3 +257,4 @@ Trước khi bắt đầu, xem có phiên nào khác đang làm không: phiên t
 - 25/12 07:35: Web đăng lại được: test trên GitHub chia đều thành 18 phần, phần chậm nhất khoảng 8 phút (trước vượt 20 phút nên bị huỷ). Đã lên web và đã mở xem: chương 4, "Các chất dẫn truyền", "Khi bạn...", toàn bộ chữ Việt và Anh viết lại cho tự nhiên (a718286, agent khác đã soát nghĩa), thiết kế 7 tab (b82c652). Đã sửa lỗi địa chỉ bị ghi đè ở tab Thí nghiệm. Quy ước viết: `.work/writing-style.md`. Tạm dừng vì hạn mức phiên 92%.
 - 25/12 10:20: Chương 4 nhẹ hơn trên điện thoại (cả 6 cảnh dưới 150 nghìn tam giác), đã lên web và đã mở xem (8b47aef). Xong thí nghiệm "Tự nối mạng neuron", đang đăng. Đang làm: ghép chương 3, sửa cơ chế tự giảm độ nét của cảnh 3D khi máy chậm. README và CREDITS mới viết xong trong worktree `docs2`, chờ ghép cuối cùng cùng ảnh mới.
 - 25/12 10:40: Ghép chương 3 (đủ 25 cảnh) và câu hỏi cuối chương 3, 4. Cảnh 3D của mọi bài học và thí nghiệm trước đây chỉ vẽ một trên hai khung hình (khoảng 30 hình/giây dù máy mạnh), nay vẽ đủ; máy chậm thì tự giảm độ nét. Còn: mép vùng hơi rách ở nền sáng ("Chạm và đau", "Cử động bàn tay", "Học một động tác"), đo trên card thật, README và ảnh.
+- 25/12 10:50: Chương 3, câu hỏi cuối chương 3 và 4, bản vẽ đủ khung hình đã lên web (c661911), Actions xanh; đã mở 5 cảnh mới và trang câu hỏi trên web thật, không lỗi. README, ảnh và CREDITS mới: push cùng dòng này. Bản sửa mép vùng não đã qua test trong worktree `edges`, chưa soát, chưa ghép. Chủ dự án dặn dừng ở đây, phiên sau làm tiếp từ "Việc tiếp theo". Hạn mức phiên 81%.

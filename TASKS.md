@@ -204,9 +204,9 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - [x] Nội dung nằm trong file dữ liệu có schema, có test giữ độ dài và đủ hai ngôn ngữ. Chữ dễ đọc trên nền tối: đủ tương phản, cỡ chữ và giãn dòng thoáng, dòng không quá dài
 - [~] Mọi ý khoa học có nguồn đã mở đọc thật, ghi nguồn theo từng mục. Agent khác soát lại (chủ dự án không phải người trong ngành nên không tự soát được). Giọng văn theo
       `.work/writing-style.md`
-- [~] **Làm mẫu bài "Não làm gì khi ngủ" trước**, gồm: một đêm ngủ diễn ra thế nào, ngủ sâu, giấc ngủ REM (não và cơ thể lúc đó, vì sao hay mơ, vì sao cơ bị chặn), giấc ngủ và
-      trí nhớ, điều khoa học còn chưa chắc. **(chờ chủ dự án duyệt độ dài và giọng văn)**: đăng rồi báo kèm ảnh, chưa duyệt thì chưa viết các bài khác
-- [ ] 24 bài còn lại, theo từng chương, sau khi bài mẫu được duyệt
+- [x] **Làm mẫu bài "Não làm gì khi ngủ" trước**, gồm: một đêm ngủ diễn ra thế nào, ngủ sâu, giấc ngủ REM (não và cơ thể lúc đó, vì sao hay mơ, vì sao cơ bị chặn), giấc ngủ và
+      trí nhớ, điều khoa học còn chưa chắc. **(đã đăng; chủ dự án xem và cho làm tiếp 25/12)**
+- [~] 24 bài còn lại, theo từng chương, sau khi bài mẫu được duyệt
 
 ### 16.4 Bấm từ khó hiện nghĩa (chủ dự án giao agent quyết, đã chọn làm)
 - [x] Từ khó có gạch chân chấm, bấm vào hiện 1–2 câu giải thích, kèm link tới vùng não nếu có. Mỗi bài chỉ đánh dấu lần đầu từ xuất hiện. Dùng được bằng bàn phím và điện thoại
@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
-1. Mục 16: 16.1, 16.2, 16.4 và bài mẫu 16.3 đã xong. **Đang chờ chủ dự án duyệt độ dài và giọng văn của bài mẫu**, duyệt rồi mới viết 24 bài còn lại theo từng chương.
+1. Mục 16: 16.1, 16.2, 16.4 và bài mẫu 16.3 đã xong. Chủ dự án đã cho làm tiếp (25/12, 21:15). **Đang viết 24 bài còn lại**: đề bài ở `.work/briefs/v3-articles.md`, sáu worktree `.work/wt/art1`–`art6`, mỗi nơi có `.work/progress.md`. Viết xong thì agent khác soát, rồi ghép và đăng theo từng chương.
 2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
 3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
@@ -281,3 +281,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 25/12 16:10: Vẽ lại hai bàn tay và hình tai (16.2), đã xem đủ 11 hình phụ ở 390px: ổn. Lint, build, unit của bài học qua; E2E bốn bài liên quan qua ở hai cỡ. Đang làm: bài đọc mẫu về giấc ngủ và bấm từ khó.
 - 25/12 16:30: Xong bài đọc mẫu "Não làm gì khi ngủ" (866 chữ Việt, 759 chữ Anh, đã soát khoa học và sửa) và bấm từ khó (24 từ, dùng cho mọi bài). Cảnh 3D nay tạm dừng khi người xem cuộn xuống đọc. Chụp lại ảnh README. Tiếp theo: chờ duyệt bài mẫu.
 - 25/12 19:20: GitHub Actions chặn được lỗi thật: xoay ngang điện thoại thì bài học không tự chạy (do phần tạm dừng khi khuất). Đã thêm test tái hiện và sửa, chạy đủ nhóm "first screen" ở ba cỡ xoay ngang. Lượt của hai bàn tay (48f0ce8) bị huỷ vì mạng GitHub chậm; bản này gồm cả hai bàn tay và bài đọc mẫu.
+- 25/12 21:20: Bài đọc mẫu, từ khó và hai bàn tay đã lên web (ff51ea4), đã kiểm trên web thật ở hai cỡ và khi xoay ngang. Bắt đầu viết 24 bài đọc còn lại, sáu agent song song.

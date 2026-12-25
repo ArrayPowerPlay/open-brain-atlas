@@ -12,18 +12,17 @@ import { Button } from '../../../components/Button.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
 import { MinusIcon, PlusIcon, ResetViewIcon } from '../../../components/icons.tsx';
 import { useI18n } from '../../../i18n/index.ts';
+import { startQuality } from '../../brain/scene/quality.ts';
 import type { Clock } from '../clock/clock.ts';
 import { useClockValue } from '../clock/useClockValue.ts';
 import type { CameraPose, Spot } from './cameraPath.ts';
 import { LabelLayer, type LabelLayerHandle, type StageLabel } from './LabelLayer.tsx';
 import { ClockContext } from './moment.ts';
+import { StagePace } from './pace.ts';
 import { createCamera, placeCamera, project } from './projection.ts';
 import styles from './Stage3D.module.css';
 import { useViewControl } from './useViewControl.ts';
 import type { ViewController } from './viewController.ts';
-
-/** Slow frames in a row after which the picture is drawn with fewer pixels, and what counts as slow, in seconds. */
-const SLOW = { frames: 12, seconds: 0.045 };
 
 /** Height in pixels of the strip with the buttons, which labels keep clear of. */
 const TOOLS_HEIGHT = 48;
@@ -55,8 +54,8 @@ interface DirectorProps {
 
 /** Moves the camera and the labels before each picture, and asks for a new one whenever the clock moves. */
 function Director({ clock, script, view, labels, connect, onShow }: DirectorProps) {
-  const { camera, size, invalidate, setDpr, gl } = useThree();
-  const slow = useRef({ frames: 0, last: 0 });
+  const { camera, size, viewport, invalidate, gl } = useThree();
+  const [pace] = useState(() => new StagePace(startQuality()));
 
   useEffect(() => {
     connect(() => invalidate());
@@ -64,7 +63,20 @@ function Director({ clock, script, view, labels, connect, onShow }: DirectorProp
     return clock.subscribe(() => invalidate());
   }, [clock, invalidate, connect]);
 
+  useEffect(() => {
+    /** A hidden tab hardly gets any frames, and the first one afterwards is late. */
+    const rest = () => pace.rest();
+    document.addEventListener('visibilitychange', rest);
+    return () => document.removeEventListener('visibilitychange', rest);
+  }, [pace]);
+
   useFrame(() => {
+    // Changed here, right before drawing: anywhere else the canvas would be empty for a moment. Setting it on the canvas
+    // itself, and not through React Three Fiber, keeps the limit when the page around the canvas is rendered again.
+    pace.next(performance.now(), clock.isPlaying() && !document.hidden);
+    const pixelRatio = pace.limit(viewport.dpr);
+    if (gl.getPixelRatio() !== pixelRatio) gl.setPixelRatio(pixelRatio);
+
     const time = clock.getTime();
     const aspect = size.width / size.height;
     const { pose, moving } = view.resolve(script.camera(time, aspect));
@@ -74,15 +86,9 @@ function Director({ clock, script, view, labels, connect, onShow }: DirectorProp
       (id) => project(script.locate?.(id, time) ?? script.anchors[id]!, camera as PerspectiveCamera, size),
       (id) => script.labelStrength(id, time),
     );
-    if (moving) invalidate();
-
-    // On a device that cannot keep up, fewer pixels are better than fewer pictures.
-    const now = performance.now();
-    const wait = (now - slow.current.last) / 1000;
-    slow.current.last = now;
-    if (clock.isPlaying() && wait > SLOW.seconds && wait < 0.5) slow.current.frames += 1;
-    else slow.current.frames = 0;
-    if (slow.current.frames === SLOW.frames && gl.getPixelRatio() > 1) setDpr(1);
+    // Asked for from in here, the next picture comes in the very next frame. A request from the clock alone, after the loop
+    // of React Three Fiber has come to rest, takes one frame longer: only every second one would show something new.
+    if (moving || clock.isPlaying()) invalidate();
     onShow(time, pose);
   });
   return null;

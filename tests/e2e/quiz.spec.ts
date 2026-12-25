@@ -473,6 +473,46 @@ for (const mode of ['name-region', 'find-region', 'hidden-labels', 'by-function'
   });
 }
 
+test('the result of "by-function" opens at its top even when continuing during a smooth scroll', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Only small screens have to scroll');
+  await page.setViewportSize({ width: 390, height: 560 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 10 });
+  await page.goto('./#/quiz/by-function');
+  await skipToLastAnswer(page, 'by-function');
+  await waitForStillPage(page);
+  await nextButton(page).evaluate(async (button) => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    (button as HTMLElement).click();
+  });
+  await expect(prompt(page)).toContainText('0 of 10');
+  await waitForStillPage(page);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('the next question of "by-function" opens at its top even when continuing during a smooth scroll', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Only small screens have to scroll');
+  await page.setViewportSize({ width: 390, height: 480 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 10 });
+  await page.goto('./#/quiz/by-function');
+  await answerWritten(page, false);
+  await waitForStillPage(page);
+  await nextButton(page).evaluate(async (button) => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    (button as HTMLElement).click();
+  });
+  await expect(page.getByText('Question 2 of 10')).toBeVisible();
+  await waitForStillPage(page);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('find the region: the controls stay readable in front of an enlarged brain', async ({ page }) => {
   await openFindRegion(page, 'cerebellum');
   await waitForStillScene(page);

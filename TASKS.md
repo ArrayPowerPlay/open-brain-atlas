@@ -218,8 +218,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
 3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
-**Điểm nhỏ đã biết, chưa sửa:** trang kết quả quiz trên điện thoại có một lần trên Actions dừng ở 18 px thay vì đầu trang (`quiz.spec.ts`, "opens at its top", chạy lại thì qua, chưa tái hiện); nút ở "Tự nối mạng neuron" xuống hai hàng khi điện thoại xoay ngang (740×360); laptop yếu có màn hình thường không được
-giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
+**Điểm nhỏ đã biết, chưa sửa:** laptop yếu có màn hình thường không được giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
 
 **Lưu ý khi chạy kiểm tra:** việc nặng đi qua `.work/tools/slot.sh` và đặt `timeout` bên trong nó. Khi máy quá tải, vài unit test (`gliaStage`, `HistoryPage`,
 `dopamineStage`) có thể quá 5 giây; chạy lại riêng thì qua, đừng nới test.
@@ -278,3 +277,4 @@ giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì h
 - 25/12: Bản não nhẹ (217bdb0) đã lên web, Actions xanh. Chủ dự án xem bản 2, thấy ổn, góp ý và chốt mục 16 (bỏ nền trắng, vẽ lại hai bàn tay, bài đọc 500–900 chữ, bấm từ khó). Chưa sửa code, phiên sau làm.
 - 25/12 15:35: Bỏ nền trắng (16.1): lint, build, unit qua; hình trên nền tối trùng khít bản cũ. Đang làm: hai bàn tay (hình xong, chờ test), bài đọc mẫu về giấc ngủ (đã soát khoa học, đang sửa), hai lỗi nhỏ và ghi nhớ mức chất lượng (agent Gemini). Chủ dự án cho dùng hết hạn mức tuần này.
 - 25/12 15:45: Bỏ nền trắng (86d1f8a) đã lên web, Actions xanh, đã mở 8 trang trên web thật ở hai cỡ màn hình, cả khi trình duyệt còn nhớ nền trắng: nền tối, không lỗi. Ghi nhớ mức chất lượng của não 3D: đã ghép, push cùng dòng này.
+- 25/12 15:55: Sửa hai điểm nhỏ đã biết: quiz trên điện thoại không về đúng đầu trang khi bấm tiếp lúc trang còn đang cuộn êm (đã tái hiện 5/5, sửa xong 40/40 qua), và hàng nút ở "Tự nối mạng neuron" nằm gọn một hàng khi xoay ngang.

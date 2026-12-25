@@ -297,4 +297,20 @@
     gap: var(--space-1);
     padding-block: var(--space-1);
   }
+
+  /* Keep the network action row (Send + Pause + Reset + Share) on one line without shrinking tap targets. */
+  .panel:has(.close) {
+    padding-inline: var(--space-3);
+  }
+
+  .close {
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+  }
+
+  .close > :first-child {
+    padding-inline: var(--space-2);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
 }

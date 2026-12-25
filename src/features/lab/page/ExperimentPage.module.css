@@ -226,6 +226,10 @@ li[data-done='true'] .mark {
 /* A phone held sideways: the picture fits below the header and the row of experiments, so that all of it is in sight at
    once, and it stays there while the settings scroll past. */
 @media (height <= 500px) and (width >= 35rem) {
+  .experiment[data-experiment='network'] .bench {
+    grid-template-columns: minmax(0, 1fr) clamp(17.5rem, 30%, 21rem);
+  }
+
   .picture {
     position: sticky;
     top: var(--header-height);

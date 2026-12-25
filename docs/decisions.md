@@ -450,3 +450,8 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Máy yếu không còn chậm vài giây đầu mỗi lần mở Não 3D hay Quiz:** khi việc đo làm hạ mức, mức đó được lưu ở `oba-brain-quality-measured` và dùng ngay ở lần sau, nên cũng không phải tải mô hình nặng nữa.
 - **Chỉ nhớ một ngày.** Máy mạnh có thể chỉ bận nhất thời, mà hình đẹp là thứ quan trọng nhất, nên không giữ mức thấp lâu hơn.
 - Mức đã nhớ chỉ được hạ, không bao giờ nâng so với mức đoán. Khoá đặt tay `oba-brain-quality` vẫn luôn thắng.
+
+## Về đầu trang khi trang còn đang cuộn êm (2026-12-25)
+
+- **Nguyên nhân quiz trên điện thoại dừng lệch vài điểm ảnh:** trong Chromium, một lệnh `scrollTo(0, 0)` không huỷ hẳn lần cuộn êm đang chạy; khung hình sau vẫn cộng nốt phần còn lại. `src/lib/scrollToTop.ts` cuộn về đầu ngay rồi chốt lại ở khung hình kế tiếp.
+- **Vẫn dùng cuộn êm của trình duyệt**, không tự viết hoạt ảnh cuộn.

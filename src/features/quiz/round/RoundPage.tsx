@@ -7,6 +7,7 @@ import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import { usePageTitle } from '../../../components/usePageTitle.ts';
 import { REGION_NAMES } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { scrollToTop } from '../../../lib/scrollToTop.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { supportsWebGL } from '../../brain/scene/webgl.ts';
 import { isLastQuestion, ROUND_LENGTH, score, type Round } from '../engine/round.ts';
@@ -181,9 +182,10 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   useEffect(() => {
     if (shownNumber.current === number) return;
     shownNumber.current = number;
-    window.scrollTo(0, 0);
+    const cancel = scrollToTop();
     prompt.current?.parentElement?.scrollTo?.(0, 0);
     prompt.current?.focus({ preventScroll: true });
+    return cancel;
   }, [number]);
 
   return (

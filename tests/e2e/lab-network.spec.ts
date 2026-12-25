@@ -208,5 +208,29 @@ for (const locale of ['en-US', 'vi-VN']) {
       expect(Math.abs(first.y + first.height / 2 - last.y - last.height / 2)).toBeLessThan(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
     });
+
+    for (const [width, height] of [[740, 360], [844, 390], [667, 375]] as const) {
+      test(`on a phone held sideways (${width}x${height}), all buttons stay in one row with 44px targets`, async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'Landscape phone sizes are tested on the mobile project');
+        await page.setViewportSize({ width, height });
+        await open(page);
+        const send = page.getByRole('button', { name: /^(Send a signal|Gửi tín hiệu)$/ });
+        const buttons = send.locator('..').getByRole('button');
+        const countButtons = await buttons.count();
+        expect(countButtons).toBe(4);
+        const boxes = [];
+        for (let i = 0; i < countButtons; i += 1) {
+          const box = (await buttons.nth(i).boundingBox())!;
+          expect(box.height).toBeGreaterThanOrEqual(44);
+          expect(box.width).toBeGreaterThanOrEqual(44);
+          boxes.push(box);
+        }
+        const firstCenter = boxes[0]!.y + boxes[0]!.height / 2;
+        for (const box of boxes) {
+          expect(Math.abs(box.y + box.height / 2 - firstCenter)).toBeLessThan(2);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+      });
+    }
   });
 }

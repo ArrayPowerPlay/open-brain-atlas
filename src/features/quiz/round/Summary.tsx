@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { NextIcon } from '../../../components/icons.tsx';
 import { useI18n } from '../../../i18n/index.ts';
+import { scrollToTop } from '../../../lib/scrollToTop.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { RegionName } from '../../brain/panel/RegionName.tsx';
 import { missedRegions, ROUND_LENGTH, score, type Round } from '../engine/round.ts';
@@ -31,9 +32,10 @@ export function Summary({ mode, round }: { mode: QuizMode; round: Round }) {
   const missed = missedRegions(round);
 
   useEffect(() => {
-    // The last question may have been scrolled.
-    window.scrollTo(0, 0);
+    // The last question may have been scrolled or still settling from a smooth scroll.
+    const cancel = scrollToTop();
     title.current?.focus({ preventScroll: true });
+    return cancel;
   }, []);
 
   return (

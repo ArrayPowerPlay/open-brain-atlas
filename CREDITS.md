@@ -45,8 +45,12 @@ Made from `brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer tr
 with the smooth surface directions (normals) taken from the closest point of `brain.glb`, nothing moved or added. The same credits and licence apply. The spinal cord and the connecting lines in the lessons are not
 in any of these files: this project draws them by rule, as an illustration.
 
+### Flat outlines of the same model (`src/features/lessons/brain3d/outlines.ts`)
+Traced from `brain.glb` by `scripts/model/outlines.mjs`. The site draws them where the browser has no 3D graphics.
+The same credits and licence apply, also to the pictures of the 3D brain in `docs/images/`.
+
 ### Licence of the resulting model
-`brain.glb` and its two lighter copies contain material adapted from the CC BY 4.0 atlas. They are shared under
+`brain.glb`, its two lighter copies and the outlines contain material adapted from the CC BY 4.0 atlas. They are shared under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): keep the credits above when you reuse them.
 The code that builds it is MIT.
 
@@ -90,6 +94,48 @@ Both are self-hosted, unmodified, under the [SIL Open Font License 1.1](https://
 - **Be Vietnam Pro**, © 2021 The Be Vietnam Pro Project Authors ([source](https://github.com/bettergui/BeVietnamPro))
 - **Bricolage Grotesque**, © 2022 The Bricolage Grotesque Project Authors ([source](https://github.com/ateliertriay/bricolage))
 
+## Software in the published site
+
+These libraries are bundled into the site, unmodified apart from the usual minification. All use the
+[MIT License](https://opensource.org/license/mit), whose text stands below.
+
+| Library | Copyright |
+|---|---|
+| [React](https://github.com/facebook/react) (`react`, `react-dom`, `scheduler`, `use-sync-external-store`) | © Meta Platforms, Inc. and affiliates |
+| [three.js](https://github.com/mrdoob/three.js) | © 2010–2026 three.js authors |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | © 2019–2025 Poimandres |
+| [drei](https://github.com/pmndrs/drei) | © 2020 react-spring |
+| [three-stdlib](https://github.com/pmndrs/three-stdlib) | © 2021–2023 Poimandres |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer), the decoder that comes with three-stdlib | © 2016–2020 Arseny Kapoulkine |
+| [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | © 2018 Garrett Johnson |
+| [zustand](https://github.com/pmndrs/zustand) | © 2019 Paul Henschel |
+| [suspend-react](https://github.com/pmndrs/suspend-react) | © 2021 Paul Henschel |
+| [its-fine](https://github.com/pmndrs/its-fine) | © 2022–2025 Poimandres |
+| [react-use-measure](https://github.com/pmndrs/react-use-measure) | © 2019–2025 Poimandres |
+
+<details>
+<summary>Text of the MIT License</summary>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+</details>
+
+## Everything else
+
+The drawings, 3D scenes, icons and texts of the lessons, experiments and other pages were made for this project.
+Papers and articles behind the texts are linked on the pages that use them.
+
 ## Tiếng Việt (tóm tắt)
 
 Mô hình não 3D ghép từ hai bộ dữ liệu mở, đều đã được chỉnh sửa:
@@ -102,9 +148,12 @@ Các thay đổi: làm mịn, giảm số tam giác, cắt thành vùng, nướn
 trắng, chừa khe nhỏ quanh thân não và vùng dưới đồi, mở rộng thể chai sang hai bên. Nếp nhỏ và các khe của tiểu não là hình
 minh hoạ vẽ theo quy tắc: hướng và kiểu xếp theo giải phẫu, còn số lượng, độ rộng, độ sâu và vị trí từng nếp không phải số đo.
 Đây là mô hình để học, không dùng cho mục đích y khoa.
-Tệp `brain.glb` được chia sẻ theo CC BY 4.0.
+Tệp `brain.glb`, hai bản nhẹ dùng trong bài học và các đường viền phẳng vẽ theo mô hình đều được chia sẻ theo CC BY 4.0.
 
 Ảnh trong tab Lịch sử lấy từ Wikimedia Commons, riêng ảnh não ruồi lấy từ một bài báo mở của Nature. Tất cả thuộc phạm vi công cộng hoặc theo giấy phép CC BY, CC BY-SA. Bảng ở trên ghi tác giả,
 nguồn, giấy phép và thay đổi của từng ảnh. Bản thu nhỏ giữ nguyên giấy phép của ảnh gốc.
 
 Phông chữ Be Vietnam Pro và Bricolage Grotesque dùng theo giấy phép SIL Open Font License 1.1, không chỉnh sửa.
+
+Các thư viện chạy trong web (React, three.js, React Three Fiber, drei...) dùng theo giấy phép MIT. Bảng ở trên ghi chủ sở hữu và
+toàn văn giấy phép. Hình vẽ, cảnh 3D, biểu tượng và chữ còn lại do dự án này tự làm.

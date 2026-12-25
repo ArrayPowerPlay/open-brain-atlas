@@ -176,7 +176,7 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 ## 14. Hoàn thiện bản 2
 - [x] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
 - [ ] Toàn bộ test, lint, build đều qua; đo lại tốc độ tải
-- [ ] Cập nhật README, ảnh chụp, `CREDITS.md`
+- [x] Cập nhật README, ảnh chụp, `CREDITS.md`
 - [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
 
 ## Việc tiếp theo (ghi 25/12 07:35, phiên sau làm từ đây)

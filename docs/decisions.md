@@ -472,3 +472,10 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Khung hình và bài đọc đánh dấu riêng**, mỗi nơi chỉ ở lần gặp đầu tiên. Từ được giải thích ngay tại chỗ thì khai `explainedIn` để không gạch.
 - **Khung nghĩa dùng popover có sẵn của trình duyệt**, không thêm thư viện. Mở nghĩa trong lúc cảnh đang chạy thì cảnh tạm dừng và không tự chạy lại, để người xem không bị mất bước.
 - **Cảnh 3D tạm dừng khi cả khung hình khuất màn hình** và chạy tiếp khi quay lại. Trước đó cảnh vẫn vẽ ngầm lúc người xem đọc bài bên dưới, làm trang chậm. Theo dõi từng phần của khung hình chứ không theo dõi cả khung: khi điện thoại xoay ngang, khung là `display: contents` nên không có kích thước, và trình duyệt luôn coi nó là khuất.
+
+## Viết các bài đọc còn lại (2026-12-25)
+
+- **Khuôn chung theo bài mẫu `sleep`** (650–870 chữ mỗi ngôn ngữ, bốn hoặc năm mục): mở bằng chuyện người đọc thấy hay làm được, có ít nhất một thí nghiệm cụ thể, kết bằng điều khoa học còn chưa chắc.
+- **Mỗi bài qua hai agent:** người viết mở nguồn rồi mới viết và ghi bảng ý → nguồn → câu gốc; người soát tự đối chiếu lại rồi sửa thẳng vào bài. Bài gốc nào chỉ đọc được tóm tắt thì chỉ viết điều tóm tắt nói, và `docs/link-check.md` ghi rõ.
+- **Mẹo tìm điểm mù dùng hai dấu cách nhau 10 cm**, không theo 6–8 inch của trang nguồn: điểm mù nằm lệch khoảng 16°, nên ở khoảng cách đó chấm biến mất khi giấy cách mắt chừng 35 cm, vừa tầm tay của mọi người.
+- **Số synapse ức chế lấy từ một bài đếm trực tiếp** (hồi hải mã chuột cống) thay cho con số của một giáo trình, vì con số ấy dễ bị hiểu là của cả neuron.

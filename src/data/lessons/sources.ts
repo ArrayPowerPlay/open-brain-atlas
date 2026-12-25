@@ -213,3 +213,402 @@ export const MOTOR_CORTEX_NETWORK = article(
   'Nature (Gordon et al., 2023)',
   10172144,
 );
+
+/* Articles: hearing-speech */
+export const BF_COCKTAIL_PARTY = senses('The Cocktail Party Problem', 'thinking-and-awareness/2013/the-cocktail-party-problem');
+export const BF_PATIENT_TAN = senses('Struggling to Speak: The Brain Map of Patient Tan', 'language/2016/struggling-to-speak-the-brain-map-of-patient-tan-062916');
+export const BF_SPEECH_MAP = senses(
+  'Our Map of Speech Production in the Brain May Need a Revamp',
+  'language/2026/our-map-of-speech-production-in-the-brain-may-need-a-revamp-111926',
+);
+/** Compares the cochlea, where each place answers to its own pitch, with a piano. */
+export const UTH_COCHLEA = uthealth('Auditory System: Structure and Function', '12', 2);
+export const INFANT_WORD_LEARNING: SourceLink = {
+  title: 'Statistical learning by 8-month-old infants',
+  publisher: 'Science (Saffran et al., 1996), abstract',
+  url: 'https://doi.org/10.1126/science.274.5294.1926',
+};
+export const SPEECH_SEGMENTATION = article('Statistical learning for speech segmentation: Age-related changes and underlying mechanisms', 'Psychology and Aging (Palmer et al., 2018)', 6233520);
+/** Describes how the experiments with invented words are built. */
+export const SYLLABLE_STREAMS = article('The Influence of Different Prosodic Cues on Word Segmentation', 'Frontiers in Psychology (Matzinger et al., 2021)', 8007974);
+export const BROCA_CASES_SCANNED: SourceLink = {
+  title: 'Paul Broca’s historic cases: high resolution MR imaging of the brains of Leborgne and Lelong',
+  publisher: 'Brain (Dronkers et al., 2007), abstract',
+  url: 'https://doi.org/10.1093/brain/awm042',
+};
+export const BEYOND_BROCA_WERNICKE: SourceLink = {
+  title: 'Broca and Wernicke are dead, or moving past the classic model of language neurobiology',
+  publisher: 'Brain and Language (Tremblay & Dick, 2016), abstract',
+  url: 'https://doi.org/10.1016/j.bandl.2016.08.004',
+};
+/** Gives the year in which Wernicke described the area named after him. */
+export const WERNICKE_HISTORY: SourceLink = {
+  title: 'Carl Wernicke of the Wernicke Area: A Historical Review',
+  publisher: 'World Neurosurgery (Ahmad et al., 2024), abstract',
+  url: 'https://doi.org/10.1016/j.wneu.2024.02.103',
+};
+export const WERNICKE_SPEAKING = article('A neural code for generative speech production in human Wernicke’s area', 'Science (Silva et al., 2026), abstract', 13862206);
+
+/* Articles: hand-movement */
+export const GRIP_FORCE = article(
+  'Stretching the skin immediately enhances perceived stiffness and gradually enhances the predictive control of grip force',
+  'eLife (Farajian et al., 2020)',
+  7176431,
+);
+export const GRIP_WITHOUT_FEELING: SourceLink = {
+  title: 'Deficits of anticipatory grip force control after damage to peripheral and central sensorimotor systems',
+  publisher: 'Human Movement Science (Hermsdörfer et al., 2004), abstract',
+  url: 'https://doi.org/10.1016/j.humov.2004.10.005',
+};
+export const HANDWRITING_BCI_NEWS: SourceLink = {
+  title: 'Brain-computer interface creates text on screen by decoding brain signals associated with handwriting',
+  publisher: 'Brown University',
+  url: 'https://www.brown.edu/news/2021-05-12/handwriting',
+};
+export const HANDWRITING_BCI_TEXT: SourceLink = {
+  title: 'Composing thoughts: mental handwriting produces brain activity that can be turned into text',
+  publisher: 'Wu Tsai Neurosciences Institute, Stanford University',
+  url: 'https://neuroscience.stanford.edu/node/1538',
+};
+export const HANDWRITING_BCI = article('High-performance brain-to-text communication via handwriting', 'Nature (Willett et al., 2021), abstract', 8163299);
+export const HAND_KNOB_WHOLE_BODY = article(
+  'Hand Knob Area of Premotor Cortex Represents the Whole Body in a Compositional Way',
+  'Cell (Willett et al., 2020), abstract',
+  7166199,
+);
+export const PRECENTRAL_MOSAIC = article('A mosaic of whole-body representations on the human precentral gyrus', 'Nature (Deo et al., 2026)', 13489936);
+export const READINESS_POTENTIAL = article('What Is the Readiness Potential?', 'Trends in Cognitive Sciences (Schurger et al., 2021)', 8192467);
+
+/* Articles: cerebellum-learning */
+export const PRISM_DAMAGE: SourceLink = {
+  title: 'Throwing while looking through prisms. I. Focal olivocerebellar lesions impair adaptation',
+  publisher: 'Brain (Martin et al., 1996), abstract',
+  url: 'https://doi.org/10.1093/brain/119.4.1183',
+};
+export const PRISM_STORAGE: SourceLink = {
+  title: 'Throwing while looking through prisms. II. Specificity and storage of multiple gaze-throw calibrations',
+  publisher: 'Brain (Martin et al., 1996), abstract',
+  url: 'https://doi.org/10.1093/brain/119.4.1199',
+};
+export const SELF_TICKLE: SourceLink = {
+  title: 'Why can’t a person tickle himself?',
+  publisher: 'Scientific American (Blakemore)',
+  url: 'https://www.scientificamerican.com/article/why-cant-a-person-tickle/',
+};
+export const ROBOT_TICKLE: SourceLink = {
+  title: 'Spatio-temporal prediction modulates the perception of self-produced stimuli',
+  publisher: 'Journal of Cognitive Neuroscience (Blakemore et al., 1999), abstract',
+  url: 'https://doi.org/10.1162/089892999563607',
+};
+export const TICKLE_REVIEW = article('The extraordinary enigma of ordinary tickle behavior: Why gargalesis still puzzles neuroscience', 'Science Advances (Kilteni, 2025)', 12101506);
+export const LASTING_SKILLS: SourceLink = {
+  title: 'How do you remember how to ride a bike? Thank your cerebellum',
+  publisher: 'Harvard John A. Paulson School of Engineering and Applied Sciences',
+  url: 'https://seas.harvard.edu/news/2024/10/how-do-you-remember-how-ride-bike-thank-your-cerebellum',
+};
+export const LASTING_SKILLS_STUDY = article('The cerebellum acts as the analog to the medial temporal lobe for sensorimotor memory', 'PNAS (Hadjiosif et al., 2024)', 11494333);
+export const CEREBELLUM_REWARD: SourceLink = {
+  title: 'Reward signals in the cerebellum: Origins, targets, and functional implications',
+  publisher: 'Neuron (Kostadinov & Häusser, 2022), abstract',
+  url: 'https://doi.org/10.1016/j.neuron.2022.02.015',
+};
+export const CEREBELLUM_REWARD_PEOPLE = article(
+  'The Human Cerebellum Encodes Temporally Sensitive Reinforcement Learning Signals',
+  'The Journal of Neuroscience (Trach et al., 2026), abstract',
+  13326866,
+);
+export const HALF_A_CEREBELLUM = article(
+  'Is unilateral cerebellum sufficient? Insights from new cases of cerebellar agenesis and literature review',
+  'Psychoradiology (Deng et al., 2024)',
+  11253423,
+);
+/* Articles: ltp-ltd */
+export const LTP_ACCIDENT = article('Long-Term Potentiation: The Accidental Discovery', 'Hippocampus (Lømo, 2025)', 11626224);
+export const LTP_FIRST_REPORT: SourceLink = {
+  title: 'Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path',
+  publisher: 'The Journal of Physiology (Bliss & Lømo, 1973), abstract',
+  url: 'https://doi.org/10.1113/jphysiol.1973.sp010273',
+};
+export const LTP_50_YEARS = article('Long-term potentiation: 50 years on: past, present and future', 'Philosophical Transactions of the Royal Society B (Abraham et al., 2024)', 11343267);
+export const PLASTICITY_RULES = article(
+  'Spike Timing Dependent Plasticity: A Consequence of More Fundamental Learning Rules',
+  'Frontiers in Computational Neuroscience (Shouval et al., 2010)',
+  2922937,
+);
+export const NMDA_AND_PLACE_LEARNING: SourceLink = {
+  title: 'Selective impairment of learning and blockade of long-term potentiation by an N-methyl-D-aspartate receptor antagonist, AP5',
+  publisher: 'Nature (Morris et al., 1986), abstract',
+  url: 'https://doi.org/10.1038/319774a0',
+};
+export const LEARNING_INDUCES_LTP: SourceLink = {
+  title: 'Learning induces long-term potentiation in the hippocampus',
+  publisher: 'Science (Whitlock et al., 2006), abstract',
+  url: 'https://doi.org/10.1126/science.1128134',
+};
+export const MEMORY_OFF_AND_ON: SourceLink = {
+  title: 'How to Erase a Memory – And Restore It',
+  publisher: 'University of California San Diego',
+  url: 'https://biology.ucsd.edu/about/news/article_060114.html',
+};
+
+/* Articles: hebbian-stdp */
+export const STDP_IN_CULTURE: SourceLink = {
+  title: 'Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type',
+  publisher: 'Journal of Neuroscience (Bi & Poo, 1998), abstract',
+  url: 'https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998',
+};
+export const STDP_AND_CALCIUM = article('Calcium and Spike Timing-Dependent Plasticity', 'Frontiers in Cellular Neuroscience (Inglebert & Debanne, 2021)', 8488271);
+export const STIMULUS_TIMING: SourceLink = {
+  title: 'Stimulus timing-dependent plasticity in cortical processing of orientation',
+  publisher: 'Neuron (Yao & Dan, 2001), abstract',
+  url: 'https://doi.org/10.1016/S0896-6273(01)00460-3',
+};
+export const PLASTICITY_OVER_SECONDS = article(
+  'Bidirectional synaptic plasticity rapidly modifies hippocampal representations',
+  'eLife (Milstein et al., 2021)',
+  8776257,
+);
+
+/* Articles: dopamine-prediction-error */
+export const BF_DOPAMINE = brainFacts(
+  'Discovering Dopamine’s Role in Reward Prediction Error',
+  'brain-anatomy-and-function/genes-and-molecules/2021/discovering-dopamines-role-in-reward-prediction-error-122121',
+);
+export const DOPAMINE_CAUSES_LEARNING = article('A causal link between prediction errors, dopamine neurons and learning', 'Nature Neuroscience (Steinberg et al., 2013)', 3705924);
+export const DOPAMINE_AND_CHOICES: SourceLink = {
+  title: 'Dopamine-dependent prediction errors underpin reward-seeking behaviour in humans',
+  publisher: 'Nature (Pessiglione et al., 2006), abstract',
+  url: 'https://doi.org/10.1038/nature05051',
+};
+export const TASTE_WITHOUT_DOPAMINE: SourceLink = {
+  title: 'What is the role of dopamine in reward: hedonic impact, reward learning, or incentive salience?',
+  publisher: 'Brain Research Reviews (Berridge & Robinson, 1998), abstract',
+  url: 'https://doi.org/10.1016/S0165-0173(98)00019-8',
+};
+export const LIKING_AND_WANTING: SourceLink = {
+  title: 'Liking, wanting, and the incentive-sensitization theory of addiction',
+  publisher: 'American Psychologist (Berridge & Robinson, 2016), abstract',
+  url: 'https://doi.org/10.1037/amp0000059',
+};
+export const DOPAMINE_BEYOND_REWARD = article('Dopamine, Prediction Error and Beyond', 'The Neuroscientist (Diederen & Fletcher, 2021)', 7804370);
+export const DOPAMINE_AND_CAUSES: SourceLink = {
+  title: 'Mesolimbic dopamine release conveys causal associations',
+  publisher: 'Science (Jeong et al., 2022), abstract',
+  url: 'https://doi.org/10.1126/science.abq6740',
+};
+export const DOPAMINE_AND_CONTINGENCY: SourceLink = {
+  title: 'Prospective contingency explains behavior and dopamine signals during associative learning',
+  publisher: 'Nature Neuroscience (Qian et al., 2025), abstract',
+  url: 'https://doi.org/10.1038/s41593-025-01915-4',
+};
+export const DOPAMINE_DEBATE: SourceLink = {
+  title: 'Reward-learning algorithm hardwired into dopamine circuit',
+  publisher: 'The Transmitter',
+  url: 'https://www.thetransmitter.org/systems-neuroscience/reward-learning-algorithm-hardwired-into-dopamine-circuit/',
+};
+/* Articles: synapse */
+export const UTH_TRANSMITTER_RELEASE = uthealth('Mechanisms of Neurotransmitter Release', '05');
+export const BERNARD_KATZ: SourceLink = {
+  title: 'Sir Bernard Katz: Facts',
+  publisher: 'NobelPrize.org',
+  url: 'https://www.nobelprize.org/prizes/medicine/1970/katz/facts/',
+};
+export const RELEASE_PROBABILITY = article(
+  'Molecular Machines Regulating the Release Probability of Synaptic Vesicles at the Active Zone',
+  'Frontiers in Synaptic Neuroscience (Körber & Kuner, 2016)',
+  4773589,
+);
+export const UNRELIABLE_SYNAPSES = article(
+  'An evaluation of causes for unreliability of synaptic transmission',
+  'PNAS (Allen & Stevens, 1994), abstract',
+  45023,
+);
+export const SOUP_AND_SPARKS: SourceLink = {
+  title: 'Henry Dale and the Discovery of Chemical Synaptic Transmission',
+  publisher: 'European Neurology (Todman, 2008)',
+  url: 'https://doi.org/10.1159/000145336',
+};
+export const ELECTRICAL_SYNAPSES = article(
+  'Function and Plasticity of Electrical Synapses in the Mammalian Brain: Role of Non-Junctional Mechanisms',
+  'Biology (Curti et al., 2022)',
+  8773336,
+);
+
+/* Articles: excitation-inhibition */
+export const GLYCINE_HISTORY = article(
+  'Early History of Glycine Receptor Biology in Mammalian Spinal Cord Circuits',
+  'Frontiers in Molecular Neuroscience (Callister & Graham, 2010)',
+  2889717,
+);
+export const BALANCED_CORTEX = article('Synaptic E-I Balance Underlies Efficient Neural Coding', 'Frontiers in Neuroscience (Zhou & Yu, 2018)', 5801300);
+export const INHIBITION_REVIEW = article('How inhibition shapes cortical activity', 'Neuron (Isaacson & Scanziani, 2011), abstract', 3236361);
+export const GABA_IN_YOUNG_BRAINS = article(
+  'Refuting the challenges of the developmental shift of polarity of GABA actions: GABA more exciting than ever!',
+  'Frontiers in Cellular Neuroscience (Ben-Ari et al., 2012)',
+  3428604,
+);
+export const GABA_ARTIFACT = article(
+  'Excitatory GABA: How a Correct Observation May Turn Out to be an Experimental Artifact',
+  'Frontiers in Pharmacology (Bregestovski & Bernard, 2012)',
+  3329772,
+);
+export const GABA_IN_LIVING_PUPS: SourceLink = {
+  title: 'GABA depolarizes immature neurons and inhibits network activity in the neonatal neocortex in vivo',
+  publisher: 'Nature Communications (Kirmse et al., 2015), abstract',
+  url: 'https://doi.org/10.1038/ncomms8750',
+};
+export const SYNAPSE_COUNT: SourceLink = {
+  title: 'Total number and distribution of inhibitory and excitatory synapses on hippocampal CA1 pyramidal cells',
+  publisher: 'Neuroscience (Megías et al., 2001), abstract',
+  url: 'https://doi.org/10.1016/S0306-4522(00)00496-6',
+};
+
+/* Articles: neurotransmitters */
+export const CAFFEINE_AND_ADENOSINE = article(
+  'Adenosine, caffeine, and sleep–wake regulation: state of the science and perspectives',
+  'Journal of Sleep Research (Reichert et al., 2022)',
+  9541543,
+);
+export const BF_DOPAMINE_MOVEMENT = senses('Dopamine and Movement', 'movement/2015/dopamine-and-movement');
+export const NOBEL_2000: SourceLink = {
+  title: 'The Nobel Prize in Physiology or Medicine 2000: Press release',
+  publisher: 'NobelPrize.org',
+  url: 'https://www.nobelprize.org/prizes/medicine/2000/press-release/',
+};
+export const COTRANSMISSION = article('General Principles of Neuronal Co-transmission: Insights From Multiple Model Systems', 'Frontiers in Neural Circuits (Svensson et al., 2019)', 6352749);
+export const LOCUS_COERULEUS = article(
+  'Locus Coeruleus Norepinephrine in Learned Behavior: Anatomical Modularity and Spatiotemporal Integration in Targets',
+  'Frontiers in Neural Circuits (Breton-Provencher et al., 2021)',
+  8215268,
+);
+export const SEROTONIN_DIVERSITY = article(
+  'Functional Diversity of Serotonin Neurons in the Dorsal and Median Raphe Nuclei in Emotional Responses',
+  'Neuropsychopharmacology Reports (Ohmura & Nagayasu, 2025)',
+  12010045,
+);
+
+/* Articles: network-firing */
+export const BERGER_REVIEW = article(
+  'An appraisal to Hans Berger by the time of his 150th birthday: the human EEG and tales of blood flow, heat and brain waves',
+  'Arquivos de Neuro-Psiquiatria (Caeira et al., 2023)',
+  10756801,
+);
+export const GAMMA_WITH_LIGHT = article('Driving fast-spiking cells induces gamma rhythm and controls sensory responses', 'Nature (Cardin et al., 2009)', 3655711);
+export const GAMMA_IN_VISION = article('Gamma rhythms in the visual cortex: functions and mechanisms', 'Cognitive Neurodynamics (Han et al., 2022)', 9279528);
+export const ALPHA_AND_EYES = article('Visual Modulation of Resting State α Oscillations', 'eNeuro (Webster & Ro, 2020)', 6944479);
+/* Articles: reflex-arc */
+export const SHERRINGTON_NOBEL: SourceLink = {
+  title: 'Inhibition as a Coordinative Factor',
+  publisher: 'Nobel Lecture (Charles Sherrington, 1932), NobelPrize.org',
+  url: 'https://www.nobelprize.org/prizes/medicine/1932/sherrington/lecture/',
+};
+export const REFLEX_TRAINING = article(
+  'Operant conditioning of spinal reflexes: from basic science to clinical therapy',
+  'Frontiers in Integrative Neuroscience (Thompson & Wolpaw, 2014)',
+  3957063,
+);
+export const ARM_REFLEX_FIXED = article(
+  'The nociceptive withdrawal reflex does not adapt to joint position change and short-term motor practice',
+  'F1000Research (Eckert & Riley, 2013)',
+  3886789,
+);
+export const ARM_REFLEX_ADAPTS: SourceLink = {
+  title: 'Withdrawal reflexes in the upper limb adapt to arm posture and stimulus location',
+  publisher: 'Muscle & Nerve (Peterson et al., 2014), abstract',
+  url: 'https://doi.org/10.1002/mus.23987',
+};
+
+/* Articles: brain-map */
+export const BRAIN_FOLDING = article('Physical biology of human brain development', 'Frontiers in Cellular Neuroscience (Budday et al., 2015)', 4495345);
+export const PHRENOLOGY_TEST = article('An empirical, 21st century evaluation of phrenology', 'Cortex (Parker Jones et al., 2018)', 6143440);
+export const CORTEX_PARCELLATION = article('A multi-modal parcellation of human cerebral cortex', 'Nature (Glasser et al., 2016)', 4990127);
+export const SPLIT_BRAIN_REVIEW = article(
+  'Split-Brain: What We Know Now and Why This is Important for Understanding Consciousness',
+  'Neuropsychology Review (de Haan et al., 2020)',
+  7305066,
+);
+export const NETWORK_NAMES = article(
+  'Towards a Universal Taxonomy of Macro-scale Functional Human Brain Networks',
+  'Brain Topography (Uddin et al., 2019), abstract',
+  7325607,
+);
+
+/* Articles: touch-pain */
+export const UTH_PAIN_PRINCIPLES = uthealth('Pain Principles', '06', 2);
+export const TOUCH_GENE_NEWS: SourceLink = {
+  title: '“Sixth sense” may be more than just a feeling',
+  publisher: 'National Center for Complementary and Integrative Health (NIH)',
+  url: 'https://www.nccih.nih.gov/news/press-releases/sixth-sense-may-be-more-than-just-a-feeling',
+};
+export const TOUCH_GENE = article('The Role of PIEZO2 in Human Mechanosensation', 'New England Journal of Medicine (Chesler et al., 2016), abstract', 5911918);
+export const GATE_THEORY_50 = article(
+  'The golden anniversary of Melzack and Wall’s gate control theory of pain: Celebrating 50 years of pain research and management',
+  'Pain Research & Management (Katz & Rosenbloom, 2015)',
+  4676495,
+);
+export const PLACEBO_META = article(
+  'Meta-analysis of neural systems underlying placebo analgesia from individual participant fMRI data',
+  'Nature Communications (Zunhammer et al., 2021)',
+  7925520,
+);
+export const PLACEBO_SPINAL: SourceLink = {
+  title: 'Direct evidence for spinal cord involvement in placebo analgesia',
+  publisher: 'Science (Eippert et al., 2009), abstract',
+  url: 'https://doi.org/10.1126/science.1180142',
+};
+export const PAIN_SIGNATURE = article('An fMRI-based neurologic signature of physical pain', 'New England Journal of Medicine (Wager et al., 2013), abstract', 3691100);
+export const S1_AND_PAIN = article(
+  'Human primary somatosensory cortex is differentially involved in vibrotaction and nociception',
+  'Journal of Neurophysiology (Lenoir et al., 2017), abstract',
+  5498736,
+);
+export const GATE_SIMULATION: SourceLink = {
+  title: 'Primary Afferent Depolarization and the Gate Control Theory of Pain: A Tutorial Simulation',
+  publisher: 'Journal of Undergraduate Neuroscience Education (Heitler, 2023), abstract',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10768827/',
+};
+export const GATE_REVIEW = article('Constructing and deconstructing the gate theory of pain', 'Pain (Mendell, 2014), abstract', 4009371);
+export const REJECTION_AND_PAIN = article(
+  'Social rejection shares somatosensory representations with physical pain',
+  'PNAS (Kross et al., 2011), abstract',
+  3076808,
+);
+
+/* Articles: vision */
+export const UTH_EYE = uthealth('Visual Processing: Eye and Retina', '14', 2);
+export const BLIND_SPOT_TEST: SourceLink = {
+  title: 'Neuroscience for Kids: Vision Experiments',
+  publisher: 'University of Washington (Eric Chudler)',
+  url: 'https://faculty.washington.edu/chudler/chvision.html',
+};
+export const BLIND_SPOT_PLACE = article(
+  'Did you see it? A Python tool for psychophysical assessment of the human blind spot',
+  'PLOS ONE (Ling et al., 2021)',
+  8568268,
+);
+export const HUBEL_NOBEL: SourceLink = {
+  title: 'Evolution of Ideas on the Primary Visual Cortex, 1955–1978: A Biased Historical Account',
+  publisher: 'Nobel Lecture (David Hubel, 1981), NobelPrize.org',
+  url: 'https://www.nobelprize.org/prizes/medicine/1981/hubel/lecture/',
+};
+export const HUBEL_WIESEL_STORY: SourceLink = {
+  title: 'How 1 Scientist Cracked the Brain’s Visual Code',
+  publisher: 'Scientific American',
+  url: 'https://www.scientificamerican.com/article/how-1-scientist-cracked-the-brains-visual-code/',
+};
+export const PATIENT_DF = article(
+  'The Two Visual Systems Hypothesis: New Challenges and Insights from Visual form Agnosic Patient DF',
+  'Frontiers in Neurology (Whitwell et al., 2014)',
+  4259122,
+);
+export const VISUAL_STREAMS = article('How do the two visual streams interact with each other?', 'Experimental Brain Research (Milner, 2017)', 5380689);
+export const FEATURE_BINDING: SourceLink = {
+  title: 'Solving the binding problem: Assemblies form when neurons enhance their firing rate—they don’t need to oscillate or synchronize',
+  publisher: 'Neuron (Roelfsema, 2023), abstract',
+  url: 'https://doi.org/10.1016/j.neuron.2023.03.016',
+};
+export const BINDING_UNSOLVED = article(
+  'Hierarchical feature binding in a spiking neural network model of the primate ventral visual pathway',
+  'PLoS Computational Biology (Gardner et al., 2026)',
+  13581216,
+);

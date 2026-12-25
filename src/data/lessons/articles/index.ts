@@ -7,6 +7,20 @@ import type { LessonArticle } from './schema.ts';
 export * from './schema.ts';
 
 const LOADERS: Readonly<Record<string, () => Promise<LessonArticle>>> = {
+  synapse: () => import('./synapse.ts').then(({ article }) => article),
+  'excitation-inhibition': () => import('./excitation-inhibition.ts').then(({ article }) => article),
+  neurotransmitters: () => import('./neurotransmitters.ts').then(({ article }) => article),
+  'network-firing': () => import('./network-firing.ts').then(({ article }) => article),
+  'ltp-ltd': () => import('./ltp-ltd.ts').then(({ article }) => article),
+  'hebbian-stdp': () => import('./hebbian-stdp.ts').then(({ article }) => article),
+  'dopamine-prediction-error': () => import('./dopamine-prediction-error.ts').then(({ article }) => article),
+  'reflex-arc': () => import('./reflex-arc.ts').then(({ article }) => article),
+  'brain-map': () => import('./brain-map.ts').then(({ article }) => article),
+  'touch-pain': () => import('./touch-pain.ts').then(({ article }) => article),
+  vision: () => import('./vision.ts').then(({ article }) => article),
+  'hearing-speech': () => import('./hearing-speech.ts').then(({ article }) => article),
+  'hand-movement': () => import('./hand-movement.ts').then(({ article }) => article),
+  'cerebellum-learning': () => import('./cerebellum-learning.ts').then(({ article }) => article),
   sleep: () => import('./sleep.ts').then(({ article }) => article),
 };
 

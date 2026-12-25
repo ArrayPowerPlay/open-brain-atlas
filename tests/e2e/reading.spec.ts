@@ -56,7 +56,7 @@ test('a visitor reads the article of the sleep lesson, opens its sources and cha
 });
 
 test('a lesson without an article looks as before', async ({ page }) => {
-  await page.goto('./#/lessons/vision');
+  await page.goto('./#/lessons/glia');
   await expect(page.getByRole('heading', { name: 'Simplified here' })).toBeVisible();
   await expect(article(page)).toHaveCount(0);
 });

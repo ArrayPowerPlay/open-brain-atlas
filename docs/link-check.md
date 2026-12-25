@@ -463,3 +463,210 @@ Ba bài BrainFacts về giấc ngủ (đã có ở mục cảnh `sleep`) đượ
 | Salvesen và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11009489/> | Tóm tắt và phần mở đầu | Điều chưa chắc |
 
 Nghĩa của các vùng não trong danh sách từ khó rút gọn từ trang của vùng đó (nguồn ở các mục vùng não). Đã mở lại và đối chiếu các đoạn liên quan: BrainFacts "Major Brain Landmarks", "Mapping the Brain", "Synapses and Neurotransmission", "Classical Neurotransmitters"; QBI "Lobes of the brain"; UTHealth phần 2 chương 1, 5, 15. Mở lại sau lần soát: UTHealth phần 4 chương 1 (vùng dưới đồi) và chương 9 (vỏ não trước trán), BrainFacts "The Anatomy of Emotions" (thuỳ đảo). Toàn văn hai bài tổng quan về thuỳ đảo (PMC6032992) và vỏ não trước trán (PMC2907136) không mở được qua Europe PMC, nên không dùng làm nguồn cho hai từ này.
+
+## Nguồn của bài đọc `hearing-speech` (2026-12-25)
+
+Các bài BrainFacts và UTHealth 2.13 đã có ở mục cảnh được mở đọc lại. Trang tin của UCSF từ chối truy cập tự động nên không dùng.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, một giọng giữa đám đông | <https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2013/the-cocktail-party-problem> | Trọn bài | Quán ồn, điều chưa chắc |
+| BrainFacts, bệnh nhân Tan | <https://www.brainfacts.org/thinking-sensing-and-behaving/language/2016/struggling-to-speak-the-brain-map-of-patient-tan-062916> | Trọn bài | Người chỉ nói được "tan" |
+| BrainFacts, bản đồ lời nói 2026 | <https://www.brainfacts.org/thinking-sensing-and-behaving/language/2026/our-map-of-speech-production-in-the-brain-may-need-a-revamp-111926> | Trọn bài | Điều chưa chắc |
+| UTHealth 2.12 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter12.html> | Các đoạn về tế bào lông và ốc tai | Tai trong |
+| Saffran và cộng sự 1996 (Science) | <https://doi.org/10.1126/science.274.5294.1926> | Chỉ tóm tắt (toàn văn không mở tự do) | Tìm ranh giới từ |
+| Palmer và cộng sự 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6233520/> | Tóm tắt và phần mở đầu | Tìm ranh giới từ |
+| Matzinger và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8007974/> | Tóm tắt và phần mở đầu | Tìm ranh giới từ |
+| Dronkers và cộng sự 2007 (Brain) | <https://doi.org/10.1093/brain/awm042> | Chỉ tóm tắt | Người chỉ nói được "tan" |
+| Tremblay & Dick 2016 | <https://doi.org/10.1016/j.bandl.2016.08.004> | Chỉ tóm tắt | Người chỉ nói được "tan", điều chưa chắc |
+| Ahmad và cộng sự 2024 (World Neurosurgery) | <https://doi.org/10.1016/j.wneu.2024.02.103> | Chỉ tóm tắt | Người chỉ nói được "tan" (năm 1874) |
+| Silva và cộng sự 2026 (Science) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13862206/> | Chỉ tóm tắt | Điều chưa chắc |
+
+## Nguồn của bài đọc `hand-movement` (2026-12-25)
+
+BrainFacts về cử động, UTHealth 3.1 và Gordon 2023 đã có ở mục cảnh, được mở đọc lại các đoạn liên quan. Trang tin của NIH từ chối truy cập tự động nên không dùng.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Farajian và cộng sự 2020 (eLife) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7176431/> | Tóm tắt và phần mở đầu | Lực nắm |
+| Hermsdörfer và cộng sự 2004 | <https://doi.org/10.1016/j.humov.2004.10.005> | Chỉ tóm tắt | Lực nắm |
+| Brown University, tin về viết chữ bằng tín hiệu não | <https://www.brown.edu/news/2021-05-12/handwriting> | Trọn bài | Viết chữ |
+| Wu Tsai Neurosciences Institute, cùng nghiên cứu | <https://neuroscience.stanford.edu/node/1538> | Trọn bài | Viết chữ |
+| Willett và cộng sự 2021 (Nature) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8163299/> | Chỉ tóm tắt | Viết chữ |
+| Willett và cộng sự 2020 (Cell) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7166199/> | Chỉ tóm tắt | Bản đồ não |
+| Deo và cộng sự 2026 (Nature) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13489936/> | Tóm tắt và các đoạn về bản đồ cơ thể | Bản đồ não |
+| UTHealth 3.3 (đã có ở mục cảnh) | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html> | Các đoạn về vỏ tiền vận động | Bản đồ não |
+| Schurger và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467/> | Tóm tắt, phần mở đầu và các đoạn về mô hình dao động ngẫu nhiên | Quyết định lúc nào |
+
+## Nguồn của bài đọc `cerebellum-learning` (2026-12-25)
+
+UTHealth 3.5 đã có ở mục cảnh, được mở đọc lại các đoạn về học động tác và giả thuyết. Trang tin của UCL từ chối truy cập tự động nên không dùng.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Martin và cộng sự 1996, phần I (Brain) | <https://doi.org/10.1093/brain/119.4.1183> | Chỉ tóm tắt | Cặp kính |
+| Martin và cộng sự 1996, phần II (Brain) | <https://doi.org/10.1093/brain/119.4.1199> | Chỉ tóm tắt | Cặp kính |
+| Scientific American, Blakemore trả lời | <https://www.scientificamerican.com/article/why-cant-a-person-tickle/> | Trọn bài | Tự cù |
+| Blakemore và cộng sự 1999 | <https://doi.org/10.1162/089892999563607> | Chỉ tóm tắt | Tự cù |
+| Kilteni 2025 (Science Advances) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12101506/> | Tóm tắt và các đoạn về tự cù | Tự cù |
+| Harvard SEAS, trí nhớ kỹ năng | <https://seas.harvard.edu/news/2024/10/how-do-you-remember-how-ride-bike-thank-your-cerebellum> | Trọn bài | Kỹ năng lâu dài |
+| Hadjiosif và cộng sự 2024 (PNAS) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11494333/> | Tóm tắt, mở đầu, phần kết quả chính và phương pháp | Kỹ năng lâu dài |
+| Kostadinov & Häusser 2022 (Neuron) | <https://doi.org/10.1016/j.neuron.2022.02.015> | Chỉ tóm tắt | Điều chưa chắc |
+| Trach và cộng sự 2026 (J Neurosci) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13326866/> | Chỉ tóm tắt | Điều chưa chắc |
+| Deng và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11253423/> | Tóm tắt, hai ca bệnh và phần bàn luận | Điều chưa chắc |
+## Nguồn của bài đọc `ltp-ltd` (2026-12-25)
+
+Bài trên PMC đọc qua Europe PMC. Mở lại và đọc trọn: BrainFacts "Storing Memories in Your Synapses", UTHealth 1.7. Lüscher & Malenka 2012 lần này chỉ mở được tóm tắt. Trang tin của NIH về thí nghiệm năm 2014 từ chối truy cập tự động nên không dùng.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Lømo 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11626224/> | Mục 1–3, phần lớn mục 4–5, đầu mục 6 | Phát hiện tình cờ, còn câu hỏi |
+| Bliss & Lømo 1973 | <https://doi.org/10.1113/jphysiol.1973.sp010273> | Chỉ tóm tắt | Phát hiện tình cờ |
+| Abraham và cộng sự 2024 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC11343267/> | Gần trọn bài | Hai ổ khoá, yếu đi, còn câu hỏi |
+| Shouval và cộng sự 2010 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2922937/> | Tóm tắt, mở đầu, lịch sử, đầu phần STDP | Hai ổ khoá |
+| Morris và cộng sự 1986 | <https://doi.org/10.1038/319774a0> | Chỉ tóm tắt | Khi học thật |
+| Whitlock và cộng sự 2006 | <https://doi.org/10.1126/science.1128134> | Chỉ tóm tắt | Khi học thật |
+| UC San Diego, tin về Nabavi 2014 | <https://biology.ucsd.edu/about/news/article_060114.html> | Trọn bài (và tóm tắt bài gốc) | Khi học thật |
+
+## Nguồn của bài đọc `hebbian-stdp` (2026-12-25)
+
+Mở lại: Neuronal Dynamics 19.1 (phần Hebb, LTP và đầu phần STDP); Feldman 2012 lần này chỉ mở được tóm tắt. Lømo 2025 và Abraham 2024: xem mục `ltp-ltd`.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Bi & Poo 1998 | <https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998> | Chỉ tóm tắt | Hai neuron trong đĩa |
+| Inglebert & Debanne 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8488271/> | Từ đầu tới phần mức canxi bên ngoài, và kết luận | Bằng cách nào, một trong nhiều quy tắc |
+| Yao & Dan 2001 | <https://doi.org/10.1016/S0896-6273(01)00460-3> | Chỉ tóm tắt | Điều bạn thấy |
+| Milstein và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8776257/> | Tóm tắt, phần tóm lược cho người đọc phổ thông, các đoạn liên quan ở mở đầu | Một trong nhiều quy tắc |
+
+## Nguồn của bài đọc `dopamine-prediction-error` (2026-12-25)
+
+Schultz 2016 (đã có ở mục cảnh) được đọc lại gần trọn bài qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, dopamine và sai số dự đoán | <https://www.brainfacts.org/brain-anatomy-and-function/genes-and-molecules/2021/discovering-dopamines-role-in-reward-prediction-error-122121> | Trọn bài | Phát xung sai lúc |
+| Steinberg và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3705924/> | Tóm tắt, mở đầu, kết quả phần "blocking" | Tín hiệu dạy được không |
+| Pessiglione và cộng sự 2006 | <https://doi.org/10.1038/nature05051> | Chỉ tóm tắt | Tín hiệu dạy được không |
+| Berridge & Robinson 1998 | <https://doi.org/10.1016/S0165-0173(98)00019-8> | Chỉ tóm tắt | Muốn và thích |
+| Berridge & Robinson 2016 | <https://doi.org/10.1037/amp0000059> | Chỉ tóm tắt | Muốn và thích |
+| Diederen & Fletcher 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7804370/> | Tóm tắt, mở đầu, phần sai số không dấu, bất ngờ về loại phần thưởng, kết luận | Đang được thử thách |
+| Jeong và cộng sự 2022 | <https://doi.org/10.1126/science.abq6740> | Chỉ tóm tắt | Đang được thử thách |
+| Qian và cộng sự 2025 | <https://doi.org/10.1038/s41593-025-01915-4> | Chỉ tóm tắt | Đang được thử thách |
+| The Transmitter, mạch dopamine | <https://www.thetransmitter.org/systems-neuroscience/reward-learning-algorithm-hardwired-into-dopamine-circuit/> | Trọn bài | Đang được thử thách |
+## Nguồn của bài đọc `synapse` (2026-12-25)
+
+Các trang tải thẳng về đọc; bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, synapse | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/synapses-and-neurotransmission-113022> | Trọn bài | Khe hở |
+| BrainFacts, mạng thần kinh | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neural-networks-110822> | Trọn bài | Khe hở |
+| UTHealth 1.5 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter05.html> | Gần trọn phần chữ, bỏ các câu hỏi ôn tập | Theo gói |
+| UTHealth 1.6 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter06.html> | Gần trọn phần chữ, bỏ các câu hỏi ôn tập | Khe hở, synapse điện |
+| UTHealth 1.13 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter13.html> | Gần trọn phần chữ, bỏ các câu hỏi ôn tập | Im lặng |
+| NobelPrize.org, Bernard Katz | <https://www.nobelprize.org/prizes/medicine/1970/katz/facts/> | Trọn trang | Theo gói |
+| Körber & Kuner 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4773589/> | Tóm tắt, mở đầu, các đoạn liên quan và kết luận | Im lặng, còn tìm hiểu |
+| Allen & Stevens 1994 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC45023/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Im lặng |
+| Todman 2008 | <https://doi.org/10.1159/000145336> | Trọn bài, từ bản PDF đăng ở trang môn học của Stanford (trang nhà xuất bản trả 403) | Synapse điện |
+| Curti và cộng sự 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8773336/> | Tóm tắt và các đoạn liên quan: truyền điện, hai chiều, phát xung cùng lúc | Synapse điện, còn tìm hiểu |
+
+## Nguồn của bài đọc `excitation-inhibition` (2026-12-25)
+
+UTHealth 1.6, 1.13 và Todman 2008: đã ghi ở mục bài đọc `synapse`. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Callister & Graham 2010 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC2889717/> | Từ đầu tới thí nghiệm điện cực trong tế bào, và các đoạn về strychnine | Đầu gối, Eccles, phanh |
+| Zhou & Yu 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5801300/> | Tóm tắt, mở đầu, các đoạn liên quan | Phanh |
+| Isaacson & Scanziani 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3236361/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Phanh |
+| Ben-Ari và cộng sự 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3428604/> | Tóm tắt và phần mở đầu | GABA ở não non |
+| Bregestovski & Bernard 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3329772/> | Tóm tắt, mở đầu và phần so sánh lát cắt với động vật sống | GABA ở não non |
+| Kirmse và cộng sự 2015 | <https://doi.org/10.1038/ncomms8750> | Chỉ tóm tắt, đọc qua Europe PMC (trang tạp chí trả 503) | GABA ở não non |
+| Megías và cộng sự 2001 | <https://doi.org/10.1016/S0306-4522(00)00496-6> | Chỉ tóm tắt, đọc qua Europe PMC | Xô thủng |
+
+## Nguồn của bài đọc `neurotransmitters` (2026-12-25)
+
+UTHealth 1.6 và 1.13: đã ghi ở mục bài đọc `synapse`. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Reichert và cộng sự 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9541543/> | Tóm tắt, mở đầu, các đoạn về adenosine tích lại, caffeine và khác biệt do gen | Cà phê |
+| UTHealth 1.12 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter12.html> | Phần đường đi, thụ thể, cách thả, thu hồi, và các đoạn về vai trò | Thư tay và loa, biệt danh |
+| BrainFacts, dopamine và cử động | <https://www.brainfacts.org/thinking-sensing-and-behaving/movement/2015/dopamine-and-movement> | Trọn bài | Carlsson |
+| NobelPrize.org, thông cáo 2000 | <https://www.nobelprize.org/prizes/medicine/2000/press-release/> | Phần chung, phần về Carlsson, đầu phần về Greengard | Thư tay và loa, Carlsson |
+| BrainFacts, các chất dẫn truyền | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2012/classical-neurotransmitters-brain-communicators> | Trọn bài | Biệt danh |
+| Svensson và cộng sự 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6352749/> | Tóm tắt và phần mở đầu | Còn bỏ ngỏ |
+| Breton-Provencher và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8215268/> | Tóm tắt và phần mở đầu | Còn bỏ ngỏ |
+| Ohmura & Nagayasu 2025 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC12010045/> | Tóm tắt và phần mở đầu | Còn bỏ ngỏ |
+
+## Nguồn của bài đọc `network-firing` (2026-12-25)
+
+BrainFacts về mạng thần kinh và UTHealth 1.13: đã ghi ở mục bài đọc `synapse`. Bài trên PMC đọc qua Europe PMC.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| Caeira và cộng sự 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10756801/> | Tóm tắt và các đoạn về nhịp alpha, việc mở mắt, năm 1934 | Nhắm mắt |
+| BrainFacts, giấc ngủ là gì | <https://www.brainfacts.org/thinking-sensing-and-behaving/sleep/2022/what-on-earth-is-sleep-102522> | Các đoạn về điện não | Nhắm mắt, đều nhịp |
+| Buzsáki & Wang 2012 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4049541/> | Lần này chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Đèn giao thông |
+| Cardin và cộng sự 2009 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3655711/> | Trọn bài, từ bản PDF đăng ở trang môn học của Caltech (toàn văn qua Europe PMC lỗi 500) | Đèn giao thông, thí nghiệm ánh sáng |
+| Han và cộng sự 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9279528/> | Trọn phần chữ | Còn tranh luận |
+| Webster & Ro 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6944479/> | Tóm tắt và phần mở đầu | Còn tranh luận |
+## Nguồn của bài đọc `reflex-arc` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| UTHealth 3.2 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter02.html> | Trọn phần chữ, trừ câu hỏi ôn tập | Rụt tay, hai chân, gõ gối, não điều chỉnh |
+| UTHealth, chương mở đầu | <https://nba.uth.tmc.edu/neuroscience/m/s1/introduction.html> | Các đoạn về phản xạ gõ gối | Cái gõ dưới đầu gối |
+| Sherrington 1932, bài diễn thuyết Nobel | <https://www.nobelprize.org/prizes/medicine/1932/sherrington/lecture/> | Các đoạn về phản xạ tuỷ sống và bước chân | Hai chân cùng làm việc |
+| Thompson & Wolpaw 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3957063/> | Tóm tắt, phần mô hình, kết quả trên khỉ, chuột và người, phần cơ chế | Luyện phản xạ, điều chưa chắc |
+| Eckert & Riley 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3886789/> | Tóm tắt, cách làm, kết quả và đoạn thảo luận về tư thế tay | Điều chưa chắc |
+| Peterson và cộng sự 2014 | <https://doi.org/10.1002/mus.23987> | Chỉ tóm tắt (qua Europe PMC) | Điều chưa chắc |
+
+## Nguồn của bài đọc `brain-map` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, Mapping the Brain | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2012/mapping-the-brain> | Trọn bài | Vỏ não gấp lại |
+| Budday và cộng sự 2015 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4495345/> | Tóm tắt, mở đầu, vài đoạn về mốc thời gian | Vỏ não gấp lại, điều chưa chắc |
+| Parker Jones và cộng sự 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6143440/> | Tóm tắt, mở đầu, đoạn chính của kết quả và thảo luận | Vẽ ranh giới |
+| Glasser và cộng sự 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4990127/> | Tóm tắt, phần cách vẽ ranh giới, phần khác biệt giữa từng người | Vẽ ranh giới, điều chưa chắc |
+| BrainFacts, mạng lưới | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neural-networks-110822> | Trọn bài | Cây cầu |
+| QBI, thể chai | <https://qbi.uq.edu.au/brain/brain-anatomy/corpus-callosum> | Trọn trang | Cây cầu |
+| de Haan và cộng sự 2020 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7305066/> | Gần trọn bài | Cây cầu, điều chưa chắc |
+| Uddin và cộng sự 2019 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7325607/> | Chỉ tóm tắt (qua Europe PMC) | Điều chưa chắc |
+
+## Nguồn của bài đọc `touch-pain` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| BrainFacts, chạm và đau | <https://www.brainfacts.org/thinking-sensing-and-behaving/touch/2020/the-neuroscience-of-touch-and-pain-013020> | Trọn bài | Một điểm hay hai điểm |
+| UTHealth 2.2 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter02.html> | Các đoạn về thụ thể thích nghi nhanh và chậm | Một điểm hay hai điểm |
+| UTHealth 2.6 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter06.html> | Các đoạn về sợi A delta, sợi C và hai đợt đau | Hai đường dây |
+| NCCIH (NIH), tin về gen PIEZO2 | <https://www.nccih.nih.gov/news/press-releases/sixth-sense-may-be-more-than-just-a-feeling> | Trọn bài | Hai đường dây |
+| Chesler và cộng sự 2016 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5911918/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Hai đường dây |
+| UTHealth 2.8 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter08.html> | Trọn phần chữ | Xoa khuỷu tay, điều ta chờ đợi |
+| Katz & Rosenbloom 2015 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4676495/> | Gần trọn bài | Xoa khuỷu tay |
+| Zunhammer và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC7925520/> | Tóm tắt, mở đầu, một phần bảng nghiên cứu, đoạn về tương quan với mức đau | Điều ta chờ đợi, điều chưa chắc |
+| Eippert và cộng sự 2009 | <https://doi.org/10.1126/science.1180142> | Chỉ tóm tắt (qua Europe PMC) | Điều ta chờ đợi |
+| Wager và cộng sự 2013 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3691100/> | Chỉ tóm tắt (qua Europe PMC) | Điều chưa chắc |
+| Kross và cộng sự 2011 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC3076808/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Điều chưa chắc |
+| Heitler 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10768827/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Xoa khuỷu tay |
+| Mendell 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4009371/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Xoa khuỷu tay |
+| Lenoir và cộng sự 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5498736/> | Chỉ tóm tắt (toàn văn qua Europe PMC lỗi 500) | Điều chưa chắc |
+
+## Nguồn của bài đọc `vision` (2026-12-25)
+
+| Nguồn | URL | Phần đã đọc | Dùng cho mục |
+|---|---|---|---|
+| ĐH Washington, thí nghiệm về mắt | <https://faculty.washington.edu/chudler/chvision.html> | Phần về điểm mù | Lỗ hổng trong tầm nhìn |
+| BrainFacts, thị giác | <https://www.brainfacts.org/thinking-sensing-and-behaving/vision/2020/a-look-inside-vision-013120> | Gần trọn bài | Lỗ hổng, chỉ rõ ở giữa |
+| UTHealth 2.14 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter14.html> | Các đoạn về điểm mù, hố trung tâm, tế bào nón | Lỗ hổng, chỉ rõ ở giữa |
+| UTHealth 2.15 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html> | Các đoạn về bản đồ thị giác trên vỏ não | Chỉ rõ ở giữa |
+| Ling và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8568268/> | Tóm tắt, mở đầu và các đoạn về vị trí điểm mù | Lỗ hổng trong tầm nhìn |
+| Hubel 1981, bài diễn thuyết Nobel | <https://www.nobelprize.org/prizes/medicine/1981/hubel/lecture/> | Đoạn kể về phát hiện nhờ tấm kính | Mép tấm kính |
+| Scientific American, Hubel và Wiesel | <https://www.scientificamerican.com/article/how-1-scientist-cracked-the-brains-visual-code/> | Phần kể về phát hiện năm 1958 và chú thích hình | Mép tấm kính |
+| Whitwell và cộng sự 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4259122/> | Tóm tắt, mở đầu, các đoạn về tổn thương và bài thử với thẻ | Bàn tay biết, điều chưa chắc |
+| Milner 2017 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5380689/> | Tóm tắt và các đoạn về bệnh nhân D.F. | Bàn tay biết, điều chưa chắc |
+| Roelfsema 2023 | <https://doi.org/10.1016/j.neuron.2023.03.016> | Chỉ tóm tắt (qua Europe PMC) | Điều chưa chắc |
+| Gardner và cộng sự 2026 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC13581216/> | Tóm tắt và vài đoạn mở đầu | Điều chưa chắc |

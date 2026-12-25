@@ -33,7 +33,7 @@ describe('article below a lesson', () => {
   });
 
   it('is not mentioned in lessons without one', async () => {
-    await open('vision');
+    await open('glia');
     expect(screen.getByRole('heading', { name: 'Simplified here' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'In more detail' })).not.toBeInTheDocument();
   });

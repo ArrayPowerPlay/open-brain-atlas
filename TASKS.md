@@ -114,7 +114,7 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
 - [x] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
 - [x] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
       vẫn dễ đọc, nhưng phải đẹp ngang cảnh "Cấu tạo neuron": có khối, ánh sáng, nền sâu (chủ dự án chốt: chuẩn chung cho mọi bài học)
-- [~] (chờ chủ dự án duyệt chuyển động) Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đã đo trên card thật (Intel UHD, Chromium trong WSL, trang trống cũng chỉ 36–51 hình/giây): bài học và thí nghiệm 30–48 hình/giây ở cỡ máy tính, 46–60 ở cỡ điện thoại
+- [x] (chủ dự án xem bản trên web và thấy ổn, 25/12) Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đã đo trên card thật (Intel UHD, Chromium trong WSL, trang trống cũng chỉ 36–51 hình/giây): bài học và thí nghiệm 30–48 hình/giây ở cỡ máy tính, 46–60 ở cỡ điện thoại
 - [x] Bản nhẹ cho máy yếu và điện thoại: `brain-medium.glb`, 1,17 MB thay vì 3,61 MB, dưới 300 nghìn tam giác mỗi khung thay vì 800 nghìn. Não 3D trên cùng máy: cỡ điện thoại 31–38 lên 43–50 hình/giây, cỡ máy tính 25–29 lên 34–41
 
 ## 11. Tab "Bài học": 4 chương, 25 cảnh (đã chốt, chi tiết ở `docs/lessons-plan.md`)
@@ -169,7 +169,7 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [x] Mỗi mốc có: năm, tên, mô tả ngắn, **ảnh** (giấy phép cho đăng lại, ghi nguồn và tác giả), **link** bài báo gốc hoặc bài tổng quan, blog, video
 - [x] Mỗi mốc có **nhận xét**: khi đó họ đúng ở đâu, sai ở đâu, ngày nay hiểu thế nào. Có nhãn: đúng / đúng một phần / sai / còn tranh luận
 - [x] Nối tới vùng não 3D và bài học liên quan
-- [~] (chờ chủ dự án duyệt chuyển động) Giao diện dòng thời gian phát sáng, đẹp ngang các tab khác, animation mượt. Lọc theo thời kỳ hoặc theo nhãn đúng/sai
+- [x] (chủ dự án xem bản trên web và thấy ổn, 25/12) Giao diện dòng thời gian phát sáng, đẹp ngang các tab khác, animation mượt. Lọc theo thời kỳ hoặc theo nhãn đúng/sai
 - [x] Thanh điều hướng vẫn gọn khi có 7 tab, nhất là trên điện thoại
 - [x] Agent khác với agent viết soát lại nội dung và giấy phép ảnh
 
@@ -177,25 +177,48 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [x] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
 - [x] Toàn bộ test, lint, build đều qua (6531b78, Actions xanh); đo lại tốc độ tải trên web thật, 9 Mbit/s: 3,54 MB, giao diện hiện sau 0,6 giây, não đứng yên sau 4,4 giây (máy tính) và 4,3 giây (điện thoại)
 - [x] Cập nhật README, ảnh chụp, `CREDITS.md`
-- [~] (chờ chủ dự án chốt) Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**. Đã đăng và đã xem đủ 7 tab
+- [x] (chủ dự án đã xem 25/12, góp ý nằm ở mục 16) Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**. Đã đăng và đã xem đủ 7 tab
 
-## Việc tiếp theo (ghi 25/12 12:15, phiên sau làm từ đây)
-1. Kiểm tra Actions của commit "Draw the 3D brain with fewer triangles on phones and slow devices" có xanh không (gồm trọn `brain.spec`, trên máy mới chạy lại nhóm test đã sửa), rồi mở
-   web xem Não 3D và Quiz trên cỡ điện thoại. Đỏ thì web vẫn là bản cũ: sửa rồi push lại.
-2. Có thể làm thêm: ghi nhớ mức chất lượng đã đo, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
+## 16. Bản 3: góp ý của chủ dự án (chốt ngày 25/12/2026, phiên sau làm)
+Chủ dự án đã xem bản 2 trên web: ngoài các điểm dưới đây thì ổn, câu chữ hiện tại giữ nguyên. Ảnh góp ý nằm trên máy này ở `screenshots/v3-gop-y/`.
+Làm đúng thứ tự, mỗi phần xong thì đăng. Chỗ nào khác với `CLAUDE.md` thì theo mục này.
 
-**Chủ dự án duyệt, rồi sửa lần cuối:**
-- Chuyển động của mọi bài học và thí nghiệm: từ c5b92e6 vẽ đủ khung hình nên mượt hơn bản đã duyệt. Cả tab Lịch sử.
-- 5 cảnh mới của chương 3 và thí nghiệm "Tự nối mạng neuron" (`#/lab/network`).
-- Độ đậm của não trong suốt ở nền sáng; giọng văn mới Việt và Anh.
-- Đốm sáng tròn ở vùng nghe trong "Trí nhớ", "Chú ý", "Não theo tuổi"; "Chú ý" giây 31–36 (một đoạn đường chấm hồng bị che);
-  "Khi não gặp trục trặc" giây 18–22 (mảng sọc nhỏ hơn trước).
+### 16.1 Bỏ hẳn nền trắng (chủ dự án đã đồng ý)
+Lý do: đang chạy animation ở "Bài học" hoặc "Thí nghiệm" mà đổi màu thì hình bị loé trắng (ảnh 3), và nền trắng không thêm lợi ích gì.
+- [ ] Chỉ còn nền tối. Gỡ nút đổi màu, token và nhánh code của nền sáng, chữ giao diện và test liên quan. Test của riêng nền sáng thì xoá cùng tính năng; test hành vi khác đang
+      chạy trên nền sáng (ví dụ đo màu não ở Quiz) thì chuyển sang nền tối, không bỏ
+- [ ] Ai từng chọn nền sáng (`oba-theme` trong `localStorage`) thì mở ra là nền tối, không lỗi, không chớp màu khi tải trang (`index.html`)
+- [ ] Sửa `CLAUDE.md` và skill `glowing-3d-scene` cho khớp (bỏ yêu cầu "nền sáng vẫn phải đẹp", "sáng/tối" khi kiểm tra); chụp lại ảnh README nếu có ảnh nền sáng
 
-- Có làm thêm tính năng bấm vào từ khó để hiện nghĩa không. Vài tên vùng chưa được giải thích ngay trong bài vì bước đã hết chỗ chữ ("thuỳ đảo",
-  "vỏ não hồi đai", "cầu não", "vỏ não thị giác sơ cấp").
+### 16.2 Vẽ lại hai bàn tay
+- [ ] "Chạm và đau" (`scenes/insets/TouchHand.tsx`, ảnh 1): bàn tay đang ghép từ các ống quanh một khối vuông nên trông dị. Vẽ thành một hình liền: ngón có độ dài và độ thuôn
+      đúng, có khớp, ngón cái mọc ra từ gốc bàn tay, cổ tay liền. Vẫn là tay trái nhìn từ mu bàn tay; đường thần kinh, thụ thể ở đầu ngón, chỗ gai đâm phải khớp hình mới
+- [ ] "Cử động bàn tay" (`scenes/insets/GripHand.tsx`, ảnh 2): vẽ lại cùng kiểu, thêm ngón cái (đang thiếu), tay nắm quanh cốc tự nhiên từ lúc mở tới lúc đóng.
+      Đầu dây thần kinh và sợi cơ ở dưới phải có nhãn Việt/Anh và cho thấy chúng thuộc về bàn tay
+- [ ] Rà các hình phụ khác (`insets/`) xem có chỗ nào sai hình tương tự. Xem ảnh nhiều thời điểm ở 1440px và 390px
 
-**Điểm nhỏ đã biết, chưa sửa:** "Học một động tác" khoảng giây 7,5 ở nền sáng, hai bó tín hiệu chồng nhau ra màu ô-liu (sửa hẳn phải vẽ thêm một lượt, điện thoại đã sát
-mức 150 nghìn tam giác); trang kết quả quiz trên điện thoại có một lần trên Actions dừng ở 18 px thay vì đầu trang (`quiz.spec.ts`, "opens at its top", chạy lại thì qua, chưa tái hiện); nút ở "Tự nối mạng neuron" xuống hai hàng khi điện thoại xoay ngang (740×360); laptop yếu có màn hình thường không được
+### 16.3 Bài đọc đầy đủ dưới mỗi bài học
+Chủ dự án thấy nội dung quá ngắn, "không học được gì" (ví dụ giấc ngủ REM chỉ có hai câu). Thứ tự trang mới:
+video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm hiểu kỹ hơn"** (mới) → "Đã đơn giản hoá" → "Đọc thêm".
+- [ ] Bài đọc dài **500–900 chữ mỗi ngôn ngữ**, chia mục nhỏ. Không viết dài hơn: ai muốn sâu nữa thì đọc paper đã gắn link ở "Đọc thêm"
+- [ ] Nội dung nằm trong file dữ liệu có schema, có test giữ độ dài và đủ hai ngôn ngữ. Chữ dễ đọc trên nền tối: đủ tương phản, cỡ chữ và giãn dòng thoáng, dòng không quá dài
+- [ ] Mọi ý khoa học có nguồn đã mở đọc thật, ghi nguồn theo từng mục. Agent khác soát lại (chủ dự án không phải người trong ngành nên không tự soát được). Giọng văn theo
+      `.work/writing-style.md`
+- [ ] **Làm mẫu bài "Não làm gì khi ngủ" trước**, gồm: một đêm ngủ diễn ra thế nào, ngủ sâu, giấc ngủ REM (não và cơ thể lúc đó, vì sao hay mơ, vì sao cơ bị chặn), giấc ngủ và
+      trí nhớ, điều khoa học còn chưa chắc. **(chờ chủ dự án duyệt độ dài và giọng văn)**: đăng rồi báo kèm ảnh, chưa duyệt thì chưa viết các bài khác
+- [ ] 24 bài còn lại, theo từng chương, sau khi bài mẫu được duyệt
+
+### 16.4 Bấm từ khó hiện nghĩa (chủ dự án giao agent quyết, đã chọn làm)
+- [ ] Từ khó có gạch chân chấm, bấm vào hiện 1–2 câu giải thích, kèm link tới vùng não nếu có. Mỗi bài chỉ đánh dấu lần đầu từ xuất hiện. Dùng được bằng bàn phím và điện thoại
+- [ ] Danh sách từ nằm trong một file dữ liệu song ngữ có nguồn, dùng chung cho mọi bài. Làm cùng bài mẫu 16.3. Cần có ít nhất: "thuỳ đảo", "vỏ não hồi đai", "cầu não",
+      "hành não", "não giữa", "vỏ não thị giác sơ cấp"
+
+## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
+1. Làm mục 16 theo thứ tự 16.1 → 16.2 → bài mẫu 16.3 cùng 16.4 → chờ chủ dự án duyệt bài mẫu → 24 bài còn lại.
+2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, nhưng **chưa mở web thật xem lại**: xem Não 3D và Quiz ở cỡ điện thoại.
+3. Có thể làm thêm: ghi nhớ mức chất lượng đã đo, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
+
+**Điểm nhỏ đã biết, chưa sửa:** trang kết quả quiz trên điện thoại có một lần trên Actions dừng ở 18 px thay vì đầu trang (`quiz.spec.ts`, "opens at its top", chạy lại thì qua, chưa tái hiện); nút ở "Tự nối mạng neuron" xuống hai hàng khi điện thoại xoay ngang (740×360); laptop yếu có màn hình thường không được
 giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
 
 **Lưu ý khi chạy kiểm tra:** việc nặng đi qua `.work/tools/slot.sh` và đặt `timeout` bên trong nó. Khi máy quá tải, vài unit test (`gliaStage`, `HistoryPage`,
@@ -252,3 +275,4 @@ giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì h
 - 25/12 10:50: Chương 3, câu hỏi cuối chương 3 và 4, bản vẽ đủ khung hình đã lên web (c661911), Actions xanh; đã mở 5 cảnh mới và trang câu hỏi trên web thật, không lỗi. README, ảnh và CREDITS mới: push cùng dòng này. Bản sửa mép vùng não đã qua test trong worktree `edges`, chưa soát, chưa ghép. Chủ dự án dặn dừng ở đây, phiên sau làm tiếp từ "Việc tiếp theo". Hạn mức phiên 81%.
 - 25/12 12:15: Ghép bản sửa mép vùng não bị rách (c19a1f9). Chủ dự án hỏi chữ đã dễ hiểu cho người thường chưa: soát lại chữ của 25 cảnh, câu hỏi cuối chương và 5 thí nghiệm, giải thích từ khó ngay tại chỗ, đổi tên cảnh thành "Xung điện (điện thế hoạt động)" (6531b78). Actions xanh cả hai lần. Đã mở web thật xem đủ 7 tab, sáng/tối, Việt/Anh, máy tính/điện thoại: không lỗi, không tràn. Chưa đo được khung hình trên card thật. Chủ dự án bỏ mốc dừng 90% hạn mức phiên.
 - 25/12 13:20: Đo trên card thật thấy Não 3D chậm vì 800 nghìn tam giác mỗi khung. Thêm bản mô hình nhẹ cho điện thoại và máy yếu; máy mạnh giữ nguyên. Lint, build, 3056 unit qua, E2E quiz/webgl/shell qua. Lúc đổi mô hình trên card thật độ sáng không nhảy. Dừng vì hết hạn mức phiên.
+- 25/12: Bản não nhẹ (217bdb0) đã lên web, Actions xanh. Chủ dự án xem bản 2, thấy ổn, góp ý và chốt mục 16 (bỏ nền trắng, vẽ lại hai bàn tay, bài đọc 500–900 chữ, bấm từ khó). Chưa sửa code, phiên sau làm.

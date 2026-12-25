@@ -110,9 +110,9 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
   - [x] Nền tối, lúc chọn vùng: phần não còn lại quá chìm, làm thành não thuỷ tinh phát sáng
   - [x] Chế độ "não phát sáng": trong suốt, có tín hiệu chạy bên trong. **Bật sẵn khi mở lần đầu** (chủ dự án chốt 23/12)
 - [x] Làm thử cảnh "Cấu tạo neuron" 3D phát sáng, xoay được. **Chủ dự án đã duyệt ngày 23/12/2026**, dùng làm phong cách chung
-- [ ] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
+- [x] Theo phong cách đó, làm 3D cho "Myelin" và "Mạng neuron"
 - [x] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
-- [ ] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
+- [x] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
       vẫn dễ đọc, nhưng phải đẹp ngang cảnh "Cấu tạo neuron": có khối, ánh sáng, nền sâu (chủ dự án chốt: chuẩn chung cho mọi bài học)
 - [ ] Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đo trên card đồ hoạ thật, sửa chỗ giật
 - [ ] Bản nhẹ cho máy yếu và điện thoại. Đo tốc độ khung hình và dung lượng, ghi số thật
@@ -174,23 +174,30 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [x] Agent khác với agent viết soát lại nội dung và giấy phép ảnh
 
 ## 14. Hoàn thiện bản 2
-- [ ] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
+- [x] Soát thiết kế đủ 7 tab, sửa hết lỗi nặng và vừa
 - [ ] Toàn bộ test, lint, build đều qua; đo lại tốc độ tải
 - [ ] Cập nhật README, ảnh chụp, `CREDITS.md`
 - [ ] Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**
 
-## Việc tiếp theo (ghi 24/12 23:55, phiên sau làm từ đây)
-Chi tiết kỹ thuật cho agent nằm ở cuối `.work/handoff.md`. Làm lần lượt, xong thì xoá dòng.
+## Việc tiếp theo (ghi 25/12 07:35, phiên sau làm từ đây)
+Đây là bốn phần cuối agent phải làm; sau đó chỉ còn chủ dự án duyệt và sửa lần cuối. Agent chính điều phối, giao subagent chạy song song.
+Chi tiết kỹ thuật nằm ở cuối `.work/handoff.md`. Phần đang dở nằm trong worktree ở `.work/wt/` trên máy này, chưa commit: **đừng xoá**.
+Trước khi bắt đầu, xem có phiên nào khác đang làm không: phiên tối 24/12 có hẹn tự chạy lúc 08:14 ngày 25/12. Làm lần lượt, xong thì xoá dòng.
 
-0. **Xem GitHub Actions** của lần đẩy cuối (chương 4 và "Khi bạn..."): xanh thì mở web thật xem, đỏ thì sửa trước.
-   - **Lỗi nhỏ ở tab Thí nghiệm:** vừa đổi thông số mà mở ngay link khác khi máy chậm thì địa chỉ có thể bị kéo về thí nghiệm cũ.
-     Nghi do lần ghi địa chỉ trễ 0,3 giây trong `ExperimentPage.tsx`. Tái hiện bằng E2E trước rồi sửa (`lab.spec.ts:76`, điện thoại).
-1. **Chương 3:** 5 cảnh đã làm xong và đã ghép thử (2929 unit qua), chưa đưa vào `main`. Còn: chạy lại E2E, sửa mảnh vụn ở vỏ thính giác nền sáng
-   (cảnh "Nghe", giây 22), giảm tam giác của "Nhìn" và "Nghe", ghi quyết định, rồi đăng.
-2. **Câu hỏi cuối chương 3 và 4:** đang được viết ở hai worktree `quiz3`, `quiz4`. Soát nghĩa Anh và Việt rồi ghép.
-3. **Soát thiết kế 7 tab:** đang làm ở `look1` (các tab khác) và `look2` (Bài học, Thí nghiệm). Xem ảnh trước/sau rồi ghép.
-4. **Mục 14:** chạy trọn bộ kiểm tra, đo lại tốc độ tải, cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
-5. **Chờ chủ dự án duyệt chuyển động** các cảnh và thí nghiệm mới, rồi sửa lần cuối.
+1. **Ghép và đăng chương 3 cùng câu hỏi cuối chương 3, 4.** Hình ở `merge2`, chữ và câu hỏi ở `quiz3` (đã gộp cả `quiz4`).
+   - Lấy 5 file cảnh, câu hỏi và `regionLinks.ts` từ `quiz3`. `chapters.ts` giữ chữ ở `main`, chỉ thêm 5 cảnh.
+   - Dò test còn trích chữ cũ trước khi đẩy: chữ trên trang đã được viết lại, từng làm GitHub trượt một lần.
+   - Chạy lại khi máy rảnh: unit trọn bộ, và 3 test máy tính bị quá giờ ở `lessons.spec.ts:465` ("Nghe" 1024×600 tiếng Anh; "Giấc ngủ" và "Não theo tuổi" 1366×650 tiếng Việt).
+   - Mở xem ảnh: "Chạm và đau", "Cử động tay" ở 740×360; câu hỏi cuối chương 3, 4 ở nền sáng.
+2. **Giảm độ nặng chương 4 trên điện thoại.** 5 cảnh vượt trần 150 nghìn tam giác: giấc ngủ 196.612, chú ý và quyết định 174.218, não theo tuổi 166.698,
+   trí nhớ 162.576, khi não gặp trục trặc 155.058. Làm như chương 3 (`surface: true`, bớt mạng nền), thêm vào test `phoneWeight.test.ts`, hình không được xấu đi.
+3. **Hoàn thiện thí nghiệm "Tự nối mạng neuron"** ở `lab2` (chạy được, lint, build, unit qua).
+   - Sửa hình: ranh sáng/tối gắt ở cổ thân neuron, dấu + quá to, đường nối mờ, sợi nhánh bị cắt mép ở 1440px, vòng đánh dấu neuron đang chọn, nút "Sao chép link" rớt dòng.
+   - Viết và chạy E2E (chạm, kéo, bàn phím, gỡ kết nối, link chia sẻ, bản không có WebGL). Xem ảnh nền sáng, tiếng Anh, 740×360. So lại bài "Mạng neuron" vì có tách file dùng chung.
+   - Xong mới đánh dấu hai dòng còn mở ở mục 13.
+4. **Mục 14:** trọn bộ kiểm tra, đo lại tốc độ tải và tốc độ khung hình (hai dòng còn mở ở mục 10), cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
+
+**Chủ dự án duyệt, rồi sửa lần cuối:** chuyển động các cảnh và thí nghiệm mới, tab Lịch sử; độ đậm mới của não trong suốt ở nền sáng; giọng văn mới Việt và Anh.
 
 ## Nhật ký
 <!-- Mỗi mốc 1–2 dòng: thời gian, đã xong gì, commit, còn vướng gì -->
@@ -237,3 +244,4 @@ Chi tiết kỹ thuật cho agent nằm ở cuối `.work/handoff.md`. Làm lầ
 - 24/12 22:35: Đợt ghép hai: khung bài học trên não 3D và "Bản đồ bộ não", "Phản xạ", "Neuron có nhiều hình dạng", "Tế bào thần kinh đệm", câu hỏi cuối chương 1 và 2. Lint, build, 2374 unit qua; E2E của phần mới qua trên cả hai màn hình; đã sửa khung hình cảnh phản xạ trên điện thoại và bố cục xoay ngang ở cảnh cuối chương. Tab Thí nghiệm (2c877e5) đã lên web, đã mở xem trên web thật. Đang dở: chương 3 và 4, "Khi bạn...", vỏ não mịn hơn trên điện thoại.
 - 24/12 23:40: Đợt hai (f7a7465) đã lên web, đã mở xem trên web thật. Đợt ba: 6 cảnh của chương 4 và "Các chất dẫn truyền", vỏ não mịn hơn trên điện thoại. Lint, build, 2573 unit qua. Còn: 5 cảnh chương 3, "Khi bạn...", câu hỏi cuối chương 3 và 4, soát thiết kế cuối (mục 14).
 - 24/12 23:55: Xong thí nghiệm "Khi bạn...". Đang chạy song song: chương 3, câu hỏi cuối chương 3 và 4, soát thiết kế. Việc còn lại xem mục "Việc tiếp theo" ở trên.
+- 25/12 07:35: Web đăng lại được: test trên GitHub chia đều thành 18 phần, phần chậm nhất khoảng 8 phút (trước vượt 20 phút nên bị huỷ). Đã lên web và đã mở xem: chương 4, "Các chất dẫn truyền", "Khi bạn...", toàn bộ chữ Việt và Anh viết lại cho tự nhiên (a718286, agent khác đã soát nghĩa), thiết kế 7 tab (b82c652). Đã sửa lỗi địa chỉ bị ghi đè ở tab Thí nghiệm. Quy ước viết: `.work/writing-style.md`. Tạm dừng vì hạn mức phiên 92%.

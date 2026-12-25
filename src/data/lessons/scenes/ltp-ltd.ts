@@ -9,7 +9,7 @@ export const ltpLtd = defineScene({
   title: { en: 'Stronger or weaker synapses (LTP/LTD)', vi: 'Synapse mạnh lên, yếu đi (LTP/LTD)' },
   description: {
     en: 'A synapse on a small bump with AMPA and NMDA receptors, next to a chart of how strongly it responds. Strong activity lets in a lot of calcium and adds AMPA receptors, while weak, drawn-out activity lets in little and removes some.',
-    vi: 'Một synapse trên gai nhánh có thụ thể AMPA và NMDA, bên cạnh là hình so sánh độ lớn đáp ứng. Hoạt động mạnh cho nhiều canxi vào và gắn thêm thụ thể AMPA, còn hoạt động yếu mà kéo dài cho ít canxi vào và rút bớt thụ thể.',
+    vi: 'Một synapse trên gai nhánh có thụ thể AMPA và NMDA, bên cạnh là hình so sánh độ mạnh của phản ứng. Hoạt động mạnh cho nhiều canxi vào và gắn thêm thụ thể AMPA, còn hoạt động yếu mà kéo dài cho ít canxi vào và rút bớt thụ thể.',
   },
   phases: [
     {
@@ -17,8 +17,8 @@ export const ltpLtd = defineScene({
       seconds: 6.5,
       title: { en: 'Two kinds of receptor', vi: 'Hai loại thụ thể' },
       text: {
-        en: 'This bump on a dendrite is called a spine. It has two kinds of receptor: AMPA and NMDA.',
-        vi: 'Mấu nhỏ trên sợi nhánh này gọi là gai nhánh. Trên đó có hai loại thụ thể đón tín hiệu hoá học: AMPA và NMDA.',
+        en: 'At a synapse, two neurons meet. The receiving bump, a spine, has two kinds of receptor: AMPA and NMDA.',
+        vi: 'Synapse là chỗ hai neuron gặp nhau. Trên gai nhánh, phía nhận tin, có hai loại thụ thể đón hoá chất: AMPA và NMDA.',
       },
     },
     {
@@ -44,17 +44,17 @@ export const ltpLtd = defineScene({
       seconds: 5,
       title: { en: 'More receptors', vi: 'Thêm thụ thể' },
       text: {
-        en: 'All that Ca²⁺ sets off reactions that put more AMPA receptors into the membrane.',
-        vi: 'Nhiều Ca²⁺ như vậy khởi động các phản ứng đưa thêm thụ thể AMPA lên màng.',
+        en: 'All that Ca²⁺ makes the cell add AMPA receptors to its membrane, its outer skin.',
+        vi: 'Nhiều Ca²⁺ như vậy khiến tế bào đưa thêm thụ thể AMPA lên màng, lớp vỏ bọc ngoài.',
       },
     },
     {
       id: 'stronger',
       seconds: 5.5,
-      title: { en: 'LTP: a bigger response', vi: 'LTP: đáp ứng lớn hơn' },
+      title: { en: 'LTP: a bigger response', vi: 'LTP: phản ứng mạnh hơn' },
       text: {
         en: 'The same glutamate now gets a bigger response. This lasting gain is called long-term potentiation (LTP).',
-        vi: 'Vẫn lượng glutamate đó mà đáp ứng lớn hơn. Sự mạnh lên lâu dài này gọi là tăng cường dài hạn (LTP).',
+        vi: 'Vẫn lượng glutamate đó mà neuron phản ứng mạnh hơn. Synapse mạnh lên lâu dài: đó là tăng cường dài hạn (LTP).',
       },
     },
     {
@@ -69,10 +69,10 @@ export const ltpLtd = defineScene({
     {
       id: 'weaker',
       seconds: 7,
-      title: { en: 'LTD: a smaller response', vi: 'LTD: đáp ứng nhỏ hơn' },
+      title: { en: 'LTD: a smaller response', vi: 'LTD: phản ứng yếu đi' },
       text: {
         en: 'The response is now smaller: long-term depression (LTD). It keeps synapses from getting stuck at full strength, so learning can continue.',
-        vi: 'Đáp ứng giờ nhỏ hơn: đó là suy giảm dài hạn (LTD). Nhờ vậy synapse không bị kẹt ở mức mạnh nhất và ta vẫn học tiếp được.',
+        vi: 'Phản ứng giờ yếu đi: đó là suy giảm dài hạn (LTD). Nhờ vậy synapse không bị kẹt ở mức mạnh nhất và ta vẫn học tiếp được.',
       },
     },
   ],
@@ -82,7 +82,7 @@ export const ltpLtd = defineScene({
     ampa: { en: 'AMPA receptor', vi: 'Thụ thể AMPA' },
     nmda: { en: 'NMDA receptor', vi: 'Thụ thể NMDA' },
     glutamate: { en: 'Glutamate', vi: 'Chất glutamate' },
-    response: { en: 'Response to one signal', vi: 'Đáp ứng với một tín hiệu' },
+    response: { en: 'Response to one signal', vi: 'Phản ứng với một tín hiệu' },
     count: { en: 'AMPA receptors', vi: 'Số thụ thể AMPA' },
     before: { en: 'Before', vi: 'Trước' },
     potentiated: { en: 'After LTP', vi: 'Sau LTP' },
@@ -95,7 +95,7 @@ export const ltpLtd = defineScene({
     },
     {
       en: 'Real experiments use many more signals. The numbers of receptors and the sizes of the responses are made up, only to show which way things change.',
-      vi: 'Thí nghiệm thật dùng nhiều tín hiệu hơn hẳn. Số thụ thể và độ lớn đáp ứng ở đây chỉ để cho thấy chiều thay đổi, không phải số đo.',
+      vi: 'Thí nghiệm thật dùng nhiều tín hiệu hơn hẳn. Số thụ thể và độ mạnh của phản ứng ở đây chỉ để cho thấy chiều thay đổi, không phải số đo.',
     },
     {
       en: 'Receptors are drawn coming and going right at the synapse, in small bubbles of membrane. In reality, many enter next to it and then drift in.',

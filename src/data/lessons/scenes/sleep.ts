@@ -28,8 +28,8 @@ export const sleep = defineScene({
       seconds: 6.5,
       title: { en: 'Falling asleep', vi: 'Chìm vào giấc ngủ' },
       text: {
-        en: 'Then a small group of neurons in the hypothalamus inhibits these systems. You drift off to sleep.',
-        vi: 'Rồi một nhóm nhỏ neuron ở vùng dưới đồi ức chế các hệ thống ấy. Bạn chìm vào giấc ngủ.',
+        en: 'Then a small group of neurons in the hypothalamus holds these systems back. You drift off to sleep.',
+        vi: 'Rồi một nhóm nhỏ neuron ở vùng dưới đồi kìm các hệ thống ấy lại. Bạn chìm vào giấc ngủ.',
       },
     },
     {

@@ -20,8 +20,8 @@ export const neuronTypes = defineScene({
       seconds: 5,
       title: { en: 'They don’t all look alike', vi: 'Mỗi neuron một dáng' },
       text: {
-        en: 'The neuron you just met has only one of many shapes. Here are some others.',
-        vi: 'Neuron bạn vừa gặp chỉ là một trong nhiều kiểu dáng. Đây là vài kiểu khác.',
+        en: 'Neurons, the cells that pass on signals, come in many shapes. Here are a few.',
+        vi: 'Neuron, tế bào chuyên truyền tín hiệu, không chỉ có một dáng. Đây là vài kiểu quen thuộc.',
       },
     },
     {
@@ -80,7 +80,7 @@ export const neuronTypes = defineScene({
     },
   ],
   labels: {
-    met: { en: 'The neuron you just met', vi: 'Neuron bạn vừa gặp' },
+    met: { en: 'The textbook neuron', vi: 'Neuron trong sách' },
     skin: { en: 'Skin', vi: 'Da' },
     fibre: { en: 'Long fibre', vi: 'Sợi dài' },
     sideBody: { en: 'Cell body', vi: 'Thân tế bào' },

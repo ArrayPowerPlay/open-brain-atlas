@@ -9,8 +9,8 @@ export const stimulate = defineExperiment({
   id: 'stimulate',
   title: { en: 'Stimulate a neuron', vi: 'Kích thích neuron' },
   intro: {
-    en: 'Push harder or hold the neuron back, and find the point where it fires.',
-    vi: 'Đẩy mạnh thêm hoặc kìm lại, xem tới mức nào thì neuron phát xung.',
+    en: 'Push harder or hold the neuron back, and find the point where it fires, sending off a signal of its own.',
+    vi: 'Đẩy mạnh thêm hoặc kìm lại, xem tới mức nào thì neuron phát xung, tức là gửi đi tín hiệu của mình.',
   },
   description: {
     en: 'A neuron with three excitatory inputs and one inhibitory input. As signals arrive, light gathers in the cell body, and once it reaches the threshold an impulse runs along the axon. A graph shows the voltage.',
@@ -44,8 +44,8 @@ export const stimulate = defineExperiment({
   ],
   outcomes: {
     waiting: {
-      en: 'Signals are on their way along the inputs. Watch what happens to the voltage when they arrive.',
-      vi: 'Tín hiệu đang chạy tới theo các đầu vào. Hãy xem điện thế thay đổi ra sao khi chúng tới nơi.',
+      en: 'Signals are on their way along the inputs. Watch what they do to the voltage inside the neuron when they arrive.',
+      vi: 'Tín hiệu đang chạy tới theo các đầu vào. Hãy xem điện thế bên trong neuron thay đổi ra sao khi chúng tới nơi.',
     },
     quiet: { en: 'Nothing pushes the neuron, so its voltage stays at rest and it does not fire.', vi: 'Không có gì đẩy neuron, nên điện thế đứng ở mức nghỉ và không có xung nào.' },
     below: {

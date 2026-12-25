@@ -17,8 +17,8 @@ export const excitationInhibition = defineScene({
       seconds: 8,
       title: { en: 'Four inputs', vi: 'Bốn đầu vào' },
       text: {
-        en: 'Three excitatory inputs (+) push this neuron towards firing; one inhibitory input (−) holds it back. At rest, its voltage is about −70\u00a0mV.',
-        vi: 'Ba đầu vào kích thích (+) đẩy neuron này tới gần mức phát xung, còn một đầu vào ức chế (−) kìm lại. Lúc nghỉ, điện thế ở khoảng −70\u00a0mV.',
+        en: 'Three excitatory inputs (+) urge this neuron to fire; one inhibitory input (−) holds it back. At rest, its voltage is about −70\u00a0mV.',
+        vi: 'Ba đầu vào kích thích (+) giục neuron phát xung, một đầu vào ức chế (−) kìm lại. Lúc nghỉ, điện thế bên trong neuron khoảng −70\u00a0mV so với bên ngoài.',
       },
     },
     {
@@ -83,8 +83,8 @@ export const excitationInhibition = defineScene({
       vi: 'Hình chỉ có bốn đầu vào mạnh gần như nhau để bạn dễ theo dõi phép cộng. Neuron thật có nhiều synapse hơn hẳn, cái mạnh cái yếu.',
     },
     {
-      en: 'The size and length of the voltage changes were chosen so that three signals are just enough to reach the threshold.',
-      vi: 'Độ lớn và độ dài của mỗi thay đổi điện thế được chọn sao cho ba tín hiệu là vừa đủ tới ngưỡng.',
+      en: 'The size and length of the voltage changes, measured in millivolts (mV), were chosen so that three signals are just enough to reach the threshold.',
+      vi: 'Độ lớn và độ dài của mỗi thay đổi điện thế, đo bằng mili vôn (mV), được chọn sao cho ba tín hiệu là vừa đủ tới ngưỡng.',
     },
     {
       en: 'Whether an input excites or inhibits also depends on the receptors of the receiving cell. Acetylcholine, for example, can do either.',

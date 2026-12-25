@@ -26,8 +26,8 @@ export const hebbianStdp = defineScene({
       seconds: 9.5,
       title: { en: 'A just before B: stronger', vi: 'A ngay trước B: mạnh lên' },
       text: {
-        en: 'That short version leaves out the order. Here A fires about 10\u00a0milliseconds (ms) before B, so A may have helped. After many repeats, the synapse is stronger.',
-        vi: 'Câu nói gọn ấy bỏ mất thứ tự. Ở đây A phát xung trước B khoảng 10\u00a0mili giây (ms), nên có thể A đã góp phần. Lặp lại nhiều lần, synapse mạnh lên.',
+        en: 'That slogan leaves out the order. Here A fires about 10\u00a0milliseconds (ms) before B, so A may have helped. After many repeats, the connection (synapse) is stronger.',
+        vi: 'Câu nói gọn ấy bỏ mất thứ tự. Ở đây A phát xung trước B khoảng 10\u00a0mili giây (ms), nên có thể A đã góp phần. Lặp lại nhiều lần, kết nối (synapse) mạnh lên.',
       },
     },
     {

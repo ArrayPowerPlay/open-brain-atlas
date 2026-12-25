@@ -6,7 +6,7 @@ import { MEASURING_POTENTIALS, UTH_IONIC_MECHANISMS } from '../sources.ts';
 
 export const actionPotential = defineScene({
   id: 'action-potential',
-  title: { en: 'Action potential', vi: 'Điện thế hoạt động' },
+  title: { en: 'The nerve impulse (action potential)', vi: 'Xung điện (điện thế hoạt động)' },
   description: {
     en: 'A piece of axon membrane with sodium and potassium channels, next to a graph of the voltage across it. As the channels open and close, ions cross the membrane and the voltage rises, falls and recovers.',
     vi: 'Màng của một đoạn sợi trục có kênh natri và kênh kali, bên cạnh là đồ thị điện thế màng. Khi các kênh đóng mở, ion đi qua màng, điện thế tăng vọt, hạ xuống rồi trở lại như cũ.',
@@ -17,8 +17,8 @@ export const actionPotential = defineScene({
       seconds: 7,
       title: { en: 'At rest', vi: 'Trạng thái nghỉ' },
       text: {
-        en: 'At rest, the inside is at about −70\u00a0mV compared with the outside. Sodium (Na⁺) is plentiful outside, potassium (K⁺) inside.',
-        vi: 'Khi nghỉ, bên trong neuron ở khoảng −70\u00a0mV so với bên ngoài. Natri (Na⁺) có nhiều ở ngoài, kali (K⁺) có nhiều ở trong.',
+        en: 'Ions are charged particles: sodium (Na⁺) mostly outside, potassium (K⁺) mostly inside. The inside is about 70\u00a0millivolts (mV) more negative.',
+        vi: 'Ion là hạt mang điện: natri (Na⁺) nhiều ở ngoài, kali (K⁺) nhiều ở trong. Bên trong neuron âm hơn bên ngoài khoảng 70\u00a0mili vôn (mV).',
       },
     },
     {
@@ -26,17 +26,17 @@ export const actionPotential = defineScene({
       seconds: 7,
       title: { en: 'Towards threshold', vi: 'Tiến tới ngưỡng' },
       text: {
-        en: 'A stimulus makes the inside less negative. Only at about −55\u00a0mV, the threshold, does the neuron fire an action potential.',
-        vi: 'Một kích thích làm bên trong bớt âm. Phải tới khoảng −55\u00a0mV, gọi là ngưỡng, neuron mới phát xung, tức là tạo ra điện thế hoạt động.',
+        en: 'Stimulation makes the inside less negative. Only at the threshold, about −55\u00a0mV, does the neuron fire an impulse (action potential).',
+        vi: 'Một kích thích làm bên trong bớt âm. Phải chạm khoảng −55\u00a0mV, gọi là ngưỡng, neuron mới phát một xung điện (điện thế hoạt động).',
       },
     },
     {
       id: 'depolarization',
       seconds: 5.5,
-      title: { en: 'Depolarization', vi: 'Khử cực' },
+      title: { en: 'Sodium rushes in (depolarization)', vi: 'Natri ùa vào (khử cực)' },
       text: {
-        en: 'At the threshold, Na⁺ channels open. Na⁺ rushes in, and the inside quickly turns positive.',
-        vi: 'Tới ngưỡng, các kênh Na⁺ nhạy với điện thế bật mở. Na⁺ ùa vào, bên trong nhanh chóng chuyển sang dương.',
+        en: 'Na⁺ channels, tiny gates in the membrane, open. Na⁺ rushes in; the inside quickly turns positive.',
+        vi: 'Tới ngưỡng, kênh Na⁺, cổng nhỏ trên màng bọc neuron, bật mở. Na⁺ ùa vào, bên trong nhanh chóng thành dương.',
       },
     },
     {
@@ -51,7 +51,7 @@ export const actionPotential = defineScene({
     {
       id: 'repolarization',
       seconds: 5,
-      title: { en: 'Repolarization', vi: 'Tái cực' },
+      title: { en: 'Potassium flows out (repolarization)', vi: 'Kali đi ra (tái cực)' },
       text: {
         en: 'K⁺ flows out and takes positive charge with it. The inside turns negative again.',
         vi: 'K⁺ đi ra ngoài, mang theo điện tích dương. Bên trong màng trở lại âm.',
@@ -60,7 +60,7 @@ export const actionPotential = defineScene({
     {
       id: 'hyperpolarization',
       seconds: 5.5,
-      title: { en: 'Hyperpolarization', vi: 'Tăng phân cực' },
+      title: { en: 'Dipping too low (hyperpolarization)', vi: 'Tụt quá đà (tăng phân cực)' },
       text: {
         en: 'K⁺ channels close slowly, so extra K⁺ leaves. Briefly, the voltage dips below its resting level.',
         vi: 'Kênh K⁺ đóng chậm nên K⁺ còn thoát ra thêm. Trong chốc lát, điện thế xuống thấp hơn mức nghỉ.',

@@ -26,8 +26,8 @@ export const synapse = defineScene({
       seconds: 6.5,
       title: { en: 'Calcium enters', vi: 'Canxi đi vào' },
       text: {
-        en: 'The change in voltage opens calcium channels. Calcium ions (Ca²⁺) flow into the terminal.',
-        vi: 'Điện thế thay đổi làm các kênh canxi mở ra. Ion canxi (Ca²⁺) chảy vào đầu tận cùng.',
+        en: 'The change in voltage opens calcium channels, tiny gates. Calcium ions (Ca²⁺), charged particles, flow into the terminal.',
+        vi: 'Điện thế thay đổi làm kênh canxi, những cổng nhỏ, mở ra. Ion canxi (Ca²⁺), một loại hạt mang điện, chảy vào đầu tận cùng.',
       },
     },
     {
@@ -44,8 +44,8 @@ export const synapse = defineScene({
       seconds: 6.5,
       title: { en: 'Receptors catch it', vi: 'Gắn vào thụ thể' },
       text: {
-        en: 'The molecules drift across the gap and dock on receptors that fit them, like a key in a lock.',
-        vi: 'Các phân tử trôi qua khe rồi gắn vào thụ thể vừa khớp với chúng, như chìa khoá với ổ khoá.',
+        en: 'The molecules drift across and dock on receptors of the next neuron, fitting like a key in a lock.',
+        vi: 'Các phân tử trôi qua khe rồi gắn vào thụ thể, chỗ đón tin ở neuron kế tiếp, vừa khít như chìa với ổ.',
       },
     },
     {

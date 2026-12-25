@@ -27,8 +27,8 @@ export const reflexArc = defineScene({
       seconds: 7,
       title: { en: 'Into the spinal cord', vi: 'Đi vào tuỷ sống' },
       text: {
-        en: 'The signal travels along the sensory neuron, up the arm and into the grey matter of the spinal cord.',
-        vi: 'Tín hiệu chạy dọc neuron cảm giác, qua cánh tay rồi vào chất xám của tuỷ sống.',
+        en: 'The signal travels along a sensory neuron, which carries news from the skin, up the arm and into the spinal cord.',
+        vi: 'Tín hiệu chạy dọc neuron cảm giác, loại đưa tin từ da về, qua cánh tay rồi vào tuỷ sống.',
       },
     },
     {
@@ -36,8 +36,8 @@ export const reflexArc = defineScene({
       seconds: 8,
       title: { en: 'Excite and inhibit', vi: 'Kích thích và ức chế' },
       text: {
-        en: 'In the spinal cord, one interneuron excites the motor neuron that bends the arm (+). Another inhibits the one that straightens it (−).',
-        vi: 'Trong tuỷ sống, một neuron trung gian kích thích neuron vận động của cơ gập (+), neuron khác ức chế neuron vận động của cơ duỗi (−).',
+        en: 'Interneurons in the spinal cord are go-betweens. One excites the path that bends the arm (+), another inhibits the one that straightens it (−).',
+        vi: 'Ở tuỷ sống, các neuron trung gian chuyền tin. Một neuron kích thích đường tới cơ gập tay (+), neuron khác ức chế đường tới cơ duỗi tay (−).',
       },
     },
     {
@@ -45,7 +45,7 @@ export const reflexArc = defineScene({
       seconds: 7.5,
       title: { en: 'The hand pulls back', vi: 'Tay rụt lại' },
       text: {
-        en: 'The signal reaches the arm muscles. The flexor contracts, the extensor relaxes, and the hand is pulled away.',
+        en: 'The signal reaches the arm muscles. The flexor, which bends the arm, contracts, the extensor relaxes, and the hand is pulled away.',
         vi: 'Tín hiệu tới các cơ ở tay. Cơ gập co lại, cơ duỗi thả lỏng, kéo tay rời khỏi vật nóng.',
       },
     },

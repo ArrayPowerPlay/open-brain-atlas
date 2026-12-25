@@ -19,8 +19,8 @@ export const hearingSpeech = defineScene({
       seconds: 9,
       title: { en: 'Sound shakes the ear', vi: 'Âm thanh làm rung tai' },
       text: {
-        en: 'Sound shakes the eardrum, then the fluid in the cochlea. High notes shake its entrance, low notes its far end. Hair cells turn the shaking into signals.',
-        vi: 'Âm thanh làm rung màng nhĩ, rồi tới chất lỏng trong ốc tai. Âm cao làm rung phần gần cửa, âm thấp làm rung tận trong cùng. Tế bào lông đổi rung động thành tín hiệu.',
+        en: 'Sound shakes the eardrum, then the fluid in the snail-shaped cochlea. High notes shake its entrance, low notes its far end. Tiny-haired cells turn this into signals.',
+        vi: 'Âm thanh làm rung màng nhĩ, rồi chất lỏng trong ốc tai hình xoắn. Âm cao rung phần gần cửa, âm thấp rung tận trong. Tế bào có lông nhỏ đổi rung động thành tín hiệu.',
       },
     },
     {
@@ -37,8 +37,8 @@ export const hearingSpeech = defineScene({
       seconds: 7,
       title: { en: 'Up to the auditory cortex', vi: 'Lên vỏ thính giác' },
       text: {
-        en: 'Signals pass the midbrain and the thalamus, then reach the auditory cortex at the top of both temporal lobes.',
-        vi: 'Tín hiệu đi qua não giữa và đồi thị, rồi lên vỏ thính giác ở mặt trên của hai thuỳ thái dương.',
+        en: 'Signals pass the midbrain and thalamus, then reach the auditory cortex, which helps process sound, atop both temporal lobes.',
+        vi: 'Tín hiệu đi qua não giữa và đồi thị, rồi lên vỏ thính giác, vùng giúp xử lý âm thanh, ở mặt trên hai thuỳ thái dương.',
       },
     },
     {
@@ -64,8 +64,8 @@ export const hearingSpeech = defineScene({
       seconds: 7.5,
       title: { en: 'A whole network answers', vi: 'Cả mạng lưới cùng trả lời' },
       text: {
-        en: 'Now you answer. Frontal areas, the temporal lobe and the motor cortex work together: speech takes more than Broca’s and Wernicke’s areas.',
-        vi: 'Giờ bạn trả lời. Vùng trán, thuỳ thái dương và vỏ não vận động cùng làm việc. Để nói được, chỉ hai vùng Broca và Wernicke là chưa đủ.',
+        en: 'Now you answer. Frontal areas, temporal lobe and motor cortex team up: the famous language areas, Broca’s and Wernicke’s, are not enough.',
+        vi: 'Giờ bạn trả lời. Vùng trán, thuỳ thái dương và vỏ não vận động cùng làm việc. Chỉ hai vùng ngôn ngữ nổi tiếng Broca và Wernicke thì chưa đủ.',
       },
     },
   ],

@@ -17,8 +17,8 @@ export const myelin = defineScene({
       seconds: 8,
       title: { en: 'Two axons', vi: 'Hai sợi trục' },
       text: {
-        en: 'These two axons are equally thick. The upper one is bare; the lower is wrapped in insulating myelin, with gaps called nodes of Ranvier.',
-        vi: 'Hai sợi trục to bằng nhau. Sợi trên để trần, sợi dưới bọc myelin, một lớp cách điện có các khe hở gọi là eo Ranvier.',
+        en: 'Axons carry neurons’ signals. These two are equally thick: the upper bare, the lower wrapped in insulating myelin, with gaps called nodes of Ranvier.',
+        vi: 'Sợi trục đưa tín hiệu của neuron đi. Hai sợi này to bằng nhau: sợi trên để trần, sợi dưới bọc myelin cách điện, có khe hở gọi là eo Ranvier.',
       },
     },
     {
@@ -26,8 +26,8 @@ export const myelin = defineScene({
       seconds: 8,
       title: { en: 'Without myelin: step by step', vi: 'Không có myelin: đi từng bước' },
       text: {
-        en: 'Sodium (Na⁺) channels sit all along the bare axon. Each stretch must fire before the next one can, like a slowly burning fuse.',
-        vi: 'Kênh natri (Na⁺) nằm dọc khắp sợi trục trần. Đoạn này phát xung xong mới tới đoạn kế tiếp, giống như dây cháy chậm.',
+        en: 'Sodium (Na⁺) channels, tiny gates for charged particles, line the bare axon. Each stretch must fire before the next, like a slowly burning fuse.',
+        vi: 'Kênh natri (Na⁺), những cổng nhỏ cho hạt mang điện đi qua, nằm khắp sợi trần. Đoạn này phát xung xong mới tới đoạn kế tiếp, như dây cháy chậm.',
       },
     },
     {

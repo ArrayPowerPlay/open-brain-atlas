@@ -27,8 +27,8 @@ export const glia = defineScene({
       seconds: 7.5,
       title: { en: 'Oligodendrocytes wrap axons', vi: 'Tế bào ít nhánh quấn myelin' },
       text: {
-        en: 'One oligodendrocyte can wrap myelin around several axons. That helps their signals travel faster.',
-        vi: 'Một tế bào ít nhánh có thể quấn myelin quanh nhiều sợi trục, giúp tín hiệu chạy nhanh hơn.',
+        en: 'One oligodendrocyte can wrap insulation, called myelin, around several axons. That helps the signals in these long fibres travel faster.',
+        vi: 'Một tế bào ít nhánh có thể quấn myelin, lớp cách điện, quanh nhiều sợi trục. Nhờ vậy, tín hiệu trong những sợi dài này chạy nhanh hơn.',
       },
     },
     {
@@ -45,8 +45,8 @@ export const glia = defineScene({
       seconds: 7,
       title: { en: 'Wrapping a synapse', vi: 'Ôm quanh synapse' },
       text: {
-        en: 'Fine branches of an astrocyte can wrap around a synapse and take up leftover messenger chemicals such as glutamate.',
-        vi: 'Các nhánh mảnh của tế bào hình sao có thể ôm quanh synapse và thu lại chất dẫn truyền còn sót, như glutamate.',
+        en: 'Fine branches of an astrocyte can wrap around a synapse, where two neurons meet, and take up leftover messenger chemicals.',
+        vi: 'Các nhánh mảnh của tế bào hình sao có thể ôm quanh synapse, chỗ hai neuron gặp nhau, và thu lại hoá chất truyền tin còn sót.',
       },
     },
     {

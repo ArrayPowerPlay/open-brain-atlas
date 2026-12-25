@@ -19,8 +19,8 @@ export const neurotransmitters = defineScene({
       seconds: 7,
       title: { en: 'Two that work everywhere', vi: 'Hai chất có ở khắp nơi' },
       text: {
-        en: 'Two chemicals carry most of the messages in the brain. Glutamate excites other neurons, GABA inhibits them.',
-        vi: 'Hai chất lo phần lớn việc truyền tin trong não. Glutamate kích thích neuron khác, còn GABA thì ức chế.',
+        en: 'Two chemicals carry most of the messages in the brain. Glutamate excites other neurons; GABA inhibits them, holding them back.',
+        vi: 'Hai chất lo phần lớn việc truyền tin trong não. Glutamate kích thích neuron khác, còn GABA thì ức chế, tức là kìm lại.',
       },
     },
     {
@@ -64,8 +64,8 @@ export const neurotransmitters = defineScene({
       seconds: 7.5,
       title: { en: 'The receptor decides', vi: 'Thụ thể mới quyết định' },
       text: {
-        en: 'What a chemical does depends on the receptor. Acetylcholine excites the muscles in your arm but slows your heart.',
-        vi: 'Một chất tác động ra sao còn tuỳ thụ thể nhận nó. Acetylcholine kích thích cơ ở cánh tay, nhưng lại làm tim đập chậm đi.',
+        en: 'What a chemical does depends on the receptor that catches it. Acetylcholine excites the muscles in your arm but slows your heart.',
+        vi: 'Một chất tác động ra sao còn tuỳ thụ thể, nơi tế bào đón nhận chất đó. Acetylcholine kích thích cơ ở cánh tay nhưng làm tim đập chậm đi.',
       },
     },
   ],

@@ -19,8 +19,8 @@ export const touchPain = defineScene({
       seconds: 7,
       title: { en: 'A light touch', vi: 'Một cái chạm nhẹ' },
       text: {
-        en: 'Something brushes your left hand. Touch receptors in the skin send signals into the spinal cord, then up the same side.',
-        vi: 'Có gì đó chạm nhẹ vào tay trái bạn. Thụ thể cảm giác ở da gửi tín hiệu vào tuỷ sống, rồi chạy lên ở cùng bên.',
+        en: 'Something brushes your left hand. Skin sensors called receptors send signals into the spinal cord, then up the same side.',
+        vi: 'Có gì đó chạm nhẹ vào tay trái bạn. Thụ thể, bộ phận cảm nhận ở da, gửi tín hiệu vào tuỷ sống rồi chạy lên cùng bên.',
       },
     },
     {
@@ -28,8 +28,8 @@ export const touchPain = defineScene({
       seconds: 8,
       title: { en: 'Left hand, right half', vi: 'Tay trái, nửa não phải' },
       text: {
-        en: 'In the medulla, the touch path crosses to the other side. It passes the thalamus and reaches the somatosensory cortex in the right half.',
-        vi: 'Ở hành não, đường dẫn này bắt chéo sang bên kia. Qua đồi thị, tín hiệu tới vỏ não cảm giác thân thể ở nửa não phải.',
+        en: 'In the medulla, at the bottom of the brainstem, the path crosses. Through the thalamus, a relay, it reaches the right somatosensory cortex.',
+        vi: 'Ở hành não, phần dưới cùng của thân não, đường này bắt chéo. Qua trạm đồi thị, tín hiệu tới vỏ não cảm giác thân thể ở nửa não phải.',
       },
     },
     {
@@ -46,8 +46,8 @@ export const touchPain = defineScene({
       seconds: 8.5,
       title: { en: 'Two waves of pain', vi: 'Hai đợt đau' },
       text: {
-        en: 'Ouch, a thorn! Fibres with myelin bring quick, sharp pain; bare fibres bring a dull ache later. This path already crosses in the spinal cord.',
-        vi: 'Ối, gai đâm! Đau nhói tới trước theo sợi có myelin, đau âm ỉ tới sau theo sợi trần. Đường này bắt chéo ngay trong tuỷ sống.',
+        en: 'Ouch, a thorn! Fibres insulated with myelin bring quick, sharp pain; bare ones a dull ache later. This path already crosses in the spinal cord.',
+        vi: 'Ối, gai đâm! Đau nhói tới trước theo sợi thần kinh bọc myelin cách điện, đau âm ỉ tới sau theo sợi trần. Đường báo đau bắt chéo ngay trong tuỷ sống.',
       },
     },
     {

@@ -19,8 +19,8 @@ export const fearResponse = defineScene({
       seconds: 7,
       title: { en: 'A shadow in the dark', vi: 'Một cái bóng trong đêm' },
       text: {
-        en: 'Something dark appears at the edge of your view. Signals from your eyes run through the thalamus to the visual cortex.',
-        vi: 'Có gì đó tối tối hiện ra nơi khoé mắt. Tín hiệu từ mắt đi qua đồi thị rồi tới vỏ não thị giác.',
+        en: 'Something dark appears at the edge of your view. Eye signals run through a relay, the thalamus, to the visual cortex.',
+        vi: 'Có gì đó tối tối hiện ra nơi khoé mắt. Tín hiệu từ mắt đi qua đồi thị, một trạm trung chuyển, rồi tới vỏ não thị giác.',
       },
     },
     {
@@ -28,8 +28,8 @@ export const fearResponse = defineScene({
       seconds: 8,
       title: { en: 'A short route and a long route', vi: 'Đường ngắn và đường dài' },
       text: {
-        en: 'The amygdala gets the news by two routes. The short one is fast but crude; the long one, through the cortex, brings more detail.',
-        vi: 'Hạch hạnh nhân nhận tin theo hai đường. Đường ngắn thì nhanh nhưng sơ sài, đường dài qua vỏ não cho nhiều chi tiết hơn.',
+        en: 'The amygdala, deep inside, gets news by two routes. The short one is fast but crude; the long one, through the cortex, adds detail.',
+        vi: 'Hạch hạnh nhân, nằm sâu trong não, nhận tin theo hai đường. Đường ngắn thì nhanh nhưng sơ sài, đường dài qua vỏ não cho nhiều chi tiết hơn.',
       },
     },
     {

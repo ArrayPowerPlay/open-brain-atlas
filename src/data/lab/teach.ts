@@ -42,7 +42,7 @@ export const teach = defineExperiment({
   ],
   outcomes: {
     ready: { en: 'A sends a test signal now and then, too few to change the connection. Set the timing, then train.', vi: 'Thỉnh thoảng A gửi một tín hiệu thử, quá ít để làm kết nối thay đổi. Hãy chọn thời điểm rồi bấm Dạy.' },
-    training: { en: 'Training: the two neurons fire again and again, {gap} ms apart. Watch the synapse.', vi: 'Đang dạy: hai neuron phát xung lặp đi lặp lại, cách nhau {gap} ms. Hãy nhìn synapse.' },
+    training: { en: 'Training: the two neurons fire again and again, {gap} ms apart. Watch the synapse, where they meet.', vi: 'Đang dạy: hai neuron phát xung lặp đi lặp lại, cách nhau {gap} ms. Hãy nhìn synapse, chỗ hai neuron gặp nhau.' },
     stronger: {
       en: 'A fired {gap} ms before B, so its signal came in time to have helped. The connection changed by +{percent}%.',
       vi: 'A phát xung trước B {gap} ms, nên tín hiệu tới kịp để góp phần. Kết nối thay đổi +{percent}%.',
@@ -72,8 +72,8 @@ export const teach = defineExperiment({
       vi: 'Các mức phần trăm chỉ để minh hoạ. Số đo thật rất phân tán, và có synapse theo quy tắc ngược lại hoặc gần như không phụ thuộc vào thời điểm.',
     },
     {
-      en: 'One pair of spikes in the picture stands for ten. Experiments repeat such pairs 50 to 100 times. The milliseconds are stretched so that you can see which came first.',
-      vi: 'Mỗi cặp xung trong hình thay cho mười cặp. Trong thí nghiệm, người ta lặp lại 50 tới 100 lần. Các mili giây được kéo dài để bạn thấy rõ bên nào trước.',
+      en: 'One pair of spikes in the picture stands for ten. Experiments repeat such pairs 50 to 100 times. The milliseconds (ms, thousandths of a second) are stretched so that you can see which came first.',
+      vi: 'Mỗi cặp xung trong hình thay cho mười cặp. Trong thí nghiệm, người ta lặp lại 50 tới 100 lần. Các mili giây (ms, phần nghìn giây) được kéo dài để bạn thấy rõ bên nào trước.',
     },
     {
       en: 'The synapse is drawn far too large, and its size stands for its strength. How often the neurons fire matters too, but that is left out here.',

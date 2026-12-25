@@ -102,8 +102,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'ltp-ltd',
     phaseId: 'insertion',
     prompt: {
-      en: 'How does strong activity (LTP) change a dendritic spine, compared with long, weak activity (LTD)?',
-      vi: 'Hoạt động mạnh (LTP) và hoạt động yếu kéo dài (LTD) làm gai nhánh thay đổi khác nhau thế nào?',
+      en: 'A dendritic spine is the small bump where a neuron receives signals. How does strong activity (LTP) change it, compared with long, weak activity (LTD)?',
+      vi: 'Gai nhánh là mấu nhỏ nơi neuron nhận tín hiệu. Hoạt động mạnh (LTP) và hoạt động yếu kéo dài (LTD) làm gai nhánh thay đổi khác nhau thế nào?',
     },
     options: [
       {
@@ -138,7 +138,7 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     answer: 'adds-vs-removes',
     explanation: {
       en: 'Strong activity pushes Mg²⁺ out of the NMDA receptors, lets in lots of Ca²⁺ and adds AMPA receptors, so the response grows. Long, weak activity lets in only a little Ca²⁺ and removes some AMPA receptors.',
-      vi: 'Hoạt động mạnh đẩy Mg²⁺ ra khỏi thụ thể NMDA, cho nhiều Ca²⁺ vào và gắn thêm thụ thể AMPA, nên đáp ứng lớn hơn. Hoạt động yếu kéo dài chỉ cho ít Ca²⁺ vào và rút bớt thụ thể AMPA.',
+      vi: 'Hoạt động mạnh đẩy Mg²⁺ ra khỏi thụ thể NMDA, cho nhiều Ca²⁺ vào và gắn thêm thụ thể AMPA, nên neuron phản ứng mạnh hơn. Hoạt động yếu kéo dài chỉ cho ít Ca²⁺ vào và rút bớt thụ thể AMPA.',
     },
   },
   {

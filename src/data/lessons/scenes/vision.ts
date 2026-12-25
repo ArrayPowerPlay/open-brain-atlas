@@ -37,7 +37,7 @@ export const vision = defineScene({
       seconds: 6.5,
       title: { en: 'Through the thalamus', vi: 'Qua đồi thị' },
       text: {
-        en: 'Both paths pass through the thalamus. From there, fibres fan out to the occipital lobe at the back.',
+        en: 'Both paths pass a relay, the thalamus. From there, fibres fan out to the occipital lobe at the back.',
         vi: 'Cả hai đường đều qua trạm chuyển tiếp ở đồi thị. Từ đây, các sợi toả ra tới thuỳ chẩm ở phía sau não.',
       },
     },

@@ -104,7 +104,7 @@ describe('menu of a scene', () => {
     expect(menu().getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '#/lessons', ...openChapters[0]!.scenes.map(({ id }) => `#/lessons/${id}`),
     ]);
-    expect(menu().getByRole('link', { current: 'page' })).toHaveTextContent('Action potential');
+    expect(menu().getByRole('link', { current: 'page' })).toHaveTextContent('The nerve impulse (action potential)');
     const [first, second] = menu().getAllByRole('button', { name: /^Chapter \d/ });
     expect(first).toHaveAttribute('aria-expanded', 'true');
     expect(second).toHaveAttribute('aria-expanded', 'false');
@@ -127,7 +127,7 @@ describe('menu of a scene', () => {
     open('#/lessons/action-potential');
     const button = () => screen.getByRole('button', { name: /^Choose a scene/ });
     expect(button()).toHaveAttribute('aria-expanded', 'false');
-    expect(button()).toHaveAccessibleName(`Choose a scene. Now open: Action potential, chapter 1, scene 3 of ${openChapters[0]!.scenes.length}`);
+    expect(button()).toHaveAccessibleName(`Choose a scene. Now open: The nerve impulse (action potential), chapter 1, scene 3 of ${openChapters[0]!.scenes.length}`);
     await userEvent.click(button());
     expect(button()).toHaveAttribute('aria-expanded', 'true');
     menu().getByRole('link', { name: 'Parts of a neuron' }).focus();
@@ -151,7 +151,7 @@ describe('scene', () => {
     open('#/lessons/myelin');
     expect(screen.getByRole('heading', { level: 1, name: 'Myelin and jumping signals' })).toBeInTheDocument();
     expect(screen.getByText('Chapter 1: Brain cells · Scene 4 of 5')).toBeInTheDocument();
-    for (const name of [/^Previous/, 'Go to the previous scene: Action potential']) {
+    for (const name of [/^Previous/, 'Go to the previous scene: The nerve impulse (action potential)']) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', '#/lessons/action-potential');
     }
     for (const name of [/^Next/, "Go to the next scene: Glia, the brain's other cells"]) {

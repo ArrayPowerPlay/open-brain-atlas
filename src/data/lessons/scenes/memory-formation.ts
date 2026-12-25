@@ -37,8 +37,8 @@ export const memoryFormation = defineScene({
       seconds: 7,
       title: { en: 'Tied into one memory', vi: 'Gắn thành một ký ức' },
       text: {
-        en: 'The hippocampus helps tie the pieces into one memory. For it to last, synapses must change, and some grow stronger.',
-        vi: 'Hồi hải mã giúp gắn các mảnh thành một ký ức. Muốn nhớ lâu, các synapse phải thay đổi, có synapse mạnh lên.',
+        en: 'The hippocampus helps tie the pieces into one memory. For it to last, connections between neurons must change; some grow stronger.',
+        vi: 'Hồi hải mã giúp gắn các mảnh thành một ký ức. Muốn nhớ lâu, kết nối giữa các neuron phải thay đổi, có kết nối mạnh lên.',
       },
     },
     {

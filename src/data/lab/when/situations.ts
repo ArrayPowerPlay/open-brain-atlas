@@ -44,8 +44,8 @@ export const SITUATIONS = [
         seconds: 10,
         title: { en: 'Two routes to the amygdala', vi: 'Hai đường tới hạch hạnh nhân' },
         text: {
-          en: 'One route is short: the message arrives fast but rough. The other goes through the cortex: it is slower, but tells you more about what is there.',
-          vi: 'Đường ngắn thì tới nhanh nhưng tin còn sơ sài. Đường kia vòng qua vỏ não, chậm hơn nhưng cho biết rõ hơn đó là gì.',
+          en: 'The amygdala lies deep in the brain. The short route to it is fast but rough. The other goes through the cortex: slower, but it tells you more.',
+          vi: 'Hạch hạnh nhân nằm sâu trong não. Đường ngắn thì tới nhanh nhưng tin còn sơ sài. Đường kia vòng qua vỏ não, chậm hơn nhưng cho biết rõ hơn đó là gì.',
         },
       },
       {

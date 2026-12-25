@@ -29,7 +29,7 @@ export const handMovement = defineScene({
       title: { en: 'A loop deep inside', vi: 'Một vòng vào sâu bên trong' },
       text: {
         en: 'Signals loop through the basal ganglia and thalamus. The basal ganglia give no commands; they seem to help the wanted movement and hold back others.',
-        vi: 'Tín hiệu chạy một vòng qua hạch nền và đồi thị. Hạch nền không ra lệnh, mà dường như hỗ trợ động tác cần làm và kìm các động tác khác.',
+        vi: 'Tín hiệu vòng qua hạch nền và đồi thị, hai vùng nằm sâu trong não. Hạch nền không ra lệnh, mà dường như giúp động tác cần làm và kìm động tác khác.',
       },
     },
     {
@@ -37,8 +37,8 @@ export const handMovement = defineScene({
       seconds: 7,
       title: { en: 'The command sets off', vi: 'Lệnh lên đường' },
       text: {
-        en: 'Now the hand area of the left motor cortex is active. Its command runs down through the midbrain and pons.',
-        vi: 'Giờ tới lượt vùng bàn tay ở vỏ não vận động trái. Lệnh từ đây chạy xuống, qua não giữa và cầu não.',
+        en: 'Now the left motor cortex’s hand area is active. Its command runs down the brainstem, through the midbrain and pons.',
+        vi: 'Giờ tới lượt vùng bàn tay ở vỏ não vận động trái. Lệnh từ đây chạy xuống thân não, qua não giữa và cầu não.',
       },
     },
     {
@@ -46,8 +46,8 @@ export const handMovement = defineScene({
       seconds: 7,
       title: { en: 'Changing sides', vi: 'Đổi bên' },
       text: {
-        en: 'In the lower medulla, about 90% of these fibres cross. So the left half of the brain moves the right hand.',
-        vi: 'Ở phần dưới của hành não, khoảng 90% số sợi này bắt chéo. Vì vậy, nửa não trái điều khiển bàn tay phải.',
+        en: 'Where the medulla meets the spinal cord, about 90% of these fibres cross. So the left half moves the right hand.',
+        vi: 'Ở cuối hành não, nơi thân não nối với tuỷ sống, khoảng 90% số sợi này bắt chéo. Vì vậy, nửa não trái điều khiển bàn tay phải.',
       },
     },
     {
@@ -55,8 +55,8 @@ export const handMovement = defineScene({
       seconds: 7.5,
       title: { en: 'The muscle contracts', vi: 'Cơ co lại' },
       text: {
-        en: 'The command reaches motor neurons in the spinal cord. They release acetylcholine at the muscle, which contracts, and the hand closes.',
-        vi: 'Lệnh tới các neuron vận động ở tuỷ sống. Những neuron này thả acetylcholine ở cơ, làm cơ co lại và bàn tay nắm vào.',
+        en: 'The command reaches motor neurons, which link the spinal cord to muscle. Their messenger chemical, acetylcholine, makes it contract; the hand closes.',
+        vi: 'Lệnh tới neuron vận động ở tuỷ sống, loại nối thẳng với cơ. Chúng thả acetylcholine, một chất truyền tin, làm cơ co lại và bàn tay nắm vào.',
       },
     },
     {

@@ -9,8 +9,8 @@ export const removeMyelin = defineExperiment({
   id: 'myelin',
   title: { en: 'Take away the myelin', vi: 'Bỏ myelin' },
   intro: {
-    en: 'Take myelin off the lower axon and watch its signal race the one above.',
-    vi: 'Gỡ bớt myelin ở sợi dưới rồi xem tín hiệu chạy đua với sợi trên.',
+    en: 'Take myelin, the insulation, off the lower axon and watch its signal race the one above.',
+    vi: 'Gỡ bớt myelin, lớp bọc cách điện, ở sợi trục dưới rồi xem tín hiệu chạy đua với sợi trên.',
   },
   description: {
     en: 'Two axons side by side. The upper one keeps all its myelin. On the lower one, you choose which pieces of myelin come off, and the signal slows down there or fades away.',
@@ -59,7 +59,7 @@ export const removeMyelin = defineExperiment({
     },
     lost: {
       en: 'The signal faded out on the bare stretch. It became too weak to set off the next spot, so nothing reached the end.',
-      vi: 'Tín hiệu tắt trên đoạn trần. Vì quá yếu, nó không khởi động được chỗ kế tiếp, nên không có gì tới đích.',
+      vi: 'Tín hiệu tắt trên đoạn trần. Tín hiệu yếu tới mức không khởi động được chỗ kế tiếp, nên không có gì tới đích.',
     },
   },
   labels: {

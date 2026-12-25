@@ -72,7 +72,7 @@ export const neuronAnatomy = defineScene({
       title: { en: 'Axon terminals', vi: 'Đầu tận cùng sợi trục' },
       text: {
         en: 'The axon ends in small bulbs. They release neurotransmitters, the chemicals that carry the message on.',
-        vi: 'Cuối sợi trục là các đầu phình. Chúng thả chất dẫn truyền thần kinh để báo tin cho tế bào kế tiếp.',
+        vi: 'Các đầu phình ở cuối thả chất dẫn truyền thần kinh, loại hoá chất báo tin cho tế bào kế tiếp.',
       },
     },
     {

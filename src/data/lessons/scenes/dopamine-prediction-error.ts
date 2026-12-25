@@ -17,8 +17,8 @@ export const dopaminePredictionError = defineScene({
       seconds: 7,
       title: { en: 'Always ticking over', vi: 'Lúc nào cũng phát xung rải rác' },
       text: {
-        en: 'Even when nothing happens, this midbrain dopamine neuron fires now and then. Each mark is one spike, each row one trial.',
-        vi: 'Dù không có gì xảy ra, neuron dopamine này ở não giữa vẫn phát xung rải rác. Mỗi vạch là một xung, mỗi hàng là một lượt thử.',
+        en: 'This midbrain neuron, which releases dopamine, keeps firing now and then. Each mark is one spike, each row one trial.',
+        vi: 'Neuron này ở não giữa, tiết ra chất dopamine, lúc nào cũng phát xung rải rác. Mỗi vạch là một xung, mỗi hàng một lượt thử.',
       },
     },
     {

@@ -19,8 +19,8 @@ export const brainLifespan = defineScene({
       seconds: 7,
       title: { en: 'A burst of connections', vi: 'Kết nối mọc rộ' },
       text: {
-        en: 'In early life, connections between neurons grow very fast. A two-year-old has about 50 percent more synapses than an adult.',
-        vi: 'Những năm đầu đời, kết nối giữa các neuron mọc rất nhanh. Trẻ hai tuổi có nhiều synapse hơn người lớn khoảng 50%.',
+        en: 'In early life, connections between neurons (synapses) grow very fast. A two-year-old has about 50 percent more synapses than an adult.',
+        vi: 'Những năm đầu đời, kết nối giữa các neuron (synapse) mọc rất nhanh. Trẻ hai tuổi có nhiều synapse hơn người lớn khoảng 50%.',
       },
     },
     {
@@ -37,8 +37,8 @@ export const brainLifespan = defineScene({
       seconds: 8,
       title: { en: 'Faster signals', vi: 'Tín hiệu nhanh hơn' },
       text: {
-        en: 'More and more axons get wrapped in myelin, so signals travel faster. Areas for sight and hearing come early, the frontal lobe late.',
-        vi: 'Ngày càng nhiều sợi trục được bọc myelin, nên tín hiệu chạy nhanh hơn. Vùng nhìn và vùng nghe được bọc sớm, thuỳ trán thì muộn.',
+        en: 'More and more axons get wrapped in insulating myelin, so signals travel faster. Areas for sight and hearing come early, the frontal lobe late.',
+        vi: 'Ngày càng nhiều sợi trục được bọc lớp cách điện myelin, nên tín hiệu chạy nhanh hơn. Vùng nhìn và vùng nghe được bọc sớm, thuỳ trán thì muộn.',
       },
     },
     {

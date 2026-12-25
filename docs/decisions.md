@@ -444,3 +444,9 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Không xoá lựa chọn `oba-theme` cũ trong trình duyệt:** không còn code nào đọc nó, còn xoá thì phải thêm code cho trường hợp trình duyệt chặn lưu trữ.
 - **Thêm thẻ `color-scheme`** để trình duyệt vẽ nền tối ngay cả khi CSS chưa tải xong.
 - **E2E đo não bằng độ đục của hình 3D**, thay cho "màu rực" vốn cần nền sáng. Bóng đổ dưới não che chưa tới một phần ba nên không bị tính là não.
+
+## Ghi nhớ mức chất lượng đã đo của não 3D (2026-12-25)
+
+- **Máy yếu không còn chậm vài giây đầu mỗi lần mở Não 3D hay Quiz:** khi việc đo làm hạ mức, mức đó được lưu ở `oba-brain-quality-measured` và dùng ngay ở lần sau, nên cũng không phải tải mô hình nặng nữa.
+- **Chỉ nhớ một ngày.** Máy mạnh có thể chỉ bận nhất thời, mà hình đẹp là thứ quan trọng nhất, nên không giữ mức thấp lâu hơn.
+- Mức đã nhớ chỉ được hạ, không bao giờ nâng so với mức đoán. Khoá đặt tay `oba-brain-quality` vẫn luôn thắng.

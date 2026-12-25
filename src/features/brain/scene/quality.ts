@@ -72,6 +72,61 @@ const qualityPreference = createPreference<Quality | 'auto'>({
   detect: () => 'auto',
 });
 
+/** Separate localStorage key for the quality lowered by FrameMeter. */
+export const MEASURED_QUALITY_KEY = 'oba-brain-quality-measured';
+/** Remembered measurements expire after a day: a strong device that was busy for a moment must soon get its full picture back. */
+export const MEASURED_QUALITY_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Parses a stored measurement string and returns the quality only when it is valid, not from the future, and not
+ * expired. Corrupt, malformed, or out-of-range values are treated as absent.
+ */
+export function parseMeasuredQuality(raw: string | null, now = Date.now()): Quality | undefined {
+  if (!raw) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+  if (!parsed || typeof parsed !== 'object') return undefined;
+  const { quality, at } = parsed as { quality?: unknown; at?: unknown };
+  if (typeof at !== 'number' || !Number.isFinite(at)) return undefined;
+  if (at > now || now - at >= MEASURED_QUALITY_TTL_MS) return undefined;
+  return QUALITIES.find((item) => item === quality);
+}
+
+/**
+ * Picks the lower of the guessed quality and a remembered measurement. A measurement never raises the starting
+ * quality above what the device hints allow.
+ */
+export function resolveQuality(guessed: Quality, measured: Quality | undefined): Quality {
+  if (!measured) return guessed;
+  return QUALITIES.indexOf(measured) < QUALITIES.indexOf(guessed) ? measured : guessed;
+}
+
+/** Reads the remembered measured quality from localStorage, returning undefined when absent or storage is blocked. */
+export function readMeasuredQuality(now = Date.now()): Quality | undefined {
+  try {
+    return parseMeasuredQuality(localStorage.getItem(MEASURED_QUALITY_KEY), now);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Stores a measured quality downgrade in localStorage. Does nothing when the manual `oba-brain-quality` preference
+ * is set to anything other than `auto`, and ignores storage errors.
+ */
+export function saveMeasuredQuality(quality: Quality, now = Date.now()): void {
+  if (qualityPreference.get() !== 'auto') return;
+  try {
+    localStorage.setItem(MEASURED_QUALITY_KEY, JSON.stringify({ quality, at: now }));
+  } catch {
+    // Storage may be blocked or full; ignore so the brain keeps working.
+  }
+}
+
 /** How the drawing begins. */
 export interface QualityStart {
   quality: Quality;
@@ -90,7 +145,9 @@ export function startQuality(): QualityStart {
   const isSoftware = drawsInSoftware();
   const { hardwareConcurrency = 4, deviceMemory } = navigator as Navigator & { deviceMemory?: number };
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
-  const quality = fixed !== 'auto' ? fixed : guessQuality({ cores: hardwareConcurrency, memory: deviceMemory, isTouch, isSoftware });
+  const guessed = guessQuality({ cores: hardwareConcurrency, memory: deviceMemory, isTouch, isSoftware });
+  const measured = fixed === 'auto' && !isSoftware ? readMeasuredQuality() : undefined;
+  const quality = fixed !== 'auto' ? fixed : resolveQuality(guessed, measured);
   return { quality, adapts: fixed === 'auto', antialias: quality !== 'light' || !isSoftware };
 }
 

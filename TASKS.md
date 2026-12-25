@@ -215,8 +215,8 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 
 ## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
 1. Làm mục 16 theo thứ tự 16.1 → 16.2 → bài mẫu 16.3 cùng 16.4 → chờ chủ dự án duyệt bài mẫu → 24 bài còn lại.
-2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, nhưng **chưa mở web thật xem lại**: xem Não 3D và Quiz ở cỡ điện thoại.
-3. Có thể làm thêm: ghi nhớ mức chất lượng đã đo, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
+2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
+3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
 **Điểm nhỏ đã biết, chưa sửa:** trang kết quả quiz trên điện thoại có một lần trên Actions dừng ở 18 px thay vì đầu trang (`quiz.spec.ts`, "opens at its top", chạy lại thì qua, chưa tái hiện); nút ở "Tự nối mạng neuron" xuống hai hàng khi điện thoại xoay ngang (740×360); laptop yếu có màn hình thường không được
 giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
@@ -277,3 +277,4 @@ giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì h
 - 25/12 13:20: Đo trên card thật thấy Não 3D chậm vì 800 nghìn tam giác mỗi khung. Thêm bản mô hình nhẹ cho điện thoại và máy yếu; máy mạnh giữ nguyên. Lint, build, 3056 unit qua, E2E quiz/webgl/shell qua. Lúc đổi mô hình trên card thật độ sáng không nhảy. Dừng vì hết hạn mức phiên.
 - 25/12: Bản não nhẹ (217bdb0) đã lên web, Actions xanh. Chủ dự án xem bản 2, thấy ổn, góp ý và chốt mục 16 (bỏ nền trắng, vẽ lại hai bàn tay, bài đọc 500–900 chữ, bấm từ khó). Chưa sửa code, phiên sau làm.
 - 25/12 15:35: Bỏ nền trắng (16.1): lint, build, unit qua; hình trên nền tối trùng khít bản cũ. Đang làm: hai bàn tay (hình xong, chờ test), bài đọc mẫu về giấc ngủ (đã soát khoa học, đang sửa), hai lỗi nhỏ và ghi nhớ mức chất lượng (agent Gemini). Chủ dự án cho dùng hết hạn mức tuần này.
+- 25/12 15:45: Bỏ nền trắng (86d1f8a) đã lên web, Actions xanh, đã mở 8 trang trên web thật ở hai cỡ màn hình, cả khi trình duyệt còn nhớ nền trắng: nền tối, không lỗi. Ghi nhớ mức chất lượng của não 3D: đã ghép, push cùng dòng này.

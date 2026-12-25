@@ -2,7 +2,21 @@
  * Tests for how the 3D brain adapts to weak devices.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FrameMeter, guessQuality, lowerQuality, pauseAfter, QUALITIES, SETTINGS, startQuality } from './quality.ts';
+import {
+  FrameMeter,
+  guessQuality,
+  lowerQuality,
+  MEASURED_QUALITY_KEY,
+  MEASURED_QUALITY_TTL_MS,
+  parseMeasuredQuality,
+  pauseAfter,
+  QUALITIES,
+  readMeasuredQuality,
+  resolveQuality,
+  saveMeasuredQuality,
+  SETTINGS,
+  startQuality,
+} from './quality.ts';
 import { drawsInSoftware } from './webgl.ts';
 
 vi.mock('./webgl.ts', () => ({ drawsInSoftware: vi.fn(() => false) }));
@@ -96,6 +110,85 @@ describe('startQuality', () => {
     expect(startQuality().adapts).toBe(true);
     localStorage.setItem('oba-brain-quality', 'light');
     expect(startQuality()).toMatchObject({ quality: 'light', adapts: false });
+  });
+
+  it('starts at the remembered measured quality when it is lower than the guess', () => {
+    vi.stubGlobal('navigator', { hardwareConcurrency: 16, deviceMemory: 8 });
+    saveMeasuredQuality('light');
+    expect(startQuality()).toEqual({ quality: 'light', adapts: true, antialias: true });
+  });
+
+  it('ignores a remembered quality higher than the guess', () => {
+    vi.stubGlobal('navigator', { hardwareConcurrency: 2, deviceMemory: 2 });
+    saveMeasuredQuality('full');
+    expect(startQuality()).toEqual({ quality: 'light', adapts: true, antialias: true });
+  });
+
+  it('lets the manual oba-brain-quality override win over a measured quality', () => {
+    vi.stubGlobal('navigator', { hardwareConcurrency: 16, deviceMemory: 8 });
+    saveMeasuredQuality('light');
+    localStorage.setItem('oba-brain-quality', 'full');
+    expect(startQuality()).toEqual({ quality: 'full', adapts: false, antialias: true });
+  });
+
+  it('does not save a measured quality when manual override is not auto', () => {
+    localStorage.setItem('oba-brain-quality', 'full');
+    saveMeasuredQuality('light');
+    expect(localStorage.getItem(MEASURED_QUALITY_KEY)).toBeNull();
+  });
+
+  it('keeps software rendering behaviour unchanged even if storage has a measured quality', () => {
+    vi.stubGlobal('navigator', { hardwareConcurrency: 16, deviceMemory: 8 });
+    saveMeasuredQuality('balanced');
+    vi.mocked(drawsInSoftware).mockReturnValueOnce(true);
+    expect(startQuality()).toEqual({ quality: 'light', adapts: true, antialias: false });
+  });
+});
+
+describe('measured quality persistence', () => {
+  const NOW = 1_700_000_000_000;
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('picks the lower of guessed and measured quality', () => {
+    expect(resolveQuality('full', undefined)).toBe('full');
+    expect(resolveQuality('full', 'balanced')).toBe('balanced');
+    expect(resolveQuality('full', 'light')).toBe('light');
+    expect(resolveQuality('balanced', 'light')).toBe('light');
+    expect(resolveQuality('balanced', 'full')).toBe('balanced');
+    expect(resolveQuality('light', 'balanced')).toBe('light');
+  });
+
+  it('parses valid fresh measurements and rejects expired, future or corrupt data', () => {
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'balanced', at: NOW }), NOW)).toBe('balanced');
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'light', at: NOW - MEASURED_QUALITY_TTL_MS + 1 }), NOW)).toBe('light');
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'light', at: NOW - MEASURED_QUALITY_TTL_MS }), NOW)).toBeUndefined();
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'light', at: NOW + 1 }), NOW)).toBeUndefined();
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'ultra', at: NOW }), NOW)).toBeUndefined();
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'light', at: 'today' }), NOW)).toBeUndefined();
+    expect(parseMeasuredQuality(JSON.stringify({ quality: 'light', at: Number.NaN }), NOW)).toBeUndefined();
+    expect(parseMeasuredQuality('{broken json', NOW)).toBeUndefined();
+    expect(parseMeasuredQuality('null', NOW)).toBeUndefined();
+    expect(parseMeasuredQuality(null, NOW)).toBeUndefined();
+  });
+
+  it('saves and reads back a valid measurement', () => {
+    saveMeasuredQuality('balanced', NOW);
+    expect(readMeasuredQuality(NOW)).toBe('balanced');
+    expect(readMeasuredQuality(NOW + MEASURED_QUALITY_TTL_MS)).toBeUndefined();
+  });
+
+  it('treats blocked localStorage as absent without throwing', () => {
+    const blocked = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    expect(() => saveMeasuredQuality('light', NOW)).not.toThrow();
+    expect(readMeasuredQuality(NOW)).toBeUndefined();
   });
 });
 

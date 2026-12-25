@@ -407,6 +407,23 @@ test('a device that draws slowly gets a lighter picture', async ({ page }) => {
   expect(seen.length, `went through ${seen.join(', ')}`).toBeGreaterThan(1);
 });
 
+test('a slow device remembers its lowered quality across reload and skips brain.glb', async ({ page }) => {
+  test.setTimeout(180_000);
+  await pretendStrong(page);
+  await pretendMouse(page);
+  await page.goto('./');
+  await expect(page.locator('[data-quality]')).toHaveAttribute('data-quality', 'light', { timeout: 80_000 });
+
+  const models = watchModels(page);
+  await page.reload();
+  const frame = page.locator('[data-model]');
+  await expect(frame).toHaveAttribute('data-quality', 'light');
+  await expect(frame).toHaveAttribute('data-model', 'models/brain-medium.glb');
+  const seen = await page.evaluate(() => (window as unknown as { seenQualities: string[] }).seenQualities);
+  expect(seen[0], `started at ${seen.join(', ')}`).toBe('light');
+  expect(models).toEqual(['brain-medium.glb']);
+});
+
 test('the moist surface shows no fine grid', async ({ page }) => {
   // Only the better pictures have moist reflections.
   await page.addInitScript(() => localStorage.setItem('oba-brain-quality', 'full'));

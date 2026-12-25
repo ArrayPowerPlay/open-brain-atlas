@@ -33,7 +33,7 @@ import { reserveForLabels } from './markerLayout.ts';
 import { MarkerTracker } from './markerTracker.ts';
 import type { Palette, SceneView } from './meshLook.ts';
 import { StepClock } from './motion.ts';
-import { FrameMeter, lowerQuality, pauseAfter, SETTINGS, startQuality, type QualitySettings } from './quality.ts';
+import { FrameMeter, lowerQuality, pauseAfter, saveMeasuredQuality, SETTINGS, startQuality, type QualitySettings } from './quality.ts';
 import { HOME_DIRECTION, REGION_VIEWS, type Direction } from './regionViews.ts';
 
 export type { BrainMarker } from './MarkerLayer.tsx';
@@ -493,7 +493,13 @@ export default function BrainCanvas({
   const [ready, setReady] = useState(false);
   const [{ quality, antialias }, setQuality] = useState(startQuality);
   const [reportSlow] = useState(
-    () => () => setQuality((now) => (now.adapts && now.quality !== lowerQuality(now.quality) ? { ...now, quality: lowerQuality(now.quality) } : now)),
+    () => () =>
+      setQuality((now) => {
+        const next = lowerQuality(now.quality);
+        if (!now.adapts || next === now.quality) return now;
+        saveMeasuredQuality(next);
+        return { ...now, quality: next };
+      }),
   );
   const settings = SETTINGS[quality];
   const [modelFile, setModelFile] = useState(settings.model);

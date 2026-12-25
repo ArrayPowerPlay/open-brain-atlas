@@ -418,3 +418,13 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Chỉ gọi là vòng tự duy trì khi tín hiệu đã quay lại cùng một neuron hai lần**, vì có mạng chỉ quay một vòng rồi bị chính neuron ức chế trong vòng dập tắt. Thử thách "dập tắt vòng" chỉ tính khi người xem có đổi neuron ức chế sau đó.
 - **Bấm "Gửi tín hiệu" liên tục thì lần kích thích sau chờ tín hiệu trước đi hết** (1,8 giây), để không đốm sáng nào biến mất giữa đường.
 - Nút sao chép link ở đây chỉ có biểu tượng, vì hàng nút đã có thêm "Gửi tín hiệu".
+
+## Chương 3 "Cảm nhận và cử động" trên não 3D (2026-12-25)
+
+- **Chạm và đau đi hai đường khác nhau:** đường chạm bắt chéo ở hành não, đường đau bắt chéo ngay trong tuỷ sống. Không vẽ "trung tâm đau": nhiều vùng cùng sáng, và có một bước nói thẳng điều này.
+- **"Nhìn": nét liền là nửa phải khung cảnh, nét chấm là nửa trái**, dù tín hiệu đến từ mắt nào. Hai kiểu nét không chỉ mắt trái hay mắt phải: mỗi mắt đều gửi tín hiệu về cả hai nửa não.
+- **"Nghe": ba bước giữa nhìn thẳng từ phía sau** để hai nửa não hiện ngang nhau, vì tiếng từ một tai tới cả hai bên. Ở các bước này, vỏ thính giác và hai đầu luồng là quầng sáng, còn thuỳ thái dương chỉ ửng nhẹ: nhìn từ sau, thuỳ này bị che gần hết nên tô đậm chỉ thấy vài mảnh vụn.
+- **"Cử động tay": hạch nền "hỗ trợ" và "kìm lại"**, có dấu + và −, không vẽ như nơi ra lệnh.
+- **"Tiểu não": chỉ sửa cho lần sau, không ra lệnh.** Lỗi chỉ được báo sau khi bóng rơi, và yếu dần qua từng lượt ném. Cảnh ghi rõ đây là một trong nhiều giả thuyết.
+- **Không để kết quả hiện ra trước nguyên nhân:** vùng nhận chỉ sáng khi tín hiệu đã tới. Những chỗ dễ sai nhất có test riêng (`causes.test.ts`).
+- **Hình phụ vẽ nét đứt bằng từng chấm hoặc từng đoạn riêng, không dùng `strokeDasharray`**, vì trình duyệt không vẽ nét đứt giống nhau mỗi lần.

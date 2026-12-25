@@ -1,9 +1,12 @@
 /**
- * Tests that the brain lessons of chapter 4 stay light on phones: a lobe that lights up inside its layer is drawn twice more,
+ * Tests that the brain lessons of chapters 3 and 4 stay light on phones: a lobe that lights up inside its layer is drawn twice more,
  * and a few of them at once would cost as much as another brain. `surface: true` in a story avoids that.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { attentionDecision, brainDisorders, brainLifespan, fearResponse, memoryFormation, sleep, type LessonScene } from '../../../data/lessons/index.ts';
+import {
+  attentionDecision, brainDisorders, brainLifespan, cerebellumLearning, fearResponse, handMovement, hearingSpeech, memoryFormation, sleep, touchPain, vision,
+  type LessonScene,
+} from '../../../data/lessons/index.ts';
 import { getRegionMeshes, isRegionId, getRegion, LAYERS } from '../../../data/regions/index.ts';
 import type { BrainShapes } from '../brain3d/brainModel3d.ts';
 import { loadShapes } from '../brain3d/loadModel.ts';
@@ -11,15 +14,21 @@ import { playStory, type BrainStory } from '../brain3d/story.ts';
 import { attentionDecisionStory } from './attentionDecisionStory.ts';
 import { brainDisordersStory } from './brainDisordersStory.ts';
 import { brainLifespanStory } from './brainLifespanStory.ts';
+import { cerebellumLearningStory } from './cerebellumLearningStory.ts';
 import { fearResponseStory } from './fearResponseStory.ts';
+import { handMovementStory } from './handMovementStory.ts';
+import { hearingSpeechStory } from './hearingSpeechStory.ts';
 import { memoryFormationStory } from './memoryFormationStory.ts';
 import { sleepStory } from './sleepStory.ts';
+import { touchPainStory } from './touchPainStory.ts';
+import { visionStory } from './visionStory.ts';
 
 /** Most triangles of the brain with its network. Far neurons, lines, halos and dust add about 17,000; a picture on a phone may have 150,000. */
 const MOST = 133_000;
 /** Triangles of the network of fine lines on phones, whenever it can be seen at all. */
 const NETWORK = 6_160;
 const LESSONS: readonly (readonly [LessonScene, BrainStory])[] = [
+  [touchPain, touchPainStory], [vision, visionStory], [hearingSpeech, hearingSpeechStory], [handMovement, handMovementStory], [cerebellumLearning, cerebellumLearningStory],
   [attentionDecision, attentionDecisionStory], [brainDisorders, brainDisordersStory], [brainLifespan, brainLifespanStory], [fearResponse, fearResponseStory],
   [memoryFormation, memoryFormationStory], [sleep, sleepStory],
 ];

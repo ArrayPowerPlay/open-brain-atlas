@@ -520,6 +520,11 @@ const stages3D: readonly string[] = [
   'sleep',
   'brain-lifespan',
   'brain-disorders',
+  'touch-pain',
+  'vision',
+  'hearing-speech',
+  'hand-movement',
+  'cerebellum-learning',
 ];
 
 /** Scenes without leader lines. The small drawing of the action potential has its names right above the channels. */

@@ -423,3 +423,24 @@ Các con số trong thí nghiệm là số minh hoạ; nguồn chỉ được d�
 |---|---|---|---|
 | UTHealth, phần mở đầu | <https://nba.uth.tmc.edu/neuroscience/m/s1/introduction.html> | Các đoạn về cộng dồn tín hiệu, "Micronetwork motifs" và mạch lặp ở CA3 | Chuỗi, chỗ tách và chỗ gặp, chặn bằng ức chế, vòng tự duy trì; một tín hiệu thường chưa đủ; tới 10.000 neuron nối vào |
 | Scholarpedia: Synfire chains | <http://www.scholarpedia.org/article/Synfire_chains> | Các đoạn mở đầu, "Activity in synfire chains", "Criticism". Sáng 25/12 có lúc trang lỗi 502; thử lại thì mở được và đã đọc lại | Tín hiệu tới cùng lúc truyền được từ lớp này sang lớp kế |
+
+## Nguồn của các cảnh chương 3 (2026-12-24)
+
+Các trang tải thẳng về đọc; hai bài PMC đọc qua Europe PMC. "Các đoạn liên quan" nghĩa là tìm và đọc những đoạn nói về ý được dùng, không đọc hết chương.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho cảnh |
+|---|---|---|---|
+| BrainFacts, chạm và đau | <https://www.brainfacts.org/thinking-sensing-and-behaving/touch/2020/the-neuroscience-of-touch-and-pain-013020> | Trọn bài | `touch-pain` |
+| UTHealth 2.4, 2.5, 2.7, 2.8 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter04.html> (và 05, 07, 08) | Các đoạn liên quan: chỗ bắt chéo, bản đồ cơ thể, đau nhanh và chậm, đường làm dịu đau | `touch-pain` |
+| BrainFacts, thị giác | <https://www.brainfacts.org/thinking-sensing-and-behaving/vision/2020/a-look-inside-vision-013120> | Trọn bài | `vision` |
+| UTHealth 2.15 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html> | Các đoạn liên quan: giao thoa, tia thị, vỏ thị giác, hai luồng | `vision` |
+| BrainFacts, nghe | <https://www.brainfacts.org/thinking-sensing-and-behaving/hearing/2020/how-hearing-works-011020> | Trọn bài | `hearing-speech` |
+| BrainFacts, ngôn ngữ | <https://www.brainfacts.org/thinking-sensing-and-behaving/language/2012/language-processing> | Trọn bài | `hearing-speech` |
+| UTHealth 2.13 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html> | Trọn phần chữ | `hearing-speech` |
+| Shekari & Nozari 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/> | Trích đoạn: mở đầu, hai luồng, bó cung | `hearing-speech` |
+| BrainFacts, cử động | <https://www.brainfacts.org/thinking-sensing-and-behaving/movement/2012/complex-movements> | Trọn bài | `hand-movement`, `cerebellum-learning` |
+| UTHealth 3.1, 3.2 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter01.html> (và 02) | Trích đoạn: neuron vận động, phản hồi cảm giác, bó vỏ não–tuỷ | `hand-movement` |
+| UTHealth 3.3, 3.4 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html> (và 04) | Các đoạn liên quan: vùng vận động, vỏ trước trán, vòng hạch nền | `hand-movement`, `cerebellum-learning` |
+| UTHealth 3.5 | <https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html> | Các đoạn về đường nối, học động tác, giả thuyết | `hand-movement`, `cerebellum-learning` |
+| BrainFacts, tiểu não | <https://www.brainfacts.org/archives/2012/the-cerebellum> | Trọn bài | `cerebellum-learning` |
+| Gordon 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10172144/> | Tóm tắt và mở đầu | `hand-movement`, `cerebellum-learning` |

@@ -32,21 +32,12 @@ export const UTH_NERVOUS_SYSTEM: SourceLink = {
   publisher: 'Neuroscience Online, UTHealth Houston',
   url: 'https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html',
 };
-/** Chapter 13 of section 2. Its questions say that all senses but smell pass through the thalamus. */
-export const UTH_HEARING_PATHWAYS: SourceLink = {
-  title: 'Auditory System: Pathways and Reflexes',
-  publisher: 'Neuroscience Online, UTHealth Houston',
-  url: 'https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html',
-};
 /** The source of the first of BRAIN_NOTES (brainNotes.ts): every lesson on the 3D brain names it. */
 export const WHOLE_BRAIN_ACTIVE: SourceLink = {
   title: 'Do we only use 10 percent of our brain?',
   publisher: 'MIT McGovern Institute',
   url: 'https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/',
 };
-export const WHITE_MATTER_REVIEW = article(
-  'A narrative review of the anatomy and function of the white matter tracts in language production and comprehension', 'Frontiers in Human Neuroscience (2023)', 10083342,
-);
 export const BF_NEURAL_NETWORKS: SourceLink = {
   title: 'Communicating Across Neural Networks',
   publisher: 'BrainFacts.org',
@@ -135,16 +126,8 @@ export const CORTICAL_INTERNEURONS = article(
   6627222,
 );
 
-/** Builds a link to a chapter of the same textbook outside section 1. */
-const uthealthIn = (section: number, title: string, chapter: string): SourceLink => ({
-  title,
-  publisher: 'Neuroscience Online, UTHealth Houston',
-  url: `https://nba.uth.tmc.edu/neuroscience/m/s${section}/chapter${chapter}.html`,
-});
-
-export const UTH_TOUCH = uthealthIn(2, 'Somatosensory Systems', '02');
-export const UTH_MOTOR_UNITS = uthealthIn(3, 'Motor Units and Muscle Receptors', '01');
-export const UTH_CEREBELLUM = uthealthIn(3, 'Cerebellum', '05');
+export const UTH_TOUCH = uthealth('Somatosensory Systems', '02', 2);
+export const UTH_CEREBELLUM = uthealth('Cerebellum', '05', 3);
 
 export const QBI_NEURON_TYPES: SourceLink = {
   title: 'Types of neurons',
@@ -166,4 +149,41 @@ export const PYRAMIDAL_CELLS = article(
   'Pyramidal Cells in Prefrontal Cortex of Primates: Marked Differences in Neuronal Structure Among Species',
   'Frontiers in Neuroanatomy (Elston et al., 2011)',
   3039119,
+);
+
+/** Builds a link to an article on BrainFacts.org about sensing, thinking and behaving. */
+const senses = (title: string, path: string): SourceLink => ({
+  title,
+  publisher: 'BrainFacts.org',
+  url: `https://www.brainfacts.org/thinking-sensing-and-behaving/${path}`,
+});
+
+export const UTH_SOMATOSENSORY_PATHWAYS = uthealth('Somatosensory Pathways', '04', 2);
+export const UTH_SOMATOSENSORY_PROCESSES = uthealth('Somatosensory Processes', '05', 2);
+export const UTH_PAIN = uthealth('Pain Tracts and Sources', '07', 2);
+export const UTH_PAIN_MODULATION = uthealth('Pain Modulation and Mechanisms', '08', 2);
+/** Its questions say that all senses but smell pass through the thalamus. */
+export const UTH_HEARING_PATHWAYS = uthealth('Auditory System: Pathways and Reflexes', '13', 2);
+export const UTH_VISUAL_PROCESSING = uthealth('Visual Processing: Cortical Pathways', '15', 2);
+export const UTH_MOTOR_UNITS = uthealth('Motor Units and Muscle Receptors', '01', 3);
+export const BF_TOUCH = senses('The Neuroscience of Touch and Pain', 'touch/2020/the-neuroscience-of-touch-and-pain-013020');
+export const BF_VISION = senses('A Look Inside Vision', 'vision/2020/a-look-inside-vision-013120');
+export const BF_HEARING = senses('How Hearing Works', 'hearing/2020/how-hearing-works-011020');
+export const BF_LANGUAGE = senses('The Foundations of Language Processing', 'language/2012/language-processing');
+export const BF_MOVEMENT = senses('Performing Complex Movements', 'movement/2012/complex-movements');
+export const BF_CEREBELLUM: SourceLink = {
+  title: 'The Cerebellum',
+  publisher: 'BrainFacts.org',
+  url: 'https://www.brainfacts.org/archives/2012/the-cerebellum',
+};
+
+export const WHITE_MATTER_REVIEW = article(
+  'A narrative review of the anatomy and function of the white matter tracts in language production and comprehension',
+  'Frontiers in Human Neuroscience (Shekari & Nozari, 2023)',
+  10083342,
+);
+export const MOTOR_CORTEX_NETWORK = article(
+  'A somato-cognitive action network alternates with effector regions in motor cortex',
+  'Nature (Gordon et al., 2023)',
+  10172144,
 );

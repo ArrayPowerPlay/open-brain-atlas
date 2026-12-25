@@ -11,8 +11,9 @@ describe('chapter quiz question data', () => {
   it('provides 5 questions for every enabled open chapter', () => {
     expect(hasChapterCheck('brain-cells')).toBe(true);
     expect(hasChapterCheck('connections-learning')).toBe(true);
-    expect(hasChapterCheck('sensing-moving')).toBe(false);
-    expect(hasChapterCheck('everyday-brain')).toBe(false);
+    expect(hasChapterCheck('sensing-moving')).toBe(true);
+    expect(hasChapterCheck('everyday-brain')).toBe(true);
+    expect(hasChapterCheck('no-such-chapter')).toBe(false);
 
     for (const chapter of openChapters) {
       if (!hasChapterCheck(chapter.id)) continue;

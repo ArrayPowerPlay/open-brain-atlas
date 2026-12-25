@@ -131,9 +131,9 @@ nguồn đã mở đọc thật, song ngữ. Agent khác với agent viết soá
 - [x] Khung chung để diễn cảnh trên não 3D, thử bằng "Bản đồ não" và "Chạm và đau"
 - [x] Giao diện chia chương, gắn 9 cảnh cũ vào chương 1 và 2. **Chủ dự án đã duyệt ngày 23/12/2026**
 - [x] Các cảnh mới của chương 1 và 2
-- [ ] Chương 3, diễn trên não 3D
+- [x] Chương 3, diễn trên não 3D
 - [x] Chương 4, diễn trên não 3D. Phần bệnh chỉ để hiểu biết, không chẩn đoán hay khuyên chữa trị
-- [~] (xong chương 1, 2) Vài câu quiz cuối mỗi chương
+- [x] Vài câu quiz cuối mỗi chương
 
 ## 12. Lộ trình cá nhân (nằm trong tab "Bài học", không làm tab riêng)
 Không tài khoản, không máy chủ. Tiến độ lưu bằng `localStorage` trên trình duyệt của từng người, như quiz đang làm.
@@ -184,12 +184,7 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 Chi tiết kỹ thuật nằm ở cuối `.work/handoff.md`. Phần đang dở nằm trong worktree ở `.work/wt/` trên máy này, chưa commit: **đừng xoá**.
 Trước khi bắt đầu, xem có phiên nào khác đang làm không: phiên tối 24/12 có hẹn tự chạy lúc 08:14 ngày 25/12. Làm lần lượt, xong thì xoá dòng.
 
-1. **Ghép và đăng chương 3 cùng câu hỏi cuối chương 3, 4.** Hình ở `merge2`, chữ và câu hỏi ở `quiz3` (đã gộp cả `quiz4`).
-   - Lấy 5 file cảnh, câu hỏi và `regionLinks.ts` từ `quiz3`. `chapters.ts` giữ chữ ở `main`, chỉ thêm 5 cảnh.
-   - Dò test còn trích chữ cũ trước khi đẩy: chữ trên trang đã được viết lại, từng làm GitHub trượt một lần.
-   - Chạy lại khi máy rảnh: unit trọn bộ, và 3 test máy tính bị quá giờ ở `lessons.spec.ts:465` ("Nghe" 1024×600 tiếng Anh; "Giấc ngủ" và "Não theo tuổi" 1366×650 tiếng Việt).
-   - Mở xem ảnh: "Chạm và đau", "Cử động tay" ở 740×360; câu hỏi cuối chương 3, 4 ở nền sáng.
-2. **Mục 14:** trọn bộ kiểm tra, đo lại tốc độ tải và tốc độ khung hình (hai dòng còn mở ở mục 10), cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
+1. **Mục 14:** trọn bộ kiểm tra, đo lại tốc độ tải và tốc độ khung hình (hai dòng còn mở ở mục 10), cập nhật README, ảnh chụp và `CREDITS.md`, đăng, xem trên web thật.
 
 **Chủ dự án duyệt, rồi sửa lần cuối:** chuyển động các cảnh và thí nghiệm mới, tab Lịch sử; độ đậm mới của não trong suốt ở nền sáng; giọng văn mới Việt và Anh.
 
@@ -240,3 +235,4 @@ Trước khi bắt đầu, xem có phiên nào khác đang làm không: phiên t
 - 24/12 23:55: Xong thí nghiệm "Khi bạn...". Đang chạy song song: chương 3, câu hỏi cuối chương 3 và 4, soát thiết kế. Việc còn lại xem mục "Việc tiếp theo" ở trên.
 - 25/12 07:35: Web đăng lại được: test trên GitHub chia đều thành 18 phần, phần chậm nhất khoảng 8 phút (trước vượt 20 phút nên bị huỷ). Đã lên web và đã mở xem: chương 4, "Các chất dẫn truyền", "Khi bạn...", toàn bộ chữ Việt và Anh viết lại cho tự nhiên (a718286, agent khác đã soát nghĩa), thiết kế 7 tab (b82c652). Đã sửa lỗi địa chỉ bị ghi đè ở tab Thí nghiệm. Quy ước viết: `.work/writing-style.md`. Tạm dừng vì hạn mức phiên 92%.
 - 25/12 10:20: Chương 4 nhẹ hơn trên điện thoại (cả 6 cảnh dưới 150 nghìn tam giác), đã lên web và đã mở xem (8b47aef). Xong thí nghiệm "Tự nối mạng neuron", đang đăng. Đang làm: ghép chương 3, sửa cơ chế tự giảm độ nét của cảnh 3D khi máy chậm. README và CREDITS mới viết xong trong worktree `docs2`, chờ ghép cuối cùng cùng ảnh mới.
+- 25/12 10:40: Ghép chương 3 (đủ 25 cảnh) và câu hỏi cuối chương 3, 4. Cảnh 3D của mọi bài học và thí nghiệm trước đây chỉ vẽ một trên hai khung hình (khoảng 30 hình/giây dù máy mạnh), nay vẽ đủ; máy chậm thì tự giảm độ nét. Còn: mép vùng hơi rách ở nền sáng ("Chạm và đau", "Cử động bàn tay", "Học một động tác"), đo trên card thật, README và ảnh.

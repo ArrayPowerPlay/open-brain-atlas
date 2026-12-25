@@ -8,12 +8,20 @@
 import { expect, test, type Page } from '@playwright/test';
 import { chapters } from '../../src/data/lessons/index.ts';
 import { brainCellsQuestions } from '../../src/data/lessons/questions/brain-cells.ts';
+import { everydayBrainQuestions } from '../../src/data/lessons/questions/everyday-brain.ts';
+import { sensingMovingQuestions } from '../../src/data/lessons/questions/sensing-moving.ts';
+import type { ChapterQuestion } from '../../src/data/lessons/questions/schema.ts';
 import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts';
 
 /** Finds the button whose text matches the given option text in English or Vietnamese. */
-async function answerCurrentQuestion(page: Page, correct: boolean, lang: 'en' | 'vi' = 'en') {
+async function answerCurrentQuestion(
+  page: Page,
+  correct: boolean,
+  lang: 'en' | 'vi' = 'en',
+  questions: readonly ChapterQuestion[] = brainCellsQuestions,
+) {
   const promptText = (await page.locator('main h2').textContent())?.trim() ?? '';
-  const question = brainCellsQuestions.find((item) => item.prompt[lang] === promptText);
+  const question = questions.find((item) => item.prompt[lang] === promptText);
   expect(question, `Could not match prompt: ${promptText}`).toBeDefined();
   const targetOption = correct
     ? question!.options.find((option) => option.id === question!.answer)!
@@ -28,9 +36,9 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
   await expect(checkEntry).toBeVisible();
   await expect(checkEntry).toContainText('Check what you remember');
 
-  // Chapters without quiz questions must not show a check entry.
-  await expect(page.locator('a[data-check="sensing-moving"]')).toHaveCount(0);
-  await expect(page.locator('a[data-check="everyday-brain"]')).toHaveCount(0);
+  // Chapters 3 and 4 have questions as well.
+  await expect(page.locator('a[data-check="sensing-moving"]')).toBeVisible();
+  await expect(page.locator('a[data-check="everyday-brain"]')).toBeVisible();
 
   await checkEntry.click();
   await expect(page).toHaveURL(/#\/lessons\/check\/brain-cells$/);
@@ -108,14 +116,45 @@ test('last scene of a chapter shows an optional invitation without hiding Next s
   await expect(page.getByRole('link', { name: /Crossing a synapse/ }).first()).toBeVisible();
 });
 
-test('unknown or disabled chapter check URLs redirect back to the lessons overview', async ({ page }) => {
-  await page.goto('./#/lessons/check/no-such-chapter');
-  await expect(page).toHaveURL(/#\/lessons$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Lessons' })).toBeVisible();
-
-  await page.goto('./#/lessons/check/sensing-moving');
-  await expect(page).toHaveURL(/#\/lessons$/);
+test('unknown chapter check URLs redirect back to the lessons overview', async ({ page }) => {
+  for (const id of ['no-such-chapter', 'unknown-id']) {
+    await page.goto(`./#/lessons/check/${id}`);
+    await expect(page).toHaveURL(/#\/lessons$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Lessons' })).toBeVisible();
+  }
 });
+
+for (const { id, number, questions } of [
+  { id: 'sensing-moving', number: 3, questions: sensingMovingQuestions },
+  { id: 'everyday-brain', number: 4, questions: everydayBrainQuestions },
+]) {
+  test(`${id} chapter check works in English and Vietnamese, from the first question to the summary`, async ({ page }) => {
+    await page.goto(`./#/lessons/check/${id}`);
+    await expect(page.getByRole('heading', { level: 1, name: `Chapter ${number} questions` })).toBeVisible();
+    const status = page.locator('[role="status"]');
+    const asked = new Set<string>();
+
+    for (let i = 0; i < questions.length; i += 1) {
+      const question = await answerCurrentQuestion(page, true, 'en', questions);
+      asked.add(question.id);
+      await expect(status).toContainText('That’s right');
+      await expect(status).toContainText(question.explanation.en);
+      await expect(page.getByRole('link', { name: /Review this scene/ })).toHaveAttribute('href', `#/lessons/${question.sceneId}`);
+
+      // The same question, still answered, in the other language.
+      await page.getByRole('button', { name: 'Switch to Vietnamese' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: `Câu hỏi cuối chương ${number}` })).toBeVisible();
+      await expect(page.locator('main h2')).toHaveText(question.prompt.vi);
+      await expect(status).toContainText('Đúng rồi');
+      await expect(status).toContainText(question.explanation.vi);
+      await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
+
+      await page.getByRole('button', { name: i === questions.length - 1 ? 'See how you did' : 'Next question' }).click();
+    }
+    expect(asked.size).toBe(questions.length);
+    await expect(page.locator('section').first()).toContainText('5/5');
+  });
+}
 
 test('works cleanly in Vietnamese', async ({ page }) => {
   await page.goto('./#/lessons');
@@ -137,9 +176,11 @@ test('has no horizontal overflow on narrow phones and landscape', async ({ page 
     { width: 740, height: 360 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('./#/lessons/check/brain-cells');
-    await page.locator('main h2').waitFor();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, `Overflow at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(1);
+    for (const id of ['brain-cells', 'sensing-moving', 'everyday-brain']) {
+      await page.goto(`./#/lessons/check/${id}`);
+      await page.locator('main h2').waitFor();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `Overflow of ${id} at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(1);
+    }
   }
 });

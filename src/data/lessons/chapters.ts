@@ -9,10 +9,13 @@ import { attentionDecision } from './scenes/attention-decision.ts';
 import { brainDisorders } from './scenes/brain-disorders.ts';
 import { brainLifespan } from './scenes/brain-lifespan.ts';
 import { brainMap } from './scenes/brain-map.ts';
+import { cerebellumLearning } from './scenes/cerebellum-learning.ts';
 import { dopaminePredictionError } from './scenes/dopamine-prediction-error.ts';
 import { excitationInhibition } from './scenes/excitation-inhibition.ts';
 import { glia } from './scenes/glia.ts';
 import { fearResponse } from './scenes/fear-response.ts';
+import { handMovement } from './scenes/hand-movement.ts';
+import { hearingSpeech } from './scenes/hearing-speech.ts';
 import { hebbianStdp } from './scenes/hebbian-stdp.ts';
 import { ltpLtd } from './scenes/ltp-ltd.ts';
 import { memoryFormation } from './scenes/memory-formation.ts';
@@ -24,6 +27,8 @@ import { reflexArc } from './scenes/reflex-arc.ts';
 import { neurotransmitters } from './scenes/neurotransmitters.ts';
 import { sleep } from './scenes/sleep.ts';
 import { synapse } from './scenes/synapse.ts';
+import { touchPain } from './scenes/touch-pain.ts';
+import { vision } from './scenes/vision.ts';
 import type { LessonScene } from './schema.ts';
 
 /** A group of scenes that belong together. */
@@ -74,7 +79,7 @@ const sensingMoving = defineChapter({
     en: 'Follow signals from your skin, eyes and ears to the brain, and back out to your hand.',
     vi: 'Đi theo tín hiệu từ da, mắt, tai lên não, rồi từ não ra bàn tay.',
   },
-  scenes: [reflexArc, brainMap],
+  scenes: [reflexArc, brainMap, touchPain, vision, hearingSpeech, handMovement, cerebellumLearning],
 });
 
 const everydayBrain = defineChapter({

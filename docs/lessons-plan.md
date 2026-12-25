@@ -252,7 +252,7 @@ Quy ước chung:
 - **Tránh hiểu nhầm:** mắt trái nối với não phải (đúng ra là **nửa khung cảnh**, không phải con mắt); não chụp ảnh như máy ảnh; hai luồng tách rời hẳn.
 - **Nguồn:** [BF-VISION], [UTH-2.14], [UTH-2.15].
 
-#### 3.5 `hearing-speech` · Hearing and understanding speech / Nghe và hiểu lời nói · LÀM MỚI
+#### 3.5 `hearing-speech` · Hearing and speech / Nghe và hiểu lời nói · LÀM MỚI
 - **Mục tiêu:** hiểu âm thanh thành tín hiệu thế nào, và hiểu lời nói cần cả một mạng lưới.
 - **Các bước:**
   1. Hình phụ: sóng âm làm rung màng nhĩ, rồi tới ốc tai; âm cao và âm thấp làm rung hai chỗ khác nhau.

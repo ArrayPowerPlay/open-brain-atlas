@@ -276,9 +276,20 @@ test('without a graphics card, the brain starts with the lightest picture', asyn
   expect(await quality.jsonValue()).toBe('light');
 });
 
-test('a device that draws slowly gets a lighter picture', async ({ page }) => {
-  // The tests draw in software, which is always slow. Under the name of a real card that is only found out by measuring.
-  // The glowing brain draws all the time, so there is enough to measure.
+/** Returns a list that fills with the names of the model files the page asks for. */
+function watchModels(page: Page): string[] {
+  const files: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('.glb')) files.push(request.url().split('/').at(-1) ?? '');
+  });
+  return files;
+}
+
+/**
+ * Makes the page start with the best picture on a device that turns out to be slow. The tests draw in software, which is
+ * always slow; under the name of a real card that is only found out by measuring.
+ */
+async function pretendStrong(page: Page) {
   await page.addInitScript(() => {
     // A strong device on paper, wherever the test runs: a phone with few cores would start with the lightest picture.
     Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
@@ -296,6 +307,103 @@ test('a device that draws slowly gets a lighter picture', async ({ page }) => {
       if (now && now !== seen.at(-1)) seen.push(now);
     }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-quality'] });
   });
+}
+
+/** Hides the touch screen from the first guess, which would never give a phone the best picture to start with. */
+async function pretendMouse(page: Page) {
+  await page.addInitScript(() => {
+    const ask = window.matchMedia.bind(window);
+    window.matchMedia = (query) => ask(query === '(pointer: coarse)' ? 'not all' : query);
+  });
+}
+
+test('a weak device downloads only the lighter model', async ({ page }) => {
+  const models = watchModels(page);
+  await open(page);
+  await expect(page.locator('[data-model]')).toHaveAttribute('data-model', 'models/brain-medium.glb');
+  expect(models).toEqual(['brain-medium.glb']);
+});
+
+test('the best picture has every fold and downloads nothing else', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('oba-brain-quality', 'full'));
+  const models = watchModels(page);
+  await open(page);
+  await expect(page.locator('[data-model]')).toHaveAttribute('data-model', 'models/brain.glb');
+  expect(models).toEqual(['brain.glb']);
+});
+
+test('a slow device changes to the lighter model without losing the picture, the region or the view', async ({ page, isMobile }) => {
+  // Everything here is slow on purpose, and the first model takes the longest to draw in software.
+  test.setTimeout(240_000);
+  await pretendStrong(page);
+  await pretendMouse(page);
+  const models = watchModels(page);
+  // Held back until the picture with the first model has been taken.
+  let release = () => undefined as void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/brain-medium.glb', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await chooseTheme(page, 'light');
+  await page.goto('./#/region/motor-cortex');
+  const frame = page.locator('[data-model]');
+  await expect(frame).toHaveAttribute('data-quality', 'balanced', { timeout: 80_000 });
+  await waitForStillScene(page);
+  await expect(frame).toHaveAttribute('data-model', 'models/brain.glb');
+  await page.waitForTimeout(1500);
+  // Waiting for the file is no reason to lower the quality any further.
+  await expect(frame).toHaveAttribute('data-quality', 'balanced');
+  const before = await measureBrain(page);
+  // From now on, any moment without a picture leaves a trace.
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seenScenes: seen });
+    const look = () => {
+      const canvas = document.querySelector('canvas');
+      const ready = canvas?.closest<HTMLElement>('[data-ready]')?.dataset.ready;
+      const state = document.querySelector<HTMLElement>('[data-scene]')?.dataset.scene ?? 'none';
+      seen.push(canvas ? `${ready} ${state}` : 'no canvas');
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  release();
+  await expect(frame).toHaveAttribute('data-model', 'models/brain-medium.glb', { timeout: 60_000 });
+  await waitForStillScene(page);
+  const seen = await page.evaluate(() => [...new Set((window as unknown as { seenScenes: string[] }).seenScenes)]);
+  expect(seen.filter((state) => !/^true (still|moving)$/.test(state))).toEqual([]);
+  await expect(title(page)).toHaveText('Motor cortex');
+  const after = await measureBrain(page);
+  for (const edge of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(after[edge] - before[edge]), edge).toBeLessThan(8);
+  expect(models).toEqual(['brain.glb', 'brain-medium.glb']);
+  // The new shapes can be pressed like the old ones.
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toHaveCount(0);
+  await waitForStillScene(page);
+  await press(page, await pointOnBrain(page), isMobile);
+  await expect(title(page)).toBeVisible();
+});
+
+test('a slow device keeps the first model when the lighter one cannot be loaded', async ({ page, isMobile }) => {
+  test.setTimeout(180_000);
+  await pretendStrong(page);
+  await pretendMouse(page);
+  await page.route('**/brain-medium.glb', (route) => route.abort());
+  await page.goto('./');
+  const frame = page.locator('[data-model]');
+  // Without that file, the other savings are all that is left.
+  await expect(frame).toHaveAttribute('data-quality', 'light', { timeout: 80_000 });
+  await expect(frame).toHaveAttribute('data-model', 'models/brain.glb');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await waitForStillScene(page);
+  await press(page, await pointOnBrain(page), isMobile);
+  await expect(title(page)).toBeVisible();
+});
+
+test('a device that draws slowly gets a lighter picture', async ({ page }) => {
+  // The glowing brain draws all the time, so there is enough to measure.
+  await pretendStrong(page);
   await page.goto('./');
   await expect(page.locator('[data-quality]')).toHaveAttribute('data-quality', 'light', { timeout: 80_000 });
   const seen = await page.evaluate(() => (window as unknown as { seenQualities: string[] }).seenQualities);
@@ -538,7 +646,7 @@ test('the handle of the sheet is large enough for a finger', async ({ page, isMo
 });
 
 test('without the model file the page says so, hides the 3D controls and still opens regions', async ({ page }) => {
-  await page.route('**/brain.glb', (route) => route.abort());
+  await page.route('**/brain*.glb', (route) => route.abort());
   await page.goto('./');
   const alert = page.getByRole('alert');
   await expect(alert.getByRole('heading', { name: 'The 3D brain didn’t load' })).toBeVisible();
@@ -548,7 +656,7 @@ test('without the model file the page says so, hides the 3D controls and still o
   await search(page).fill('pons');
   await page.keyboard.press('Enter');
   await expect(title(page)).toHaveText('Pons');
-  await page.unroute('**/brain.glb');
+  await page.unroute('**/brain*.glb');
   await alert.getByRole('button', { name: 'Reload page' }).click();
   await waitForStillScene(page);
   await expect(alert).toHaveCount(0);

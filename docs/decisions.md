@@ -428,3 +428,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **"Tiểu não": chỉ sửa cho lần sau, không ra lệnh.** Lỗi chỉ được báo sau khi bóng rơi, và yếu dần qua từng lượt ném. Cảnh ghi rõ đây là một trong nhiều giả thuyết.
 - **Không để kết quả hiện ra trước nguyên nhân:** vùng nhận chỉ sáng khi tín hiệu đã tới. Những chỗ dễ sai nhất có test riêng (`causes.test.ts`).
 - **Hình phụ vẽ nét đứt bằng từng chấm hoặc từng đoạn riêng, không dùng `strokeDasharray`**, vì trình duyệt không vẽ nét đứt giống nhau mỗi lần.
+
+## Não 3D và Quiz mượt hơn trên điện thoại và máy yếu (2026-12-25)
+
+- **Vì sao:** đo trên card đồ hoạ thật (Intel UHD), trang Não 3D chỉ đạt 25–38 khung hình/giây ở mọi mức chất lượng. Thứ làm chậm là số tam giác (khoảng 800 nghìn mỗi khung), không phải số điểm ảnh, nên hạ độ phân giải không giúp được.
+- **Thêm bản `brain-medium.glb`** (181 nghìn tam giác, 1,17 MB) cho mức "balanced" và "light". Mức "full" giữ nguyên mô hình và hình. Test giữ trần 290 nghìn tam giác mỗi khung ở mọi cách xem, chưa kể vài nghìn của tín hiệu.
+- **Vỏ não giữ phần tam giác lớn nhất**, vì nếp nhăn là thứ người xem nhìn. Hướng bề mặt lưu mịn hơn bản bài học để ánh bóng không bị vằn khi lại gần.
+- **Vẫn vẽ hai lượt (độ sâu rồi màu) cho phần trong suốt.** Bỏ lượt độ sâu thì các nếp phía sau chồng lên nhau và hình sẽ khác.
+- **Máy yếu chỉ tải bản nhẹ.** Máy bắt đầu ở "full" mà đo thấy chậm thì tải bản nhẹ ở nền rồi chỉ thay hình khối, còn camera, màu, ánh sáng và tín hiệu chạy tiếp. Tải lỗi thì giữ bản đang có. Trong lúc chờ không hạ chất lượng thêm.

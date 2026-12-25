@@ -23,12 +23,14 @@ interface ErrorBoundaryProps {
   children: ReactNode;
   /** Replaces the general text above the reload button, to say what exactly is missing. */
   message?: ReactNode;
+  /** Shown instead of the message, for example null where the page still works without the children. */
+  fallback?: ReactNode;
   /** Called once a child has failed, so that the page can hide what depends on it. */
   onFail?: () => void;
 }
 
 /**
- * Shows an error message in place of its children when one of them fails to load or render.
+ * Shows an error message, or the `fallback` if there is one, in place of its children when one of them fails to load or render.
  * Give it a `key` that changes with the content to try again. React logs the error to the console.
  */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, { failed: boolean }> {
@@ -44,8 +46,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, { failed: boole
     this.props.onFail?.();
   }
 
-  /** Renders the children, or the error message after a failure. */
+  /** Renders the children, or what takes their place after a failure. */
   override render() {
-    return this.state.failed ? <ErrorMessage>{this.props.message}</ErrorMessage> : this.props.children;
+    const { children, message, fallback } = this.props;
+    if (!this.state.failed) return children;
+    return fallback === undefined ? <ErrorMessage>{message}</ErrorMessage> : fallback;
   }
 }

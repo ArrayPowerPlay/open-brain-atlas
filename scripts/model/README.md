@@ -15,7 +15,7 @@ node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/
 | `build.py` | Defines the regions and builds all meshes. `build.py <work> <out.glb> cortex` rebuilds one stage only |
 | `meshkit.py` | General helpers: smooth surfaces from voxels, region borders, ambient occlusion, GLB writer |
 | `check.py` | Geometry checks: closed meshes, border smoothness, loose crumbs, sharp or touching surfaces, triangle budget |
-| `slim.mjs` | Makes the two lighter copies for the lessons. Run it again whenever `brain.glb` changes |
+| `slim.mjs` | Makes the three lighter copies: one for the 3D brain and the quiz, two for the lessons. Run it again whenever `brain.glb` changes |
 | `outlines.mjs` | Traces the outlines that the lessons draw where the browser has no 3D graphics (`brain3d/outlines.ts`). Same rule |
 | `preview/` | Draws the GLB with real three.js in Chromium |
 
@@ -44,6 +44,14 @@ node scripts/model/preview/render.mjs public/models/brain.glb screenshots/model/
   double sided, which is always safe. For cleaner outlines (no dark specks along the edges of gyri) use `FrontSide`, and
   switch cortical meshes to `DoubleSide` only when neighbouring regions are hidden and their inside can be seen.
 
+## The copy for phones and weaker computers
+
+`node scripts/model/slim.mjs` also writes `public/models/brain-medium.glb`, which the 3D brain and the quiz draw at the
+qualities `balanced` and `light` (`src/features/brain/scene/quality.ts`). Glass is drawn twice, so what counts is the number
+of triangles in a frame: `tests/unit/model.test.ts` keeps it below 290,000 in every view. The cortex keeps the largest share.
+People look at this copy from close by, so directions are stored with 12 bits instead of 8, and the simplifier also keeps
+points where the baked shading changes.
+
 ## The two copies for lessons
 
 `node scripts/model/slim.mjs` writes `public/models/brain-lesson.glb` (computers) and `brain-lesson-light.glb` (phones).
@@ -58,5 +66,6 @@ the type package of three.js.
 | File | Triangles | Size |
 |---|---|---|
 | `brain.glb` | 487,746 | 3.61 MB |
+| `brain-medium.glb` | 181,172 | 1.17 MB |
 | `brain-lesson.glb` | 90,432 | 0.57 MB |
 | `brain-lesson-light.glb` | 65,392 | 0.44 MB |

@@ -40,8 +40,9 @@ The model combines two open datasets. Both were changed; none of the original au
 
 This is a teaching model of one brain, not a medical reference.
 
-### Lighter copies for the lessons (`brain-lesson.glb`, `brain-lesson-light.glb`)
-Made from `brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer triangles (about a fifth and a seventh),
+### Lighter copies (`brain-medium.glb`, `brain-lesson.glb`, `brain-lesson-light.glb`)
+The first is for the 3D brain and the quiz on phones and weaker computers, the other two are for the lessons. Made from
+`brain.glb` by `scripts/model/slim.mjs`: the same meshes with fewer triangles (over a third, about a fifth and a seventh),
 with the smooth surface directions (normals) taken from the closest point of `brain.glb`, nothing moved or added. The same credits and licence apply. The spinal cord and the connecting lines in the lessons are not
 in any of these files: this project draws them by rule, as an illustration.
 
@@ -50,7 +51,7 @@ Traced from `brain.glb` by `scripts/model/outlines.mjs`. The site draws them whe
 The same credits and licence apply, also to the pictures of the 3D brain in `docs/images/`.
 
 ### Licence of the resulting model
-`brain.glb`, its two lighter copies and the outlines contain material adapted from the CC BY 4.0 atlas. They are shared under
+`brain.glb`, its three lighter copies and the outlines contain material adapted from the CC BY 4.0 atlas. They are shared under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): keep the credits above when you reuse them.
 The code that builds it is MIT.
 
@@ -148,7 +149,7 @@ Các thay đổi: làm mịn, giảm số tam giác, cắt thành vùng, nướn
 trắng, chừa khe nhỏ quanh thân não và vùng dưới đồi, mở rộng thể chai sang hai bên. Nếp nhỏ và các khe của tiểu não là hình
 minh hoạ vẽ theo quy tắc: hướng và kiểu xếp theo giải phẫu, còn số lượng, độ rộng, độ sâu và vị trí từng nếp không phải số đo.
 Đây là mô hình để học, không dùng cho mục đích y khoa.
-Tệp `brain.glb`, hai bản nhẹ dùng trong bài học và các đường viền phẳng vẽ theo mô hình đều được chia sẻ theo CC BY 4.0.
+Tệp `brain.glb`, ba bản nhẹ hơn (một cho Não 3D và Quiz trên điện thoại và máy yếu, hai cho bài học) và các đường viền phẳng vẽ theo mô hình đều được chia sẻ theo CC BY 4.0.
 
 Ảnh trong tab Lịch sử lấy từ Wikimedia Commons, riêng ảnh não ruồi lấy từ một bài báo mở của Nature. Tất cả thuộc phạm vi công cộng hoặc theo giấy phép CC BY, CC BY-SA. Bảng ở trên ghi tác giả,
 nguồn, giấy phép và thay đổi của từng ảnh. Bản thu nhỏ giữ nguyên giấy phép của ảnh gốc.

@@ -18,7 +18,8 @@ import {
   type Ref,
   type RefObject,
 } from 'react';
-import { CanvasTexture, Matrix4, Raycaster, Vector2, Vector3, type Group, type PerspectiveCamera } from 'three';
+import { CanvasTexture, Matrix4, Raycaster, Vector2, Vector3, type Group, type Object3D, type PerspectiveCamera } from 'three';
+import { ErrorBoundary } from '../../../components/ErrorBoundary.tsx';
 import { Loading } from '../../../components/Loading.tsx';
 import type { Layer, RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
@@ -38,7 +39,8 @@ import { HOME_DIRECTION, REGION_VIEWS, type Direction } from './regionViews.ts';
 
 export type { BrainMarker } from './MarkerLayer.tsx';
 
-const MODEL_URL = `${import.meta.env.BASE_URL}models/brain.glb`;
+/** Loads a model from the public folder, once for all pages. Suspends until it is there. */
+const useModel = (file: string) => useGLTF(`${import.meta.env.BASE_URL}${file}`, false, true).scene;
 const FIELD_OF_VIEW = 28;
 /** Radius of the sphere to fit when the whole brain is shown. Slightly tight: the brain is not a sphere. */
 const HOME_RADIUS = 1.06;
@@ -173,9 +175,18 @@ function FloorShadow({ y, theme }: { y: number; theme: string }) {
   );
 }
 
+/** Loads another model in the background and hands it over. Draws nothing. */
+function ModelLoader({ file, onLoad }: { file: string; onLoad: (source: Object3D) => void }) {
+  const source = useModel(file);
+  useEffect(() => onLoad(source), [source, onLoad]);
+  return null;
+}
+
 interface SceneProps {
   view: SceneView;
   quality: QualitySettings;
+  /** The model on screen. Until the one that `quality` asks for has arrived, it is another. */
+  modelFile: string;
   wholeRegions: readonly RegionId[];
   focus: RegionId | null;
   missed: RegionId | null;
@@ -192,6 +203,8 @@ interface SceneProps {
   onReady: () => void;
   /** Called when the device draws too slowly for the present quality. Must be stable. */
   onSlow: () => void;
+  /** Called with the file of the model that is drawn from now on, whenever that is another one. Must be stable. */
+  onModel: (file: string) => void;
   ref: Ref<SceneHandle>;
 }
 
@@ -199,6 +212,7 @@ interface SceneProps {
 function Scene({
   view,
   quality,
+  modelFile,
   wholeRegions,
   focus,
   missed,
@@ -211,9 +225,15 @@ function Scene({
   onInteract,
   onReady,
   onSlow,
+  onModel,
   ref,
 }: SceneProps) {
-  const { scene } = useGLTF(MODEL_URL, false, true);
+  // A slow device changes to a lighter file, which must not take away the picture while it loads. So only the first one
+  // is loaded here, where the whole scene waits for it.
+  const [firstFile] = useState(modelFile);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const isChangingModel = quality.model !== modelFile && !loadFailed;
+  const scene = useModel(firstFile);
   const { theme } = useTheme();
   const { gl, size, viewport, invalidate, camera, scene: stage } = useThree();
   // The first view is only the starting point; later ones arrive through setView.
@@ -251,6 +271,20 @@ function Scene({
       model.dispose();
     };
   }, [model, gl, camera, stage, wake]);
+
+  /** Goes on with the shapes of another model. The markers look for their places again, which lie a hair's breadth elsewhere. */
+  const changeModel = useCallback(
+    (source: Object3D) => {
+      model.replaceShapes(source, () => {
+        search.current.canPick = true;
+        search.current.done = false;
+        meter.reset();
+        onModel(quality.model);
+        wake();
+      });
+    },
+    [model, meter, quality.model, onModel, wake],
+  );
 
   useLayoutEffect(() => {
     const created = new CameraRig(camera as PerspectiveCamera, gl.domElement, wake, onInteract);
@@ -388,7 +422,8 @@ function Scene({
     if (gl.getPixelRatio() !== pixelRatio) gl.setPixelRatio(pixelRatio);
     // After a pause, `delta` covers the whole pause; the clock starts again with one normal frame.
     const step = clock.next(delta, !wasMoving.current);
-    if (!wasMoving.current) meter.reset();
+    // While a lighter model is on its way, frames tell nothing about how fast that one will be.
+    if (!wasMoving.current || isChangingModel) meter.reset();
     else if (meter.add(delta)) onSlow();
     model.setDistance(camera.position.distanceTo(bounds.center));
     const cameraMoving = rig.current?.tick(step) ?? false;
@@ -416,6 +451,14 @@ function Scene({
       <Lights theme={theme} />
       <FloorShadow y={bounds.bottom - 0.03} theme={theme} />
       <primitive object={model.group} />
+      {isChangingModel && (
+        // Without the lighter model, the one on screen stays.
+        <ErrorBoundary fallback={null} onFail={() => setLoadFailed(true)}>
+          <Suspense fallback={null}>
+            <ModelLoader file={quality.model} onLoad={changeModel} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </>
   );
 }
@@ -425,7 +468,8 @@ const NO_MARKERS: readonly BrainMarker[] = [];
 
 /**
  * Renders the interactive brain and fills its parent, which must have a size and a position. The root element has
- * `data-scene="loading" | "moving" | "still"`, so tests and scripts can wait for a finished picture.
+ * `data-scene="loading" | "moving" | "still"`, so tests and scripts can wait for a finished picture, and `data-model` with
+ * the file of the model on screen.
  */
 export default function BrainCanvas({
   label,
@@ -460,6 +504,7 @@ export default function BrainCanvas({
     () => () => setQuality((now) => (now.adapts && now.quality !== lowerQuality(now.quality) ? { ...now, quality: lowerQuality(now.quality) } : now)),
   );
   const settings = SETTINGS[quality];
+  const [modelFile, setModelFile] = useState(settings.model);
   const { top = 0, right = 0, bottom = 0, left = 0 } = inset ?? {};
   const fullInset = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
   const view = useMemo(
@@ -549,6 +594,7 @@ export default function BrainCanvas({
       data-scene="loading"
       data-pointing={hovered !== null}
       data-quality={quality}
+      data-model={modelFile}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -562,6 +608,7 @@ export default function BrainCanvas({
               ref={scene}
               view={view}
               quality={settings}
+              modelFile={modelFile}
               wholeRegions={wholeRegions}
               focus={focus}
               missed={missed}
@@ -574,6 +621,7 @@ export default function BrainCanvas({
               onInteract={reportInteract}
               onReady={markReady}
               onSlow={reportSlow}
+              onModel={setModelFile}
             />
           </Suspense>
         </Canvas>

@@ -44,6 +44,12 @@ describe('quality steps', () => {
     expect(lowerQuality('light')).toBe('light');
   });
 
+  it('draws every triangle only in the best picture, and shares one lighter model between the others', () => {
+    expect(SETTINGS.full.model).toBe('models/brain.glb');
+    expect(SETTINGS.balanced.model).toBe('models/brain-medium.glb');
+    expect(SETTINGS.light.model).toBe(SETTINGS.balanced.model);
+  });
+
   it('never gives a lower step more work', () => {
     const steps = QUALITIES.map((quality) => SETTINGS[quality]);
     for (const [index, step] of steps.entries()) {

@@ -10,6 +10,8 @@ export const QUALITIES = ['light', 'balanced', 'full'] as const;
 export type Quality = (typeof QUALITIES)[number];
 
 export interface QualitySettings {
+  /** The model to draw, in the public folder. The number of triangles decides more than anything else how fast a frame is. */
+  model: string;
   /** Most pixels drawn per CSS pixel, in each direction. */
   pixelRatio: number;
   /** Draws moist reflections and the fine variation of tissue. */
@@ -20,10 +22,13 @@ export interface QualitySettings {
   rests: boolean;
 }
 
+/** Every fold, and a copy with fewer than half of the triangles that is made by scripts/model/slim.mjs. */
+const MODELS = { full: 'models/brain.glb', medium: 'models/brain-medium.glb' } as const;
+
 export const SETTINGS: Readonly<Record<Quality, QualitySettings>> = {
-  full: { pixelRatio: 2, sheen: true, signals: 1, rests: false },
-  balanced: { pixelRatio: 1.5, sheen: true, signals: 0.6, rests: false },
-  light: { pixelRatio: 1, sheen: false, signals: 0.35, rests: true },
+  full: { model: MODELS.full, pixelRatio: 2, sheen: true, signals: 1, rests: false },
+  balanced: { model: MODELS.medium, pixelRatio: 1.5, sheen: true, signals: 0.6, rests: false },
+  light: { model: MODELS.medium, pixelRatio: 1, sheen: false, signals: 0.35, rests: true },
 };
 
 /** Frames that take longer than this, in seconds, keep the browser too busy to react to presses in time. */

@@ -114,8 +114,8 @@ Hướng: nền xanh đậm, vật thể trong suốt phát sáng, có chiều s
 - [x] **Làm trước:** vẽ lại "Truyền tin qua synapse" đẹp ngang cảnh "Cấu tạo neuron" (chủ dự án thấy hình cũ xấu hơn hẳn, 23/12)
 - [x] Vẽ lại các cảnh cần đọc nhãn, ion, đồ thị (điện thế hoạt động, kích thích/ức chế, LTP/LTD, STDP, dopamine):
       vẫn dễ đọc, nhưng phải đẹp ngang cảnh "Cấu tạo neuron": có khối, ánh sáng, nền sâu (chủ dự án chốt: chuẩn chung cho mọi bài học)
-- [ ] Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đo trên card đồ hoạ thật, sửa chỗ giật
-- [ ] Bản nhẹ cho máy yếu và điện thoại. Đo tốc độ khung hình và dung lượng, ghi số thật
+- [~] (chờ chủ dự án duyệt chuyển động) Animation mượt là điều kiện bắt buộc, chủ dự án tự duyệt chuyển động. Đã đo trên card thật (Intel UHD, Chromium trong WSL, trang trống cũng chỉ 36–51 hình/giây): bài học và thí nghiệm 30–48 hình/giây ở cỡ máy tính, 46–60 ở cỡ điện thoại
+- [x] Bản nhẹ cho máy yếu và điện thoại: `brain-medium.glb`, 1,17 MB thay vì 3,61 MB, dưới 300 nghìn tam giác mỗi khung thay vì 800 nghìn. Não 3D trên cùng máy: cỡ điện thoại 31–38 lên 43–50 hình/giây, cỡ máy tính 25–29 lên 34–41
 
 ## 11. Tab "Bài học": 4 chương, 25 cảnh (đã chốt, chi tiết ở `docs/lessons-plan.md`)
 Mỗi cảnh theo đủ yêu cầu của cảnh neuron trong `CLAUDE.md`: phát/dừng, thanh tốc độ, giải thích ngắn, ghi chỗ đơn giản hoá,
@@ -180,11 +180,9 @@ Chủ dự án yêu cầu ngày 23/12/2026. Dòng thời gian các mốc của k
 - [~] (chờ chủ dự án chốt) Đăng, xem bản trên web, rồi báo chủ dự án kèm ảnh để **chốt và sửa lần cuối**. Đã đăng và đã xem đủ 7 tab
 
 ## Việc tiếp theo (ghi 25/12 12:15, phiên sau làm từ đây)
-Mọi thứ đã lên web (6531b78). Còn đúng một việc của agent, rồi chờ chủ dự án duyệt.
-
-1. **Đo khung hình trên card đồ hoạ thật** (hai dòng còn mở ở mục 10): `bash .work/tools/gpu-fps.sh live`. Lệnh mở một cửa sổ trên màn hình chủ dự án
-   khoảng 10 phút (chủ dự án đã biết); máy phải rảnh (load dưới khoảng 8). Ngày 25/12 máy bận vì dự án khác nên chưa đo được. Cột `pixels` cho biết cảnh nào
-   bị giảm độ nét. Có chỗ giật thì sửa. Ghi số thật vào mục 10.
+1. Kiểm tra Actions của commit "Draw the 3D brain with fewer triangles on phones and slow devices" có xanh không (gồm trọn `brain.spec`, trên máy mới chạy lại nhóm test đã sửa), rồi mở
+   web xem Não 3D và Quiz trên cỡ điện thoại. Đỏ thì web vẫn là bản cũ: sửa rồi push lại.
+2. Có thể làm thêm: ghi nhớ mức chất lượng đã đo, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
 **Chủ dự án duyệt, rồi sửa lần cuối:**
 - Chuyển động của mọi bài học và thí nghiệm: từ c5b92e6 vẽ đủ khung hình nên mượt hơn bản đã duyệt. Cả tab Lịch sử.
@@ -253,3 +251,4 @@ giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì h
 - 25/12 10:40: Ghép chương 3 (đủ 25 cảnh) và câu hỏi cuối chương 3, 4. Cảnh 3D của mọi bài học và thí nghiệm trước đây chỉ vẽ một trên hai khung hình (khoảng 30 hình/giây dù máy mạnh), nay vẽ đủ; máy chậm thì tự giảm độ nét. Còn: mép vùng hơi rách ở nền sáng ("Chạm và đau", "Cử động bàn tay", "Học một động tác"), đo trên card thật, README và ảnh.
 - 25/12 10:50: Chương 3, câu hỏi cuối chương 3 và 4, bản vẽ đủ khung hình đã lên web (c661911), Actions xanh; đã mở 5 cảnh mới và trang câu hỏi trên web thật, không lỗi. README, ảnh và CREDITS mới: push cùng dòng này. Bản sửa mép vùng não đã qua test trong worktree `edges`, chưa soát, chưa ghép. Chủ dự án dặn dừng ở đây, phiên sau làm tiếp từ "Việc tiếp theo". Hạn mức phiên 81%.
 - 25/12 12:15: Ghép bản sửa mép vùng não bị rách (c19a1f9). Chủ dự án hỏi chữ đã dễ hiểu cho người thường chưa: soát lại chữ của 25 cảnh, câu hỏi cuối chương và 5 thí nghiệm, giải thích từ khó ngay tại chỗ, đổi tên cảnh thành "Xung điện (điện thế hoạt động)" (6531b78). Actions xanh cả hai lần. Đã mở web thật xem đủ 7 tab, sáng/tối, Việt/Anh, máy tính/điện thoại: không lỗi, không tràn. Chưa đo được khung hình trên card thật. Chủ dự án bỏ mốc dừng 90% hạn mức phiên.
+- 25/12 13:20: Đo trên card thật thấy Não 3D chậm vì 800 nghìn tam giác mỗi khung. Thêm bản mô hình nhẹ cho điện thoại và máy yếu; máy mạnh giữ nguyên. Lint, build, 3056 unit qua, E2E quiz/webgl/shell qua. Lúc đổi mô hình trên card thật độ sáng không nhảy. Dừng vì hết hạn mức phiên.

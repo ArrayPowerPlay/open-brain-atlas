@@ -1,6 +1,7 @@
 /**
- * Makes the two smaller copies of the brain model that the lessons use: `brain-lesson.glb` for computers and
- * `brain-lesson-light.glb` for phones. Same meshes, names, grid and shading as `brain.glb`, with fewer triangles.
+ * Makes the smaller copies of the brain model: `brain-medium.glb` for the 3D brain and the quiz on phones and weaker
+ * computers, and two for the lessons, `brain-lesson.glb` for computers and `brain-lesson-light.glb` for phones.
+ * Same meshes, names, grid and shading as `brain.glb`, with fewer triangles.
  * Run it again whenever `brain.glb` changes: node scripts/model/slim.mjs
  *
  * The tools come with three.js's type package (`meshoptimizer`), so nothing has to be installed.
@@ -19,8 +20,16 @@ const SHEETS = ['frontal-lobe', 'prefrontal-cortex', 'motor-cortex', 'parietal-l
 /**
  * Share of the triangles to keep. The folds of the cortex and cerebellum carry the picture; deep structures are smooth,
  * white matter mostly shines as a faint ghost through glass, and ventricles only show when lit.
+ *
+ * The medium copy is looked at from close by, so it also stores directions more finely (`fineNormals`) and keeps points
+ * where the baked shading changes (`shading`: how much a wrong shade counts against a shifted point).
  */
 const COPIES = {
+  'brain-medium.glb': {
+    sheets: 0.39, cerebellum: 0.34, 'white-matter': 0.4,
+    midbrain: 0.4, pons: 0.4, medulla: 0.4,
+    rest: 0.3, fineNormals: true, shading: 0.15,
+  },
   'brain-lesson.glb': { sheets: 0.19, cerebellum: 0.11, 'white-matter': 0.16, rest: 0.3 },
   'brain-lesson-light.glb': {
     sheets: 0.19, cerebellum: 0.11, 'white-matter': 0.04,
@@ -140,12 +149,17 @@ function transferNormals(full, slimPos, slimNorm) {
 }
 
 /** Removes triangles from a mesh, drops unused points, and transfers smooth normals from the full mesh. */
-function slim(full, share) {
+function slim(full, share, shading = 0) {
   const { name, index, position, normal, color } = full;
   const isSheet = SHEETS.includes(name);
   const target = Math.floor((index.length / 3) * share) * 3;
+  // Direction and shade of every point. The shading is grey, so one of its three numbers is enough.
+  const traits = Float32Array.from({ length: (position.length / 3) * 4 }, (_, place) => {
+    const point = Math.floor(place / 4);
+    return place % 4 === 3 ? color[point * 3] : normal[point * 3 + (place % 4)];
+  });
   const [kept] = MeshoptSimplifier.simplifyWithAttributes(
-    index, position, 3, normal, 3, [NORMAL_WEIGHT, NORMAL_WEIGHT, NORMAL_WEIGHT], null, target, 0.05, isSheet ? ['LockBorder'] : [],
+    index, position, 3, traits, 4, [NORMAL_WEIGHT, NORMAL_WEIGHT, NORMAL_WEIGHT, shading], null, target, 0.05, isSheet ? ['LockBorder'] : [],
   );
   const [remap, count] = MeshoptEncoder.reorderMesh(kept, true, true);
   /** Moves the numbers of every point that is left to its new place. */
@@ -161,8 +175,12 @@ function slim(full, share) {
   return { name, index: kept, count, position: movedPos, normal: transferNormals(full, movedPos, movedNorm), color: move(color) };
 }
 
-/** Writes meshes as a GLB with EXT_meshopt_compression, on the same grid as the full model. */
-function write(meshes) {
+/**
+ * Writes meshes as a GLB with EXT_meshopt_compression, on the same grid as the full model. `fineNormals` stores directions
+ * with 12 bits instead of 8, for smooth reflections from close by.
+ */
+function write(meshes, fineNormals = false) {
+  const [normalStride, normalBits, normalType] = fineNormals ? [8, 12, 5122] : [4, 8, 5120];
   const parts = [];
   const json = {
     asset: { version: '2.0', generator: 'open-brain-atlas scripts/model/slim.mjs' },
@@ -203,7 +221,7 @@ function write(meshes) {
     }
     const attributes = {
       POSITION: add(bytesOf(places), count, 8, 'ATTRIBUTES', { type: 'VEC3', componentType: 5122, normalized: true, min, max }, 34962),
-      NORMAL: add(MeshoptEncoder.encodeFilterOct(normals, count, 4, 8), count, 4, 'ATTRIBUTES', { type: 'VEC3', componentType: 5120, normalized: true }, 34962, 'OCTAHEDRAL'),
+      NORMAL: add(MeshoptEncoder.encodeFilterOct(normals, count, normalStride, normalBits), count, normalStride, 'ATTRIBUTES', { type: 'VEC3', componentType: normalType, normalized: true }, 34962, 'OCTAHEDRAL'),
       COLOR_0: add(tones, count, 4, 'ATTRIBUTES', { type: 'VEC4', componentType: 5121, normalized: true }, 34962),
     };
     const indices = add(bytesOf(Uint16Array.from(index)), index.length, 2, 'TRIANGLES', { type: 'SCALAR', componentType: 5123 }, 34963);
@@ -223,9 +241,9 @@ function write(meshes) {
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const full = await read();
 for (const [file, shares] of Object.entries(COPIES)) {
-  const meshes = full.map((mesh) => slim(mesh, shares[SHEETS.includes(mesh.name) ? 'sheets' : mesh.name] ?? shares.rest));
+  const meshes = full.map((mesh) => slim(mesh, shares[SHEETS.includes(mesh.name) ? 'sheets' : mesh.name] ?? shares.rest, shares.shading));
   if (meshes.some(({ count }) => count > 65_535)) throw new Error('A mesh has too many points for its index');
-  const glb = write(meshes);
+  const glb = write(meshes, shares.fineNormals);
   writeFileSync(new URL(file, folder), glb);
   const triangles = meshes.map(({ name, index }) => `${name} ${index.length / 3}`);
   console.log(file, glb.length, 'bytes,', meshes.reduce((sum, { index }) => sum + index.length / 3, 0), 'triangles:', triangles.join(', '));

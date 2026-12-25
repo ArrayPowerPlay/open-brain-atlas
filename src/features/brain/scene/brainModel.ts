@@ -15,7 +15,7 @@ import {
   type Object3D,
   type Raycaster,
 } from 'three';
-import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
+import { acceleratedRaycast, MeshBVH, type MeshBVHOptions } from 'three-mesh-bvh';
 import { getRegion, getRegionMeshes, REGION_NAMES, type Layer, type RegionId } from '../../../data/regions/index.ts';
 import { readToken } from '../../../styles/tokens.ts';
 import type { Theme } from '../../../theme/theme.ts';
@@ -162,15 +162,39 @@ export interface Hit {
  */
 const OUTLINE_POINTS = { moving: 1500, framing: 20_000 };
 
-/** Runs a task when the browser has nothing better to do. Returns a function that cancels it. */
-function whenIdle(task: () => void): () => void {
+/**
+ * Longest wait for an idle moment before each step of preparing shapes, in milliseconds. A lighter model is wanted because
+ * the device is busy, so that one does not wait long.
+ */
+const PATIENCE = { first: 1000, lighter: 100 } as const;
+
+/**
+ * Leaves the order of the triangles alone, which is the fastest one for the graphics card. The type package of the
+ * library does not know this option yet.
+ */
+const SEARCH_TREE: MeshBVHOptions & { indirect: boolean } = { indirect: true };
+
+/** Runs a task when the browser has nothing better to do, or after `patience` milliseconds. Returns a function that cancels it. */
+function whenIdle(task: () => void, patience: number): () => void {
   // Safari has no requestIdleCallback.
   if (typeof window.requestIdleCallback !== 'function') {
     const timer = window.setTimeout(task, 50);
     return () => window.clearTimeout(timer);
   }
-  const handle = window.requestIdleCallback(task, { timeout: 1000 });
+  const handle = window.requestIdleCallback(task, { timeout: patience });
   return () => window.cancelIdleCallback(handle);
+}
+
+/** Returns the meshes of a loaded model by their names, placed in the space of the scene. Throws when one is missing. */
+function findMeshes(source: Object3D): ReadonlyMap<string, Mesh<BufferGeometry>> {
+  source.updateMatrixWorld(true);
+  return new Map(
+    MESH_IDS.map((id) => {
+      const mesh = source.getObjectByName(id);
+      if (!(mesh instanceof Mesh)) throw new Error(`The brain model has no mesh named "${id}"`);
+      return [id, mesh as Mesh<BufferGeometry>];
+    }),
+  );
 }
 
 /** Controls all meshes of the brain. Add `group` to a scene and call `tick` once per frame. */
@@ -206,12 +230,7 @@ export class BrainModel {
   /** Builds the meshes from a loaded GLB. The source is not changed, so it can be reused. */
   constructor(source: Object3D, view: SceneView) {
     this.view = view;
-    source.updateMatrixWorld(true);
-    this.parts = MESH_IDS.map((id) => {
-      const original = source.getObjectByName(id);
-      if (!(original instanceof Mesh)) throw new Error(`The brain model has no mesh named "${id}"`);
-      return this.createPart(id, original as Mesh<BufferGeometry>, getMeshLook(id, view));
-    });
+    this.parts = [...findMeshes(source)].map(([id, original]) => this.createPart(id, original, getMeshLook(id, view)));
     this.backlight.setPlaces([this.getBounds(null).center], BACKLIGHT_RADIUS);
     this.group.add(this.aura.mesh, this.backlight.mesh);
     this.updateColors('dark');
@@ -510,14 +529,42 @@ export class BrainModel {
    * Until a mesh is ready, picking it works but is slower. `onReady` is called once all are ready.
    */
   preparePicking(onReady?: () => void) {
-    const next = this.parts.find(({ mesh }) => !mesh.geometry.boundsTree);
+    this.prepareShapes(this.parts.map(({ mesh }) => mesh.geometry), PATIENCE.first, onReady);
+  }
+
+  /** Makes the search trees that some shapes still lack, see `preparePicking`. */
+  private prepareShapes(shapes: readonly BufferGeometry[], patience: number, onReady?: () => void) {
+    const next = shapes.find(({ boundsTree }) => !boundsTree);
     if (!next) {
       onReady?.();
       return;
     }
     this.cancelIdle = whenIdle(() => {
-      next.mesh.geometry.boundsTree = new MeshBVH(next.mesh.geometry);
-      this.preparePicking(onReady);
+      next.boundsTree = new MeshBVH(next, SEARCH_TREE);
+      this.prepareShapes(shapes, patience, onReady);
+    }, patience);
+  }
+
+  /**
+   * Draws the same brain with the shapes of another file from now on, and frees the memory that the old ones took on the
+   * graphics card. Everything else goes on: looks, fades, light and signals, which run between the same places. The change
+   * waits until the new shapes are ready for picking, and happens between two frames; then `onReady` is called. It takes
+   * the place of a `preparePicking` that has not finished. Throws when the file lacks a mesh, and changes nothing then.
+   */
+  replaceShapes(source: Object3D, onReady: () => void) {
+    const meshes = findMeshes(source);
+    this.cancelIdle();
+    this.prepareShapes([...meshes.values()].map(({ geometry }) => geometry), PATIENCE.lighter, () => {
+      for (const { id, mesh, depthMesh } of this.parts) {
+        const fresh = meshes.get(id);
+        if (!fresh || fresh.geometry === mesh.geometry) continue;
+        mesh.geometry.dispose();
+        for (const object of [mesh, depthMesh]) {
+          object.geometry = fresh.geometry;
+          object.matrix.copy(fresh.matrixWorld);
+        }
+      }
+      onReady();
     });
   }
 

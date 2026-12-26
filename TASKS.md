@@ -213,10 +213,22 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - [x] Danh sách từ nằm trong một file dữ liệu song ngữ có nguồn, dùng chung cho mọi bài. Làm cùng bài mẫu 16.3. Cần có ít nhất: "thuỳ đảo", "vỏ não hồi đai", "cầu não",
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
-## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
-1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Đã lên web (3f03307), Actions xanh, đã mở cả 25 bài trên web thật ở ba kiểu xem. Chủ dự án đã duyệt bàn tay, bố cục bài đọc và từ khó (26/12). Không còn việc bắt buộc. Từ khó: đã thêm 15 từ (26/12), tổng 39.
-2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
-3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
+## Việc tiếp theo (ghi 26/12/2026, phiên sau làm từ đây)
+Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau hai việc:
+
+### A. Đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa tiếng Việt
+Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn nguồn là tiếng Anh. Tên gọi tiếng Việt chưa được đối chiếu với sách hay từ điển y khoa nào.
+- [ ] Lập bảng thuật ngữ đang dùng (vùng não, tế bào, tín hiệu, chất, bệnh) từ `src/data/glossary/terms.ts`, `src/data/regions/`, bài học, bài đọc, quiz, thí nghiệm, lịch sử, sự thật và giao diện
+- [ ] Đối chiếu từng từ với ít nhất hai tài liệu tiếng Việt đáng tin (giáo trình giải phẫu hay sinh lý của trường y, từ điển y khoa, trang bệnh viện hay Bộ Y tế). Phải mở đọc thật, ghi vào `docs/link-check.md`; không kết luận theo trí nhớ
+- [ ] Xem kỹ các từ có nhiều cách gọi: sợi nhánh / đuôi gai; hạch nền / nhân nền; hạch hạnh nhân / thể hạnh nhân; synapse / khớp thần kinh / xi-náp; tế bào đệm / tế bào thần kinh đệm; hành não / hành tuỷ; vỏ thính giác / vỏ não thính giác (trên web đang lẫn cả hai). Cột "cách gọi khác" này ghi theo trí nhớ, cũng phải kiểm
+- [ ] Từ chưa chuẩn thì sửa ở mọi nơi, một khái niệm dùng một tên. Từ đúng nhưng có tên khác phổ biến thì ghi thêm trong khung nghĩa ("còn gọi là...")
+- [ ] Vẫn ưu tiên dễ hiểu: hai từ cùng đúng thì chọn từ người mới dễ hiểu hơn. Lý do ghi vào `docs/decisions.md`
+
+### B. Xem còn gì nên làm thêm hay sửa thêm
+- [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
+- [ ] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
+- [ ] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
+- [ ] Xem lại các điểm nhỏ ngay dưới đây
 
 **Điểm nhỏ đã biết, chưa sửa:** laptop yếu có màn hình thường không được giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
 
@@ -289,3 +301,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 26/12 12:56: Theo ý chủ dự án: bài đọc rộng bằng khung hình, mục lục nằm dưới cột lời giải thích, bỏ mẹo tìm điểm mù, vẽ lại ngón út của bàn tay cầm cốc. Thêm nghĩa cho 15 từ khó (tổng 39).
 - 26/12 13:19: Ba thay đổi trên đã lên web (c058387), Actions xanh. Đã mở web thật xem bố cục bài đọc, bàn tay cầm cốc và nghĩa của ba từ mới: đúng, không lỗi. Chờ chủ dự án xem chuyển động bàn tay.
 - 26/12: Chủ dự án duyệt bàn tay cầm cốc, bố cục bài đọc và từ khó. Hết việc trong danh sách.
+- 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").

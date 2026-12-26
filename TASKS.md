@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 26/12/2026, phiên sau làm từ đây)
-Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau hai việc:
+Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau ba việc:
 
 ### A. Đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa tiếng Việt
 Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn nguồn là tiếng Anh. Tên gọi tiếng Việt chưa được đối chiếu với sách hay từ điển y khoa nào.
@@ -224,7 +224,14 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [ ] Từ chưa chuẩn thì sửa ở mọi nơi, một khái niệm dùng một tên. Từ đúng nhưng có tên khác phổ biến thì ghi thêm trong khung nghĩa ("còn gọi là...")
 - [ ] Vẫn ưu tiên dễ hiểu: hai từ cùng đúng thì chọn từ người mới dễ hiểu hơn. Lý do ghi vào `docs/decisions.md`
 
-### B. Xem còn gì nên làm thêm hay sửa thêm
+### B. Đổi thanh tốc độ bài học từ 0.1×–1× thành 0.5×–2× (chủ dự án yêu cầu 26/12)
+- [ ] `MIN_SPEED` và `MAX_SPEED` trong `src/features/lessons/clock/clock.ts`. Mặc định vẫn là 1×: `LessonsPage.tsx`, `createClock` và `clampSpeed` đang lấy `MAX_SPEED` làm tốc độ thường, phải tách thành hằng số riêng (`NORMAL_SPEED = 1`), nếu không bài sẽ tự chạy ở 2×
+- [ ] Bước của thanh trong `Controls.tsx`: gợi ý 0.25 (0.5, 0.75, 1, 1.25, 1.5, 1.75, 2) để dễ kéo về đúng 1×. Xem chữ "0.75×" có làm chật hàng nút trên điện thoại và cửa sổ thấp không
+- [ ] Test: sửa trước, thấy trượt rồi mới đổi code. Các test đang kéo tốc độ về 0.1–0.4: `clock.test.ts`, `LessonsPage.test.tsx`, `lessons.spec.ts`, `pathway.spec.ts` và các `lessons-3d*.spec.ts`. Test 3D nào cần cảnh gần như đứng yên thì dùng tạm dừng, đừng nới mức kiểm
+- [ ] Xem chuyển động ở 2×: có giật hay quá nhanh để kịp đọc không, nhất là các cảnh có xung chạy
+- [ ] Sửa chữ mô tả: `CLAUDE.md` (mục Bài học), `README.md` (cả hai ngôn ngữ), câu giới thiệu `lessons.intro` ở `vi.ts` và `en.ts` (đang chỉ nói "quay chậm")
+
+### C. Xem còn gì nên làm thêm hay sửa thêm
 - [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
 - [ ] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
 - [ ] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
@@ -301,4 +308,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12 12:56: Theo ý chủ dự án: bài đọc rộng bằng khung hình, mục lục nằm dưới cột lời giải thích, bỏ mẹo tìm điểm mù, vẽ lại ngón út của bàn tay cầm cốc. Thêm nghĩa cho 15 từ khó (tổng 39).
 - 26/12 13:19: Ba thay đổi trên đã lên web (c058387), Actions xanh. Đã mở web thật xem bố cục bài đọc, bàn tay cầm cốc và nghĩa của ba từ mới: đúng, không lỗi. Chờ chủ dự án xem chuyển động bàn tay.
 - 26/12: Chủ dự án duyệt bàn tay cầm cốc, bố cục bài đọc và từ khó. Hết việc trong danh sách.
-- 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").
+- 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, đổi thanh tốc độ thành 0.5×–2×, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").

@@ -25,6 +25,8 @@ export function ChoiceList({ question, chosen, onAnswer, renderOption }: ChoiceL
     /** Chooses with 1, 2, 3… from anywhere on the page. */
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !/^[1-9]$/.test(event.key)) return;
+      // A list of options with the focus reads the key itself.
+      if (event.target instanceof HTMLSelectElement) return;
       const option = options[Number(event.key) - 1];
       if (option !== undefined) onAnswer(option);
     };

@@ -5,7 +5,16 @@
 import { useMemo } from 'react';
 import { NO_PROGRESS, parseProgress, serializeProgress, type Progress } from '../engine/progress.ts';
 import { browserRandom } from '../engine/random.ts';
-import { advance, answer, parseRound, serializeRound, startRound, type Question, type Round } from '../engine/round.ts';
+import {
+  advance,
+  answer,
+  parseRound,
+  ROUND_LENGTH,
+  serializeRound,
+  startRound,
+  type Question,
+  type Round,
+} from '../engine/round.ts';
 import { EMPTY_DECK, pickCard, recordAnswer, type Deck } from '../engine/schedule.ts';
 import type { QuizMode } from '../modes/types.ts';
 import { createSavedText, type SavedText } from './savedText.ts';
@@ -30,16 +39,19 @@ const readRound = (mode: QuizMode): Round | null => parseRound(savedRound(mode).
 /** Returns what is remembered about one mode. */
 const getDeck = (progress: Progress, mode: QuizMode): Deck => progress[mode.id] ?? EMPTY_DECK;
 
+/** Returns the cards that a mode may ask at the moment. */
+const chosenCards = ({ source }: QuizMode) => source.chosenCards?.() ?? source.cards;
+
 /** Draws the next question from the progress made so far. */
 function drawQuestion(mode: QuizMode): Question {
-  const { cards, build } = mode.source;
-  const card = pickCard(cards, getDeck(parseProgress(savedProgress.get()), mode), browserRandom);
+  const { build, gap } = mode.source;
+  const card = pickCard(chosenCards(mode), getDeck(parseProgress(savedProgress.get()), mode), browserRandom, gap);
   return build(card.id, browserRandom);
 }
 
-/** Begins a new round and forgets the current one. */
+/** Begins a new round and forgets the current one. A small choice of cards makes a short round, not one full of repeats. */
 export function startNewRound(mode: QuizMode) {
-  savedRound(mode).set(serializeRound(startRound(drawQuestion(mode))));
+  savedRound(mode).set(serializeRound(startRound(drawQuestion(mode), Math.min(ROUND_LENGTH, chosenCards(mode).length))));
 }
 
 /** Begins a round unless one is there already. */

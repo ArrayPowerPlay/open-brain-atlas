@@ -7,6 +7,7 @@ import {
   answer,
   isFinished,
   isLastQuestion,
+  missedCards,
   missedRegions,
   parseRound,
   ROUND_LENGTH,
@@ -59,6 +60,30 @@ describe('round', () => {
     expect(score(round)).toBe(7);
     expect(missedRegions(round)).toEqual(['thalamus', 'insula']);
     expect(answer(round, 'yes')).toBe(round);
+  });
+});
+
+describe('a round of another length, about something else than regions', () => {
+  /** Builds a question that belongs to no region. */
+  const lessonQuestion = (cardId: string): Question => ({ cardId, options: ['yes', 'no'], answer: 'yes' });
+
+  it('ends after its own number of questions and remembers which ones were missed', () => {
+    let round = startRound(lessonQuestion('first'), 2);
+    round = advance(answer(round, 'no'), lessonQuestion('second'));
+    expect(isLastQuestion(round)).toBe(true);
+    round = advance(answer(round, 'yes'), lessonQuestion('third'));
+    expect(isFinished(round)).toBe(true);
+    expect(missedCards(round)).toEqual(['first']);
+    expect(missedRegions(round)).toEqual([]);
+    expect(parseRound(serializeRound(round), always)).toEqual(round);
+  });
+
+  it('is dropped when its length makes no sense', () => {
+    const round = startRound(lessonQuestion('first'), 2);
+    for (const length of [0, -1, 1.5, 11, '2', null]) {
+      expect(parseRound(JSON.stringify({ ...round, length }), always)).toBeNull();
+    }
+    expect(parseRound(JSON.stringify({ ...round, length: 1, finished: true }), always)).toBeNull();
   });
 });
 

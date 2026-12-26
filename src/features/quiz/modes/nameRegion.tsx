@@ -8,14 +8,15 @@ import { useI18n } from '../../../i18n/index.ts';
 import { ViewControls } from '../../brain/controls/ViewControls.tsx';
 import { BrainView, type BrainCanvasHandle } from '../../brain/scene/BrainView.tsx';
 import { nameRegion } from '../engine/nameRegion.ts';
-import type { Question } from '../engine/round.ts';
+import { regionOf, type Question } from '../engine/round.ts';
 import { ChoiceList } from './ChoiceList.tsx';
 import styles from './modes.module.css';
 import { PlainRegionName } from './PlainRegionName.tsx';
 import type { QuestionProps, QuizMode } from './types.ts';
 
 /** Shows the region in question. Colours stay neutral until the answer, then the region gets its own colour. */
-function Stage({ question: { regionId }, chosen }: QuestionProps) {
+function Stage({ question, chosen }: QuestionProps) {
+  const regionId = regionOf(question);
   const { t } = useI18n();
   const canvas = useRef<BrainCanvasHandle>(null);
   const highlighted = useMemo(() => [regionId], [regionId]);
@@ -48,7 +49,8 @@ function Answers(props: QuestionProps) {
 }
 
 /** Names the region and says what it does and where it is. */
-function Explanation({ question: { regionId } }: { question: Question }) {
+function Explanation({ question }: { question: Question }) {
+  const regionId = regionOf(question);
   const { pick, language } = useI18n();
   const content = getRegionContent(regionId);
   return (

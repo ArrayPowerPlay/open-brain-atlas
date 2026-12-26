@@ -121,7 +121,11 @@
   color: var(--color-wrong);
 }
 
-.regionLink,
+.learnMore {
+  display: grid;
+}
+
+.learnMore a,
 .no3D a {
   display: inline-flex;
   align-items: center;
@@ -131,7 +135,7 @@
   font-weight: var(--weight-medium);
 }
 
-.regionLink svg,
+.learnMore a svg,
 .no3D a svg {
   flex: none;
   width: 1.25rem;
@@ -233,7 +237,7 @@
     order: 2;
   }
 
-  .staged[data-large-stage][data-answered='true'] .regionLink {
+  .staged[data-large-stage][data-answered='true'] .learnMore {
     order: 3;
   }
 

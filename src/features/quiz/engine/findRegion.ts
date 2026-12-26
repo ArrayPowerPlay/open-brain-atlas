@@ -4,7 +4,7 @@
 import { getRegion, isRegionId, REGIONS, type RegionId } from '../../../data/regions/index.ts';
 import type { QuestionSource } from './mode.ts';
 import { pickWrongRegions } from './nameRegion.ts';
-import type { Question } from './round.ts';
+import { regionOf, type Question } from './round.ts';
 import { shuffle } from './random.ts';
 
 /** How many regions are offered as descriptions, for people who cannot point at the brain. */
@@ -14,7 +14,8 @@ const DESCRIBED = 4;
  * Returns the answer that a click on the brain gives. The model reports the smallest region under the pointer, so
  * a click on a part of the wanted lobe counts as the lobe. The other way round it does not: a lobe is not its part.
  */
-export function answerForPick({ regionId }: Question, picked: RegionId): RegionId {
+export function answerForPick(question: Question, picked: RegionId): RegionId {
+  const regionId = regionOf(question);
   return getRegion(picked).parent === regionId ? regionId : picked;
 }
 
@@ -23,7 +24,7 @@ export const describedRegions = ({ options }: Question): RegionId[] => options.s
 
 /** Every region can be clicked, so every region is an option. The described ones come first. */
 export const findRegion: QuestionSource = {
-  cards: REGIONS.map(({ id }) => ({ id, regionId: id, level: 1 })),
+  cards: REGIONS.map(({ id }) => ({ id, group: id, level: 1 })),
   build: (cardId, random) => {
     if (!isRegionId(cardId)) throw new Error(`Unknown region id: ${cardId}`);
     const described = shuffle([cardId, ...pickWrongRegions(cardId, random)], random);
@@ -33,6 +34,7 @@ export const findRegion: QuestionSource = {
   isValid: (question) => {
     const { cardId, regionId, options, answer } = question;
     return (
+      regionId !== undefined &&
       cardId === regionId &&
       answer === regionId &&
       options.length === REGIONS.length &&

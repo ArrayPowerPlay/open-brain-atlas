@@ -10,7 +10,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { scrollToTop } from '../../../lib/scrollToTop.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { supportsWebGL } from '../../brain/scene/webgl.ts';
-import { isLastQuestion, ROUND_LENGTH, score, type Round } from '../engine/round.ts';
+import { isLastQuestion, regionOf, roundLength, score, type Question, type Round } from '../engine/round.ts';
 import type { QuizMode } from '../modes/types.ts';
 import { answerQuestion, ensureRound, goOn, useRound } from '../state/quizState.ts';
 import { ResultMark } from './ResultMark.tsx';
@@ -55,9 +55,10 @@ const ABOVE_QUESTION = 8;
 /**
  * Scrolls a page without a picture until the verdict is in view above the button that sticks to the bottom. It stops
  * only where a part of the page begins, so that the header never cuts through a line: at the top if the whole verdict
- * fits, else at the question, and at the verdict itself on very small screens.
+ * fits, else at the question, and at the verdict itself on very small screens. When the page ends too early for that,
+ * `box` gets the missing room below it. Returns a function that takes this room away again.
  */
-function scrollToVerdict(prompt: HTMLElement, line: HTMLElement, verdict: HTMLElement, button: HTMLElement) {
+function scrollToVerdict(box: HTMLElement, prompt: HTMLElement, line: HTMLElement, verdict: HTMLElement, button: HTMLElement) {
   const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));
   const edge = header * parseFloat(getComputedStyle(document.documentElement).fontSize) + ABOVE_QUESTION;
   /** Returns how far to scroll to bring the end of an element above the button. */
@@ -67,7 +68,25 @@ function scrollToVerdict(prompt: HTMLElement, line: HTMLElement, verdict: HTMLEl
   let top = startOf(prompt);
   if (reach(verdict) <= 0) top = 0;
   else if (reach(line) > top) top = startOf(line);
+  const page = document.documentElement;
+  const missing = Math.ceil(top - (page.scrollHeight - page.clientHeight));
+  if (top > 0 && missing > 0) box.style.marginBottom = `${missing}px`;
   window.scrollTo({ top, behavior: 'smooth' });
+  return () => {
+    box.style.marginBottom = '';
+  };
+}
+
+/** Link to the page of the region that the question was about. */
+function RegionLink({ question }: { question: Question }) {
+  const { t, language } = useI18n();
+  const region = regionOf(question);
+  return (
+    <a href={formatRoute({ tab: 'brain', region })}>
+      {t('quiz.openRegion', { region: REGION_NAMES[region].name[language] })}
+      <NextIcon />
+    </a>
+  );
 }
 
 interface FeedbackProps {
@@ -80,9 +99,9 @@ interface FeedbackProps {
 
 /** The verdict with its explanation, the way on, and links to learn more. */
 function Feedback({ mode, round, prompt, onNext }: FeedbackProps) {
-  const { t, language } = useI18n();
+  const { t } = useI18n();
   const { question, chosen } = round;
-  const { Explanation, Sources, selfGraded } = mode;
+  const { Explanation, LearnMore = RegionLink, Sources, selfGraded } = mode;
   const hasStage = mode.Stage !== undefined;
   const box = useRef<HTMLDivElement>(null);
   const verdictBox = useRef<HTMLDivElement>(null);
@@ -97,15 +116,14 @@ function Feedback({ mode, round, prompt, onNext }: FeedbackProps) {
     if (chosen === null) return;
     // Enter then goes on, without a search for the button.
     next.current?.focus({ preventScroll: true });
-    if (!next.current || !line.current || !verdictBox.current || !prompt.current) return;
+    if (!box.current || !next.current || !line.current || !verdictBox.current || !prompt.current) return;
     if (!hasStage) {
-      scrollToVerdict(prompt.current, line.current, verdictBox.current, next.current);
-      return;
+      return scrollToVerdict(box.current, prompt.current, line.current, verdictBox.current, next.current);
     }
     // The verdict appears right below the picture, so the top of the page shows both.
     window.scrollTo({ top: 0, behavior: 'smooth' });
     // Beside the picture, the panel with the question may have to scroll by itself.
-    const panel = box.current?.parentElement;
+    const panel = box.current.parentElement;
     const hidden = line.current.getBoundingClientRect().bottom - next.current.getBoundingClientRect().top;
     panel?.scrollTo?.({ top: Math.max(panel.scrollTop + hidden + ABOVE_QUESTION, 0), behavior: 'smooth' });
   }, [chosen, hasStage, prompt]);
@@ -137,10 +155,9 @@ function Feedback({ mode, round, prompt, onNext }: FeedbackProps) {
       </div>
       {chosen !== null && (
         <>
-          <a href={formatRoute({ tab: 'brain', region: question.regionId })} className={styles.regionLink}>
-            {t('quiz.openRegion', { region: REGION_NAMES[question.regionId].name[language] })}
-            <NextIcon />
-          </a>
+          <div className={styles.learnMore}>
+            <LearnMore question={question} />
+          </div>
           {Sources && <Sources question={question} />}
           <div className={styles.actions}>
             <Button
@@ -166,11 +183,13 @@ function Feedback({ mode, round, prompt, onNext }: FeedbackProps) {
 function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   const { t } = useI18n();
   const { question, chosen, results } = round;
-  const { Stage, Prompt, Answers } = mode;
+  const { Stage, Prompt, Answers, Settings } = mode;
   const prompt = useRef<HTMLHeadingElement>(null);
+  const settings = useRef<HTMLDivElement>(null);
   const onAnswer = useCallback((option: string) => answerQuestion(mode, option), [mode]);
 
   const next = useCallback(() => goOn(mode), [mode]);
+  const total = roundLength(round);
   const number = results.length + (chosen === null ? 1 : 0);
   const shownNumber = useRef(number);
   // Tied to the number, so the next question starts covered. Not saved: after a reload the visitor may try again.
@@ -182,6 +201,8 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
   useEffect(() => {
     if (shownNumber.current === number) return;
     shownNumber.current = number;
+    // A new round started from the settings: whoever is choosing there must not lose the place.
+    if (settings.current?.contains(document.activeElement)) return;
     const cancel = scrollToTop();
     prompt.current?.parentElement?.scrollTo?.(0, 0);
     prompt.current?.focus({ preventScroll: true });
@@ -203,12 +224,17 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
         </div>
       )}
       <div className={styles.panel}>
+        {Settings && (
+          <div ref={settings}>
+            <Settings round={round} />
+          </div>
+        )}
         <div className={styles.progress}>
           <p>
-            {t('quiz.progress', { number, total: ROUND_LENGTH })}
+            {t('quiz.progress', { number, total })}
             <span className="visually-hidden"> {t(mode.selfGraded ? 'quiz.self.score' : 'quiz.score', { score: score(round) })}</span>
           </p>
-          <RoundMarks round={round} />
+          <RoundMarks round={round} total={total} />
         </div>
         <h2 ref={prompt} tabIndex={-1} className={styles.prompt}>
           <Prompt question={question} />
@@ -237,6 +263,7 @@ export function RoundPage({ mode }: { mode: QuizMode }) {
   return (
     <div className={styles.page}>
       <Heading mode={mode} />
+      {mode.Settings && <mode.Settings round={round} />}
       <Summary mode={mode} round={round} />
     </div>
   );

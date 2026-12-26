@@ -22,7 +22,7 @@ export function pickWrongRegions(id: RegionId, random: Random): RegionId[] {
 }
 
 export const nameRegion: QuestionSource = {
-  cards: REGIONS.map(({ id }) => ({ id, regionId: id, level: 1 })),
+  cards: REGIONS.map(({ id }) => ({ id, group: id, level: 1 })),
   build: (cardId, random) => {
     if (!isRegionId(cardId)) throw new Error(`Unknown region id: ${cardId}`);
     const options = shuffle([cardId, ...pickWrongRegions(cardId, random)], random);

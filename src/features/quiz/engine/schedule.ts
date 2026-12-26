@@ -5,14 +5,14 @@
  * one back within the same round, works the same after a week's break, and needs no clock. "Now" is simply the
  * number of questions answered so far, which is part of the deck.
  */
-import type { RegionId } from '../../../data/regions/index.ts';
 import { pickOne, type Random } from './random.ts';
 
 /** One question that a mode can ask, without its text. */
 export interface Card {
   /** Stable id, used to store progress. */
   id: string;
-  regionId: RegionId;
+  /** What the question is about, such as a region or a lesson scene. Questions are spread evenly over the groups. */
+  group: string;
   /** Lower levels come first among questions that were never asked. */
   level: number;
 }
@@ -58,11 +58,17 @@ export function countKnown(cards: readonly Card[], deck: Deck): number {
   return cards.filter(({ id }) => (deck.cards[id]?.box ?? 0) >= KNOWN_BOX).length;
 }
 
-/** Returns the never-asked cards to choose from: regions seen least first, then the lowest level. */
+/** Returns how many questions ago a card was asked: 1 for the last one, Infinity when it was never asked. */
+function askedAgo({ id }: Card, { answered, cards }: Deck): number {
+  const memory = cards[id];
+  return memory ? answered - (memory.due - (INTERVALS[memory.box] ?? 0)) : Infinity;
+}
+
+/** Returns the never-asked cards to choose from: groups seen least first, then the lowest level. */
 function bestUnseen(unseen: readonly Card[], cards: readonly Card[], deck: Deck): Card[] {
-  const seen = new Map<RegionId, number>();
-  for (const { id, regionId } of cards) if (deck.cards[id]) seen.set(regionId, (seen.get(regionId) ?? 0) + 1);
-  const rank = (card: Card) => (seen.get(card.regionId) ?? 0) * 1000 + card.level;
+  const seen = new Map<string, number>();
+  for (const { id, group } of cards) if (deck.cards[id]) seen.set(group, (seen.get(group) ?? 0) + 1);
+  const rank = (card: Card) => (seen.get(card.group) ?? 0) * 1000 + card.level;
   const best = Math.min(...unseen.map(rank));
   return unseen.filter((card) => rank(card) === best);
 }
@@ -70,14 +76,19 @@ function bestUnseen(unseen: readonly Card[], cards: readonly Card[], deck: Deck)
 /**
  * Chooses the next question, in this order:
  * 1. missed questions whose time has come, at most every other turn while there are still new ones;
- * 2. questions never asked, spread evenly over the regions;
+ * 2. questions never asked, spread evenly over the groups;
  * 3. known questions, the one that has waited longest beyond its time first.
- * The question and the region asked last are avoided whenever there is anything else.
+ * The question and the group asked last are avoided whenever there is anything else.
+ *
+ * `gap` is the number of questions during which a card may not come back. A mode with few cards needs more than 1:
+ * once all of them are known, a missed one would return after a single other question. With too few cards for the gap,
+ * it shrinks to what is possible.
  */
-export function pickCard(cards: readonly Card[], deck: Deck, random: Random): Card {
-  const lastRegion = cards.find(({ id }) => id === deck.last)?.regionId;
-  const others = cards.filter(({ id }) => id !== deck.last);
-  const elsewhere = others.filter(({ regionId }) => regionId !== lastRegion);
+export function pickCard(cards: readonly Card[], deck: Deck, random: Random, gap = 1): Card {
+  const lastGroup = cards.find(({ id }) => id === deck.last)?.group;
+  const wait = Math.min(gap, cards.length - 1);
+  const others = cards.filter((card) => card.id !== deck.last && askedAgo(card, deck) > wait);
+  const elsewhere = others.filter(({ group }) => group !== lastGroup);
   const pool = [elsewhere, others, cards].find((list) => list.length > 0) ?? [];
 
   const dueOf = ({ id }: Card) => deck.cards[id]?.due ?? 0;

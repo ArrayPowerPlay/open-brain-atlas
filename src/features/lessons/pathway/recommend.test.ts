@@ -55,6 +55,13 @@ describe('suggestReviews', () => {
     expect(suggestions[1]!.lesson?.id).toBe('fear-response');
   });
 
+  it('is not confused by missed questions about the lessons, which belong to no region', () => {
+    const progress: Progress = {
+      lessons: { answered: 1, last: 'bc-signal-direction', cards: { 'bc-signal-direction': { box: 0, due: 4 } } },
+    };
+    expect(suggestReviews(progress, openChapters, functionQuestions)).toEqual([]);
+  });
+
   it('forces no lesson on a region that no lesson discusses', () => {
     const progress: Progress = { 'name-region': { answered: 1, last: 'ventricles', cards: { ventricles: { box: 0, due: 5 } } } };
     const suggestions = suggestReviews(progress, openChapters, functionQuestions);

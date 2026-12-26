@@ -71,6 +71,28 @@ for (const locale of ['en-US', 'vi-VN']) {
       await shot('menu-progress');
     });
 
+    test('review the lessons', async ({ page }, testInfo) => {
+      const shot = async (name: string) => {
+        await settle(page);
+        await page.screenshot({ path: `screenshots/quiz-lessons-${name}-${suffix(testInfo.project.name)}` });
+      };
+      await fixQuizDraws(page);
+      await page.goto('./#/quiz/lessons');
+      await expect(option(page, 0)).toBeVisible();
+      await shot('open');
+      await page.getByRole('combobox').selectOption('connections-learning');
+      for (let turn = 0; turn < 5; turn += 1) {
+        await page.keyboard.press(String((turn % 3) + 1));
+        await expect(nextButton(page)).toBeVisible();
+        if (turn < 3) await shot(`answered-${turn + 1}`);
+        await nextButton(page).click();
+      }
+      await shot('result');
+      await page.goto('./#/quiz');
+      await settle(page);
+      await page.screenshot({ path: `screenshots/quiz-lessons-menu-${suffix(testInfo.project.name)}`, fullPage: true });
+    });
+
     // Asked region, place marked: right outside, right inside twice, wrong for an outer and for a deep region.
     for (const [region, place] of [
       ['cerebellum', PLACES.cerebellum],

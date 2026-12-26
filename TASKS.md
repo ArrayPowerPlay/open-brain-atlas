@@ -240,9 +240,9 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [ ] Không gạch chân trong câu hỏi và đáp án quiz, vì có thể lộ đáp án
 
 ### E. Chế độ "Ôn bài học" trong tab Quiz (chủ dự án chọn 26/12)
-- [ ] Tab Quiz hiện chỉ hỏi về vùng não. Thêm chế độ thứ 5 dùng lại câu hỏi cuối chương ở `src/data/lessons/questions/`, chọn được theo chương hoặc tất cả. Trả lời xong hiện giải thích và link về bài học
-- [ ] Câu sai hỏi lại sớm hơn, dùng chung cách giãn câu của Quiz. Tiến độ lưu ở `localStorage`, không làm hỏng tiến độ cũ. Kiểm xem số câu có đủ để ôn không; viết thêm câu nào thì câu đó phải có nguồn
-- [ ] Cập nhật mục Quiz trong `CLAUDE.md` và `README.md`
+- [x] Tab Quiz hiện chỉ hỏi về vùng não. Thêm chế độ thứ 5 dùng lại câu hỏi cuối chương ở `src/data/lessons/questions/`, chọn được theo chương hoặc tất cả. Trả lời xong hiện giải thích và link về bài học
+- [x] Câu sai hỏi lại sớm hơn, dùng chung cách giãn câu của Quiz. Tiến độ lưu ở `localStorage`, không làm hỏng tiến độ cũ. Kiểm xem số câu có đủ để ôn không; viết thêm câu nào thì câu đó phải có nguồn
+- [x] Cập nhật mục Quiz trong `CLAUDE.md` và `README.md`
 
 ### F. Nối Não 3D sang Bài học (chủ dự án đồng ý 26/12)
 - [ ] Bảng thông tin vùng não (`src/features/brain/panel/`) có mục "Vùng này có trong bài: ...", tối đa 3 bài, bấm là mở bài. Dùng `REGION_LESSON_LINKS` trong `src/data/lessons/regionLinks.ts` (đã có 18/20 vùng). Vùng chưa có bài thì không hiện mục này
@@ -335,3 +335,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, đổi thanh tốc độ thành 0.5×–2×, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").
 - 26/12: Chủ dự án chọn thêm ba việc: trang từ điển, gạch chân từ khó ở các tab khác, chế độ ôn bài học trong Quiz.
 - 26/12: Chủ dự án đồng ý thêm: nối Não 3D sang Bài học, ảnh xem trước khi gửi link.
+- 26/12 15:12: Bắt đầu các việc A đến H, bốn agent song song. Xong chế độ quiz thứ 5 "Ôn bài học" (E): lint, build, 3312 unit qua, E2E của Quiz, câu hỏi cuối chương, lộ trình và các trang qua ở hai cỡ màn hình, đã xem ảnh. Đang làm: thuật ngữ (A), thanh tốc độ (B), nối não sang bài học và ảnh xem trước (F, G).

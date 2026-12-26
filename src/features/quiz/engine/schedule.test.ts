@@ -7,11 +7,11 @@ import { countKnown, EMPTY_DECK, pickCard, recordAnswer, type Card, type Deck } 
 import { seeded } from './testing.ts';
 
 /** One card per region, like the "name the region" mode. */
-const REGION_CARDS: Card[] = REGIONS.map(({ id }) => ({ id, regionId: id, level: 1 }));
+const REGION_CARDS: Card[] = REGIONS.map(({ id }) => ({ id, group: id, level: 1 }));
 
 /** Five cards per region with rising levels, like the written questions. */
 const WRITTEN_CARDS: Card[] = REGIONS.flatMap(({ id }) =>
-  [1, 1, 2, 2, 3].map((level, index) => ({ id: `${id}-${index}`, regionId: id, level })),
+  [1, 1, 2, 2, 3].map((level, index) => ({ id: `${id}-${index}`, group: id, level })),
 );
 
 /** Plays a number of questions. `isRight` decides each answer. Returns the ids asked and the final deck. */
@@ -49,7 +49,7 @@ describe('pickCard', () => {
   it('never asks the same question or the same region twice in a row', () => {
     for (const cards of [REGION_CARDS, WRITTEN_CARDS]) {
       const { asked } = play(cards, 400, (_, turn) => turn % 3 !== 0);
-      const regions = asked.map((id) => cards.find((card) => card.id === id)?.regionId);
+      const regions = asked.map((id) => cards.find((card) => card.id === id)?.group);
       regions.forEach((region, turn) => expect(region).not.toBe(regions[turn - 1]));
     }
   });
@@ -91,6 +91,40 @@ describe('pickCard', () => {
     for (let turn = 0; turn < 20; turn += 1) {
       expect(REGION_CARDS).toContain(pickCard(REGION_CARDS, { ...deck, answered: 100 }, seeded(turn)));
     }
+  });
+});
+
+describe('pickCard with few cards', () => {
+  /** Three groups with one, three and one card, like the questions about one chapter. */
+  const FEW: Card[] = ['a', 'b', 'b', 'b', 'c'].map((group, index) => ({ id: `${group}-${index}`, group, level: 1 }));
+
+  /** Plays like `play`, but leaves a gap of other questions before a question comes back. */
+  function playWithGap(cards: Card[], count: number, isRight: (turn: number) => boolean, gap: number, seed: number) {
+    const random = seeded(seed);
+    let deck: Deck = EMPTY_DECK;
+    return Array.from({ length: count }, (_, turn) => {
+      const { id } = pickCard(cards, deck, random, gap);
+      deck = recordAnswer(deck, id, isRight(turn));
+      return id;
+    });
+  }
+
+  it('leaves the wanted number of other questions in between, right or wrong', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const asked = playWithGap(FEW, 60, (turn) => (turn * seed) % 3 !== 0, 3, seed);
+      asked.forEach((id, turn) => expect(asked.slice(Math.max(0, turn - 3), turn)).not.toContain(id));
+      expect(new Set(asked).size).toBe(5);
+    }
+  });
+
+  it('asks every question once in a round of the same length when all answers are right', () => {
+    expect(new Set(playWithGap(FEW, 5, () => true, 3, 1)).size).toBe(5);
+  });
+
+  it('shortens the gap when there are not enough cards for it', () => {
+    const asked = playWithGap(FEW.slice(0, 2), 6, () => false, 3, 1);
+    asked.forEach((id, turn) => expect(id).not.toBe(asked[turn - 1]));
+    expect(playWithGap(FEW.slice(0, 1), 3, () => true, 3, 1)).toEqual(['a-0', 'a-0', 'a-0']);
   });
 });
 

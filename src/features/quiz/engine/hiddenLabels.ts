@@ -67,7 +67,7 @@ export function figureOf(id: RegionId): Figure {
 
 /** One card per region. The answer is the visitor's own judgement, so "knew it" always counts as right. */
 export const hiddenLabels: QuestionSource = {
-  cards: REGIONS.map(({ id }) => ({ id, regionId: id, level: 1 })),
+  cards: REGIONS.map(({ id }) => ({ id, group: id, level: 1 })),
   build: (cardId) => {
     if (!isRegionId(cardId)) throw new Error(`Unknown region id: ${cardId}`);
     return { cardId, regionId: cardId, options: OPTIONS, answer: KNEW };

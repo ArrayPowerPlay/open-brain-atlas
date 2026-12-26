@@ -1,5 +1,5 @@
 /**
- * The ten questions of a round as a row of marks: right, wrong, current and still to come.
+ * The questions of a round as a row of marks: right, wrong, current and still to come.
  */
 import { CheckIcon, CloseIcon } from '../../../components/icons.tsx';
 import { ROUND_LENGTH, type Round } from '../engine/round.ts';

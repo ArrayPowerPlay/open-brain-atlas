@@ -11,7 +11,7 @@ import { useI18n } from '../../../i18n/index.ts';
 import { ViewControls } from '../../brain/controls/ViewControls.tsx';
 import { BrainView, type BrainCanvasHandle, type BrainMarker } from '../../brain/scene/BrainView.tsx';
 import { figureOf, hiddenLabels, KNEW, MISSED } from '../engine/hiddenLabels.ts';
-import type { Question } from '../engine/round.ts';
+import { regionOf } from '../engine/round.ts';
 import styles from './hiddenLabels.module.css';
 import modeStyles from './modes.module.css';
 import type { QuestionProps, QuizMode } from './types.ts';
@@ -29,7 +29,9 @@ function Name({ id, asked }: { id: RegionId; asked: boolean }) {
 }
 
 /** The brain with its labels. After uncovering the name in question, the others can be uncovered as well. */
-function Stage({ question: { cardId, regionId }, revealed, onReveal }: QuestionProps) {
+function Stage({ question, revealed, onReveal }: QuestionProps) {
+  const { cardId } = question;
+  const regionId = regionOf(question);
   const { t } = useI18n();
   const canvas = useRef<BrainCanvasHandle>(null);
   const [shownCard, setShownCard] = useState(cardId);
@@ -102,7 +104,8 @@ function Prompt() {
 }
 
 /** What the picture shows, a description of the place for those who want or need one, and the button to uncover. */
-function Covered({ question: { regionId }, onReveal }: QuestionProps) {
+function Covered({ question, onReveal }: QuestionProps) {
+  const regionId = regionOf(question);
   const { t, pick } = useI18n();
   const [hinting, setHinting] = useState(false);
   const content = getRegionContent(regionId);
@@ -172,7 +175,7 @@ function SelfGrade({ onAnswer }: Pick<QuestionProps, 'onAnswer'>) {
 function Answers(props: QuestionProps) {
   const { pick, language } = useI18n();
   const { question, chosen, revealed, onAnswer } = props;
-  const { regionId }: Question = question;
+  const regionId = regionOf(question);
   const content = getRegionContent(regionId);
   return (
     <div className={styles.answers}>

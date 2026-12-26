@@ -29,6 +29,25 @@
   list-style: none;
 }
 
+/* The choice of chapter with its progress beside it. */
+.scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.scope > label {
+  flex: 0 1 22rem;
+}
+
+.scope p {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
 /* The brain above its controls on phones; it fills the whole stage on wide screens. */
 .scene {
   position: relative;

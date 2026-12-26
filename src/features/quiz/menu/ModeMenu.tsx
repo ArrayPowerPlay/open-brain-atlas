@@ -7,7 +7,7 @@ import { ContentPage } from '../../../components/ContentPage.tsx';
 import { NextIcon } from '../../../components/icons.tsx';
 import { useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
-import { ROUND_LENGTH } from '../engine/round.ts';
+import { roundLength } from '../engine/round.ts';
 import { countKnown, EMPTY_DECK, type Deck } from '../engine/schedule.ts';
 import { QUIZ_MODES } from '../modes/index.ts';
 import type { QuizMode } from '../modes/types.ts';
@@ -31,7 +31,7 @@ function ModeRow({ mode, deck }: { mode: QuizMode; deck: Deck }) {
           <p>{t(`quiz.mode.${id}.text`)}</p>
           <p className={styles.progress}>
             {deck.answered === 0 ? t(`quiz.mode.${id}.total`, { total }) : t(`quiz.mode.${id}.known`, { known, total })}
-            {isOpen && ` · ${t('quiz.menu.open', { number: round.results.length, total: ROUND_LENGTH })}`}
+            {isOpen && ` · ${t('quiz.menu.open', { number: round.results.length, total: roundLength(round) })}`}
           </p>
           {deck.answered > 0 && (
             <span className={styles.bar} aria-hidden="true">

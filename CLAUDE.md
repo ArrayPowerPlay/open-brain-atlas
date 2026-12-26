@@ -10,7 +10,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 | **Não 3D** (trang chính) | Xoay, thu/phóng, hover, bấm từng vùng, thanh trượt bóc lớp, tìm kiếm |
 | **Bài học** | 4 chương, 25 cảnh animation từ tế bào tới não trong đời sống, có thanh chỉnh tốc độ và lộ trình cá nhân |
 | **Thí nghiệm** | Người xem tự chỉnh thông số và thấy kết quả ngay |
-| **Quiz** | Tab riêng, 4 chế độ đoán vùng não |
+| **Quiz** | Tab riêng, 4 chế độ đoán vùng não và 1 chế độ ôn bài học |
 | **Lịch sử** | Dòng thời gian khoa học về bộ não: mỗi mốc có ảnh, mô tả, link và nhận xét đúng hay sai |
 | **Sự thật & hiểu nhầm** | Sự thật thú vị và những điều hay bị hiểu nhầm về não |
 | **Tài liệu** | Link, blog, video, paper cho người mới, mỗi link có tóm tắt |
@@ -50,9 +50,11 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 2. **Tìm vùng.** Cho tên, bấm đúng vùng trên não 3D.
 3. **Vùng bị che.** Che nhãn trên hình có nhiều vùng, đoán rồi lật như flashcard.
 4. **Đoán theo chức năng.** Bộ khoảng 100 câu viết sẵn, chọn 1 trong 4 đáp án.
+5. **Ôn bài học.** Dùng lại câu hỏi cuối chương ở `src/data/lessons/questions/`, chọn từng chương hoặc tất cả.
 
-- Trả lời xong hiện giải thích ngắn và nút mở trang của vùng đó.
+- Trả lời xong hiện giải thích ngắn và nút mở trang của vùng đó (chế độ 5 thì mở đúng bài, đúng bước).
 - Câu sai hỏi lại sớm hơn, câu đúng giãn dần. Tiến độ lưu ở `localStorage`, không cần tài khoản.
+- Đổi chương ở chế độ 5 không mất tiến độ chương khác. Kết quả câu hỏi cuối chương trong tab Bài học lưu riêng.
 - Chế độ 1–3 sinh câu hỏi từ dữ liệu vùng não, không viết tay.
 
 ### Ngôn ngữ và màu

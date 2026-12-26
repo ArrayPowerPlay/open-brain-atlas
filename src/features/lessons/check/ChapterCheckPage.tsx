@@ -9,7 +9,6 @@ import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import {
   lessonScenes,
   openChapters,
-  phaseRange,
   type Chapter,
   type ChapterId,
   type LessonScene,
@@ -21,8 +20,9 @@ import { ChoiceList } from '../../quiz/modes/ChoiceList.tsx';
 import { ResultMark } from '../../quiz/round/ResultMark.tsx';
 import { RoundMarks } from '../../quiz/round/RoundMarks.tsx';
 import { ChapterArt } from '../overview/ChapterArt.tsx';
-import { requestSceneTime, saveChapterCheckResult } from '../pathway/pathwayState.ts';
+import { saveChapterCheckResult } from '../pathway/pathwayState.ts';
 import { sceneHref } from '../sceneHref.ts';
+import { prepareSceneJump } from '../sceneJump.ts';
 import {
   answerCheck,
   buildCheckResult,
@@ -38,15 +38,6 @@ interface ChapterCheckPageProps {
   chapter: Chapter<ChapterId>;
   chapterNumber: number;
   questions: readonly ChapterQuestion[];
-}
-
-/** Schedules a jump straight to the matching scene step when clicking "Review this scene". */
-function prepareSceneJump(scene: LessonScene | undefined, phaseId: string | undefined) {
-  if (!scene || !phaseId) return;
-  const hasPhase = scene.phases.some((phase) => phase.id === phaseId);
-  if (!hasPhase) return;
-  const { start } = phaseRange(scene, phaseId);
-  requestSceneTime(scene.id, start);
 }
 
 /** Returns an encouraging summary message key suited to the score without exam-style judgment. */
@@ -87,8 +78,6 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
       cardId: currentQuestion.id,
       options: currentQuestion.options.map((option) => option.id),
       answer: currentQuestion.answer,
-      regionId: 'frontal-lobe' as const,
-      id: currentQuestion.id,
     };
   }, [currentQuestion]);
 

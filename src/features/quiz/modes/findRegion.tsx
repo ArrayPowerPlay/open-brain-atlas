@@ -18,7 +18,7 @@ import { ViewControls } from '../../brain/controls/ViewControls.tsx';
 import { BrainView, type BrainCanvasHandle, type BrainMarker, type HomeView } from '../../brain/scene/BrainView.tsx';
 import { HOME_DIRECTION } from '../../brain/scene/regionViews.ts';
 import { answerForPick, describedRegions, findRegion } from '../engine/findRegion.ts';
-import type { Question } from '../engine/round.ts';
+import { regionOf, type Question } from '../engine/round.ts';
 import { ChoiceList } from './ChoiceList.tsx';
 import styles from './modes.module.css';
 import type { QuestionProps, QuizMode } from './types.ts';
@@ -89,6 +89,7 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
   const [cardId, setCardId] = useState(question.cardId);
   const [home, setHome] = useState(createHome);
   const isOpen = chosen === null;
+  const regionId = regionOf(question);
   const missed = mistakeOf(question, chosen);
   const { scene, controls, inset } = useCoveredHeight(isOpen);
 
@@ -102,17 +103,17 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
   }
 
   const visibleLayers = useMemo(() => LAYERS.slice(isOpen ? level : 0), [isOpen, level]);
-  const lit = isOpen ? marked : question.regionId;
+  const lit = isOpen ? marked : regionId;
   const highlighted = useMemo(() => (lit ? [lit] : []), [lit]);
   const markers = useMemo(
     (): BrainMarker[] =>
       missed
         ? [
             { regionId: missed, pinned: true, content: <OutcomePin outcome="wrong" /> },
-            { regionId: question.regionId, pinned: true, active: true, content: <OutcomePin outcome="right" /> },
+            { regionId, pinned: true, active: true, content: <OutcomePin outcome="right" /> },
           ]
         : [],
-    [missed, question.regionId],
+    [missed, regionId],
   );
 
   /** Peels to a level and drops a mark on a region that is no longer there. */
@@ -138,7 +139,7 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
           keptRegions={keptAt(isOpen ? level : 0)}
           highlighted={highlighted}
           dimOthers={!isOpen}
-          focus={isOpen ? null : question.regionId}
+          focus={isOpen ? null : regionId}
           missed={missed}
           markers={markers}
           home={home}
@@ -175,9 +176,9 @@ function Stage({ question, chosen, onAnswer }: QuestionProps) {
 }
 
 /** Asks for the region by its name. */
-function Prompt({ question: { regionId } }: { question: Question }) {
+function Prompt({ question }: { question: Question }) {
   const { t, language } = useI18n();
-  return t('quiz.mode.find-region.prompt', { region: displayName(regionId, language) });
+  return t('quiz.mode.find-region.prompt', { region: displayName(regionOf(question), language) });
 }
 
 /** A hint, and another way to answer for people who cannot point: four places in words instead of the brain. */
@@ -236,7 +237,7 @@ function Answers(props: QuestionProps) {
 /** Tells a wrong choice from the right region, each with its own mark, then says where the right one is. */
 function Explanation({ question, chosen }: { question: Question; chosen: string }) {
   const { t, pick, language } = useI18n();
-  const { regionId } = question;
+  const regionId = regionOf(question);
   const content = getRegionContent(regionId);
   const wrong = mistakeOf(question, chosen);
   const isWhole = wrong !== null && getRegion(regionId).parent === wrong;

@@ -26,7 +26,7 @@ A free, bilingual (English/Vietnamese) website that helps beginners explore the 
 - **Experiments**: change the settings and watch what happens. Stimulate a neuron, take away its myelin, teach two
   neurons, wire a small network, or see which brain regions join in when you read, sleep or play the piano.
 - **Quiz**: name a region, find it on the brain, recall covered labels, or guess from what it does.
-  Questions you miss come back sooner.
+  A fifth mode goes back over the lessons, one chapter or all of them. Questions you miss come back sooner.
 - **History**: 24 moments in the study of the brain, from ancient Egypt to today, and what people got right or wrong.
 - **Facts & myths**: surprising facts and common misunderstandings, each with its sources.
 - **Resources**: 48 links for beginners, each with a short summary, filtered by topic, type and level.
@@ -77,7 +77,7 @@ Trang web miễn phí, song ngữ Anh/Việt, giúp người mới khám phá n�
 - **Thí nghiệm**: tự chỉnh thông số rồi xem chuyện gì xảy ra. Bạn có thể kích thích neuron, bỏ myelin, dạy hai neuron,
   tự nối một mạng neuron nhỏ, hoặc xem vùng não nào cùng tham gia khi bạn đọc, ngủ hay chơi đàn.
 - **Quiz**: gọi tên vùng, tìm vùng trên não, nhớ lại nhãn bị che, hoặc đoán theo chức năng.
-  Câu sai được hỏi lại sớm hơn.
+  Chế độ thứ năm giúp bạn ôn lại bài học, từng chương hoặc cả bốn chương. Câu sai được hỏi lại sớm hơn.
 - **Lịch sử**: 24 cột mốc tìm hiểu bộ não, từ Ai Cập cổ đại tới nay, kèm nhận xét người xưa đúng hay sai ở đâu.
 - **Sự thật & hiểu nhầm**: những điều bất ngờ và những điều hay bị hiểu sai, mục nào cũng có nguồn.
 - **Tài liệu**: 48 link cho người mới, mỗi link có tóm tắt ngắn, lọc theo chủ đề, loại và độ khó.

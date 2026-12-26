@@ -3,10 +3,10 @@
  */
 import type { ComponentType } from 'react';
 import type { QuestionSource } from '../engine/mode.ts';
-import type { Question } from '../engine/round.ts';
+import type { Question, Round } from '../engine/round.ts';
 
 /** Ids of the finished modes, used in the address. */
-export type QuizModeId = 'name-region' | 'find-region' | 'hidden-labels' | 'by-function';
+export type QuizModeId = 'name-region' | 'find-region' | 'hidden-labels' | 'by-function' | 'lessons';
 
 /** What a mode's parts are given while a question is on screen. */
 export interface QuestionProps {
@@ -42,4 +42,10 @@ export interface QuizMode {
   Explanation?: ComponentType<{ question: Question; chosen: string }>;
   /** Further links below the explanation, such as sources. */
   Sources?: ComponentType<{ question: Question }>;
+  /** Settings of the mode, shown above the question and above the result. */
+  Settings?: ComponentType<{ round: Round }>;
+  /** The link to learn more after an answer. Left out by modes about regions: they link to the region. */
+  LearnMore?: ComponentType<{ question: Question }>;
+  /** The links to what was missed, as list items for the result. Left out by modes about regions, like `LearnMore`. */
+  Missed?: ComponentType<{ round: Round }>;
 }

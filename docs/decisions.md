@@ -500,3 +500,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **"Phát xung" và "xung điện" dùng chung một nghĩa.** "Loạt xung điện" của máy (bài `ltp-ltd`) không đánh dấu.
 - **Không thêm GABA, glutamate, tế bào đệm, chất xám**, vì bài nào dùng cũng đã giải thích ngay tại chỗ.
 - **Không gạch chân "thụ thể" ở `touch-pain`**, vì ở đó từ này chỉ bộ phận cảm nhận ở da chứ không phải protein trên tế bào.
+
+## Chế độ quiz "Ôn bài học" (2026-12-26)
+
+- **Dùng lại 20 câu hỏi cuối chương** (mỗi chương 5 câu), không viết thêm câu nào. Cả bốn chương chung một bộ tiến độ trong khoá `localStorage` cũ, nên đổi chương không mất gì và tiến độ cũ của bốn chế độ kia còn nguyên.
+- **Một lượt dài bằng số câu có, tối đa 10**, nên ôn một chương là 5 câu. Câu vừa hỏi chỉ quay lại sau ít nhất 3 câu khác, kể cả khi đã hỏi hết chương.
+- **Thẻ câu hỏi của bộ giãn câu có `group` thay cho `regionId`**: nhóm là vùng não ở bốn chế độ cũ, là cảnh ở chế độ này. Bốn chế độ cũ đã được so trước và sau: câu hỏi và dữ liệu lưu giống hệt.
+- **Đổi chương giữa lượt thì bắt đầu lượt mới ngay; ở trang kết quả thì áp dụng cho lượt sau**, để kết quả không biến mất.
+- **Kết quả ở đây không đổi gợi ý ôn trong lộ trình cá nhân.** Câu hỏi cuối chương trong tab Bài học vẫn lưu riêng.

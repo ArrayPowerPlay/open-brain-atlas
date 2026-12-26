@@ -7,13 +7,15 @@ import styles from './Select.module.css';
 
 interface SelectProps extends Omit<ComponentProps<'select'>, 'className'> {
   label: string;
+  /** Keeps the label for screen readers only, where the options explain themselves. */
+  hideLabel?: boolean;
 }
 
-/** Renders the label above the select. Pass `option` elements as children. */
-export function Select({ label, children, ...props }: SelectProps) {
+/** Renders the label, above the select or hidden. Pass `option` elements as children. */
+export function Select({ label, hideLabel, children, ...props }: SelectProps) {
   return (
     <label className={styles.field}>
-      <span className={styles.label}>{label}</span>
+      <span className={hideLabel ? 'visually-hidden' : styles.label}>{label}</span>
       <span className={styles.control}>
         <select {...props}>{children}</select>
         <ChevronIcon />

@@ -11,7 +11,7 @@ export function findFunctionQuestion(id: string): FunctionQuestion | undefined {
 }
 
 export const byFunction: QuestionSource = {
-  cards: functionQuestions.map(({ id, regionId, difficulty }) => ({ id, regionId, level: difficulty })),
+  cards: functionQuestions.map(({ id, regionId, difficulty }) => ({ id, group: regionId, level: difficulty })),
   build: (cardId, random) => {
     const written = findFunctionQuestion(cardId);
     if (!written) throw new Error(`Unknown question id: ${cardId}`);

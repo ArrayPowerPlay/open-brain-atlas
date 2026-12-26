@@ -5,6 +5,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { lessonScenes } from '../../data/lessons/index.ts';
+import { allChapterQuestions, questionsForChapter } from '../../data/lessons/questions/index.ts';
 import { functionQuestions } from '../../data/quiz/index.ts';
 import { displayName, getRegion, isRegionId, LAYERS, REGIONS, type RegionId } from '../../data/regions/index.ts';
 import type { BrainCanvasProps } from '../brain/scene/BrainCanvas.tsx';
@@ -13,7 +15,9 @@ import { byFunction } from './engine/byFunction.ts';
 import { findRegion } from './engine/findRegion.ts';
 import { figureOf, hiddenLabels } from './engine/hiddenLabels.ts';
 import { ROUND_LENGTH, type Round } from './engine/round.ts';
+import { PATHWAY_KEY } from '../lessons/pathway/pathwayState.ts';
 import QuizPage from './QuizPage.tsx';
+import { SCOPE_KEY } from './state/lessonScope.ts';
 import { PROGRESS_KEY, ROUND_KEY } from './state/quizState.ts';
 
 vi.mock('../brain/scene/webgl.ts', () => ({ supportsWebGL: vi.fn(() => true) }));
@@ -122,7 +126,7 @@ beforeEach(() => {
 });
 
 describe('list of modes', () => {
-  it('shows the four modes, each with a link', () => {
+  it('shows the five modes, each with a link', () => {
     open();
     const links = screen.getAllByRole('link');
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
@@ -130,10 +134,12 @@ describe('list of modes', () => {
       '#/quiz/find-region',
       '#/quiz/hidden-labels',
       '#/quiz/by-function',
+      '#/quiz/lessons',
     ]);
     expect(links[0]).toHaveTextContent('20 regions');
     expect(links[2]).toHaveTextContent('20 regions');
     expect(links[3]).toHaveTextContent('100 questions');
+    expect(links[4]).toHaveTextContent('20 questions');
     expect(screen.queryByRole('button', { name: 'Delete my progress' })).not.toBeInTheDocument();
   });
 
@@ -520,5 +526,108 @@ describe('name the region', () => {
     expect(screen.getByRole('heading', { name: 'This mode needs the 3D brain' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Play “Guess by function”' })).toHaveAttribute('href', '#/quiz/by-function');
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  });
+});
+
+describe('review the lessons', () => {
+  const chapter = () => screen.getByRole('combobox', { name: 'Chapter to review' });
+
+  /** Returns the question about a lesson on screen. */
+  function currentLessonQuestion() {
+    const text = screen.getByRole('heading', { level: 2 }).textContent;
+    const found = allChapterQuestions.find(({ prompt }) => prompt.en === text);
+    if (!found) throw new Error(`Not a question about a lesson: ${text}`);
+    return found;
+  }
+
+  /** Answers the question about a lesson on screen. */
+  async function answerLesson(correct: boolean) {
+    const question = currentLessonQuestion();
+    const right = question.options.find(({ id }) => id === question.answer)?.text.en;
+    const chosen = options().find((option) => (option.textContent?.replace(/^\d/, '') === right) === correct);
+    if (!chosen) throw new Error('Option not found');
+    await userEvent.click(chosen);
+    return question;
+  }
+
+  it('explains a wrong answer and links to the scene, not to a region', async () => {
+    open('#/quiz/lessons');
+    expect(screen.getByText(/Question 1 of 10/)).toBeInTheDocument();
+    const question = await answerLesson(false);
+    expect(screen.getByRole('status')).toHaveTextContent('Not quite');
+    expect(screen.getByRole('status')).toHaveTextContent(question.explanation.en);
+    const title = lessonScenes.find(({ id }) => id === question.sceneId)?.title.en ?? '';
+    const link = screen.getByRole('link', { name: `Review this scene: ${title}` });
+    expect(link).toHaveAttribute('href', `#/lessons/${question.sceneId}`);
+    expect(screen.queryByRole('link', { name: /^Explore/ })).not.toBeInTheDocument();
+  });
+
+  it('asks about one chapter, remembers the choice, and lists the missed scenes at the end', async () => {
+    const view = open('#/quiz/lessons');
+    await userEvent.selectOptions(chapter(), 'Chapter 3: Sensing and moving');
+    expect(chapter()).toHaveFocus();
+    expect(screen.getByText(/Question 1 of 5/)).toBeInTheDocument();
+    const missed = await answerLesson(false);
+    expect(missed.chapterId).toBe('sensing-moving');
+
+    // Reopened, as after closing the site: the choice and the progress are there, the round is not.
+    view.unmount();
+    sessionStorage.clear();
+    open('#/quiz/lessons');
+    expect(chapter()).toHaveValue('sensing-moving');
+    const asked = [];
+    for (let turn = 0; turn < 5; turn += 1) {
+      asked.push((await answerLesson(true)).id);
+      await userEvent.click(nextButton());
+    }
+    expect(asked[0]).not.toBe(missed.id);
+    expect(new Set(asked.slice(0, 4)).size).toBe(4);
+    expect(asked).toContain(missed.id);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('5 of 5 right');
+
+    // Choosing for the next round leaves the result on screen until the visitor goes on.
+    await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('5 of 5 right');
+    await userEvent.click(screen.getByRole('button', { name: 'Play another round' }));
+    const first = await answerLesson(false);
+    expect(first.chapterId).toBe('brain-cells');
+    for (let turn = 1; turn < 6; turn += 1) {
+      await userEvent.click(nextButton());
+      if (turn < 5) await answerLesson(true);
+    }
+    const review = within(screen.getByRole('list')).getAllByRole('link');
+    expect(review.map((link) => link.getAttribute('href'))).toEqual([`#/lessons/${first.sceneId}`]);
+  });
+
+  it('keeps the progress of every chapter when another one is chosen', async () => {
+    open('#/quiz/lessons');
+    await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
+    await answerLesson(true);
+    expect(screen.getByText('1/5 learned')).toBeInTheDocument();
+    await userEvent.selectOptions(chapter(), 'Chapter 4: The brain in daily life');
+    expect(screen.getByText('0/5 learned')).toBeInTheDocument();
+    expect(currentLessonQuestion().chapterId).toBe('everyday-brain');
+    await answerLesson(true);
+    await userEvent.selectOptions(chapter(), 'All chapters');
+    expect(screen.getByText('2/20 learned')).toBeInTheDocument();
+    await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
+    expect(screen.getByText('1/5 learned')).toBeInTheDocument();
+    // The questions at the end of a chapter keep their own results.
+    expect(localStorage.getItem(PATHWAY_KEY)).toBeNull();
+  });
+
+  it('does not answer with a number key that was meant for the list of chapters', () => {
+    open('#/quiz/lessons');
+    fireEvent.keyDown(chapter(), { key: '1' });
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    fireEvent.keyDown(document.body, { key: '1' });
+    expect(screen.getByRole('status')).not.toBeEmptyDOMElement();
+  });
+
+  it('asks about everything when the saved choice is unknown', () => {
+    localStorage.setItem(SCOPE_KEY, 'left-brain');
+    open('#/quiz/lessons');
+    expect(chapter()).toHaveValue('all');
+    expect(questionsForChapter(currentLessonQuestion().chapterId)).toContain(currentLessonQuestion());
   });
 });

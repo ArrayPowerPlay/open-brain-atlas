@@ -80,7 +80,7 @@ export const vi: Record<MessageKey, string> = {
   'brain.about.credits': 'Xem đầy đủ nguồn và những gì đã sửa',
 
   'lessons.title': 'Bài học',
-  'lessons.intro': 'Những cảnh hoạt hình ngắn cho thấy bộ não làm việc ra sao. Bắt đầu từ một tế bào rồi đi dần lên, xem ở tốc độ thường hoặc quay chậm.',
+  'lessons.intro': 'Những cảnh hoạt hình ngắn cho thấy bộ não làm việc ra sao. Bắt đầu từ một tế bào rồi đi dần lên, xem chậm lại hay nhanh hơn tuỳ bạn.',
   'lessons.start': 'Bắt đầu từ cảnh đầu tiên',
   'lessons.continue': 'Học tiếp',
   'lessons.reviewAgain': 'Xem lại từ cảnh đầu tiên',

@@ -81,7 +81,7 @@ export const en = {
   'brain.about.credits': 'Full credits and list of changes',
 
   'lessons.title': 'Lessons',
-  'lessons.intro': 'Short animated scenes that show how your brain works. Start with a single cell and go on from there, at full speed or in slow motion.',
+  'lessons.intro': 'Short animated scenes that show how your brain works. Start with a single cell and go on from there, slowed down or sped up as you like.',
   'lessons.start': 'Start with the first scene',
   'lessons.continue': 'Continue learning',
   'lessons.reviewAgain': 'Review from the first scene',

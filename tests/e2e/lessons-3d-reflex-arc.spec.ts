@@ -69,7 +69,7 @@ test('the same moment always gives the same picture regardless of speed', async 
   await goTo(page, moment);
   const first = await stage(page).screenshot();
   await goTo(page, phaseRange(reflexArc, 'pain-later').start + 3.0);
-  await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
+  await page.getByRole('slider', { name: 'Speed' }).fill('2');
   await goTo(page, moment);
   const second = await stage(page).screenshot();
   expect(await largestDifference(page, first, second)).toBeLessThan(8);

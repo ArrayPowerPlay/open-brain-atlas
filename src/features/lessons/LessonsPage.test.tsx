@@ -198,29 +198,36 @@ describe('scene', () => {
     expect(timeline()).toHaveAttribute('aria-valuetext', 'Step 4 of 7: Peak');
   });
 
+  it('starts at normal speed, and the slider goes from half to double speed in steps of a quarter', async () => {
+    await open(FIRST);
+    expect(speed().value).toBe('1');
+    expect(speed()).toHaveAttribute('aria-valuetext', '1×');
+    expect([speed().min, speed().max, speed().step]).toEqual(['0.5', '2', '0.25']);
+  });
+
   it('keeps the moment when the speed or the language changes', async () => {
     window.location.hash = FIRST;
     render(<App />);
     await screen.findByRole('slider', { name: 'Timeline' });
     setSlider(timeline(), 12);
-    setSlider(speed(), 0.2);
-    expect(speed()).toHaveAttribute('aria-valuetext', '0.2×');
+    setSlider(speed(), 0.75);
+    expect(speed()).toHaveAttribute('aria-valuetext', '0.75×');
     expect(timeline().value).toBe('12');
     await userEvent.click(screen.getByRole('button', { name: 'Switch to Vietnamese' }));
     expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Thanh thời gian' }).value).toBe('12');
-    expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Tốc độ' }).value).toBe('0.2');
+    expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Tốc độ' }).value).toBe('0.75');
   });
 
   it('starts the next scene from zero at the speed already chosen', async () => {
     await open(FIRST);
     setSlider(timeline(), 12);
-    setSlider(speed(), 0.3);
+    setSlider(speed(), 1.5);
     act(() => {
       window.location.hash = `#/lessons/${secondScene.id}`;
     });
     await screen.findByRole('heading', { level: 1, name: secondScene.title.en });
     expect(timeline().value).toBe('0');
-    expect(speed().value).toBe('0.3');
+    expect(speed().value).toBe('1.5');
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
 

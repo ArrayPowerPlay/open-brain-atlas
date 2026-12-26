@@ -24,7 +24,8 @@
   font-size: var(--text-sm);
 }
 
-.speed .slider {
+.speedTrack {
+  position: relative;
   flex: 1;
   min-width: 5rem;
 }
@@ -38,7 +39,8 @@
 }
 
 .value {
-  min-width: 2.25rem;
+  /* Fits the longest value, such as 0.75×, so the slider stays where it is while it is dragged. */
+  min-width: 2.75rem;
   color: var(--color-text);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
@@ -99,7 +101,7 @@
   box-shadow: 0 0 0 1.5px var(--color-accent);
 }
 
-/* Small ticks below the track where a new phase starts. They sit between half a thumb from each end, like its centre. */
+/* Small ticks below the track, where a new phase starts and at normal speed. They sit between half a thumb from each end, like its centre. */
 .marks {
   position: absolute;
   inset: 0 0.5625rem;

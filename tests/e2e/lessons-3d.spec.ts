@@ -97,7 +97,7 @@ test('the same moment gives the same picture, however it was reached, and a paus
   await page.waitForTimeout(300);
   expect(await largestDifference(page, first, await stage(page).screenshot())).toBeLessThanOrEqual(3);
   await goTo(page, 40);
-  await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
+  await page.getByRole('slider', { name: 'Speed' }).fill('2');
   await goTo(page, moment);
   expect(await largestDifference(page, first, await stage(page).screenshot())).toBeLessThanOrEqual(3);
 });

@@ -35,7 +35,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 - Cuối mỗi chương có vài câu quiz.
 - **Lộ trình cá nhân** nằm trong tab này: đánh dấu đã xem, "Học tiếp", gợi ý ôn lại. Chỉ gợi ý, không khoá cảnh nào.
   Tự lưu ở `localStorage` (không dùng `sessionStorage`), có nút xoá, không xuất/nhập file.
-- Mỗi cảnh có phát/tạm dừng, phát lại và **thanh tốc độ slow motion** từ 0.1× đến 1× (mặc định 1×).
+- Mỗi cảnh có phát/tạm dừng, phát lại và **thanh tốc độ** từ 0.5× đến 2×, bước 0.25 (mặc định 1×).
   Thanh này đổi tốc độ ngay khi đang chạy, không làm cảnh nhảy hay chạy lại từ đầu.
 - Mỗi cảnh có 1–3 câu giải thích điều đang diễn ra và ghi rõ chỗ nào đã đơn giản hoá.
 - Chủ dự án đã quyết **không làm** chế độ "giảm chuyển động".

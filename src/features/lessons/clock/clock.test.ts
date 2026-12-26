@@ -48,7 +48,7 @@ beforeEach(() => {
 });
 
 describe('createClock', () => {
-  it('starts paused at zero and at full speed, without asking for frames', () => {
+  it('starts paused at zero and at normal speed, without asking for frames', () => {
     const clock = createClock({ duration: 10, scheduler: frames.scheduler });
     expect([clock.getTime(), clock.isPlaying(), clock.getSpeed()]).toEqual([0, false, 1]);
     expect(frames.isIdle()).toBe(true);
@@ -63,25 +63,42 @@ describe('createClock', () => {
   it('does not move at the moment the speed changes, and then continues at the new speed', () => {
     const clock = startClock();
     frames.run(4);
-    clock.setSpeed(0.1);
+    clock.setSpeed(0.5);
     expect(clock.getTime()).toBeCloseTo(4);
     expect(clock.isPlaying()).toBe(true);
-    frames.run(5);
-    expect(clock.getTime()).toBeCloseTo(4.5);
-    clock.setSpeed(1);
-    expect(clock.getTime()).toBeCloseTo(4.5);
     frames.run(1);
-    expect(clock.getTime()).toBeCloseTo(5.5);
+    expect(clock.getTime()).toBeCloseTo(4.5);
+    clock.setSpeed(2);
+    expect(clock.getTime()).toBeCloseTo(4.5);
+    expect(clock.isPlaying()).toBe(true);
+    frames.run(1.5);
+    expect(clock.getTime()).toBeCloseTo(7.5);
+    clock.setSpeed(1);
+    expect(clock.getTime()).toBeCloseTo(7.5);
+    frames.run(1);
+    expect(clock.getTime()).toBeCloseTo(8.5);
   });
 
   it.each([
-    [0, 0.1],
-    [7, 1],
+    [0, 0.5],
+    [0.5, 0.5],
+    [1.25, 1.25],
+    [2, 2],
+    [7, 2],
     [Number.NaN, 1],
   ])('turns a requested speed of %s into %s', (requested, actual) => {
     const clock = startClock();
     clock.setSpeed(requested);
     expect(clock.getSpeed()).toBe(actual);
+  });
+
+  it('stops exactly at the end at double speed, too', () => {
+    const clock = startClock({ speed: 2 });
+    frames.run(4.5);
+    expect(clock.getTime()).toBeCloseTo(9);
+    frames.frame(MAX_FRAME_SECONDS * 1000);
+    frames.frame(MAX_FRAME_SECONDS * 1000);
+    expect([clock.getTime(), clock.isPlaying()]).toEqual([10, false]);
   });
 
   it('keeps its place while paused, however long that takes', () => {

@@ -12,7 +12,7 @@ A free, bilingual (English/Vietnamese) website that helps beginners explore the 
 
 | Lessons | Experiments |
 |---|---|
-| ![A glowing 3D neuron with its parts named, above a slow-motion control](docs/images/neuron-en.webp) | ![An experiment with its settings beside a glowing 3D picture](docs/images/lab-en.webp) |
+| ![A glowing 3D neuron with its parts named, above a speed control](docs/images/neuron-en.webp) | ![An experiment with its settings beside a glowing 3D picture](docs/images/lab-en.webp) |
 
 | Quiz | History |
 |---|---|
@@ -20,9 +20,9 @@ A free, bilingual (English/Vietnamese) website that helps beginners explore the 
 
 - **3D Brain**: turn and zoom the brain, peel its layers, search, and open 20 regions. Every region has its own link to
   share. The brain starts out see-through, with signals running inside; one button brings back the coloured regions.
-- **Lessons**: 25 animated scenes in 4 chapters, from a single cell to sleep, fear and memory. Slow any scene down to
-  0.1×, and answer a few questions at the end of each chapter. The site remembers what you have seen and suggests what
-  to watch next or go over again. Nothing is locked.
+- **Lessons**: 25 animated scenes in 4 chapters, from a single cell to sleep, fear and memory. Play any scene from
+  half to double speed, and answer a few questions at the end of each chapter. The site remembers what you have seen and
+  suggests what to watch next or go over again. Nothing is locked.
 - **Experiments**: change the settings and watch what happens. Stimulate a neuron, take away its myelin, teach two
   neurons, wire a small network, or see which brain regions join in when you read, sleep or play the piano.
 - **Quiz**: name a region, find it on the brain, recall covered labels, or guess from what it does.
@@ -72,8 +72,8 @@ Trang web miễn phí, song ngữ Anh/Việt, giúp người mới khám phá n�
 
 - **Não 3D**: xoay, thu phóng, bóc từng lớp, tìm kiếm và mở 20 vùng. Mỗi vùng có link riêng để chia sẻ.
   Lúc mới mở, não trong suốt và có tín hiệu chạy bên trong; bấm một nút là về não tô màu từng vùng.
-- **Bài học**: 4 chương, 25 cảnh động, từ một tế bào cho tới giấc ngủ, nỗi sợ và trí nhớ. Cảnh nào cũng làm chậm được
-  tới 0.1×, cuối chương có vài câu hỏi. Web nhớ bạn đã xem gì, gợi ý cảnh nên xem tiếp hoặc ôn lại, và không khoá cảnh nào.
+- **Bài học**: 4 chương, 25 cảnh động, từ một tế bào cho tới giấc ngủ, nỗi sợ và trí nhớ. Cảnh nào cũng xem được từ
+  0.5× đến 2×, cuối chương có vài câu hỏi. Web nhớ bạn đã xem gì, gợi ý cảnh nên xem tiếp hoặc ôn lại, và không khoá cảnh nào.
 - **Thí nghiệm**: tự chỉnh thông số rồi xem chuyện gì xảy ra. Bạn có thể kích thích neuron, bỏ myelin, dạy hai neuron,
   tự nối một mạng neuron nhỏ, hoặc xem vùng não nào cùng tham gia khi bạn đọc, ngủ hay chơi đàn.
 - **Quiz**: gọi tên vùng, tìm vùng trên não, nhớ lại nhãn bị che, hoặc đoán theo chức năng.

@@ -526,3 +526,9 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Ô tìm kiếm nhận cả tên cũ lẫn tên khác** của vùng não. Bỏ bí danh "nhân cạp" vì không nguồn nào có, thay bằng "nhân accumbens".
 - **Từ chưa đủ nguồn thì giữ nguyên và ghi rõ**, ví dụ "tăng cường dài hạn (LTP)" và "gai nhánh".
 - **Có unit test chặn tên đã bỏ** quay lại trong mọi chữ tiếng Việt của web (`tests/unit/content/terminology.test.ts`).
+
+## Thanh tốc độ 0.5× đến 2× (2026-12-26)
+
+- **Chủ dự án đổi dải 0.1×–1× thành 0.5×–2×**, mặc định vẫn 1×. Tốc độ thường nay là hằng số riêng (`NORMAL_SPEED`), để đổi trần không làm bài học hay thí nghiệm tự chạy nhanh. Tab Thí nghiệm dùng chung đồng hồ nhưng không có thanh này, vẫn chạy 1×.
+- **Bước 0.25, có vạch nhỏ ở 1×.** Phím mũi tên và Home/End tới đúng 0.5, 1 và 2.
+- **2× hợp để xem lại, không hợp để xem lần đầu:** lời giải thích được viết vừa đủ đọc ở 1×, nên ở 2× hầu như bước nào cũng quá nhanh để đọc kịp. Thời lượng các cảnh giữ nguyên.

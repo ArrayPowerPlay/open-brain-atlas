@@ -1,5 +1,5 @@
 /**
- * End-to-end tests for the lesson scenes: playing, slow motion, dragging the timeline and moving between scenes.
+ * End-to-end tests for the lesson scenes: playing, changing the speed, dragging the timeline and moving between scenes.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { dopaminePredictionError, hebbianStdp, ltpLtd, lessonScenes, openChapters, phaseRange, synapse, type LessonScene } from '../../src/data/lessons/index.ts';
@@ -114,26 +114,51 @@ test('a scene plays by itself, stands still while paused, and starts over on req
   await reach(page, 0.3);
 });
 
-test('changing the speed while playing neither jumps nor restarts', async ({ page }) => {
+test('changing the speed while playing neither jumps nor restarts, and takes effect at once', async ({ page }) => {
   await page.goto('./#/lessons/action-potential');
+  // The scene starts with its first picture.
+  await reach(page, 0);
   await timeline(page).fill('10');
-  // Read the moment right before and right after the change, inside the page, so that no time is lost in between.
-  const [before, after] = await page.evaluate(() => {
-    const [time, rate] = document.querySelectorAll<HTMLInputElement>('input[type=range]');
-    const first = Number(time!.value);
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(rate, '0.1');
-    rate!.dispatchEvent(new Event('input', { bubbles: true }));
-    return [first, Number(time!.value)];
-  });
-  expect(before).toBeGreaterThanOrEqual(10);
-  expect(after).toBeCloseTo(before, 5);
-  await expect(speed(page)).toHaveAttribute('aria-valuetext', '0.1×');
+  for (const chosen of [0.5, 2]) {
+    // Read the moment right before and right after the change, inside the page, so that no time is lost in between.
+    const { before, after, played, passed } = await page.evaluate(async ({ rate, limit }) => {
+      const [time, slider] = document.querySelectorAll<HTMLInputElement>('input[type=range]');
+      /** Waits for the next frame and returns its time, the same one that the animation gets. */
+      const nextFrame = () => new Promise<number>(requestAnimationFrame);
+      await nextFrame();
+      const first = Number(time!.value);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(slider, String(rate));
+      slider!.dispatchEvent(new Event('input', { bubbles: true }));
+      const second = Number(time!.value);
+      let previous = await nextFrame();
+      const start = Number(time!.value);
+      let sum = 0;
+      while (sum < 2) {
+        const now = await nextFrame();
+        // Beyond the clock's limit, a frame counts as a hidden tab.
+        sum += Math.min((now - previous) / 1000, limit);
+        previous = now;
+      }
+      return { before: first, after: second, played: Number(time!.value) - start, passed: sum };
+    }, { rate: chosen, limit: MAX_FRAME_SECONDS });
+    expect(before).toBeGreaterThanOrEqual(10);
+    expect(after).toBeCloseTo(before, 5);
+    await expect(speed(page)).toHaveAttribute('aria-valuetext', `${chosen}×`);
+    expect(played / passed / chosen, `pace at ${chosen}×`).toBeGreaterThan(0.95);
+    expect(played / passed / chosen, `pace at ${chosen}×`).toBeLessThan(1.05);
+  }
+});
 
-  const slowStart = await now(page);
-  await page.waitForTimeout(1500);
-  const slowAdvance = (await now(page)) - slowStart;
-  expect(slowAdvance).toBeGreaterThan(0.02);
-  expect(slowAdvance).toBeLessThan(0.8);
+test('the keyboard reaches half, normal and double speed exactly', async ({ page }) => {
+  await page.goto(FIRST);
+  await expect(speed(page)).toHaveValue('1');
+  await speed(page).focus();
+  for (const [key, value] of [['Home', '0.5'], ['ArrowRight', '0.75'], ['ArrowRight', '1'], ['ArrowUp', '1.25'], ['End', '2'],
+    ['ArrowRight', '2'], ['ArrowLeft', '1.75'], ['ArrowLeft', '1.5'], ['ArrowDown', '1.25'], ['ArrowLeft', '1']] as const) {
+    await page.keyboard.press(key);
+    await expect(speed(page)).toHaveValue(value);
+    await expect(speed(page)).toHaveAttribute('aria-valuetext', `${value}×`);
+  }
 });
 
 test('a slow device shows fewer frames, but the scene still takes its normal time', async ({ page }) => {
@@ -677,6 +702,10 @@ for (const viewport of FIRST_SCREENS) {
       await page.goto(FIRST);
       await expect(page.getByText('Speed', { exact: true })).toBeVisible();
       const [time, rate] = [(await timeline(page).boundingBox())!, (await speed(page).boundingBox())!];
+      // The longest value takes no more room than the shortest: nothing moves under the finger.
+      await speed(page).fill('1.25');
+      await expect(page.getByText('1.25×', { exact: true })).toBeVisible();
+      expect([await timeline(page).boundingBox(), await speed(page).boundingBox()]).toEqual([time, rate]);
       const stacked = rate.y >= time.y + time.height;
       // Side by side, the name and value of the speed stand between them.
       expect(stacked || rate.x - (time.x + time.width) > 80).toBe(true);

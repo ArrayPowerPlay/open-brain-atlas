@@ -130,7 +130,7 @@ test('the same moment gives the same picture, however it was reached', async ({ 
   await goTo(page, moment);
   const first = await stage(page).screenshot();
   await goTo(page, NEXT);
-  await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
+  await page.getByRole('slider', { name: 'Speed' }).fill('2');
   await goTo(page, moment);
   expect(await largestDifference(page, first, await stage(page).screenshot())).toBeLessThanOrEqual(3);
 });

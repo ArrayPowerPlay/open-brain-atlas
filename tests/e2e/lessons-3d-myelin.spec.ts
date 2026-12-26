@@ -86,7 +86,7 @@ test('during the race the signal with myelin arrives first, and the same moment 
   const first = await stage(page).screenshot();
   await goTo(page, phaseRange(myelin, 'race').end - 0.05);
   expect(await arrivals()).toEqual(['arrivedBare', 'arrivedWrapped']);
-  await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
+  await page.getByRole('slider', { name: 'Speed' }).fill('2');
   await goTo(page, RACE_LAUNCH + 3);
   expect(await largestDifference(page, first, await stage(page).screenshot())).toBeLessThanOrEqual(3);
 });

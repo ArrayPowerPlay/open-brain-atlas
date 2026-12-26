@@ -7,7 +7,7 @@ import { IconButton } from '../../../components/IconButton.tsx';
 import { PauseIcon, PlayIcon, RestartIcon } from '../../../components/icons.tsx';
 import { phaseIndexAt, phaseRange, type LessonScene } from '../../../data/lessons/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
-import { MAX_SPEED, MIN_SPEED, type Clock } from '../clock/clock.ts';
+import { MAX_SPEED, MIN_SPEED, NORMAL_SPEED, type Clock } from '../clock/clock.ts';
 import { useClockValue } from '../clock/useClockValue.ts';
 import styles from './Controls.module.css';
 
@@ -17,6 +17,12 @@ interface ControlsProps {
   /** Called with a newly chosen speed, so that the next scene can start with it. */
   onSpeedChange: (speed: number) => void;
 }
+
+/** Step of the speed slider. Normal speed is a whole number of steps from each end, so it is easy to hit. */
+const SPEED_STEP = 0.25;
+
+/** Returns where a speed lies on its slider: 0 at the slow end, 1 at the fast end. */
+const speedShare = (speed: number) => (speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED);
 
 /** Returns a share as a CSS length for the filled part of a slider. */
 const percent = (share: number) => `${share * 100}%`;
@@ -68,7 +74,7 @@ function Timeline({ clock, scene }: Pick<ControlsProps, 'clock' | 'scene'>) {
   );
 }
 
-/** Slider from slow motion to normal speed. It acts at once, also while the scene plays. */
+/** Slider from half to double speed, with a mark at normal speed. It acts at once, also while the scene plays. */
 function SpeedSlider({ clock, onSpeedChange }: Pick<ControlsProps, 'clock' | 'onSpeedChange'>) {
   const { t } = useI18n();
   const speed = useClockValue(clock, (current) => current.getSpeed());
@@ -79,21 +85,26 @@ function SpeedSlider({ clock, onSpeedChange }: Pick<ControlsProps, 'clock' | 'on
       <span className={styles.limit} aria-hidden="true">
         {MIN_SPEED}×
       </span>
-      <input
-        type="range"
-        className={styles.slider}
-        min={MIN_SPEED}
-        max={MAX_SPEED}
-        step={0.1}
-        value={speed}
-        aria-label={t('lessons.speed')}
-        aria-valuetext={`${speed}×`}
-        style={{ ['--filled' as string]: percent((speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED)) }}
-        onChange={(event) => {
-          clock.setSpeed(event.currentTarget.valueAsNumber);
-          onSpeedChange(clock.getSpeed());
-        }}
-      />
+      <span className={styles.speedTrack}>
+        <input
+          type="range"
+          className={styles.slider}
+          min={MIN_SPEED}
+          max={MAX_SPEED}
+          step={SPEED_STEP}
+          value={speed}
+          aria-label={t('lessons.speed')}
+          aria-valuetext={`${speed}×`}
+          style={{ ['--filled' as string]: percent(speedShare(speed)) }}
+          onChange={(event) => {
+            clock.setSpeed(event.currentTarget.valueAsNumber);
+            onSpeedChange(clock.getSpeed());
+          }}
+        />
+        <span className={styles.marks} aria-hidden="true">
+          <span style={{ left: percent(speedShare(NORMAL_SPEED)) }} />
+        </span>
+      </span>
       <span className={styles.limit} aria-hidden="true">
         {MAX_SPEED}×
       </span>

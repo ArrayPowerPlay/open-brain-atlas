@@ -148,11 +148,11 @@ test('Continue learning resumes an unfinished scene, and Next/Previous keep focu
   expect(Number(await timeline(page).inputValue())).toBeGreaterThanOrEqual(midTime - 0.5);
 
   // Move to previous scene: speed stays, focus lands on the new scene title.
-  await speed(page).fill('0.4');
+  await speed(page).fill('1.75');
   await page.getByRole('link', { name: /^Previous/ }).click();
   await expect(page).toHaveURL(new RegExp(`#/lessons/${first!.id}$`));
   await expect(page.getByRole('heading', { level: 1, name: first!.title.en })).toBeFocused();
-  await expect(speed(page)).toHaveValue('0.4');
+  await expect(speed(page)).toHaveValue('1.75');
 });
 
 test('suggests missed brain regions after the chapters and only links genuinely related lessons', async ({ page }) => {

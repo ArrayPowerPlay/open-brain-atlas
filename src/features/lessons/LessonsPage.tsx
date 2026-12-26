@@ -8,7 +8,7 @@ import { hasChapterCheck, questionsForChapter } from '../../data/lessons/questio
 import { useI18n } from '../../i18n/index.ts';
 import { navigate, useRoute } from '../../router/useRoute.ts';
 import { ChapterCheckPage } from './check/ChapterCheckPage.tsx';
-import { MAX_SPEED } from './clock/clock.ts';
+import { NORMAL_SPEED } from './clock/clock.ts';
 import { Overview } from './overview/Overview.tsx';
 import { ScenePage } from './scene-page/ScenePage.tsx';
 
@@ -26,7 +26,7 @@ export default function LessonsPage() {
   const checkIndex = requestedCheck ? openChapters.findIndex((chapter) => chapter.id === requestedCheck) : -1;
   const checkChapter = checkIndex >= 0 && requestedCheck && hasChapterCheck(requestedCheck) ? openChapters[checkIndex] : undefined;
   const shown = place?.scene.id ?? (checkChapter ? `check:${checkChapter.id}` : undefined);
-  const [speed, setSpeed] = useState(MAX_SPEED);
+  const [speed, setSpeed] = useState(NORMAL_SPEED);
   const page = useRef<HTMLDivElement>(null);
   const previous = useRef(shown);
   usePageTitle(

@@ -4,9 +4,11 @@
  * It knows nothing about React or about what is drawn.
  */
 
-/** Speeds the visitor can choose. 1 is the normal speed. */
-export const MIN_SPEED = 0.1;
-export const MAX_SPEED = 1;
+/** Speeds the visitor can choose, from the slowest to the fastest. */
+export const MIN_SPEED = 0.5;
+export const MAX_SPEED = 2;
+/** The speed a clock has unless another one is asked for: one second of the animation takes one second. */
+export const NORMAL_SPEED = 1;
 
 /**
  * Longest step of one frame. After a hidden tab the animation continues instead of leaping ahead.
@@ -56,11 +58,11 @@ const browserFrames: FrameScheduler = {
 
 /** Limits a speed to the allowed range. Anything that is not a number means normal speed. */
 export function clampSpeed(speed: number): number {
-  return Number.isNaN(speed) ? MAX_SPEED : Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed));
+  return Number.isNaN(speed) ? NORMAL_SPEED : Math.min(MAX_SPEED, Math.max(MIN_SPEED, speed));
 }
 
 /** Creates a paused clock at time zero. */
-export function createClock({ duration, speed = MAX_SPEED, loop = false, scheduler = browserFrames }: ClockOptions): Clock {
+export function createClock({ duration, speed = NORMAL_SPEED, loop = false, scheduler = browserFrames }: ClockOptions): Clock {
   const listeners = new Set<() => void>();
   let time = 0;
   let currentSpeed = clampSpeed(speed);

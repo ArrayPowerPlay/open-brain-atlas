@@ -179,7 +179,7 @@ test('the same moment gives the same picture, however it was reached', async ({ 
   const first = { picture: await picture(), graph: await graph() };
   await goTo(page, 31);
   expect(await graph()).not.toBe(first.graph);
-  await page.getByRole('slider', { name: 'Speed' }).fill('0.1');
+  await page.getByRole('slider', { name: 'Speed' }).fill('2');
   await goTo(page, moment);
   expect(await graph()).toBe(first.graph);
   expect(await largestDifference(page, first.picture, await picture())).toBeLessThanOrEqual(3);

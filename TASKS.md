@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
-1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Đã lên web (3f03307), Actions xanh, đã mở cả 25 bài trên web thật ở ba kiểu xem. Việc còn lại: nhờ chủ dự án xem chuyển động bàn tay. Từ khó: đã thêm 15 từ (26/12), tổng 39.
+1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Đã lên web (3f03307), Actions xanh, đã mở cả 25 bài trên web thật ở ba kiểu xem. Chủ dự án đã duyệt bàn tay, bố cục bài đọc và từ khó (26/12). Không còn việc bắt buộc. Từ khó: đã thêm 15 từ (26/12), tổng 39.
 2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
 3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 
@@ -288,3 +288,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 25/12 22:35: Đủ 25 bài đọc đã lên web, Actions xanh. Đã mở từng bài trên web thật (máy tính tiếng Việt, điện thoại Việt và Anh): đủ mục, không tràn ngang, không lỗi.
 - 26/12 12:56: Theo ý chủ dự án: bài đọc rộng bằng khung hình, mục lục nằm dưới cột lời giải thích, bỏ mẹo tìm điểm mù, vẽ lại ngón út của bàn tay cầm cốc. Thêm nghĩa cho 15 từ khó (tổng 39).
 - 26/12 13:19: Ba thay đổi trên đã lên web (c058387), Actions xanh. Đã mở web thật xem bố cục bài đọc, bàn tay cầm cốc và nghĩa của ba từ mới: đúng, không lỗi. Chờ chủ dự án xem chuyển động bàn tay.
+- 26/12: Chủ dự án duyệt bàn tay cầm cốc, bố cục bài đọc và từ khó. Hết việc trong danh sách.

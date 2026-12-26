@@ -55,8 +55,8 @@ for (const locale of ['en-US', 'vi-VN'] as const) {
         const panel = page.getByRole('complementary');
         await panel.getByRole('button', { name: /^(Learn more|Tìm hiểu thêm)$/ }).click();
         await page.evaluate(() => document.fonts.ready);
-        // The sheet grows for the longer text.
-        await panel.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)));
+        // The sheet grows for the longer text. Counted, not awaited: an animation that another one replaces never finishes.
+        await expect.poll(() => panel.evaluate((element) => element.getAnimations({ subtree: true }).filter(({ playState }) => playState !== 'finished').length)).toBe(0);
         await expect(panel.locator('button[popovertarget]')).toHaveCount(0);
         const before = await linesOf(page);
         letIn();

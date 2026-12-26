@@ -108,7 +108,7 @@ test('the graph shows the same order as the neurons, and the point below the spi
       expect(Math.sign(graph.receiver.x - graph.sender.x)).toBe(Math.sign(gap));
       expect(graph.dot.x).toBeCloseTo(graph.receiver.x, 1);
       expect(Math.sign(graph.zero - graph.dot.y)).toBe(Math.sign(change(gap)));
-      expect(graph.reading).toBe(`${gap > 0 ? labels.senderFirst.en : labels.receiverFirst.en} ${Math.abs(Math.round(gap))} ms`);
+      expect(graph.reading).toBe(`${gap > 0 ? labels.senderFirst.en : labels.receiverFirst.en} ${Math.abs(Math.round(gap))}\u00a0ms`);
     }
   }
   expect((await readGraph(page)).opposite).toBe(1);

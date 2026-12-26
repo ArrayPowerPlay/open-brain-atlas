@@ -477,7 +477,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 
 - **Khuôn chung theo bài mẫu `sleep`** (650–870 chữ mỗi ngôn ngữ, bốn hoặc năm mục): mở bằng chuyện người đọc thấy hay làm được, có ít nhất một thí nghiệm cụ thể, kết bằng điều khoa học còn chưa chắc.
 - **Mỗi bài qua hai agent:** người viết mở nguồn rồi mới viết và ghi bảng ý → nguồn → câu gốc; người soát tự đối chiếu lại rồi sửa thẳng vào bài. Bài gốc nào chỉ đọc được tóm tắt thì chỉ viết điều tóm tắt nói, và `docs/link-check.md` ghi rõ.
-- **Mẹo tìm điểm mù dùng hai dấu cách nhau 10 cm**, không theo 6–8 inch của trang nguồn: điểm mù nằm lệch khoảng 16°, nên ở khoảng cách đó chấm biến mất khi giấy cách mắt chừng 35 cm, vừa tầm tay của mọi người.
 - **Số synapse ức chế lấy từ một bài đếm trực tiếp** (hồi hải mã chuột cống) thay cho con số của một giáo trình, vì con số ấy dễ bị hiểu là của cả neuron.
 - **Mọi bài học đều có bài đọc**, có unit test giữ. Test "bài học không có bài đọc" nay dùng một bài học giả, vì không còn bài thật nào thiếu. E2E mở một bài ở mỗi chương thay vì cả 25, vì vẽ đủ 25 cảnh 3D bằng phần mềm quá lâu.
 - **Tế bào hình sao dọn phần lớn glutamate** (theo hai bài tổng quan), khác với một trang giáo trình; bài `glia` bỏ trang đó khỏi nguồn. Cảnh `glia` có thêm nguồn đếm tế bào năm 2016 cho ý "xấp xỉ số neuron".
+
+## Bố cục bài đọc theo ý chủ dự án (2026-12-26)
+
+- **Bài đọc rộng bằng khung hình, mục lục "Trong bài này" nằm dưới cột lời giải thích.** Hai cột dùng chung biến `--side-column` với khung hình nên luôn thẳng hàng. Dòng chữ vì thế dài hơn mức 75 ký tự thường khuyên (khoảng 90–100 ký tự trên màn hình rộng); đây là lựa chọn của chủ dự án. Phần "Đã đơn giản hoá" và "Đọc thêm" chia cột theo cùng đường đó.
+- **Mục lục hiện từ bề rộng 60rem** thay vì 72rem, vì nay nó có sẵn chỗ dưới cột giải thích.
+- **Bỏ mẹo tìm điểm mù khỏi bài `vision`** cùng hai nguồn chỉ dùng cho nó: chủ dự án thấy không ai rảnh vẽ giấy để thử. Bài mở đầu bằng mục "Chỉ rõ ở chính giữa".

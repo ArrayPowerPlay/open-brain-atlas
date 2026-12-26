@@ -1,9 +1,7 @@
-/* Styles for ArticleSection: one calm column of text, with a list of its parts beside it on wide screens. */
+/* Styles for ArticleSection: a column of text as wide as the picture above it. On wide screens a list of its parts
+   stands beside it, below the explanation of the picture. */
 
 .article {
-  /* About 65 characters a line at the size of the text. */
-  --reading-width: 38rem;
-
   margin-top: var(--space-8);
 }
 
@@ -18,7 +16,6 @@
 }
 
 .text {
-  max-width: var(--reading-width);
   font-size: var(--text-lg);
   line-height: 1.75;
 }
@@ -130,11 +127,15 @@
   display: none;
 }
 
-@media (width >= 72rem) {
+@media (width >= 60rem) and (height > 500px) {
+  /* The same columns as in ../player/ScenePlayer.module.css. */
   .columns {
     display: grid;
-    grid-template-columns: minmax(0, var(--reading-width)) minmax(0, 15rem);
-    gap: var(--space-8);
+    grid-template-columns: minmax(0, 1fr) var(--side-column);
+  }
+
+  .text {
+    padding-right: var(--space-6);
   }
 
   .contents {

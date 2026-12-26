@@ -659,11 +659,9 @@ BrainFacts về mạng thần kinh và UTHealth 1.13: đã ghi ở mục bài đ
 
 | Nguồn | URL | Phần đã đọc | Dùng cho mục |
 |---|---|---|---|
-| ĐH Washington, thí nghiệm về mắt | <https://faculty.washington.edu/chudler/chvision.html> | Phần về điểm mù | Lỗ hổng trong tầm nhìn |
-| BrainFacts, thị giác | <https://www.brainfacts.org/thinking-sensing-and-behaving/vision/2020/a-look-inside-vision-013120> | Gần trọn bài | Lỗ hổng, chỉ rõ ở giữa |
-| UTHealth 2.14 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter14.html> | Các đoạn về điểm mù, hố trung tâm, tế bào nón | Lỗ hổng, chỉ rõ ở giữa |
+| BrainFacts, thị giác | <https://www.brainfacts.org/thinking-sensing-and-behaving/vision/2020/a-look-inside-vision-013120> | Gần trọn bài | Chỉ rõ ở giữa |
+| UTHealth 2.14 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter14.html> | Các đoạn về điểm mù, hố trung tâm, tế bào nón | Chỉ rõ ở giữa |
 | UTHealth 2.15 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html> | Các đoạn về bản đồ thị giác trên vỏ não | Chỉ rõ ở giữa |
-| Ling và cộng sự 2021 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8568268/> | Tóm tắt, mở đầu và các đoạn về vị trí điểm mù | Lỗ hổng trong tầm nhìn |
 | Hubel 1981, bài diễn thuyết Nobel | <https://www.nobelprize.org/prizes/medicine/1981/hubel/lecture/> | Đoạn kể về phát hiện nhờ tấm kính | Mép tấm kính |
 | Scientific American, Hubel và Wiesel | <https://www.scientificamerican.com/article/how-1-scientist-cracked-the-brains-visual-code/> | Phần kể về phát hiện năm 1958 và chú thích hình | Mép tấm kính |
 | Whitwell và cộng sự 2014 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC4259122/> | Tóm tắt, mở đầu, các đoạn về tổn thương và bài thử với thẻ | Bàn tay biết, điều chưa chắc |

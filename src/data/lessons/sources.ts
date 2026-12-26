@@ -576,16 +576,6 @@ export const REJECTION_AND_PAIN = article(
 
 /* Articles: vision */
 export const UTH_EYE = uthealth('Visual Processing: Eye and Retina', '14', 2);
-export const BLIND_SPOT_TEST: SourceLink = {
-  title: 'Neuroscience for Kids: Vision Experiments',
-  publisher: 'University of Washington (Eric Chudler)',
-  url: 'https://faculty.washington.edu/chudler/chvision.html',
-};
-export const BLIND_SPOT_PLACE = article(
-  'Did you see it? A Python tool for psychophysical assessment of the human blind spot',
-  'PLOS ONE (Ling et al., 2021)',
-  8568268,
-);
 export const HUBEL_NOBEL: SourceLink = {
   title: 'Evolution of Ideas on the Primary Visual Cortex, 1955–1978: A Biased Historical Account',
   publisher: 'Nobel Lecture (David Hubel, 1981), NobelPrize.org',

@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 25/12/2026, phiên sau làm từ đây)
-1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Đã lên web (3f03307), Actions xanh, đã mở cả 25 bài trên web thật ở ba kiểu xem. Việc còn lại: nhờ chủ dự án thử mẹo điểm mù (bài `vision`) và xem chuyển động bàn tay. Gợi ý chưa làm: thêm từ khó (sợi trục, sợi nhánh, thụ thể, dopamine, GABA, glutamate, myelin...).
+1. Mục 16 (Bản 3): đủ 25 bài đọc, đã soát khoa học. Đã lên web (3f03307), Actions xanh, đã mở cả 25 bài trên web thật ở ba kiểu xem. Việc còn lại: nhờ chủ dự án xem chuyển động bàn tay. Gợi ý chưa làm: thêm từ khó (sợi trục, sợi nhánh, thụ thể, dopamine, GABA, glutamate, myelin...).
 2. Bản não nhẹ cho điện thoại (217bdb0) đã lên web, Actions xanh, đã mở web thật xem Não 3D và Quiz ở cỡ điện thoại: đúng bản nhẹ, không lỗi.
 3. (xong) Ghi nhớ mức chất lượng đã đo trong một ngày, để máy yếu không phải chậm vài giây đầu mỗi lần mở Não 3D.
 

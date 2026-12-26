@@ -1,7 +1,7 @@
 /**
  * End-to-end tests for reading: the article below a lesson, and difficult words that show their meaning when pressed.
  */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { chapters, lessonScenes, phaseRange, touchPain, vision } from '../../src/data/lessons/index.ts';
 import { loadArticle } from '../../src/data/lessons/articles/index.ts';
 import { LANGUAGE_STORAGE_KEY } from '../../src/i18n/index.ts';
@@ -67,7 +67,7 @@ test('going from lesson to lesson shows the article of each', async ({ page }) =
   }
 });
 
-test('the article keeps lines short, text large and the page inside the screen', async ({ page }) => {
+test('the article keeps lines readable, text large and the page inside the screen', async ({ page }) => {
   for (const language of ['en', 'vi']) {
     await page.addInitScript(([key, value]) => localStorage.setItem(key!, value!), [LANGUAGE_STORAGE_KEY, language]);
     await page.goto('./#/lessons/sleep');
@@ -83,9 +83,36 @@ test('the article keeps lines short, text large and the page inside the screen',
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
-    expect(measured.perLine).toBeLessThanOrEqual(76);
+    // The owner wants the text as wide as the picture, so the lines are longer than the usual 75 characters.
+    expect(measured.perLine).toBeLessThanOrEqual(110);
     expect(measured.size).toBeGreaterThanOrEqual(17);
     expect(measured.overflow).toBe(0);
+  }
+});
+
+test('the article stands below the picture, and the list of its parts below the explanation', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones have one column.');
+  await page.goto('./#/lessons/sleep');
+  await expect(article(page).getByRole('heading', { level: 3 })).toHaveCount(5);
+  const picture = page.locator('main article canvas').first();
+  await expect(picture).toBeVisible();
+  const list = page.getByRole('navigation', { name: 'In this article' });
+  /** The left and right edge of something on the page. */
+  const edges = async (of: Locator) => {
+    const { x, width } = (await of.boundingBox())!;
+    return { left: x, right: x + width };
+  };
+  for (const width of [960, 1280, 1920]) {
+    // Low enough for the explanation to stand beside the picture.
+    await page.setViewportSize({ width, height: 800 });
+    await expect(async () => {
+      const [above, text, parts, whole] = await Promise.all([picture, article(page).locator('h3 ~ p').first(), list, article(page)].map(edges));
+      expect(text!.left, `${width}: left of the text`).toBeCloseTo(above!.left, 0);
+      expect(above!.right - text!.right, `${width}: right of the text`).toBeGreaterThanOrEqual(0);
+      expect(above!.right - text!.right, `${width}: right of the text`).toBeLessThanOrEqual(32);
+      expect(Math.abs(parts!.left - above!.right), `${width}: left of the list`).toBeLessThanOrEqual(2);
+      expect(parts!.right, `${width}: right of the list`).toBeCloseTo(whole!.right, 0);
+    }).toPass({ timeout: 10_000 });
   }
 });
 

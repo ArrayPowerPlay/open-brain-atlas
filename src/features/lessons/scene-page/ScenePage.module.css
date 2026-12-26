@@ -182,6 +182,18 @@
   }
 }
 
+/* In line with the columns of the article above, see ../article/ArticleSection.module.css. */
+@media (width >= 60rem) and (height > 500px) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr) var(--side-column);
+    column-gap: 0;
+  }
+
+  .notes > :first-child {
+    padding-right: var(--space-6);
+  }
+}
+
 @media (width >= 44rem) and (height >= 54rem) {
   .page {
     row-gap: var(--space-4);

@@ -3,34 +3,13 @@
  * docs/link-check.md tells how much of each page.
  */
 import {
-  BF_VISION, BINDING_UNSOLVED, BLIND_SPOT_PLACE, BLIND_SPOT_TEST, FEATURE_BINDING, HUBEL_NOBEL, HUBEL_WIESEL_STORY,
+  BF_VISION, BINDING_UNSOLVED, FEATURE_BINDING, HUBEL_NOBEL, HUBEL_WIESEL_STORY,
   PATIENT_DF, UTH_EYE, UTH_VISUAL_PROCESSING, VISUAL_STREAMS,
 } from '../sources.ts';
 import type { LessonArticle } from './schema.ts';
 
 export const article: LessonArticle = {
   sections: [
-    {
-      id: 'blind-spot',
-      title: { en: 'Find the hole in your view', vi: 'Tìm lỗ hổng trong tầm nhìn' },
-      blocks: [
-        {
-          kind: 'paragraph',
-          text: {
-            en: 'On a sheet of paper, draw a small dot on the left and a small cross about 10 centimetres to its right. Close your right eye, hold the paper straight in front of you at arm’s length and keep your left eye on the cross. Now bring the paper slowly closer. Somewhere around 35 centimetres from your eye, the dot vanishes. Closer still, it comes back.',
-            vi: 'Bạn lấy một tờ giấy, vẽ một chấm tròn nhỏ bên trái và một dấu cộng nhỏ cách đó khoảng 10 xentimét về bên phải. Nhắm mắt phải, duỗi tay cầm tờ giấy thẳng trước mặt, mắt trái nhìn yên vào dấu cộng. Giờ từ từ đưa giấy lại gần. Khi giấy cách mắt chừng 35 xentimét, chấm tròn biến mất. Đưa gần thêm nữa, chấm lại hiện ra.',
-          },
-        },
-        {
-          kind: 'paragraph',
-          text: {
-            en: 'You have found your blind spot. It is the place where the optic nerve leaves the eye, and there are no light-sensing cells there. The hole is there all the time, yet you never see a black patch. Your other eye covers the gap, and with one eye closed, the brain fills it in to match the surroundings.',
-            vi: 'Đó là điểm mù của bạn, chỗ dây thần kinh thị giác đi ra khỏi mắt nên không có tế bào cảm nhận ánh sáng. Lỗ hổng này lúc nào cũng có, vậy mà bạn chẳng bao giờ thấy mảng đen nào. Mắt bên kia bù vào chỗ thiếu; còn khi nhắm một mắt, não tự lấp cho giống xung quanh.',
-          },
-        },
-      ],
-      sources: [BLIND_SPOT_TEST, BLIND_SPOT_PLACE, BF_VISION, UTH_EYE],
-    },
     {
       id: 'sharp-centre',
       title: { en: 'Sharp only in the middle', vi: 'Chỉ rõ ở chính giữa' },

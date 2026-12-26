@@ -31,6 +31,8 @@
   --page-width: 68rem;
   --page-gutter: 1.25rem;
   --measure: 42rem;
+  /* The column beside the picture of a lesson: its explanation, and below it the list of the parts of the article. */
+  --side-column: clamp(15rem, 34%, 20rem);
   --tap-target: 2.75rem;
   --header-height: 3.5rem;
   --tabbar-height: calc(3.75rem + env(safe-area-inset-bottom));

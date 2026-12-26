@@ -541,3 +541,17 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - Không gạch ở: quiz (có thể lộ đáp án), tiêu đề, nút, link, danh sách Tài liệu, câu "Thử xem", và phần so sánh hai tình huống (gần như toàn tên vùng).
 - Bấm từ khó trong lời kể của thí nghiệm thì thí nghiệm tạm dừng, để chữ không đổi khi đang đọc.
 - Hai ngôn ngữ phải gạch cùng một từ. Vì vậy 8 câu tiếng Việt và 2 câu tiếng Anh ở Thí nghiệm được viết rõ hơn (ví dụ "sợi" thành "sợi trục", "xung" thành "xung điện"). Bốn câu ở Lịch sử và Não 3D giữ nguyên văn, từ bị lệch ở đó không được gạch.
+
+## Dùng thử cả web, và Safari, Firefox (2026-12-27)
+
+- **Nút Back đưa về đúng chỗ đang đọc.** Chỗ cuộn, bước và tốc độ bài học, bộ lọc, bảng vùng não và câu hỏi cuối chương được nhớ theo từng lượt xem, trong bộ nhớ và `history.state` (tối đa 30 lượt), không dùng `sessionStorage`. Tải lại trang thì chỉ giữ chỗ cuộn; link thường vẫn mở ở đầu trang với tốc độ mặc định.
+- **Chữ của 20 vùng nằm trong gói chính.** Gói nặng thêm khoảng 6 kB sau khi nén, đổi lại trên mạng chậm đọc được bảng vùng não sớm hơn khoảng 3 lần. Dấu từ khó và danh sách đọc thêm tới sau.
+- **`src/features/brain/panel/wordPlaces.json` là file sinh tự động**, giữ chỗ xuống dòng để chữ không nhảy khi từ khó hiện ra. Sửa chữ của vùng não hoặc từ điển thì chạy `npx vitest run src/features/brain/panel -u`, rồi chạy lại một lần.
+- **Mọi địa chỉ sai đều có một câu báo** và mở trang gần nhất. Vùng não sai vẫn có câu riêng.
+- **Đổi thông số thí nghiệm thì rút lời giải thích cũ ngay**, vì hình đã khác. Ngoại lệ: câu "vừa xuất phát", và câu về vòng tín hiệu đang chạy ở "Tự nối mạng neuron".
+- **Số và đơn vị nối bằng dấu cách không ngắt** (`\u00a0`), `tests/unit/content/units.test.ts` giữ quy tắc này.
+- **Tìm vùng não:** nhiều vùng cùng có từ đó trong câu tóm tắt thì câu ngắn nhất đứng trước. "Broca" chỉ là tên để tìm, dẫn tới vỏ não trước trán, vì mô hình không có ranh giới riêng cho vùng này.
+- **Tốc độ sợi đau nhanh giữ hai số** (5–30 và 5–40 m/giây): mỗi bài đúng với nguồn của mình.
+- **Trong SVG dùng bộ lọc SVG**, không dùng `blur()` hay `drop-shadow()` của CSS, vì nhân của Safari bỏ qua chúng.
+- **Khung 3D lấp chỗ chứa bằng `position: absolute; inset: 0`**, không dùng `height: 100%`, vì Safari tính chiều cao trước khi giới hạn và nút bị che. Phần tử chứa nó phải có `position`.
+- **GitHub Actions vẫn chỉ chạy Chromium.** Hai trong bốn lỗi của WebKit không hiện ra ở Chromium, nên trước khi đổi khung hình bài học nên chạy `other-browsers.spec.ts` bằng WebKit trên máy.

@@ -1,13 +1,14 @@
 /* Styles for Inset: a sheet of frosted glass in the upper right corner of the picture. */
 
 .inset {
+  --edge: var(--space-3);
+
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
   width: calc(30% - var(--space-4));
   /* A phone on its side has a low stage. The drawing then gets smaller inside the sheet. */
   max-height: calc(100% - 2 * var(--space-2));
-  padding: var(--space-3);
   pointer-events: none;
 }
 
@@ -26,19 +27,21 @@
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
+/* Out of the flow: in it, Safari makes the sheet taller by twice the edge. */
 .inset svg {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: var(--edge);
+  width: calc(100% - 2 * var(--edge));
+  height: calc(100% - 2 * var(--edge));
 }
 
 .compact {
+  --edge: var(--space-1);
+
   top: var(--space-2);
   right: var(--space-2);
   /* Never so small that the words in it are hard to read. */
   width: max(36% - var(--space-2), 8.25rem);
-  padding: var(--space-1);
 }
 
 .compact::before {

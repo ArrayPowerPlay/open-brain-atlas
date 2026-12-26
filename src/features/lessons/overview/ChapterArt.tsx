@@ -17,6 +17,35 @@ function Art({ children }: { children: ReactNode }) {
   );
 }
 
+/** The area of an effect: more than the whole picture, because light spreads beyond the shape it comes from. */
+const EFFECT_AREA = { filterUnits: 'userSpaceOnUse', x: -40, y: -40, width: 528, height: 416 } as const;
+
+/** Draws shapes out of focus. This is an SVG filter because Safari ignores the CSS function blur() inside a drawing. */
+function Blurred({ amount, children }: { amount: number; children: ReactNode }) {
+  const id = useId();
+  return (
+    <>
+      <filter id={id} {...EFFECT_AREA} colorInterpolationFilters="sRGB">
+        <feGaussianBlur stdDeviation={amount} />
+      </filter>
+      <g filter={`url(#${id})`}>{children}</g>
+    </>
+  );
+}
+
+/** Draws shapes made of glass, with a soft light around them. An SVG filter for the same reason as in `Blurred`. */
+function Shining({ children }: { children: ReactNode }) {
+  const id = useId();
+  return (
+    <>
+      <filter id={id} {...EFFECT_AREA} colorInterpolationFilters="sRGB">
+        <feDropShadow dx="0" dy="0" stdDeviation="5" className={styles.halo} />
+      </filter>
+      <g filter={`url(#${id})`} className={styles.shine}>{children}</g>
+    </>
+  );
+}
+
 interface Cell {
   x: number;
   y: number;
@@ -30,7 +59,7 @@ interface Cell {
 export function Tubes({ strands, cells = [] }: { strands: readonly Strand[]; cells?: readonly Cell[] }) {
   const id = useId();
   return (
-    <g className={styles.shine}>
+    <Shining>
       <radialGradient id={id}>
         <stop offset="0" className={styles.bodyDark} />
         <stop offset="0.6" className={styles.bodyDark} />
@@ -48,7 +77,7 @@ export function Tubes({ strands, cells = [] }: { strands: readonly Strand[]; cel
           <circle cx={x + radius * 0.1} cy={y - radius * 0.1} r={radius * 0.14} className={styles.nucleolus} />
         </g>
       ))}
-    </g>
+    </Shining>
   );
 }
 
@@ -71,7 +100,9 @@ function Distance({ strands }: { strands: readonly Strand[] }) {
   return (
     <>
       <g className={styles.distant}>
-        {strands.map(({ d, width }) => <path key={d} d={d} className={styles.edge} strokeWidth={width} />)}
+        <Blurred amount={4}>
+          {strands.map(({ d, width }) => <path key={d} d={d} className={styles.edge} strokeWidth={width} />)}
+        </Blurred>
       </g>
       {DUST.map(([x, y, radius]) => <circle key={x} cx={x} cy={y} r={radius} className={styles.dust} />)}
     </>
@@ -224,16 +255,16 @@ function Brain({ below = [] }: { below?: readonly Strand[] }) {
         { name: 'cerebellum', shape: CEREBELLUM, grooves: LEAVES.join('') },
         { name: 'brain', shape: BRAIN, grooves: FOLDS.join('') },
       ].map(({ name, shape, grooves }) => (
-        <g key={name} className={styles.shine}>
+        <Shining key={name}>
           <path d={shape} fill={`url(#${id})`} />
           {/* Light gathers along the rim and beside the grooves, as on glass. */}
           <g clipPath={`url(#${id}-${name})`}>
-            <path d={shape} className={styles.rimLight} />
-            <path d={grooves} className={styles.grooveLight} />
+            <Blurred amount={6}><path d={shape} className={styles.rimLight} /></Blurred>
+            <Blurred amount={2.5}><path d={grooves} className={styles.grooveLight} /></Blurred>
             <path d={grooves} className={styles.fold} />
           </g>
           <path d={shape} className={styles.outline} />
-        </g>
+        </Shining>
       ))}
     </>
   );

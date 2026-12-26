@@ -24,8 +24,9 @@
 }
 
 /* Soft light around everything made of glass. */
-.shine {
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--glow-primary) 45%, transparent));
+.halo {
+  flood-color: var(--glow-primary);
+  flood-opacity: 0.45;
 }
 
 .edge {
@@ -41,7 +42,6 @@
 }
 
 .distant {
-  filter: blur(4px);
   opacity: 0.2;
 }
 
@@ -71,14 +71,12 @@
 }
 
 .rimLight {
-  filter: blur(6px);
   stroke: var(--glass-rim);
   stroke-width: 16px;
   opacity: 0.55;
 }
 
 .grooveLight {
-  filter: blur(2.5px);
   stroke: var(--glass-rim);
   stroke-width: 7px;
   opacity: 0.3;

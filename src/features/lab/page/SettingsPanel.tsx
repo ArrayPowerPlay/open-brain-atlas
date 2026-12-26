@@ -4,7 +4,7 @@
 import { useId, useState, useSyncExternalStore } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
-import { CheckIcon, PauseIcon, PlayIcon, RestartIcon, ShareIcon } from '../../../components/icons.tsx';
+import { CheckIcon, ChevronIcon, PauseIcon, PlayIcon, RestartIcon, ShareIcon } from '../../../components/icons.tsx';
 import type { LabExperiment, LabParam, LabSettings } from '../../../data/lab/index.ts';
 import { countLinks } from '../../../data/lab/links.ts';
 import { formatMessage, useI18n } from '../../../i18n/index.ts';
@@ -54,14 +54,17 @@ function Control({ param, value, onChange }: ControlProps) {
     return (
       <div className={styles.menu}>
         <label htmlFor={id}>{label}</label>
-        <select id={id} value={value} onChange={(event) => onChange(Number(event.currentTarget.value))}>
-          {param.groups.map((group, index) => {
-            const options = group.options.map((option) => (
-              <option key={option.value} value={option.value}>{pick(option.label)}</option>
-            ));
-            return group.label ? <optgroup key={index} label={pick(group.label)}>{options}</optgroup> : options;
-          })}
-        </select>
+        <span>
+          <select id={id} value={value} onChange={(event) => onChange(Number(event.currentTarget.value))}>
+            {param.groups.map((group, index) => {
+              const options = group.options.map((option) => (
+                <option key={option.value} value={option.value}>{pick(option.label)}</option>
+              ));
+              return group.label ? <optgroup key={index} label={pick(group.label)}>{options}</optgroup> : options;
+            })}
+          </select>
+          <ChevronIcon />
+        </span>
       </div>
     );
   }

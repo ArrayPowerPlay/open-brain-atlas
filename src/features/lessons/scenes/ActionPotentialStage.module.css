@@ -1,9 +1,9 @@
 /* Styles for ActionPotentialStage. */
 
 .scene {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  /* Like the frame of the stage inside, see Stage3D.module.css. */
+  position: absolute;
+  inset: 0;
 }
 
 /* The names of both sides of the membrane, at the left edge of the picture. */

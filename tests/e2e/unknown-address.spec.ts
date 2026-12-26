@@ -47,6 +47,30 @@ for (const { locale, notice } of [
       expect(await page.getByText(notice).count()).toBe(0);
     });
 
+    // The home page shows the sentence in a place of its own, so another part of the site takes over on the way. It matters
+    // whether the page with the sentence was the first one, or opened after another.
+    for (const [start, unknown, next] of [
+      [undefined, '#/abc', '#/lab/stimulate'],
+      [undefined, '#/abc', '#/lessons/synapse'],
+      ['#/facts', '#/abc', '#/lab/stimulate'],
+      ['#/facts', '#/abc', '#/lessons/synapse'],
+      ['#/', '#/quiz/xyz', '#/'],
+    ] as const) {
+      test(`the sentence stays behind on the way ${start ?? 'in'} → ${unknown} → ${next}`, async ({ page }) => {
+        if (start) {
+          await page.goto(`./${start}`);
+          await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
+        }
+        // In an open page this only changes the part after the "#", like typing it in the address bar.
+        await page.goto(`./${unknown}`);
+        await expect(page.getByText(notice)).toBeVisible();
+        await page.goto(`./${next}`);
+        await expect(page).toHaveURL(new RegExp(`${next}$`));
+        await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
+        expect(await page.getByText(notice).count()).toBe(0);
+      });
+    }
+
     test('addresses that exist say nothing, also the old ones', async ({ page }) => {
       for (const address of ['#/', '#/neuron/action-potential', '#/lessons', '#/history/phineas-gage', '#/quiz']) {
         await page.goto(`./${address}`);

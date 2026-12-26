@@ -39,16 +39,16 @@ export function leaveUnknownAddress(closest: Route, text: NoticeText = 'site.unk
   window.clearTimeout(timer);
   timer = window.setTimeout(() => setNotice(undefined), NOTICE_TIME);
   setNotice({ address, text });
+  // It stays for good, once: the page that shows the notice may be gone before it hears of the next address.
+  window.addEventListener('hashchange', onAddressChange);
   replaceAddress(address);
 }
 
 /** Subscribes to the notice. */
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  window.addEventListener('hashchange', onAddressChange);
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener('hashchange', onAddressChange);
   };
 }
 

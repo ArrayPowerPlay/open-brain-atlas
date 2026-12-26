@@ -201,14 +201,16 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
 
   const next = useCallback(() => goOn(mode), [mode]);
   const total = roundLength(round);
-  const number = results.length + (chosen === null ? 1 : 0);
+  const answered = chosen !== null;
+  const number = results.length + (answered ? 0 : 1);
   const shownNumber = useRef(number);
   // Tied to the number, so the next question starts covered. Not saved: after a reload the visitor may try again.
   const [revealedNumber, setRevealedNumber] = useState<number | null>(null);
   const onReveal = useCallback(() => setRevealedNumber(number), [number]);
-  const questionProps = { question, chosen, onAnswer, revealed: chosen !== null || revealedNumber === number, onReveal };
+  const questionProps = { question, chosen, onAnswer, revealed: answered || revealedNumber === number, onReveal };
 
-  // Shows the next question from its beginning and tells screen readers about it.
+  // Shows the next question from its beginning and tells screen readers about it. An answer ends this: it can come before
+  // the next frame, and the second reset of `scrollToTop` would then cancel the scroll to the verdict.
   useEffect(() => {
     if (shownNumber.current === number) return;
     shownNumber.current = number;
@@ -218,12 +220,12 @@ function Playing({ mode, round }: { mode: QuizMode; round: Round }) {
     prompt.current?.parentElement?.scrollTo?.(0, 0);
     prompt.current?.focus({ preventScroll: true });
     return cancel;
-  }, [number]);
+  }, [number, answered]);
 
   return (
     <div
       className={Stage ? styles.staged : styles.page}
-      data-answered={chosen !== null}
+      data-answered={answered}
       data-answers-on-stage={mode.answersOnStage}
       data-large-stage={mode.largeStage}
       data-revealed={questionProps.revealed}

@@ -159,13 +159,23 @@ export async function skipToLastAnswer(page: Page, mode: string) {
 /** Returns the line that says right or wrong. */
 export const result = (page: Page) => verdict(page).locator('[data-correct]').first();
 
-/** Waits until neither the page nor a panel in it scrolls any more. */
+/**
+ * Waits until neither the page nor a panel in it scrolls any more: nothing moves for 300 ms and for 10 drawn frames. Time
+ * alone is not enough, because a busy machine can draw nothing for that long, and a smooth scroll starts with a frame.
+ */
 export async function waitForStillPage(page: Page) {
-  await page.waitForFunction(async () => {
+  await page.evaluate(async () => {
     /** Returns how far the page and all its parts are scrolled. */
     const read = () => window.scrollY + [...document.querySelectorAll('main *')].reduce((sum, { scrollTop }) => sum + scrollTop, 0);
-    const before = read();
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return read() === before;
+    let last = read();
+    let since = performance.now();
+    let frames = 0;
+    while (frames < 10 || performance.now() - since < 300) {
+      await new Promise(requestAnimationFrame);
+      const now = read();
+      frames = now === last ? frames + 1 : 0;
+      if (now !== last) since = performance.now();
+      last = now;
+    }
   });
 }

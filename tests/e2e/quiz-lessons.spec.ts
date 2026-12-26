@@ -148,6 +148,35 @@ for (const locale of ['en-US', 'vi-VN']) {
   });
 }
 
+test.describe('a low phone', () => {
+  test.use({ viewport: { width: 390, height: 664 } });
+
+  test('an answer given before the browser draws the new question still brings its verdict into view', async ({ page }) => {
+    await page.goto('./#/quiz/lessons');
+    let scrolled = 0;
+    for (let turn = 1; turn < ROUND_LENGTH; turn += 2) {
+      await answerLesson(page, true);
+      await waitForStillPage(page);
+      // On a slow device the next question can wait long for its first frame. Here both inputs come in between two frames.
+      await nextButton(page).evaluate(async (button: HTMLElement) => {
+        const question = document.querySelector('main h2')?.textContent;
+        button.click();
+        for (let step = 0; step < 100 && document.querySelector('main h2')?.textContent === question; step += 1) await Promise.resolve();
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+      });
+      await expect(verdict(page)).not.toBeEmpty();
+      await waitForStillPage(page);
+      const { id } = await lessonQuestion(page);
+      const [line, button] = [await result(page).boundingBox(), await nextButton(page).boundingBox()];
+      expect((line?.y ?? 0) + (line?.height ?? 0), id).toBeLessThanOrEqual(button?.y ?? 0);
+      if (await page.evaluate(() => window.scrollY > 0)) scrolled += 1;
+      if (turn + 1 < ROUND_LENGTH) await nextButton(page).click();
+    }
+    // Without a question that needs the scroll, this test would prove nothing.
+    expect(scrolled).toBeGreaterThan(0);
+  });
+});
+
 for (const locale of ['en-US', 'vi-VN']) {
   for (const height of [844, 664]) {
     test.describe(`a phone 390px wide and ${height}px high in ${locale}`, () => {

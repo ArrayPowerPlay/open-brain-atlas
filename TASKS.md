@@ -252,8 +252,23 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [x] Thêm thẻ Open Graph và Twitter vào `index.html`: tên web, câu giới thiệu, ảnh (địa chỉ tuyệt đối, khoảng 1200×630, nhẹ). Ảnh chụp từ mô hình não phát sáng của mình, không có chữ quá nhỏ
 - [x] Web dùng hash route nên mọi link hiện chung một ảnh và một câu; chấp nhận, không đổi cách làm link. Test thẻ có đủ và ảnh có thật; sau khi đăng thì mở ảnh trên web thật
 
+### I. Thêm câu hỏi ôn bài (chủ dự án chọn 26/12, làm ở phiên sau)
+- [ ] Mỗi chương chỉ có 5 câu (20 câu cho 25 bài), chơi hai lượt là thuộc đáp án thay vì nhớ bài. Viết thêm vào `src/data/lessons/questions/` để mỗi bài có 2–3 câu, hai ngôn ngữ cùng ý, mỗi câu dẫn về đúng bài và đúng bước
+- [ ] Hỏi điều bài học thật sự nói, đáp án sai phải hợp lý và có giải thích ngắn. Ý khoa học lấy từ nguồn đã có của bài; ý mới thì mở đọc nguồn rồi ghi vào `docs/link-check.md`
+- [ ] Bộ câu này dùng chung cho "Ôn bài học" (tab Quiz) và câu hỏi cuối chương (tab Bài học). Quyết định cuối chương hỏi mấy câu, đừng để dài; tiến độ và kết quả đã lưu của người xem không được mất
+
+### K. Thêm từ vào Từ điển não (chủ dự án chọn 26/12, làm ở phiên sau)
+- [ ] Gợi ý: não thất, thể chai, chất trắng, chất xám, tế bào hình sao, LTP, STDP, fMRI, EEG. Tìm thêm từ khó khác đang xuất hiện nhiều trên web mà chưa có nghĩa
+- [ ] Mỗi từ: nghĩa ngắn dễ hiểu ở hai ngôn ngữ, ít nhất hai nguồn mở đọc thật, nhóm, bài học liên quan (`lessonLinks.ts`), vùng não nếu có. Tên tiếng Việt đối chiếu tài liệu y khoa tiếng Việt như mục A
+- [ ] Giữ quy tắc gạch chân (tối đa 9 từ mỗi mục, hai ngôn ngữ gạch cùng một từ); xem lại các trang đang gần đủ 9 từ
+
 ### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
 - Link góp ý ở cuối bài, dẫn sang GitHub Issues và điền sẵn tên bài. Chưa gấp: lúc đầu người dùng thử nhắn thẳng cho chủ dự án
+- Một ô tìm chung cho vùng não, từ điển, bài học và lịch sử
+- Nhớ tốc độ bài học cho lần sau
+- Từ bài học mở từ bảng vùng não, có lối về lại vùng đó
+- Hiện ảnh não tĩnh trong lúc chờ hình 3D
+- Dùng được khi mất mạng
 
 ### H. Xem còn gì nên làm thêm hay sửa thêm
 - [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước

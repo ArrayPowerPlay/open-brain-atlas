@@ -44,13 +44,20 @@ const rad = (degrees: number) => (degrees * Math.PI) / 180;
 /** Direction of the palm behind the cup, in degrees against the clock as seen from above: 180 points to the left. */
 const PALM_HEADING = 176;
 
-/** Knuckle in the closed hand, lengths of the three bones, thickness, bends of the open hand, how much
- * the finger slants upwards in degrees, and how much more it does in the open hand, where the fingers are spread. */
+/**
+ * Knuckle in the closed hand, lengths of the three bones, thickness, bends of the open hand, how much the finger slants
+ * upwards in degrees, and how much more it does in the open hand, where the fingers are spread. In a fist the fingers
+ * lean towards the ball of the thumb, the little finger most.
+ *
+ * Two small liberties, so that the picture reads well: the little finger is about a tenth longer than usual next to the middle
+ * finger, and its knuckle lies almost as far forward as the others. In a real hand it lies further back, and seen from here
+ * the short finger would then point straight at us and look like a stump.
+ */
 const FINGERS = [
-  { name: 'index', knuckle: [-1.75, 4.45, 2.95], bones: [4, 2.3, 1.75], radii: [0.95, 0.86, 0.78, 0.66], open: [12, 34, 22], slant: 2, spread: 5 },
-  { name: 'middle', knuckle: [-2.1, 4.4, 1], bones: [4.45, 2.65, 1.85], radii: [0.98, 0.88, 0.8, 0.68], open: [18, 38, 24], slant: 0, spread: 1 },
-  { name: 'ring', knuckle: [-1.8, 4.4, -0.95], bones: [4.15, 2.6, 1.85], radii: [0.93, 0.85, 0.77, 0.65], open: [18, 38, 24], slant: -1, spread: -3 },
-  { name: 'little', knuckle: [-1.1, 4.35, -2.8], bones: [3.35, 2, 1.65], radii: [0.85, 0.74, 0.67, 0.56], open: [14, 34, 22], slant: -2, spread: -6 },
+  { name: 'index', knuckle: [-2.25, 4.35, 2.6], bones: [4, 2.35, 1.85], radii: [0.95, 0.86, 0.8, 0.7], open: [12, 34, 22], slant: 9, spread: -2 },
+  { name: 'middle', knuckle: [-2.55, 4.3, 0.75], bones: [4.4, 2.65, 1.9], radii: [0.98, 0.88, 0.82, 0.72], open: [18, 38, 24], slant: 8, spread: -7 },
+  { name: 'ring', knuckle: [-2.45, 4.3, -1.2], bones: [4.15, 2.6, 1.9], radii: [0.93, 0.85, 0.79, 0.69], open: [18, 38, 24], slant: 9, spread: -12 },
+  { name: 'little', knuckle: [-2.8, 4.2, -3], bones: [3.6, 2.15, 1.75], radii: [0.85, 0.76, 0.7, 0.61], open: [14, 34, 22], slant: 10, spread: -20 },
 ] as const;
 
 /** Returns the joints of a finger whose bones head in the given directions, seen from above. */
@@ -94,7 +101,7 @@ const CLOSED = FINGERS.map(({ knuckle, bones, radii, slant }) => {
 
 /** The thumb: directions of its three bones, open and closed. `heading` as for the fingers, `rise` in degrees upwards. */
 const THUMB = {
-  root: [6.2, -0.15, 1.5],
+  root: [6.7, -0.15, 1.5],
   bones: [4.4, 3.1, 2.3],
   radii: [1.35, 1.08, 0.95, 0.74],
   open: [{ heading: 236, rise: 26 }, { heading: 222, rise: 30 }, { heading: 212, rise: 26 }],
@@ -102,7 +109,7 @@ const THUMB = {
 } as const;
 
 /** How far the open hand is away from where it holds the cup. */
-const AWAY: Vec = [2.8, 1.2, 0.2];
+const AWAY: Vec = [3.5, 1.2, 0.2];
 const WRIST: Vec = [7.6, 2.2, -0.5];
 
 /** Returns the pose of the hand at a moment of the lesson. */
@@ -116,7 +123,7 @@ export function gripAt(time: number) {
     const bends = open.map((bend, joint) => mix(bend, CLOSED[finger]![joint]!, close));
     let heading = PALM_HEADING;
     const headings = bends.map((bend) => (heading += bend));
-    return { name, joints: layOut(place(knuckle), bones, headings, slant + spread * (1 - close)), radii, bends, front: ramp(headings[2]!, 260, 284) };
+    return { name, joints: layOut(place(knuckle), bones, headings, slant + spread * (1 - close) ** 2), radii, bends, front: ramp(headings[2]!, 260, 284) };
   });
   const close = ramp(time, CLOSE.start + 0.1, CLOSE.end);
   const joints: Vec[] = [place(THUMB.root)];

@@ -62,10 +62,27 @@ describe('the right hand around the cup', () => {
     for (const part of chainsAt(BEFORE)) expect(gap(part), part.name).toBeGreaterThan(0.25);
   });
 
+  it('never lets two neighbouring fingers go through each other', () => {
+    /** Returns places along a digit with the thickness there. */
+    const places = ({ joints, radii }: { joints: readonly Vec[]; radii: readonly number[] }) =>
+      joints.slice(1).flatMap((to, bone) => Array.from({ length: 11 }, (_, step) => {
+        const mixed = (a: number, b: number) => a + ((b - a) * step) / 10;
+        return { at: joints[bone]!.map((value, axis) => mixed(value, to[axis]!)) as unknown as Vec, radius: mixed(radii[bone]!, radii[bone + 1]!) };
+      }));
+    for (const time of TIMES) {
+      const all = gripAt(time).fingers.map(places);
+      all.slice(1).forEach((finger, index) => {
+        const room = Math.min(...finger.flatMap((a) => all[index]!.map((b) => distance(a.at, b.at) - a.radius - b.radius)));
+        // Soft fingertips may press against each other a little.
+        expect(room, `finger ${index + 2} at ${time.toFixed(2)}`).toBeGreaterThan(-0.2);
+      });
+    }
+  });
+
   it('wraps the fingers round the far side, so that their tips come back in front of the cup', () => {
     for (const { name, joints } of gripAt(CLOSE.end).fingers) {
       expect(joints[0]![1], `${name} starts behind`).toBeGreaterThan(2);
-      if (name !== 'little') expect(joints.at(-1)![1], `${name} ends in front`).toBeLessThan(-1);
+      expect(joints.at(-1)![1], `${name} ends in front`).toBeLessThan(-2);
     }
   });
 

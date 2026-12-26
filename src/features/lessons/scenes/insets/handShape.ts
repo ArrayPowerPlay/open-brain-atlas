@@ -42,7 +42,9 @@ function boneDistance(x: number, y: number, { from, to, start, end }: Bone): num
   const [alongX, alongY] = [to.x - from.x, to.y - from.y];
   const length = alongX * alongX + alongY * alongY;
   const share = length === 0 ? 0 : Math.min(1, Math.max(0, ((x - from.x) * alongX + (y - from.y) * alongY) / length));
-  return Math.hypot(x - from.x - alongX * share, y - from.y - alongY * share) - mix(start, end, share);
+  const [awayX, awayY] = [x - from.x - alongX * share, y - from.y - alongY * share];
+  // Not Math.hypot: this runs some hundred thousand times for each picture, and the plain root is several times faster.
+  return Math.sqrt(awayX * awayX + awayY * awayY) - mix(start, end, share);
 }
 
 /** Returns the smaller of two distances, rounded off where they are less than `blend` apart. */
@@ -51,14 +53,31 @@ function softMin(a: number, b: number, blend: number): number {
   return Math.min(a, b) - (near * near * blend) / 4;
 }
 
+/** Further away from a group of bones than this, nothing is drawn, and its distance need not be known. */
+const REACH = 10;
+
+/** Returns the box around a group of bones, outside of which a place is further than `REACH` from their skin. */
+function reachOf(bones: readonly Bone[]): Box {
+  const edge = (pick: (place: Point, radius: number) => number) => bones.flatMap(({ from, to, start, end }) => [pick(from, start), pick(to, end)]);
+  return {
+    left: Math.min(...edge(({ x }, radius) => x - radius)) - REACH,
+    top: Math.min(...edge(({ y }, radius) => y - radius)) - REACH,
+    right: Math.max(...edge(({ x }, radius) => x + radius)) + REACH,
+    bottom: Math.max(...edge(({ y }, radius) => y + radius)) + REACH,
+  };
+}
+
 /**
  * Melts groups of bones, such as fingers and palm, into one body. `blend` is how wide the soft transition between two
  * groups is. Bones of the same group blend less, so that a joint stays only a little thicker than the bones.
+ * Places far from every bone count as endlessly far away: that keeps a moving hand quick to draw.
  */
 export function blendBones(groups: readonly (readonly Bone[])[], blend: number, joint = 2): Skin {
+  const near = groups.map((bones) => ({ bones, reach: reachOf(bones) }));
   return (x, y) => {
     let body = Infinity;
-    for (const bones of groups) {
+    for (const { bones, reach } of near) {
+      if (x < reach.left || x > reach.right || y < reach.top || y > reach.bottom) continue;
       let group = Infinity;
       for (const bone of bones) group = softMin(group, boneDistance(x, y, bone), joint);
       body = softMin(body, group, blend);

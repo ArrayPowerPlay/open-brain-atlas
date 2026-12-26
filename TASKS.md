@@ -286,3 +286,4 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
 - 25/12 21:57: Xong bài đọc của chương 4 (5 bài), đã soát khoa học (0 lỗi nặng, 6 vừa, 7 nhẹ, đều đã sửa) và xem ảnh. Còn chương 1 đang soát.
 - 25/12 22:18: Xong bài đọc của chương 1 (5 bài: 0 lỗi nặng, 3 vừa, 14 nhẹ, đều đã sửa), đủ 25/25 bài. Lần đăng chương 2 và 3 bị Actions chặn vì một E2E cũ (`a slow device remembers...`) xem danh sách tải trước khi trang kịp tải mô hình; đã cho test đợi hình vẽ xong. Unit test của trang bài học nay đợi bài đọc tải xong.
 - 25/12 22:35: Đủ 25 bài đọc đã lên web, Actions xanh. Đã mở từng bài trên web thật (máy tính tiếng Việt, điện thoại Việt và Anh): đủ mục, không tràn ngang, không lỗi.
+- 26/12 12:56: Theo ý chủ dự án: bài đọc rộng bằng khung hình, mục lục nằm dưới cột lời giải thích, bỏ mẹo tìm điểm mù, vẽ lại ngón út của bàn tay cầm cốc. Đang viết nghĩa cho các từ khó.

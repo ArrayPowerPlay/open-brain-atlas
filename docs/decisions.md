@@ -486,3 +486,10 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Bài đọc rộng bằng khung hình, mục lục "Trong bài này" nằm dưới cột lời giải thích.** Hai cột dùng chung biến `--side-column` với khung hình nên luôn thẳng hàng. Dòng chữ vì thế dài hơn mức 75 ký tự thường khuyên (khoảng 90–100 ký tự trên màn hình rộng); đây là lựa chọn của chủ dự án. Phần "Đã đơn giản hoá" và "Đọc thêm" chia cột theo cùng đường đó.
 - **Mục lục hiện từ bề rộng 60rem** thay vì 72rem, vì nay nó có sẵn chỗ dưới cột giải thích.
 - **Bỏ mẹo tìm điểm mù khỏi bài `vision`** cùng hai nguồn chỉ dùng cho nó: chủ dự án thấy không ai rảnh vẽ giấy để thử. Bài mở đầu bằng mục "Chỉ rõ ở chính giữa".
+
+## Ngón út của bàn tay cầm cốc (2026-12-26)
+
+- **Chủ dự án thấy ngón út trông dị tật.** Nguyên nhân: xương ngắn và khớp gốc lùi về phải, nên đốt cuối chĩa thẳng về phía người xem như một mẩu cụt. Nay bốn ngón gần song song, móng nhìn ra móng.
+- **Gian nhẹ hai chỗ để hình đọc được:** ngón út dài hơn thật khoảng 1/10 so với ngón giữa, và khớp gốc của nó nằm gần ngang các ngón khác.
+- **Ngón vẽ theo đường cong mềm qua các khớp**, nên không còn chỗ thắt eo như củ lạc. Viền chỉ tính ở gần xương, để vẽ không chậm đi.
+- **Test giữ hình dáng:** đốt cuối đủ dài, đầu ngón song song, móng đủ rộng, không thắt eo, ngón út nhỏ nhất, hai ngón cạnh nhau không xuyên nhau.

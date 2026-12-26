@@ -5,7 +5,7 @@
 import { clamp01, mix } from '../../drawing/motion.ts';
 import type { Point } from '../../drawing/geometry.ts';
 import { gripAt, toScreen, VIEW, type Digit, type Vec } from './gripPose.ts';
-import { blendBones, chain, layersOf, type Bone, type Layers } from './handShape.ts';
+import { blendBones, chain, layersOf, type Bone, type Layers, type Skin } from './handShape.ts';
 
 /** Paths of a line that runs across a digit, such as a crease, or of a nail, with how clearly it can be seen. */
 interface Mark {
@@ -42,6 +42,41 @@ function boxAround(points: readonly Point[], room: number) {
   return { left: snap(Math.min(...xs) - room), top: snap(Math.min(...ys) - room), right: snap(Math.max(...xs) + room), bottom: snap(Math.max(...ys) + room) };
 }
 
+/** Pieces between two joints from which a softly bent finger is drawn. */
+const PIECES = 5;
+
+/**
+ * Returns the bones of a finger as they are drawn, from one of its joints to the tip: many short ones along a curve
+ * through the joints, so that no joint shows as a corner. The joints themselves stay where the pose has them.
+ */
+function softFinger({ joints, radii }: Digit, first = 0): Bone[] {
+  const last = joints.length - 1;
+  const steps = Array.from({ length: (last - first) * PIECES + 1 }, (_, step) => {
+    const joint = Math.min(last - 1, first + Math.floor(step / PIECES));
+    return { joint, share: first + step / PIECES - joint };
+  });
+  const line = steps.map(({ joint, share }) => {
+    const [before, from, to, after] = [joint - 1, joint, joint + 1, joint + 2].map((index) => joints[Math.min(last, Math.max(0, index))]!) as [Vec, Vec, Vec, Vec];
+    // A Catmull-Rom curve: it passes through every joint, in a direction that suits both neighbours.
+    const along = (axis: 0 | 1 | 2) => {
+      const [a, b, c, d] = [before[axis], from[axis], to[axis], after[axis]];
+      return b + (share / 2) * (c - a + share * (2 * a - 5 * b + 4 * c - d + share * (3 * (b - c) + d - a)));
+    };
+    return toScreen([along(0), along(1), along(2)]);
+  });
+  return chain(line, units(steps.map(({ joint, share }) => mix(radii[joint]!, radii[joint + 1]!, share))));
+}
+
+/**
+ * Returns the part of a finger that has come round the cup. We look at it almost from its end, where a bent finger would
+ * get a waist between joint and tip. A second, softer body fills that waist; it lies a little deeper everywhere else.
+ */
+function tipSkin(digit: Digit): Skin {
+  const finger = blendBones([softFinger(digit, 1)], 1, 0.3);
+  const filling = blendBones([chain(flat(digit.joints.slice(1)), units(digit.radii.slice(1)))], 1, 8);
+  return (x, y) => Math.min(finger(x, y), filling(x, y) + 0.8);
+}
+
 /** Returns the directions of the last bone: along it, across it (upwards), and out of the back of the finger. */
 function lastBone({ name, joints }: Digit) {
   const [from, to] = [joints.at(-2)!, joints.at(-1)!];
@@ -58,7 +93,7 @@ function lastBone({ name, joints }: Digit) {
 function nailOf(digit: Digit): Mark {
   const { from, to, along, out } = lastBone(digit);
   const radius = digit.radii.at(-1)!;
-  const middle = between(from, to, digit.name === 'thumb' ? 0.92 : 0.95);
+  const middle = between(from, to, digit.name === 'thumb' ? 0.92 : 1);
   const outline = Array.from({ length: 25 }, (_, step) => {
     const angle = (step / 24) * Math.PI * 2;
     // A shape between ellipse and box, as nails are.
@@ -100,10 +135,10 @@ export function gripShape(time: number): GripShape {
   const thumbBones = [bone(beside(0.4, 0.6), root, 1.2, 1.45), ...chain(flat(thumb.joints), units(thumb.radii))];
   const arm = [beside(2, -0.1), beside(4.9, -0.7)];
   return {
-    behind: layersOf(blendBones([palm, ...fingers.map(({ joints, radii }) => chain(flat(joints), units(radii)))], 3.5), boxAround(all, 26)),
+    behind: layersOf(blendBones([palm, ...fingers.map((finger) => softFinger(finger))], 3.5, 0.3), boxAround(all, 26)),
     thumb: layersOf(blendBones([thumbBones], 4, 3), boxAround([...flat(thumb.joints), beside(0.4, 0.6)], 20)),
     thumbRoot: root,
-    tips: fingers.map(({ name, joints, radii, front }) => ({ name, strength: front, layers: front > 0 ? layersOf(blendBones([chain(flat(joints.slice(1)), units(radii.slice(1)))], 1), boxAround(flat(joints.slice(1)), 13), 2) : { outline: '', inner: [] } })),
+    tips: fingers.map((finger) => { const { name, joints, front } = finger; return { name, strength: front, layers: front > 0 ? layersOf(tipSkin(finger), boxAround(flat(joints.slice(1)), 13), 1.25) : { outline: '', inner: [] } }; }),
     nails: [...fingers, thumb].map(nailOf),
     creases: [creaseAt(thumb, 2)],
     ways: [

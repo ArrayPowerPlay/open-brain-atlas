@@ -67,7 +67,7 @@ export function GripHand({ time, compact }: InsetDrawingProps) {
       <defs>
         <linearGradient id="grip-arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0.82" stopColor="#fff" /><stop offset="0.96" stopColor="#000" /></linearGradient>
         <mask id="grip-fade" maskUnits="userSpaceOnUse" x="-20" y="-20" width="226" height="170"><rect x="-20" y="-20" width="226" height="170" fill="url(#grip-arm)" /></mask>
-        <radialGradient id="grip-root" gradientUnits="userSpaceOnUse" cx={hand.thumbRoot.x + 10} cy={hand.thumbRoot.y + 3} r="50"><stop offset="0.5" stopColor="#000" /><stop offset="0.9" stopColor="#fff" /></radialGradient>
+        <radialGradient id="grip-root" gradientUnits="userSpaceOnUse" cx={hand.thumbRoot.x + 10} cy={hand.thumbRoot.y + 11} r="55"><stop offset="0.54" stopColor="#000" /><stop offset="0.9" stopColor="#fff" /></radialGradient>
         <mask id="grip-thumb" maskUnits="userSpaceOnUse" x="-20" y="-30" width="240" height="180"><rect x="-20" y="-30" width="240" height="180" fill="url(#grip-root)" /></mask>
         <linearGradient id="grip-tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={INK.signal} stopOpacity="0.5" /><stop offset="1" stopColor={INK.signal} stopOpacity="0.14" /></linearGradient>
         <linearGradient id="grip-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={INK.shine} stopOpacity="0.22" /><stop offset="1" stopColor={INK.shine} stopOpacity="0.05" /></linearGradient>

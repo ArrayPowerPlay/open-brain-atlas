@@ -64,13 +64,14 @@ export const network = defineExperiment({
   ],
   outcomes: {
     waiting: { en: 'Neuron 1 has just been stimulated. Follow the light and see where it goes.', vi: 'Neuron 1 vừa được kích thích. Hãy nhìn theo đốm sáng xem tín hiệu đi đâu.' },
+    changed: { en: 'You have just changed the network. The next signal will show what difference it makes.', vi: 'Bạn vừa thay đổi mạng. Hãy chờ tín hiệu tiếp theo xem có gì khác.' },
     alone: {
       en: 'Neuron 1 fires, but it is not connected to any other neuron, so its signal goes nowhere. Tap neuron 1, then another one.',
       vi: 'Neuron 1 phát xung, nhưng chưa nối với neuron nào nên tín hiệu không đi đâu được. Hãy chạm neuron 1 rồi chạm một neuron khác.',
     },
     inhibits: {
       en: 'Neuron 1 is inhibitory now. It fires, but it can only hold other neurons back, so nothing gets going.',
-      vi: 'Neuron 1 giờ là neuron ức chế. Neuron này vẫn phát xung, nhưng chỉ kìm các neuron khác lại nên cả mạng im lặng.',
+      vi: 'Giờ neuron 1 là neuron ức chế. Neuron này vẫn phát xung, nhưng chỉ kìm các neuron khác lại nên cả mạng im lặng.',
     },
     stopped: {
       en: 'The signal ended at neuron {cell}. From there, no connection carries it on to a neuron that could fire next.',

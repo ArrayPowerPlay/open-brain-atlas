@@ -111,7 +111,11 @@ export function createStimulation(settings: LabSettings): Stimulation {
     voltages,
     getRate: () => rateOf(driveOf(stimulus)),
     set: (next) => {
+      const { strength, inputs: count, inhibition } = next as LabSettings & Stimulus;
+      if (strength === stimulus.strength && count === stimulus.inputs && inhibition === stimulus.inhibition) return;
       stimulus = next as LabSettings & Stimulus;
+      // What was said is about the settings before. The new result takes some seconds to show.
+      tell('changed');
     },
     advance: (time) => {
       // Up to each point of the graph in turn, so that no impulse falls between two of them.

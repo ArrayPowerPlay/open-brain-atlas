@@ -44,8 +44,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'More signals do not always mean a stronger synapse. In one common laboratory recipe, 100 pulses within a single second strengthen it. Yet 900 pulses spread over 15 minutes weaken it: this is long-term depression, or LTD. The pace matters, because it affects how much calcium gets in, and large and small amounts set off different chemical reactions.',
-            vi: 'Không phải cứ nhiều tín hiệu hơn là synapse mạnh hơn. Theo một cách làm quen thuộc trong phòng thí nghiệm, 100 xung dồn trong một giây làm synapse mạnh lên. Nhưng 900 xung rải ra trong 15 phút lại làm synapse yếu đi: đó là suy giảm dài hạn (LTD). Nhịp độ quan trọng vì ảnh hưởng tới lượng canxi đi vào, mà canxi nhiều hay ít sẽ khởi động những phản ứng hoá học khác nhau.',
+            en: 'More signals do not always mean a stronger synapse. In one common laboratory recipe, 100 pulses within a single second strengthen it. Yet 900 pulses spread over 15\u00a0minutes weaken it: this is long-term depression, or LTD. The pace matters, because it affects how much calcium gets in, and large and small amounts set off different chemical reactions.',
+            vi: 'Không phải cứ nhiều tín hiệu hơn là synapse mạnh hơn. Theo một cách làm quen thuộc trong phòng thí nghiệm, 100 xung dồn trong một giây làm synapse mạnh lên. Nhưng 900 xung rải ra trong 15\u00a0phút lại làm synapse yếu đi: đó là suy giảm dài hạn (LTD). Nhịp độ quan trọng vì ảnh hưởng tới lượng canxi đi vào, mà canxi nhiều hay ít sẽ khởi động những phản ứng hoá học khác nhau.',
           },
         },
         {

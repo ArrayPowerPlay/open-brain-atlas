@@ -224,7 +224,7 @@ export const en = {
   'quiz.mode.hidden-labels.prompt': 'What is the region marked “?” called?',
   'quiz.mode.hidden-labels.stage': '3D model of the human brain with covered labels on several regions',
   'quiz.mode.hidden-labels.figure.lobes': 'Each colour is one large part of the brain, seen from the side.',
-  'quiz.mode.hidden-labels.figure.areas': 'Some coloured regions here are only parts of a lobe. Grey areas have no label.',
+  'quiz.mode.hidden-labels.figure.areas': 'Some coloured regions here are only parts of a lobe. The clear blue areas have no label.',
   'quiz.mode.hidden-labels.figure.deep': 'The outer layers are peeled away, so you can see the structures deep inside.',
   'quiz.mode.hidden-labels.figure.inner-cortex': 'The outer surface is see-through here, so you can see what lies behind it.',
   'quiz.mode.hidden-labels.figure.brainstem': 'You see the middle and lower parts of the brain, without the large hemispheres.',

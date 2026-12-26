@@ -111,6 +111,8 @@ export function createConduction(settings: LabSettings): Conduction {
       axon = next as LabSettings & Axon;
       changed = true;
       told = false;
+      // What was said is about the axon before. While a race is only announced, nothing has been said about it yet.
+      if (reporter.getReport().outcome !== 'waiting') tell('changed');
       // Whoever changes something between two races should not have to wait.
       if (FIBRES.every((id) => isOver(fibres[id]))) nextRace = Math.min(nextRace, Math.max(now + 0.5, fibres.yours.ended + 1));
     },

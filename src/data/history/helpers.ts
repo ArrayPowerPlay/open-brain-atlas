@@ -18,13 +18,14 @@ export const pmc = (id: number): string => `https://pmc.ncbi.nlm.nih.gov/article
 /** The usual change made to a picture. */
 export const RESIZED = t('Resized and saved as WebP.', 'Thu nhỏ và lưu thành WebP.');
 
-/** Builds a picture that comes from Wikimedia Commons; `file` is the exact file name there. */
+/** Builds a picture that comes from Wikimedia Commons; `file` is the exact file name there. A date in both languages
+ * may be given as one text if it is a plain year. */
 export function commons(
   name: string,
   [width, height]: readonly [number, number],
   alt: Localized,
   file: string,
-  credit: Pick<HistoryImage['credit'], 'author' | 'date' | 'license'>,
+  { date, ...credit }: Pick<HistoryImage['credit'], 'author' | 'license'> & { date: Localized | string },
   changes: Localized = RESIZED,
 ): HistoryImage {
   const page = encodeURIComponent(file.replaceAll(' ', '_')).replaceAll('%2C', ',');
@@ -34,6 +35,6 @@ export function commons(
     width,
     height,
     alt,
-    credit: { title: file.replace(/\.\w+$/, ''), ...credit, sourceUrl: `https://commons.wikimedia.org/wiki/File:${page}`, changes },
+    credit: { title: file.replace(/\.\w+$/, ''), ...credit, date: typeof date === 'string' ? t(date, date) : date, sourceUrl: `https://commons.wikimedia.org/wiki/File:${page}`, changes },
   };
 }

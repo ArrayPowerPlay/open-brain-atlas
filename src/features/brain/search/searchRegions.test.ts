@@ -29,6 +29,12 @@ describe('searchRegions', () => {
     ['vỏ não thị giác', 'occipital-lobe'],
     ['vỏ tiền vận động', 'frontal-lobe'],
     ['vỏ não tiền vận động', 'frontal-lobe'],
+    // Known names of a part of a region. The model draws no border for them.
+    ['broca', 'prefrontal-cortex'],
+    ['vùng Broca', 'prefrontal-cortex'],
+    ['vung broca', 'prefrontal-cortex'],
+    ['Broca’s area', 'prefrontal-cortex'],
+    ["broca's area", 'prefrontal-cortex'],
   ])('%j finds %s first', (query, expected) => {
     expect(searchRegions(query)[0]).toBe(expected);
   });

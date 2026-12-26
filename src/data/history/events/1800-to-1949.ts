@@ -34,7 +34,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [604, 591],
       t('Old phrenology chart: a head in profile divided into patches, each filled with a small scene standing for a trait.', 'Bảng não tướng học cũ: đầu người nhìn nghiêng chia thành nhiều ô, mỗi ô vẽ một cảnh nhỏ tượng trưng cho một nét tính cách.'),
       'Phrenologychart.png',
-      { author: 'Fowlers & Wells (publisher)', date: '19th century', license: 'public-domain' },
+      { author: 'Fowlers & Wells (publisher)', date: t('19th century', 'thế kỷ 19'), license: 'public-domain' },
     ),
     links: [
       link('review', 'An empirical, 21st century evaluation of phrenology', 'Cortex (Parker Jones et al., 2018)', pmc(6143440), t(
@@ -77,7 +77,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [471, 800],
       t('Old portrait photograph of Phineas Gage in a suit, one eye closed, holding the long iron bar.', 'Ảnh chân dung cũ của Phineas Gage mặc vest, một mắt nhắm, tay cầm thanh sắt dài.'),
       'Phineas Gage GageMillerPhoto2010-02-17 Unretouched Color Cropped.jpg',
-      { author: 'Unknown photographer; from the Gage family', date: 'before 1861', license: 'public-domain' },
+      { author: 'Unknown photographer; from the Gage family', date: t('before 1861', 'trước 1861'), license: 'public-domain' },
     ),
     links: [
       link('article', 'Phineas Gage: Neuroscience’s Most Famous Patient', 'Smithsonian Magazine', 'https://www.smithsonianmag.com/history/phineas-gage-neurosciences-most-famous-patient-11390067/', t(
@@ -124,7 +124,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [601, 800],
       t('Black-and-white studio portrait of Paul Broca, a man with side whiskers in a dark coat.', 'Ảnh chân dung đen trắng của Paul Broca, người đàn ông để râu quai nón, mặc áo khoác sẫm.'),
       'Paul Broca.jpg',
-      { author: 'Pierre Petit', date: 'c. 1860', license: 'public-domain' },
+      { author: 'Pierre Petit', date: t('c. 1860', 'khoảng 1860'), license: 'public-domain' },
     ),
     links: [
       link('review', 'From Broca and Wernicke to the Neuromodulation Era', 'Behavioural Neurology (Nasios et al., 2019)', pmc(6679886), t(
@@ -269,7 +269,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [800, 608],
       t('Old photograph of Otto Loewi in a bow tie, sitting beside laboratory equipment with a drum that traces rows of peaks.', 'Ảnh cũ của Otto Loewi thắt nơ, ngồi cạnh thiết bị thí nghiệm có một trống quay vẽ những hàng đỉnh nhọn.'),
       'Otto Loewi in the Institute of Pharmacology in Graz, Austria, with equipment.jpg',
-      { author: 'Institute of Pharmacology, Graz', date: '1930s, as the source states', license: 'cc-by-sa-3.0-de' },
+      { author: 'Institute of Pharmacology, Graz', date: t('1930s, as the source states', 'thập niên 1930, theo trang nguồn'), license: 'cc-by-sa-3.0-de' },
     ),
     links: [
       link('original', 'Otto Loewi – Nobel Lecture', 'NobelPrize.org', 'https://www.nobelprize.org/prizes/medicine/1936/loewi/lecture/', t(
@@ -367,7 +367,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [623, 800],
       t('Two thin pointed steel instruments with thick handles on a plain background.', 'Hai dụng cụ thép mảnh, đầu nhọn, cán to, đặt trên nền trơn.'),
       'Watts-Freeman lobotomy instruments. Wellcome L0026980.jpg',
-      { author: 'Wellcome Collection', date: '20th century', license: 'cc-by-4.0' },
+      { author: 'Wellcome Collection', date: t('20th century', 'thế kỷ 20'), license: 'cc-by-4.0' },
     ),
     links: [
       link('review', 'The Legacy of Egas Moniz: Triumphs and Controversies in Medical Innovation', 'Cureus (Mehta et al., 2024)', pmc(11578627), t(
@@ -410,7 +410,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       [452, 402],
       t('Older drawing of the motor cortex, printed in 1920: a strip of the brain with English labels from toes at the top to lips and tongue at the bottom.', 'Hình vẽ vỏ não vận động có từ trước Penfield, in năm 1920: một dải não ghi chữ tiếng Anh từ ngón chân (toes) ở trên xuống môi (lips) và lưỡi (tongue) ở dưới.'),
       'Human motor cortex topography.png',
-      { author: 'Unknown artist, in a book by Stephen Walter Ranson; modified by Looie496', date: '1920, modified 2008', license: 'public-domain' },
+      { author: 'Unknown artist, in a book by Stephen Walter Ranson; modified by Looie496', date: t('1920, modified 2008', '1920, chỉnh sửa năm 2008'), license: 'public-domain' },
       t('Cropped to the motor cortex and saved as WebP.', 'Cắt lấy phần vỏ não vận động và lưu thành WebP.'),
     ),
     links: [

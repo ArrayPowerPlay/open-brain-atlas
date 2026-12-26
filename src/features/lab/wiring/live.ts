@@ -285,6 +285,9 @@ export function createWiring(settings: LabSettings): Wiring {
       });
       round.changed = true;
       untold = true;
+      // What was said is about the network before. While a signal is only announced, nothing has been said yet, and a loop
+      // goes on until its signals have died away.
+      if (!loop && reporter.getReport().outcome !== 'waiting') tell('changed');
       if (unplan()) plan({ time: now + PAUSE.changed, kind: 'push', auto: true });
     },
     send: () => {

@@ -44,8 +44,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'How big can a fan get? In a study published in 2025, researchers traced human Purkinje cells branch by branch. Laid end to end, the dendrites of a single cell would stretch 6 to 7 centimetres. By their estimate, such a cell may have 500,000 to a million contact points, compared with 30,000 to 40,000 in a mouse.',
-            vi: 'Tán ấy lớn tới đâu? Trong một nghiên cứu công bố năm 2025, các nhà khoa học lần theo từng nhánh của tế bào Purkinje ở người. Nếu nối hết sợi nhánh của chỉ một tế bào lại thì được 6 đến 7 xentimét. Theo ước tính của họ, một tế bào như vậy có thể có từ 500.000 tới một triệu điểm tiếp xúc, còn ở chuột là 30.000 đến 40.000.',
+            en: 'How big can a fan get? In a study published in 2025, researchers traced human Purkinje cells branch by branch. Laid end to end, the dendrites of a single cell would stretch 6 to 7\u00a0centimetres. By their estimate, such a cell may have 500,000 to a million contact points, compared with 30,000 to 40,000 in a mouse.',
+            vi: 'Tán ấy lớn tới đâu? Trong một nghiên cứu công bố năm 2025, các nhà khoa học lần theo từng nhánh của tế bào Purkinje ở người. Nếu nối hết sợi nhánh của chỉ một tế bào lại thì được 6 đến 7\u00a0xentimét. Theo ước tính của họ, một tế bào như vậy có thể có từ 500.000 tới một triệu điểm tiếp xúc, còn ở chuột là 30.000 đến 40.000.',
           },
         },
       ],

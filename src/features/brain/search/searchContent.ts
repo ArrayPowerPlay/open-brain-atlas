@@ -61,8 +61,8 @@ const INDEX = regionContent.map(({ id, summary, functions, location }) => ({
   ].map((sentence) => ({ ...sentence, forms: [formsOf(sentence.reason.en), formsOf(sentence.reason.vi)] })),
 }));
 
-/** A match with the rank of its best sentence. */
-type RankedMatch = ContentMatch & { rank: number };
+/** A match with the rank of its best sentence, and the length of its summary if that fits (otherwise 0). */
+type RankedMatch = ContentMatch & { rank: number; length: number };
 
 /**
  * Returns the matches for words in one form. Every region appears once, with its shortest sentence that fits; one
@@ -81,13 +81,14 @@ function find(words: readonly string[], form: 'accented' | 'plain'): RankedMatch
     const { reason } = fitting
       .filter(({ rank }) => kind === 'location' || rank < 2)
       .reduce((shortest, next) => (next.reason.en.length < shortest.reason.en.length ? next : shortest));
-    return [{ id, kind, reason, rank: best.rank }];
+    return [{ id, kind, reason, rank: best.rank, length: best.rank === 0 ? best.reason.en.length : 0 }];
   });
 }
 
 /**
- * Returns the regions whose texts contain the query as a phrase, the most telling ones first. Accents that are
- * typed count, as they tell "thở" from "thơ"; if nothing fits, or if there are none, they are ignored.
+ * Returns the regions whose texts contain the query as a phrase, the most telling ones first. Regions with it in their
+ * summary lead, and among them the shortest summary, as it is about little else. Accents that are typed count, as they
+ * tell "thở" from "thơ"; if nothing fits, or if there are none, they are ignored.
  */
 export function searchContent(input: string): ContentMatch[] {
   const query = normalizeText(input);
@@ -99,5 +100,5 @@ export function searchContent(input: string): ContentMatch[] {
   const typed = isAccented ? find([input], 'accented') : [];
   const own = typed.length > 0 ? typed : find([input], 'plain');
   const all = [...own, ...others.filter(({ id }) => !own.some((match) => match.id === id))];
-  return all.sort((a, b) => a.rank - b.rank).map(({ id, kind, reason }) => ({ id, kind, reason }));
+  return all.sort((a, b) => a.rank - b.rank || a.length - b.length).map(({ id, kind, reason }) => ({ id, kind, reason }));
 }

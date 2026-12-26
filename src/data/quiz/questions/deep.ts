@@ -240,7 +240,7 @@ export const deepQuestions: readonly FunctionQuestion[] = [
     id: 'hypothalamus-jet-lag',
     prompt: {
       en: 'After a long flight you are wide awake at 3 a.m. Your body’s main daily clock, a small group of cells, has not caught up yet. Where is it?',
-      vi: 'Sau chuyến bay dài, 3 giờ sáng bạn vẫn tỉnh như sáo. Đồng hồ ngày đêm chính của cơ thể, một nhóm tế bào nhỏ, chưa kịp chỉnh lại. Chiếc đồng hồ này nằm ở đâu?',
+      vi: 'Sau chuyến bay dài, 3\u00a0giờ sáng bạn vẫn tỉnh như sáo. Đồng hồ ngày đêm chính của cơ thể, một nhóm tế bào nhỏ, chưa kịp chỉnh lại. Chiếc đồng hồ này nằm ở đâu?',
     },
     options: regionOptions('hypothalamus', 'hippocampus', 'cerebellum', 'basal-ganglia'),
     answer: 'hypothalamus',
@@ -632,8 +632,8 @@ export const deepQuestions: readonly FunctionQuestion[] = [
   {
     id: 'ventricles-fluid-renewed',
     prompt: {
-      en: 'An adult has about 150 ml of cerebrospinal fluid, yet the body makes around 500 ml of it a day. What follows from this?',
-      vi: 'Người lớn có khoảng 150 ml dịch não tuỷ, nhưng mỗi ngày cơ thể tạo ra chừng 500 ml. Điều đó có nghĩa là gì?',
+      en: 'An adult has about 150\u00a0ml of cerebrospinal fluid, yet the body makes around 500\u00a0ml of it a day. What follows from this?',
+      vi: 'Người lớn có khoảng 150\u00a0ml dịch não tuỷ, nhưng mỗi ngày cơ thể tạo ra chừng 500\u00a0ml. Điều đó có nghĩa là gì?',
     },
     options: [
       { id: 'renewed', text: { en: 'The fluid is replaced several times a day', vi: 'Dịch được thay mới vài lần trong ngày' } },

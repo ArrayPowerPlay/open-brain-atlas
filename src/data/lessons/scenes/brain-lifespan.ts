@@ -19,7 +19,7 @@ export const brainLifespan = defineScene({
       seconds: 7,
       title: { en: 'A burst of connections', vi: 'Kết nối mọc rộ' },
       text: {
-        en: 'In early life, connections between neurons (synapses) grow very fast. A two-year-old has about 50 percent more synapses than an adult.',
+        en: 'In early life, connections between neurons (synapses) grow very fast. A two-year-old has about 50\u00a0percent more synapses than an adult.',
         vi: 'Những năm đầu đời, kết nối giữa các neuron (synapse) mọc rất nhanh. Trẻ hai tuổi có nhiều synapse hơn người lớn khoảng 50%.',
       },
     },

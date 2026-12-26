@@ -42,8 +42,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'If the receiving neuron fired within 20 milliseconds after the signal arrived, the connection became stronger. If it fired within 20 milliseconds before, the connection became weaker. That is a fiftieth of a second either way: everything hung on who came first. This is called spike-timing-dependent plasticity, or STDP. There was one more surprise: only connections that were fairly weak to begin with grew clearly stronger.',
-            vi: 'Nếu neuron nhận phát xung trong vòng 20 mili giây sau khi có tín hiệu, kết nối mạnh lên. Nếu neuron nhận phát xung trong vòng 20 mili giây trước đó, kết nối yếu đi. Mỗi phía chỉ là một phần năm mươi giây, và tất cả tuỳ ở chỗ ai tới trước. Kiểu thay đổi tuỳ thời điểm này có tên là STDP. Còn một điều đáng chú ý nữa: chỉ những kết nối lúc đầu còn khá yếu mới mạnh lên rõ rệt.',
+            en: 'If the receiving neuron fired within 20\u00a0milliseconds after the signal arrived, the connection became stronger. If it fired within 20\u00a0milliseconds before, the connection became weaker. That is a fiftieth of a second either way: everything hung on who came first. This is called spike-timing-dependent plasticity, or STDP. There was one more surprise: only connections that were fairly weak to begin with grew clearly stronger.',
+            vi: 'Nếu neuron nhận phát xung trong vòng 20\u00a0mili giây sau khi có tín hiệu, kết nối mạnh lên. Nếu neuron nhận phát xung trong vòng 20\u00a0mili giây trước đó, kết nối yếu đi. Mỗi phía chỉ là một phần năm mươi giây, và tất cả tuỳ ở chỗ ai tới trước. Kiểu thay đổi tuỳ thời điểm này có tên là STDP. Còn một điều đáng chú ý nữa: chỉ những kết nối lúc đầu còn khá yếu mới mạnh lên rõ rệt.',
           },
         },
       ],
@@ -77,8 +77,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'In 2001, Haishan Yao and Yang Dan tested the role of order with pictures instead of electrical pulses. They showed cats two images with different tilts, one right after the other, over and over. Many neurons in the visual cortex respond best to one particular tilt. After the training, this favourite tilt had shifted, and which way it moved depended on which image came first. The gap between the two had to be within about 40 milliseconds.',
-            vi: 'Năm 2001, Haishan Yao và Yang Dan kiểm tra vai trò của thứ tự bằng hình ảnh thay vì xung điện. Họ cho mèo xem hai hình có độ nghiêng khác nhau, hình này ngay sau hình kia, lặp đi lặp lại. Nhiều neuron ở vỏ não thị giác phản ứng mạnh nhất với một độ nghiêng nhất định. Sau khi xem, độ nghiêng “ưa thích” ấy lệch đi, và lệch về phía nào là tuỳ hình nào hiện trước. Hai hình phải cách nhau không quá khoảng 40 mili giây.',
+            en: 'In 2001, Haishan Yao and Yang Dan tested the role of order with pictures instead of electrical pulses. They showed cats two images with different tilts, one right after the other, over and over. Many neurons in the visual cortex respond best to one particular tilt. After the training, this favourite tilt had shifted, and which way it moved depended on which image came first. The gap between the two had to be within about 40\u00a0milliseconds.',
+            vi: 'Năm 2001, Haishan Yao và Yang Dan kiểm tra vai trò của thứ tự bằng hình ảnh thay vì xung điện. Họ cho mèo xem hai hình có độ nghiêng khác nhau, hình này ngay sau hình kia, lặp đi lặp lại. Nhiều neuron ở vỏ não thị giác phản ứng mạnh nhất với một độ nghiêng nhất định. Sau khi xem, độ nghiêng “ưa thích” ấy lệch đi, và lệch về phía nào là tuỳ hình nào hiện trước. Hai hình phải cách nhau không quá khoảng 40\u00a0mili giây.',
           },
         },
         {

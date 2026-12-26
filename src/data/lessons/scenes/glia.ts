@@ -76,7 +76,7 @@ export const glia = defineScene({
     vessel: { en: 'Blood vessel', vi: 'Mạch máu' },
     nutrients: { en: 'Nutrients', vi: 'Chất dinh dưỡng' },
     potassium: { en: 'Excess K⁺', vi: 'Ion K⁺ dư' },
-    synapse: { en: 'Synapse', vi: 'Chỗ nối synapse' },
+    synapse: { en: 'Synapse', vi: 'Một synapse' },
     microglia: { en: 'Microglia', vi: 'Vi bào đệm' },
     debris: { en: 'Cell debris', vi: 'Mảnh vụn tế bào' },
   },

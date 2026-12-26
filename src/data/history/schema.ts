@@ -51,14 +51,14 @@ export interface HistoryLink {
   summary: Localized;
 }
 
-/** Licences that allow publishing a picture again, also after changes. */
+/** Licences that allow publishing a picture again, also after changes. The short names of Creative Commons are never translated. */
 export const HISTORY_LICENSES = {
-  'public-domain': { name: 'Public domain', url: 'https://creativecommons.org/publicdomain/mark/1.0/' },
-  'cc-by-4.0': { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
-  'cc-by-sa-3.0': { name: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
-  'cc-by-sa-3.0-de': { name: 'CC BY-SA 3.0 DE', url: 'https://creativecommons.org/licenses/by-sa/3.0/de/' },
-  'cc-by-sa-4.0': { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-} as const;
+  'public-domain': { name: { en: 'Public domain', vi: 'Phạm vi công cộng' }, url: 'https://creativecommons.org/publicdomain/mark/1.0/' },
+  'cc-by-4.0': { name: { en: 'CC BY 4.0', vi: 'CC BY 4.0' }, url: 'https://creativecommons.org/licenses/by/4.0/' },
+  'cc-by-sa-3.0': { name: { en: 'CC BY-SA 3.0', vi: 'CC BY-SA 3.0' }, url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+  'cc-by-sa-3.0-de': { name: { en: 'CC BY-SA 3.0 DE', vi: 'CC BY-SA 3.0 DE' }, url: 'https://creativecommons.org/licenses/by-sa/3.0/de/' },
+  'cc-by-sa-4.0': { name: { en: 'CC BY-SA 4.0', vi: 'CC BY-SA 4.0' }, url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+} as const satisfies Record<string, { name: Localized; url: string }>;
 
 /** A picture stored in `public/history/`, with everything its credit line needs. */
 export interface HistoryImage {
@@ -73,8 +73,8 @@ export interface HistoryImage {
     /** Title of the file at the source, never translated. */
     title: string;
     author: string;
-    /** When the picture was made, as the source states it. */
-    date: string;
+    /** When the picture was made, as the source states it. A plain year is the same in both languages. */
+    date: Localized;
     license: keyof typeof HISTORY_LICENSES;
     sourceUrl: string;
     /** What this project changed. */

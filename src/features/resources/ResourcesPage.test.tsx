@@ -26,6 +26,9 @@ function setLanguage(language: 'en' | 'vi') {
 
 beforeEach(() => setLanguage('en'));
 
+/** Returns a text with ordinary spaces alone, which is how `toHaveTextContent` reads the page. */
+const plain = (text: string) => text.replace(/\s+/g, ' ');
+
 describe('ResourcesPage', () => {
   it('shows every link under its topic, from easy to deep', () => {
     render(<ResourcesPage />);
@@ -50,7 +53,7 @@ describe('ResourcesPage', () => {
     expect(link).toHaveAttribute('href', url);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    for (const text of ['Leyla Isik', 'MIT OpenCourseWare', '2015', 'Video lecture', 'Intermediate', summary.en]) {
+    for (const text of ['Leyla Isik', 'MIT OpenCourseWare', '2015', 'Video lecture', 'Intermediate', plain(summary.en)]) {
       expect(item).toHaveTextContent(text);
     }
     expect(item).not.toHaveTextContent('English');
@@ -102,7 +105,7 @@ describe('ResourcesPage', () => {
     const { title, summary } = getResource('mit-basic-neuroscience');
     const item = entry('mit-basic-neuroscience');
     expect(within(item).getByRole('link')).toHaveTextContent(title);
-    for (const text of ['Video bài giảng', 'Trung bình', 'Tiếng Anh', summary.vi]) expect(item).toHaveTextContent(text);
+    for (const text of ['Video bài giảng', 'Trung bình', 'Tiếng Anh', plain(summary.vi)]) expect(item).toHaveTextContent(text);
     expect(filter('Chủ đề')).toHaveDisplayValue('Mọi chủ đề');
     expect(screen.getByText(`${resources.length} tài liệu`)).toBeInTheDocument();
   });

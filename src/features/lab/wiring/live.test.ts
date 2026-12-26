@@ -147,6 +147,24 @@ describe('changes while it runs', () => {
     expect(simulation.cells[0]!.fired.length).toBe(2);
   });
 
+  it('takes back its explanation as soon as the network changes, but not what it says about a loop that still runs', () => {
+    const simulation = createWiring(setup(0));
+    run(simulation, 6);
+    expect(simulation.getReport().outcome).toBe('alone');
+    simulation.set(setup(0));
+    expect(simulation.getReport().outcome).toBe('alone');
+    simulation.set(setup(wire('1-2')));
+    expect(simulation.getReport().outcome).toBe('changed');
+    run(simulation, 7);
+    expect(simulation.getReport().outcome).toBe('stopped');
+
+    const ring = wire('1-2', '2-4', '4-5', '5-3', '3-2');
+    const loop = createWiring(setup(ring));
+    run(loop, 12);
+    loop.set(setup(ring, { brakes: [6] }));
+    expect(loop.getReport().outcome).toBe('loop');
+  });
+
   it('tries again by itself soon after a new connection, and says so', () => {
     const simulation = createWiring(setup(wire('1-2', '2-4')));
     run(simulation, 5);

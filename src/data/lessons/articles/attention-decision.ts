@@ -24,14 +24,14 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'In a famous experiment, people watched a video of two teams passing balls and counted the passes of one team. In the middle of the game, someone in a gorilla suit walked in, thumped their chest and left. The gorilla was in full view for nine seconds, yet only half of the viewers noticed it. Asked beforehand, 90 percent of people think that they would.',
+            en: 'In a famous experiment, people watched a video of two teams passing balls and counted the passes of one team. In the middle of the game, someone in a gorilla suit walked in, thumped their chest and left. The gorilla was in full view for nine seconds, yet only half of the viewers noticed it. Asked beforehand, 90\u00a0percent of people think that they would.',
             vi: 'Trong một thí nghiệm nổi tiếng, người tham gia xem đoạn phim có hai đội chuyền bóng và đếm số lần chuyền của một đội. Giữa chừng, một người mặc đồ khỉ đột đi vào, đấm ngực rồi đi ra. Khỉ đột hiện rõ trên màn hình suốt chín giây, vậy mà chỉ một nửa người xem nhận ra. Còn nếu hỏi trước thì 90% tin là mình sẽ thấy.',
           },
         },
         {
           kind: 'paragraph',
           text: {
-            en: 'Experts are not immune. When 24 radiologists searched lung scans for small lumps, 83 percent missed a picture of a gorilla that had been added to one of the scans. Most of those who missed it had looked straight at the spot. Pointing your eyes at something is not the same as noticing it.',
+            en: 'Experts are not immune. When 24 radiologists searched lung scans for small lumps, 83\u00a0percent missed a picture of a gorilla that had been added to one of the scans. Most of those who missed it had looked straight at the spot. Pointing your eyes at something is not the same as noticing it.',
             vi: 'Chuyên gia cũng không ngoại lệ. Khi 24 bác sĩ chẩn đoán hình ảnh tìm những nốt nhỏ trên ảnh chụp phổi, 83% không thấy hình con khỉ đột được ghép vào một ảnh. Phần lớn người bỏ sót đã nhìn thẳng vào đúng chỗ đó. Đưa mắt nhìn chưa chắc đã là nhận ra.',
           },
         },
@@ -122,8 +122,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'What the test measures is not settled, either. In a small experiment with 28 children, those who had just seen an adult keep a promise waited 12 minutes on average. Those who had just been let down waited only three. Perhaps grabbing the sweet is not always weak will. If you cannot count on the second one, it may be the sensible choice.',
-            vi: 'Bài thử này đo điều gì cũng chưa ngã ngũ. Trong một thí nghiệm nhỏ với 28 trẻ, những em vừa thấy người lớn giữ lời hứa đợi được trung bình 12 phút. Những em vừa bị thất hứa chỉ đợi ba phút. Có lẽ ăn ngay không phải lúc nào cũng là thiếu ý chí. Nếu không chắc có viên thứ hai, ăn luôn có khi lại là lựa chọn hợp lý.',
+            en: 'What the test measures is not settled, either. In a small experiment with 28 children, those who had just seen an adult keep a promise waited 12\u00a0minutes on average. Those who had just been let down waited only three. Perhaps grabbing the sweet is not always weak will. If you cannot count on the second one, it may be the sensible choice.',
+            vi: 'Bài thử này đo điều gì cũng chưa ngã ngũ. Trong một thí nghiệm nhỏ với 28 trẻ, những em vừa thấy người lớn giữ lời hứa đợi được trung bình 12\u00a0phút. Những em vừa bị thất hứa chỉ đợi ba phút. Có lẽ ăn ngay không phải lúc nào cũng là thiếu ý chí. Nếu không chắc có viên thứ hai, ăn luôn có khi lại là lựa chọn hợp lý.',
           },
         },
       ],

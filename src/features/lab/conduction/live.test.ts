@@ -44,6 +44,20 @@ describe('the experiment with two axons', () => {
     expect(simulation.getReport().outcome).toBe('waiting');
   });
 
+  it('takes back its explanation as soon as the axon changes, also while a race is on', () => {
+    for (const wait of [0.2, 3]) {
+      const simulation = createConduction({ pieces: ALL_PIECES, thickness: 100 });
+      let time = 0;
+      while (simulation.getReport().outcome !== 'same') time = run(simulation, time, FRAME * 1.5);
+      time = run(simulation, time, wait);
+      expect(simulation.getReport().outcome).toBe('same');
+      simulation.set({ pieces: 0b11011, thickness: 100 });
+      expect(simulation.getReport().outcome).toBe('changed');
+      run(simulation, time, 16);
+      expect(simulation.getReport().outcome).toBe('slower');
+    }
+  });
+
   it('keeps signals, myelin and thickness in even motion while the settings jump', () => {
     const simulation = createConduction({ pieces: ALL_PIECES, thickness: 100 });
     const seen = () => [simulation.girth(), ...simulation.presence(), ...(['reference', 'yours'] as FibreId[]).map((id) => simulation.signal(id).strength)];

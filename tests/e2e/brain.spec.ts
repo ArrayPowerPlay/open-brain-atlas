@@ -453,7 +453,10 @@ test('search also finds regions by what they do, and says why', async ({ page })
   for (const query of ['memory', 'tri nho']) {
     await search(page).fill(query);
     await expect(page.getByRole('option', { name: /^Hippocampus/ })).toContainText('new memories of events and facts');
+    await expect(page.getByRole('option').first()).toContainText('Hippocampus');
   }
+  await search(page).fill('broca');
+  await expect(page.getByRole('option').first()).toHaveText('Prefrontal cortex');
   await search(page).fill('motor');
   await expect(page.getByRole('option').first()).toHaveText('Motor cortex');
   await expect(page.getByRole('option', { name: /^Thalamus/ })).toContainText('motor areas');

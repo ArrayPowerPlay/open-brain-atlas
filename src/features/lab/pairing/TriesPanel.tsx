@@ -73,7 +73,7 @@ export function TriesPanel({ clock, simulation, compact }: { clock: Clock; simul
                 <g key={index} className={item.change >= 0 ? own.gain : own.loss} opacity={isLast ? 1 : 0.55}>
                   <line x1={x} x2={x} y1={middle} y2={y} />
                   <circle cx={x} cy={y} r={isLast ? 6 : 4}>
-                    <title>{`${item.gap} ms: ${(item.change * 100).toLocaleString(language, { maximumFractionDigits: 0 })}%`}</title>
+                    <title>{`${item.gap}\u00a0ms: ${(item.change * 100).toLocaleString(language, { maximumFractionDigits: 0 })}%`}</title>
                   </circle>
                 </g>
               );

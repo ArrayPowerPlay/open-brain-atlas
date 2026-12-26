@@ -34,7 +34,7 @@ export const UTH_NERVOUS_SYSTEM: SourceLink = {
 };
 /** The source of the first of BRAIN_NOTES (brainNotes.ts): every lesson on the 3D brain names it. */
 export const WHOLE_BRAIN_ACTIVE: SourceLink = {
-  title: 'Do we only use 10 percent of our brain?',
+  title: 'Do we only use 10\u00a0percent of our brain?',
   publisher: 'MIT McGovern Institute',
   url: 'https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/',
 };

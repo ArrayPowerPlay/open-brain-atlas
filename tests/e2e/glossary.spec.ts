@@ -52,6 +52,28 @@ async function openAndClose(page: Page, word: Locator) {
 }
 
 test.describe('the dictionary', () => {
+  for (const language of ['vi', 'en'] as const) {
+    test(`shows the whole hint in its search box in ${language}`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'The sizes are set here, so one project is enough');
+      await use(page, language);
+      await page.goto('./#/glossary');
+      for (const [width, height] of [[390, 844], [360, 640], [320, 568], [740, 360]] as const) {
+        await page.setViewportSize({ width, height });
+        const spare = await search(page).evaluate(async (element) => {
+          await document.fonts.ready;
+          const input = element as HTMLInputElement;
+          const style = getComputedStyle(input);
+          const context = document.createElement('canvas').getContext('2d')!;
+          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          // Not clientWidth: for an input, Chromium leaves the padding out of it already.
+          const edges = [style.paddingLeft, style.paddingRight, style.borderLeftWidth, style.borderRightWidth].reduce((sum, edge) => sum + parseFloat(edge), 0);
+          return input.getBoundingClientRect().width - edges - context.measureText(input.placeholder).width;
+        });
+        expect(spare, `${width} by ${height}`).toBeGreaterThanOrEqual(1);
+      }
+    });
+  }
+
   test('is reached from Resources with the keyboard, and finds a word typed without accents', async ({ page }) => {
     await use(page, 'vi');
     await page.goto('./#/resources');

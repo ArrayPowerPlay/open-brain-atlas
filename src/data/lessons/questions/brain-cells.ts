@@ -57,8 +57,8 @@ export const brainCellsQuestions = defineChapterQuestions([
     sceneId: 'action-potential',
     phaseId: 'stimulus',
     prompt: {
-      en: 'A stimulus makes the inside of a resting neuron less negative, from −70 mV to −60 mV, but it does not reach −55 mV. What happens?',
-      vi: 'Một kích thích làm bên trong neuron bớt âm, từ −70 mV lên −60 mV, nhưng chưa tới −55 mV. Chuyện gì xảy ra?',
+      en: 'A stimulus makes the inside of a resting neuron less negative, from −70\u00a0mV to −60\u00a0mV, but it does not reach −55\u00a0mV. What happens?',
+      vi: 'Một kích thích làm bên trong neuron bớt âm, từ −70\u00a0mV lên −60\u00a0mV, nhưng chưa tới −55\u00a0mV. Chuyện gì xảy ra?',
     },
     options: [
       {
@@ -92,8 +92,8 @@ export const brainCellsQuestions = defineChapterQuestions([
     ],
     answer: 'no-fire',
     explanation: {
-      en: 'A neuron fires an action potential only when the voltage reaches the threshold, around −55 mV.',
-      vi: 'Chỉ khi điện thế lên tới ngưỡng, khoảng −55 mV, neuron mới phát điện thế hoạt động.',
+      en: 'A neuron fires an action potential only when the voltage reaches the threshold, around −55\u00a0mV.',
+      vi: 'Chỉ khi điện thế lên tới ngưỡng, khoảng −55\u00a0mV, neuron mới phát điện thế hoạt động.',
     },
   },
   {
@@ -102,8 +102,8 @@ export const brainCellsQuestions = defineChapterQuestions([
     sceneId: 'action-potential',
     phaseId: 'peak',
     prompt: {
-      en: 'Near the peak of an action potential (+30 mV), why does the voltage start to fall?',
-      vi: 'Khi điện thế hoạt động gần tới đỉnh (+30 mV), vì sao điện thế bắt đầu hạ xuống?',
+      en: 'Near the peak of an action potential (+30\u00a0mV), why does the voltage start to fall?',
+      vi: 'Khi điện thế hoạt động gần tới đỉnh (+30\u00a0mV), vì sao điện thế bắt đầu hạ xuống?',
     },
     options: [
       {
@@ -137,8 +137,8 @@ export const brainCellsQuestions = defineChapterQuestions([
     ],
     answer: 'na-locks-k-opens',
     explanation: {
-      en: 'Near +30 mV, the Na⁺ channels block themselves, so Na⁺ stops coming in. Then the K⁺ channels open and K⁺ carries positive charge out, which makes the inside negative again.',
-      vi: 'Gần +30 mV, kênh Na⁺ tự khoá nên Na⁺ ngừng vào. Rồi kênh K⁺ mở, K⁺ mang điện tích dương ra ngoài, làm bên trong trở lại âm.',
+      en: 'Near +30\u00a0mV, the Na⁺ channels block themselves, so Na⁺ stops coming in. Then the K⁺ channels open and K⁺ carries positive charge out, which makes the inside negative again.',
+      vi: 'Gần +30\u00a0mV, kênh Na⁺ tự khoá nên Na⁺ ngừng vào. Rồi kênh K⁺ mở, K⁺ mang điện tích dương ra ngoài, làm bên trong trở lại âm.',
     },
   },
   {
@@ -147,8 +147,8 @@ export const brainCellsQuestions = defineChapterQuestions([
     sceneId: 'action-potential',
     phaseId: 'hyperpolarization',
     prompt: {
-      en: 'Before it recovers, the voltage briefly dips below its resting value of −70 mV. Why?',
-      vi: 'Trước khi ổn định lại, điện thế tụt xuống dưới mức nghỉ −70 mV trong chốc lát. Vì sao?',
+      en: 'Before it recovers, the voltage briefly dips below its resting value of −70\u00a0mV. Why?',
+      vi: 'Trước khi ổn định lại, điện thế tụt xuống dưới mức nghỉ −70\u00a0mV trong chốc lát. Vì sao?',
     },
     options: [
       {
@@ -161,8 +161,8 @@ export const brainCellsQuestions = defineChapterQuestions([
       {
         id: 'na-stays-open',
         text: {
-          en: 'A resting neuron normally sits below −70 mV anyway',
-          vi: 'Lúc nghỉ, neuron vốn đã nằm dưới −70 mV',
+          en: 'A resting neuron normally sits below −70\u00a0mV anyway',
+          vi: 'Lúc nghỉ, neuron vốn đã nằm dưới −70\u00a0mV',
         },
       },
       {

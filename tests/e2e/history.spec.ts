@@ -108,6 +108,18 @@ test('a jump leads to the start of an era and marks it', async ({ page }) => {
   await expect(jump).toBeInViewport({ ratio: 1 });
 });
 
+test.describe('in Vietnamese', () => {
+  test.use({ locale: 'vi-VN' });
+  test('the credit of an enlarged picture gives date and licence in Vietnamese', async ({ page }) => {
+    await page.goto('./#/history');
+    await page.getByRole('button', { name: /^Phóng to ảnh/ }).first().click();
+    const credit = page.getByRole('dialog').getByRole('figure');
+    await expect(credit).toContainText('Jeff Dahl · khoảng 1600 TCN (cuộn giấy cói) · ');
+    await expect(credit.getByRole('link', { name: /^Phạm vi công cộng/ })).toBeVisible();
+    await expect(credit).not.toContainText(/BCE|papyrus\)|Public domain/);
+  });
+});
+
 test('a picture opens large with its credit, and closes with Escape, the button and a press beside it', async ({ page }) => {
   await page.goto('./#/history');
   const open = page.getByRole('button', { name: /^Enlarge picture: An Egyptian/ });

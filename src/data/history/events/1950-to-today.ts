@@ -80,7 +80,7 @@ export const modern: readonly HistoryEvent[] = [
       [798, 511],
       t('A human hippocampus taken out of the brain, next to a seahorse: both are curved in the same way. It is not Henry’s.', 'Một hồi hải mã của người được lấy ra khỏi não, đặt cạnh con cá ngựa: cả hai cong giống nhau. Đây không phải của Henry.'),
       'Hippocampus and seahorse cropped.JPG',
-      { author: 'Professor Laszlo Seress; cropped by Anthonyhcole', date: '1980 (photo), 2010 (crop)', license: 'cc-by-sa-3.0' },
+      { author: 'Professor Laszlo Seress; cropped by Anthonyhcole', date: t('1980 (photo), 2010 (crop)', '1980 (ảnh chụp), 2010 (cắt ảnh)'), license: 'cc-by-sa-3.0' },
       t('Saved as WebP.', 'Lưu thành WebP.'),
     ),
     links: [
@@ -180,7 +180,7 @@ export const modern: readonly HistoryEvent[] = [
       [607, 800],
       t('Black-and-white portrait of Roger Sperry, an older man in a suit and tie.', 'Ảnh chân dung đen trắng của Roger Sperry, người đàn ông lớn tuổi mặc vest, đeo cà vạt.'),
       'Roger Wolcott Sperry.jpg',
-      { author: 'Unknown; from the U.S. National Library of Medicine', date: 'Unknown', license: 'public-domain' },
+      { author: 'Unknown; from the U.S. National Library of Medicine', date: t('Unknown', 'không rõ năm'), license: 'public-domain' },
     ),
     links: [
       link('review', 'Split-Brain: What We Know Now and Why This is Important for Understanding Consciousness', 'Neuropsychology Review (de Haan et al., 2020)', pmc(7305066), t(
@@ -235,8 +235,8 @@ export const modern: readonly HistoryEvent[] = [
     ),
     links: [
       link('original', 'Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path', 'The Journal of Physiology (Bliss & Lømo, 1973)', 'https://doi.org/10.1113/jphysiol.1973.sp010273', t(
-        'The original paper. The abstract reports that the effect appeared in 15 of 18 rabbits and lasted from 30 minutes to 10 hours.',
-        'Bài báo gốc. Phần tóm tắt cho biết tác dụng xuất hiện ở 15 trên 18 con thỏ và kéo dài từ 30 phút tới 10 giờ.',
+        'The original paper. The abstract reports that the effect appeared in 15 of 18 rabbits and lasted from 30\u00a0minutes to 10\u00a0hours.',
+        'Bài báo gốc. Phần tóm tắt cho biết tác dụng xuất hiện ở 15 trên 18 con thỏ và kéo dài từ 30\u00a0phút tới 10\u00a0giờ.',
       )),
       link('review', 'Long-Term Potentiation: The Accidental Discovery', 'Hippocampus (Lømo, 2025)', pmc(11626224), t(
         'Lømo’s own memories: chance, a missed opportunity and an experiment that would not always work again.',
@@ -278,7 +278,7 @@ export const modern: readonly HistoryEvent[] = [
       [763, 500],
       t('Brain scans with coloured patches marking areas that respond differently to pictures of faces and houses.', 'Ảnh chụp não với các mảng màu đánh dấu vùng phản ứng khác nhau trước ảnh gương mặt và ảnh ngôi nhà.'),
       'Haxby2001.jpg',
-      { author: 'U.S. National Institute of Mental Health', date: '2012 (upload)', license: 'public-domain' },
+      { author: 'U.S. National Institute of Mental Health', date: t('2012 (upload)', '2012 (tải lên)'), license: 'public-domain' },
     ),
     links: [
       link('original', 'Brain magnetic resonance imaging with contrast dependent on blood oxygenation', 'PNAS (Ogawa et al., 1990)', pmc(55275), t(
@@ -329,7 +329,7 @@ export const modern: readonly HistoryEvent[] = [
       [800, 798],
       t('Electron microscope picture of round green algae with thin tails. Algae of this species gave researchers the light-sensitive protein.', 'Ảnh kính hiển vi điện tử: những tế bào tảo lục hình tròn có roi mảnh. Loài tảo này là nơi các nhà nghiên cứu lấy protein nhạy sáng.'),
       'Chlamydomonas6-1.jpg',
-      { author: 'Dartmouth Electron Microscope Facility, Dartmouth College', date: '2007 (upload)', license: 'public-domain' },
+      { author: 'Dartmouth Electron Microscope Facility, Dartmouth College', date: t('2007 (upload)', '2007 (tải lên)'), license: 'public-domain' },
       t('Caption bar cropped off, resized and saved as WebP.', 'Cắt bỏ dải chú thích, thu nhỏ và lưu thành WebP.'),
     ),
     links: [
@@ -339,7 +339,7 @@ export const modern: readonly HistoryEvent[] = [
       )),
       link('review', 'A Nobel glow: optogenetics from discovery to therapy', 'The Journal of Clinical Investigation (Li & Roth, 2026)', pmc(13869429), t(
         'From algae to the Nobel Prize to trials in patients, with fair credit to the many people involved.',
-        'Câu chuyện từ loài tảo tới giải Nobel rồi tới thử nghiệm trên người bệnh, ghi công công bằng cho nhiều người tham gia.',
+        'Câu chuyện từ loài tảo tới giải Nobel rồi tới thử nghiệm trên người bệnh, ghi nhận công bằng đóng góp của nhiều người.',
       )),
       link('video', 'Method of the Year 2010: Optogenetics', 'nature video', 'https://www.youtube.com/watch?v=I64X7vHSHOE', t(
         'A short film by the journal Nature on how light can control cells and what that can teach us.',
@@ -381,7 +381,7 @@ export const modern: readonly HistoryEvent[] = [
       credit: {
         title: 'Neuronal wiring diagram of an adult brain, Fig. 1a',
         author: 'Dorkenwald et al., Nature',
-        date: '2024',
+        date: t('2024', '2024'),
         license: 'cc-by-4.0',
         sourceUrl: pmc(11446842),
         changes: t('Panel a cropped, its letter removed, saved as WebP.', 'Cắt lấy phần a, bỏ chữ cái đánh dấu, lưu thành WebP.'),

@@ -13,8 +13,8 @@ export function PictureCredit({ credit }: { credit: HistoryImage['credit'] }) {
   return (
     <p className={styles.credit}>
       {t('history.source')} <ExternalLink url={credit.sourceUrl} title={credit.title} />
-      {` · ${credit.author} · ${credit.date} · `}
-      <ExternalLink url={license.url} title={license.name} />
+      {` · ${credit.author} · ${pick(credit.date)} · `}
+      <ExternalLink url={license.url} title={pick(license.name)} />
       {` · ${pick(credit.changes)}`}
     </p>
   );

@@ -73,8 +73,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'Fast cargo moves 50 to 400 millimetres a day, so a metre takes at least two and a half days. The slowest cargo, such as parts of the axon’s inner skeleton, covers less than 8 millimetres a day. That trip would take months. Perhaps this is why axons do not rely on deliveries alone: they can also make some proteins on the spot, from instructions sent out earlier.',
-            vi: 'Hàng nhanh đi được 50 tới 400 milimét mỗi ngày, nên một mét mất ít nhất hai ngày rưỡi. Hàng chậm nhất, như vật liệu làm bộ khung bên trong sợi trục, mỗi ngày đi chưa tới 8 milimét. Quãng đường ấy sẽ mất nhiều tháng. Có lẽ vì vậy mà sợi trục không chỉ trông vào hàng chở tới: sợi trục còn tự làm được một số protein tại chỗ, theo bản hướng dẫn gửi tới từ trước.',
+            en: 'Fast cargo moves 50 to 400\u00a0millimetres a day, so a metre takes at least two and a half days. The slowest cargo, such as parts of the axon’s inner skeleton, covers less than 8\u00a0millimetres a day. That trip would take months. Perhaps this is why axons do not rely on deliveries alone: they can also make some proteins on the spot, from instructions sent out earlier.',
+            vi: 'Hàng nhanh đi được 50 tới 400\u00a0milimét mỗi ngày, nên một mét mất ít nhất hai ngày rưỡi. Hàng chậm nhất, như vật liệu làm bộ khung bên trong sợi trục, mỗi ngày đi chưa tới 8\u00a0milimét. Quãng đường ấy sẽ mất nhiều tháng. Có lẽ vì vậy mà sợi trục không chỉ trông vào hàng chở tới: sợi trục còn tự làm được một số protein tại chỗ, theo bản hướng dẫn gửi tới từ trước.',
           },
         },
       ],
@@ -88,7 +88,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'How do we know that a neuron is one separate cell? Brain cells are packed so tightly that, if you stain them all, you can hardly make out a thing. In 1873, Camillo Golgi published a picture made with a new recipe. It turned only 1 to 5 per cent of the cells black, but those it showed whole, branches and all.',
-            vi: 'Làm sao biết mỗi neuron là một tế bào riêng? Tế bào não chen chúc tới mức nếu nhuộm hết thì gần như chẳng nhìn ra gì. Năm 1873, Camillo Golgi công bố hình vẽ có được nhờ một cách nhuộm mới. Cách này chỉ làm đen 1 đến 5 phần trăm số tế bào, nhưng tế bào nào đã đen thì hiện ra trọn vẹn, đủ cả nhánh.',
+            vi: 'Làm sao biết mỗi neuron là một tế bào riêng? Tế bào não chen chúc tới mức nếu nhuộm hết thì gần như chẳng nhìn ra gì. Năm 1873, Camillo Golgi công bố hình vẽ có được nhờ một cách nhuộm mới. Cách này chỉ làm đen 1 đến 5\u00a0phần trăm số tế bào, nhưng tế bào nào đã đen thì hiện ra trọn vẹn, đủ cả nhánh.',
           },
         },
         {

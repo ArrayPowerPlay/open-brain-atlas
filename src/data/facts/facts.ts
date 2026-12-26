@@ -38,7 +38,7 @@ export const facts: readonly Fact[] = [
     },
     sources: [
       {
-        title: 'Do we only use 10 percent of our brain?',
+        title: 'Do we only use 10\u00a0percent of our brain?',
         publisher: 'MIT McGovern Institute',
         url: 'https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/',
       },

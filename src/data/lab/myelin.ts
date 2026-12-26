@@ -40,6 +40,7 @@ export const removeMyelin = defineExperiment({
   ],
   outcomes: {
     waiting: { en: 'Both signals have just set off. Watch which one gets to the end first.', vi: 'Hai tín hiệu vừa xuất phát. Hãy xem bên nào tới đích trước.' },
+    changed: { en: 'You have just changed your axon. The next race will show what difference it makes.', vi: 'Bạn vừa thay đổi sợi trục của mình. Hãy chờ lượt chạy tiếp theo xem có gì khác.' },
     same: { en: 'The two axons are the same, so both signals arrived together.', vi: 'Hai sợi trục giống hệt nhau nên hai tín hiệu tới đích cùng lúc.' },
     thicker: {
       en: 'Your axon has all its myelin and is thicker. Its signal arrived first, in {percent}% of the time the upper one took.',

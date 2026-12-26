@@ -88,7 +88,7 @@ export function SummationPanel({ clock, voltage, scale, duration, signals, compa
         circle?.setAttribute('cy', y);
       }
       for (const sign of signs) sign.style.opacity = String(0.35 + 0.65 * Math.min(1, Math.max(0, (time - Number(sign.dataset.arrives)) * 2)));
-      const text = `${millivolts(Math.round(value))} mV`;
+      const text = `${millivolts(Math.round(value))}\u00a0mV`;
       if (number && number.textContent !== text) number.textContent = text;
     };
     show();

@@ -52,8 +52,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'Pain itself also arrives along more than one line. When you stub your toe, a sharp sting comes at once, and a dull ache follows. The fast nerve fibres carry their message at 5 to 40 metres a second, the slow ones at no more than about 2. Over the long way from your foot, that difference is big enough to feel.',
-            vi: 'Ngay cả cơn đau cũng tới theo nhiều đường. Khi bạn vấp ngón chân, cơn đau nhói tới liền, rồi mới tới đau âm ỉ. Sợi thần kinh nhanh đưa tin với tốc độ 5 đến 40 mét mỗi giây, sợi chậm nhiều nhất cũng chỉ khoảng 2 mét. Đường từ bàn chân lên khá dài, nên khoảng chênh ấy đủ để bạn nhận ra.',
+            en: 'Pain itself also arrives along more than one line. When you stub your toe, a sharp sting comes at once, and a dull ache follows. The fast nerve fibres carry their message at 5 to 40\u00a0metres a second, the slow ones at no more than about 2. Over the long way from your foot, that difference is big enough to feel.',
+            vi: 'Ngay cả cơn đau cũng tới theo nhiều đường. Khi bạn vấp ngón chân, cơn đau nhói tới liền, rồi mới tới đau âm ỉ. Sợi thần kinh nhanh đưa tin với tốc độ 5 đến 40\u00a0mét mỗi giây, sợi chậm nhiều nhất cũng chỉ khoảng 2\u00a0mét. Đường từ bàn chân lên khá dài, nên khoảng chênh ấy đủ để bạn nhận ra.',
           },
         },
       ],

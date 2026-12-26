@@ -65,8 +65,8 @@ export const brainstemCerebellumContent: readonly RegionContent[] = [
   {
     id: 'midbrain',
     location: {
-      en: 'The top and smallest part of the brainstem, about 2 cm long. It sits just below the thalamus and above the pons.',
-      vi: 'Phần trên cùng và nhỏ nhất của thân não, dài khoảng 2 cm. Não giữa nằm ngay dưới đồi thị và trên cầu não.',
+      en: 'The top and smallest part of the brainstem, about 2\u00a0cm long. It sits just below the thalamus and above the pons.',
+      vi: 'Phần trên cùng và nhỏ nhất của thân não, dài khoảng 2\u00a0cm. Não giữa nằm ngay dưới đồi thị và trên cầu não.',
     },
     summary: {
       en: 'The midbrain helps you turn towards sights and sounds, and sends out dopamine that other areas use.',

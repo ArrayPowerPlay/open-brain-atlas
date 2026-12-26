@@ -35,7 +35,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [700, 536],
       t('Two columns of ancient Egyptian handwriting in black and red ink on brown papyrus.', 'Hai cột chữ viết tay Ai Cập cổ bằng mực đen và đỏ trên giấy cói màu nâu.'),
       'Edwin Smith Papyrus v2.jpg',
-      { author: 'Jeff Dahl', date: 'c. 1600 BCE (papyrus)', license: 'public-domain' },
+      { author: 'Jeff Dahl', date: t('c. 1600 BCE (papyrus)', 'khoảng 1600 TCN (cuộn giấy cói)'), license: 'public-domain' },
     ),
     links: [
       link('review', 'The Edwin Smith papyrus: a clinical reappraisal of the oldest known document on spinal injuries', 'European Spine Journal (van Middendorp et al., 2010)', pmc(2989268), t(
@@ -79,7 +79,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [598, 800],
       t('Marble bust of Aristotle, a bearded man looking slightly to one side.', 'Tượng bán thân Aristotle bằng cẩm thạch, một người đàn ông có râu, mặt hơi nghiêng.'),
       'Aristotle Altemps Inv8575.jpg',
-      { author: 'Roman copy after Lysippos; photo by Jastrow', date: '2006 (photo)', license: 'public-domain' },
+      { author: 'Roman copy after Lysippos; photo by Jastrow', date: t('2006 (photo)', '2006 (ảnh chụp)'), license: 'public-domain' },
     ),
     links: [
       link('original', 'On the Sacred Disease', 'The Internet Classics Archive, MIT', 'https://classics.mit.edu/Hippocrates/sacred.html', t(
@@ -127,7 +127,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [387, 640],
       t('Engraved portrait of Galen as a bearded man in a robe, as an 18th-century artist imagined him.', 'Chân dung khắc của Galen, người đàn ông có râu mặc áo choàng, theo tưởng tượng của hoạ sĩ thế kỷ 18.'),
       'Galenus.jpg',
-      { author: 'Georg Paul Busch', date: '18th century', license: 'public-domain' },
+      { author: 'Georg Paul Busch', date: t('18th century', 'thế kỷ 18'), license: 'public-domain' },
     ),
     links: [
       link('article', 'Galen', 'Stanford Encyclopedia of Philosophy', 'https://plato.stanford.edu/entries/galen/', t(
@@ -175,7 +175,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [582, 640],
       t('Engraved title page showing light at work: mirrors, a rainbow, and ships set on fire by reflected sunlight.', 'Trang bìa khắc cho thấy ánh sáng: gương, cầu vồng và những con tàu bốc cháy vì nắng phản chiếu.'),
       'Thesaurus opticus Titelblatt.jpg',
-      { author: 'Unknown engraver; copy at the Bavarian State Library', date: '1572 (Latin edition)', license: 'public-domain' },
+      { author: 'Unknown engraver; copy at the Bavarian State Library', date: t('1572 (Latin edition)', '1572 (bản tiếng Latinh)'), license: 'public-domain' },
     ),
     links: [
       link('review', 'Ibn Al-Haytham: Father of Modern Optics', 'Annals of Saudi Medicine (Tbakhi & Amr, 2007)', pmc(6074172), t(
@@ -223,7 +223,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [427, 640],
       t('Woodblock-printed page of Chinese characters, the first page of the first edition of the book.', 'Trang chữ Hán in khắc gỗ, trang đầu của lần in thứ nhất bộ sách.'),
       'First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328.jpg',
-      { author: 'Li Shizhen; image from Wellcome Collection', date: 'c. 1590', license: 'cc-by-4.0' },
+      { author: 'Li Shizhen; image from Wellcome Collection', date: t('c. 1590', 'khoảng 1590'), license: 'cc-by-4.0' },
     ),
     links: [
       link('review', 'Tracing the Origins of Li Shizhen’s Theory “The Brain Is the Abode of the Original Spirit”', 'Religions (2025)', 'https://www.mdpi.com/2077-1444/16/12/1476/html', t(
@@ -266,7 +266,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [575, 800],
       t('Old engraving of a figure looking at an arrow; lines run from the arrow through the eyes to a drop-shaped gland in the brain, and on to the pointing arm.', 'Tranh khắc cổ: một người nhìn mũi tên; các đường kẻ đi từ mũi tên qua mắt tới tuyến hình giọt nước trong não, rồi tới cánh tay đang chỉ.'),
       'Descartes; Coordination of muscle and visual mechanisms. Wellcome L0002392.jpg',
-      { author: 'After René Descartes; image from Wellcome Collection', date: '17th century', license: 'cc-by-4.0' },
+      { author: 'After René Descartes; image from Wellcome Collection', date: t('17th century', 'thế kỷ 17'), license: 'cc-by-4.0' },
     ),
     links: [
       link('review', 'Descartes and his project of a fantasized brain', 'Dementia & Neuropsychologia (Engelhardt, 2021)', pmc(8283885), t(
@@ -313,7 +313,7 @@ export const ancientToEighteenth: readonly HistoryEvent[] = [
       [730, 598],
       t('Line drawing of a hand touching a pair of frog legs with two joined pieces of metal; pale lines show the legs kicking.', 'Hình vẽ nét: một bàn tay chạm hai thanh kim loại nối nhau vào đôi chân ếch, nét mờ cho thấy chân đang giật.'),
       'Galvani-frogs-legs-electricity.jpg',
-      { author: 'David Ames Wells (book), after Luigi Galvani', date: '19th century', license: 'public-domain' },
+      { author: 'David Ames Wells (book), after Luigi Galvani', date: t('19th century', 'thế kỷ 19'), license: 'public-domain' },
     ),
     links: [
       link('article', 'Luigi Galvani', 'National MagLab, Magnet Academy', 'https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/pioneers/luigi-galvani/', t(

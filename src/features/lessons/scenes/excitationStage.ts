@@ -82,6 +82,8 @@ export interface ExcitationModel extends NeuronModel {
   lengths: number[];
   /** A spot on the level stretch of the second fibre, where a label in the wide picture stays clear of all signs. */
   fibre: Spot;
+  /** A spot on the inhibitory fibre some way before its ending, where a label in the narrow picture stays clear of the axon. */
+  inhibitoryFibre: Spot;
   contacts: Contact[];
   hillock: Vector3;
 }
@@ -167,10 +169,13 @@ export function excitationModel(detail: 'full' | 'light'): ExcitationModel {
 
   /** Builds the inputs of one kind. */
   const build = (kind: InputKind) => buildInputs(courses.filter((course) => course.kind === kind), detail).shape;
+  /** Returns the spot at a share of an input's course. */
+  const alongFibre = (input: number, share: number) => spot(new CatmullRomCurve3([...courses[input]!.places], false, 'centripetal').getPointAt(share));
   const model: ExcitationModel = {
     ...neuron,
     inputs: { excitatory: build('excitatory'), inhibitory: build('inhibitory') },
-    fibre: spot(new CatmullRomCurve3([...courses[1]!.places], false, 'centripetal').getPointAt(0.78)),
+    fibre: alongFibre(1, 0.78),
+    inhibitoryFibre: alongFibre(3, 0.72),
     lengths: courses.map((course) => courseLine(course, FINENESS[detail].step).ways.at(-1)!),
     contacts,
     hillock: neuron.axonAt(1.5),

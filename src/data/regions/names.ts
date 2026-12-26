@@ -15,7 +15,8 @@ export const REGION_NAMES: Readonly<Record<RegionId, RegionNames>> = {
   },
   'prefrontal-cortex': {
     name: { en: 'Prefrontal cortex', vi: 'Vỏ não trước trán' },
-    aliases: { en: ['PFC'], vi: ['vỏ trước trán', 'vỏ não tiền trán'] },
+    // Broca’s area is a part of this region on the model, without a border of its own; see the note in content/cortex.ts.
+    aliases: { en: ['PFC', 'Broca’s area'], vi: ['vỏ trước trán', 'vỏ não tiền trán', 'vùng Broca'] },
     color: '--region-5',
   },
   'motor-cortex': {

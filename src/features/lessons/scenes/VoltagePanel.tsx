@@ -81,7 +81,7 @@ export function VoltagePanel({ voltage, duration, compact, labels, onResize, ref
         set('halo', { cx: x, cy: y });
         set('dot', { cx: x, cy: y });
         const reading = chart.current?.querySelector('[data-moves="reading"]');
-        const text = `${millivolts(Math.round(value))} mV`;
+        const text = `${millivolts(Math.round(value))}\u00a0mV`;
         if (reading && reading.textContent !== text) reading.textContent = text;
       },
     }),

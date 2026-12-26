@@ -38,7 +38,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'The pulses in a nerve are tiny and brief. In the 1920s, a new invention made for radio could finally amplify them. But a nerve is a bundle of many fibres, and all of them were chattering at once. So in 1925, in England, Yngve Zotterman cut away a frog’s muscle bit by bit until only a single sense organ was left, the kind that responds to being stretched. Now he and Edgar Adrian could follow one fibre alone.',
-            vi: 'Xung trong dây thần kinh vừa nhỏ vừa ngắn. Tới thập niên 1920, một phát minh mới dùng cho máy thu thanh mới giúp khuếch đại được chúng. Nhưng dây thần kinh là một bó gồm nhiều sợi, và sợi nào cũng lên tiếng cùng lúc. Vì thế năm 1925, ở Anh, Yngve Zotterman cắt bớt dần cơ của một con ếch cho tới khi chỉ còn một cơ quan cảm nhận độ căng. Giờ ông và Edgar Adrian đã theo dõi được riêng một sợi.',
+            vi: 'Xung trong dây thần kinh vừa nhỏ vừa ngắn. Tới thập niên 1920, nhờ một phát minh dùng cho máy thu thanh, người ta mới khuếch đại được chúng. Nhưng dây thần kinh là một bó gồm nhiều sợi, và sợi nào cũng lên tiếng cùng lúc. Vì thế năm 1925, ở Anh, Yngve Zotterman cắt bớt dần cơ của một con ếch cho tới khi chỉ còn một cơ quan cảm nhận độ căng. Giờ ông và Edgar Adrian đã theo dõi được riêng một sợi.',
           },
         },
         {
@@ -73,7 +73,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'And, like a trap that has snapped shut, the gates must be reset. For a moment they cannot open again, however strong the push, and they need a few thousandths of a second to recover fully. This rest keeps the pulses apart from one another and puts a limit on how fast a neuron can fire. It is also why a pulse running along an axon does not turn back. Unlike a trap, though, the neuron resets itself.',
-            vi: 'Bẫy sập rồi thì phải gài lại, các cổng cũng thế. Trong một thoáng, chúng không mở lại được, dù bị thúc mạnh đến đâu, và phải mất vài phần nghìn giây mới hồi lại hẳn. Nhờ quãng nghỉ này mà các xung tách rời nhau, và neuron cũng chỉ phát xung nhanh được tới một mức nào đó. Cũng nhờ vậy mà xung đang chạy dọc sợi trục không quay ngược lại. Khác với chiếc bẫy, neuron tự “gài” lại lấy.',
+            vi: 'Bẫy sập rồi thì phải gài lại, các cổng cũng thế. Trong một thoáng, chúng không mở lại được, dù bị thúc mạnh đến đâu, và phải mất vài phần nghìn giây mới hồi lại hẳn. Nhờ quãng nghỉ này mà các xung tách rời nhau, và neuron cũng chỉ phát xung nhanh được tới một mức nào đó. Cũng nhờ vậy mà xung đang chạy dọc sợi trục không quay ngược lại. Khác với chiếc bẫy, neuron tự “gài” lại.',
           },
         },
       ],

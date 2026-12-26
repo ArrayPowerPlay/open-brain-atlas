@@ -210,7 +210,7 @@ export function TimingPanel({ clock, compact }: { clock: Clock; compact: boolean
         lit.style.opacity = firingAt(side, time).toFixed(3);
       }
       const rounded = Math.round(gap);
-      const text = rounded === 0 ? '0 ms' : `${rounded > 0 ? texts.senderFirst : texts.receiverFirst} ${Math.abs(rounded)} ms`;
+      const text = rounded === 0 ? '0\u00a0ms' : `${rounded > 0 ? texts.senderFirst : texts.receiverFirst} ${Math.abs(rounded)}\u00a0ms`;
       if (reading.textContent !== text) reading.textContent = text;
       clip.setAttribute('width', x);
       trace.style.opacity = pulse(time, SWEEP.start, variety.start + 1, 0.4).toFixed(3);

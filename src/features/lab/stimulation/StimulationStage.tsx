@@ -7,14 +7,13 @@ import { stimulate } from '../../../data/lab/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { ramp } from '../../lessons/drawing/motion.ts';
 import { ExcitationWorld, useScenePalette } from '../../lessons/scenes/ExcitationStage.tsx';
-import { anchorAt, excitationModel, PANEL_SHARE, TURN } from '../../lessons/scenes/excitationStage.ts';
+import { excitationModel, TURN } from '../../lessons/scenes/excitationStage.ts';
 import { Backdrop, type FarNeuron } from '../../lessons/stage3d/Backdrop.tsx';
-import type { Shot } from '../../lessons/stage3d/cameraPath.ts';
 import { Stage3D, type StageScript } from '../../lessons/stage3d/Stage3D.tsx';
-import { createStill } from '../stillCamera.ts';
 import type { StageProps } from '../view.tsx';
-import { INHIBITORY, type Stimulation } from './live.ts';
+import type { Stimulation } from './live.ts';
 import { createStimulationPlay } from './play.ts';
+import { anchorsOf, CAMERAS, LABELS, SIDES } from './view.ts';
 import { VoltagePanel } from './VoltagePanel.tsx';
 
 /** Neurons out of focus behind the scene. */
@@ -26,14 +25,6 @@ const FAR_NEURONS: readonly FarNeuron[] = [
 ];
 const DUST = { centre: [1, 0, -3], room: [13, 8, 9] } as const;
 
-/** The whole neuron with its inputs. On phones the axon points down. */
-const SHOTS: Record<'wide' | 'compact', Shot> = {
-  wide: { look: [2, -0.25, 0], azimuth: -0.16, elevation: 0.1, width: 15, height: 7.6 },
-  compact: { look: [0, -1.4, 0], azimuth: -0.1, elevation: 0.08, width: 7.2, height: 11.6 },
-};
-const SIDES = { excitatory: 'above', inhibitory: 'below' } as const;
-const NAMES = ['excitatory', 'inhibitory'] as const;
-
 /** Renders the picture. */
 export default function StimulationStage({ clock, compact, onReady, simulation }: StageProps<Stimulation>) {
   const { pick } = useI18n();
@@ -43,13 +34,14 @@ export default function StimulationStage({ clock, compact, onReady, simulation }
   useEffect(() => () => play.dispose(), [play]);
   const script = useMemo<StageScript>(
     () => ({
-      camera: createStill(SHOTS[compact ? 'compact' : 'wide'], PANEL_SHARE[compact ? 'compact' : 'wide']),
-      anchors: Object.fromEntries(NAMES.map((id) => [id, anchorAt(model, id, compact)])),
-      labelStrength: (id, time) => ramp(time, 0.8, 1.4) * (id === 'inhibitory' ? 0.45 + 0.55 * ramp(simulation.inputs[INHIBITORY]!.power, 0, 0.2) : 1),
+      camera: CAMERAS[compact ? 'compact' : 'wide'],
+      anchors: anchorsOf(model, compact),
+      // The ending and its sign grow dark with a weak input. The words stay, as they name what the slider is for.
+      labelStrength: (_id, time) => ramp(time, 0.8, 1.4),
     }),
-    [model, compact, simulation],
+    [model, compact],
   );
-  const labels = useMemo(() => NAMES.map((id) => ({ id, side: SIDES[id], text: pick(stimulate.labels[id]) })), [pick]);
+  const labels = useMemo(() => LABELS.map((id) => ({ id, side: SIDES[id], text: pick(stimulate.labels[id]) })), [pick]);
   return (
     <Stage3D
       clock={clock}

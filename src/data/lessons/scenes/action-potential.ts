@@ -88,7 +88,7 @@ export const actionPotential = defineScene({
   },
   simplified: [
     {
-      en: 'A real action potential takes about 1 millisecond. Here it is stretched thousands of times, some parts more than others.',
+      en: 'A real action potential takes about 1\u00a0millisecond. Here it is stretched thousands of times, some parts more than others.',
       vi: 'Điện thế hoạt động thật chỉ kéo dài khoảng 1\u00a0mili giây. Ở đây thời gian được kéo giãn hàng nghìn lần, có đoạn giãn nhiều hơn đoạn khác.',
     },
     {

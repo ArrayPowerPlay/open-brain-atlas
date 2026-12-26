@@ -111,8 +111,8 @@ export const brainstemCerebellumQuestions: readonly FunctionQuestion[] = [
     options: regionOptions('midbrain', 'medulla', 'cerebellum', 'hippocampus'),
     answer: 'midbrain',
     explanation: {
-      en: 'From top to bottom, the brainstem is made up of the midbrain, the pons and the medulla. The midbrain is only about 2 cm long.',
-      vi: 'Từ trên xuống, thân não gồm não giữa, cầu não và hành não. Não giữa chỉ dài khoảng 2 cm.',
+      en: 'From top to bottom, the brainstem is made up of the midbrain, the pons and the medulla. The midbrain is only about 2\u00a0cm long.',
+      vi: 'Từ trên xuống, thân não gồm não giữa, cầu não và hành não. Não giữa chỉ dài khoảng 2\u00a0cm.',
     },
     regionId: 'midbrain',
     difficulty: 1,

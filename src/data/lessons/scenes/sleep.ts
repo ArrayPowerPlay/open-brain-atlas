@@ -67,8 +67,8 @@ export const sleep = defineScene({
       seconds: 7.5,
       title: { en: 'The whole night', vi: 'Cả một đêm' },
       text: {
-        en: 'The two kinds of sleep take turns, in cycles of about 90 minutes. Towards morning, the REM stretches grow longer.',
-        vi: 'Hai loại giấc ngủ thay phiên nhau, mỗi chu kỳ khoảng 90 phút. Càng về sáng, các đoạn REM càng dài.',
+        en: 'The two kinds of sleep take turns, in cycles of about 90\u00a0minutes. Towards morning, the REM stretches grow longer.',
+        vi: 'Hai loại giấc ngủ thay phiên nhau, mỗi chu kỳ khoảng 90\u00a0phút. Càng về sáng, các đoạn REM càng dài.',
       },
     },
   ],

@@ -46,8 +46,10 @@ function checkImage(image: HistoryImage): string[] {
   return [
     ...checkText('alt', image.alt, { minLength: 20, maxLength: 220 }),
     ...checkText('changes', image.credit.changes, { minLength: 8 }),
+    // A plain year is the same in both languages, but words are not.
+    ...(/^\d{4}$/.test(image.credit.date.en) && image.credit.date.vi === image.credit.date.en ? [] : checkText('date', image.credit.date)),
     ...checkUrl('image source', image.credit.sourceUrl),
-    ...(image.credit.title.trim() && image.credit.author.trim() && image.credit.date.trim() ? [] : ['credit is incomplete']),
+    ...(image.credit.title.trim() && image.credit.author.trim() ? [] : ['credit is incomplete']),
     ...(image.credit.license in HISTORY_LICENSES ? [] : [`licence ${image.credit.license} is not allowed`]),
     ...(statSync(file).size <= MAX_IMAGE_BYTES ? [] : [`${image.src} is too heavy`]),
     ...(size.width === image.width && size.height === image.height ? [] : [`${image.src} is ${size.width}x${size.height}`]),
@@ -113,7 +115,7 @@ describe('history timeline', () => {
     const credits = readFileSync(resolve(PUBLIC_DIR, '../CREDITS.md'), 'utf8').split('\n');
     const missing = images.filter(({ src, credit }) => {
       const line = credits.find((text) => text.includes(`\`${src.replace('history/', '')}\``)) ?? '';
-      return !line.includes(credit.sourceUrl) || !line.includes(HISTORY_LICENSES[credit.license].name);
+      return !line.includes(credit.sourceUrl) || !line.includes(`| ${credit.date.en} | [${HISTORY_LICENSES[credit.license].name.en}]`);
     });
     expect(missing.map(({ src }) => src)).toEqual([]);
   });

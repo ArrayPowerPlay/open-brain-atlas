@@ -45,6 +45,10 @@ describe('searchContent', () => {
     expect(matches.find(({ id }) => id === 'hippocampus')?.reason.en).toBe('Helps form new memories of events and facts.');
   });
 
+  it.each(['memory', 'memories', 'trí nhớ', 'tri nho', 'ký ức'])('puts the hippocampus first for %j, as its summary is about little else', (query) => {
+    expect(idsOf(query)[0]).toBe('hippocampus');
+  });
+
   it('puts what a region does before where it is', () => {
     const matches = searchContent('cerebellum');
     const kinds = matches.map(({ kind }) => kind);

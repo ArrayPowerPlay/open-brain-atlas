@@ -24,8 +24,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'You start in light sleep and sink into deep sleep. Later comes a stranger kind: REM sleep. Then the round begins again. Each one takes about 80 to 100 minutes, and a night usually has four to six.',
-            vi: 'Lúc đầu bạn ngủ nông, rồi chìm vào giấc ngủ sâu. Sau đó tới một kiểu ngủ lạ hơn: giấc ngủ REM. Rồi vòng mới bắt đầu. Mỗi vòng dài khoảng 80 đến 100 phút, một đêm thường có bốn đến sáu vòng.',
+            en: 'You start in light sleep and sink into deep sleep. Later comes a stranger kind: REM sleep. Then the round begins again. Each one takes about 80 to 100\u00a0minutes, and a night usually has four to six.',
+            vi: 'Lúc đầu bạn ngủ nông, rồi chìm vào giấc ngủ sâu. Sau đó tới một kiểu ngủ lạ hơn: giấc ngủ REM. Rồi vòng mới bắt đầu. Mỗi vòng dài khoảng 80 đến 100\u00a0phút, một đêm thường có bốn đến sáu vòng.',
           },
         },
         {

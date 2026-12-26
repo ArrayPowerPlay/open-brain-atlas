@@ -47,6 +47,10 @@ export const stimulate = defineExperiment({
       en: 'Signals are on their way along the inputs. Watch what they do to the voltage inside the neuron when they arrive.',
       vi: 'Tín hiệu đang chạy tới theo các đầu vào. Hãy xem điện thế bên trong neuron thay đổi ra sao khi chúng tới nơi.',
     },
+    changed: {
+      en: 'You have just changed the settings. Watch how the voltage inside the neuron responds.',
+      vi: 'Bạn vừa đổi thông số. Hãy xem điện thế bên trong neuron thay đổi theo ra sao.',
+    },
     quiet: { en: 'Nothing pushes the neuron, so its voltage stays at rest and it does not fire.', vi: 'Không có gì đẩy neuron, nên điện thế đứng ở mức nghỉ và neuron không phát xung.' },
     below: {
       en: 'The voltage rises, but stops about {percent}% of the way to the threshold. Until it gets there, there is no impulse, not even a small one.',

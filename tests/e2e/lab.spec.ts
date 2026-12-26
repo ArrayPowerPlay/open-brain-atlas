@@ -49,6 +49,27 @@ test('a harder push makes the neuron fire, with the keyboard alone and without s
   await expect(page).toHaveURL(/#\/quiz$/);
 });
 
+test('a new setting takes back the explanation at once, as the picture no longer shows what it says', async ({ page }) => {
+  await open(page, '/stimulate?strength=100&inputs=3&inhibition=0');
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'fires', RESULT);
+  // Read in the same breath as the click: a moment later the old words would be just as wrong, but harder to catch.
+  const said = await page.getByRole('button', { name: 'Held back' }).evaluate(async (button) => {
+    (button as HTMLButtonElement).click();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return document.querySelector('[data-outcome]')!.textContent;
+  });
+  expect(said).not.toContain('impulses per second');
+  expect(said).toContain('You have just changed the settings');
+  await expect(outcome(page)).toHaveAttribute('data-outcome', 'held', RESULT);
+});
+
+test('the name of the inhibitory input can be read however weak the input is', async ({ page }) => {
+  for (const inhibition of [0, 50]) {
+    await open(page, `/stimulate?strength=30&inputs=2&inhibition=${inhibition}`);
+    await expect(page.locator('[data-label="inhibitory"]')).toHaveCSS('opacity', '1', RESULT);
+  }
+});
+
 test('without its myelin the signal is lost, and a patch in between lets it arrive', async ({ page }) => {
   await open(page, '/myelin?pieces=31&thickness=100');
   await expect(outcome(page)).toHaveAttribute('data-outcome', 'same', RESULT);

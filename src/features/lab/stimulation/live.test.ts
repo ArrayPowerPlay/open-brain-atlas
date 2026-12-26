@@ -40,6 +40,25 @@ describe('the experiment with one neuron', () => {
     expect(simulation.getReport().numbers.rate).toBeLessThan(simulation.getReport().numbers.free!);
   });
 
+  it('takes back its explanation as soon as a setting changes, until the new one can be seen', () => {
+    const rapid = { strength: 100, inputs: 3, inhibition: 0 };
+    for (const next of [{ strength: 80, inputs: 2, inhibition: 70 }, { strength: 0, inputs: 3, inhibition: 0 }, { strength: 45, inputs: 2, inhibition: 0 }]) {
+      const simulation = createStimulation(rapid);
+      const time = run(simulation, 0, 6);
+      expect(simulation.getReport().outcome).toBe('fires');
+      // The page hands over the same settings again when it is drawn again; that is no change.
+      simulation.set({ ...rapid });
+      expect(simulation.getReport().outcome).toBe('fires');
+      simulation.set(next);
+      expect(simulation.getReport()).toMatchObject({ outcome: 'changed', numbers: {} });
+      run(simulation, time, 8, () => {
+        const { outcome, numbers } = simulation.getReport();
+        if (outcome === 'fires') expect(numbers.rate).toBe(Math.round(simulation.getRate()));
+      });
+      expect(simulation.getReport().outcome).not.toBe('changed');
+    }
+  });
+
   it('keeps every light and signal in even motion while the settings jump', () => {
     const simulation = createStimulation({ strength: 30, inputs: 2, inhibition: 0 });
     const play = createStimulationPlay(simulation, 9);

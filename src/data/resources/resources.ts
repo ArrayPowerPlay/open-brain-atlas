@@ -36,8 +36,8 @@ export const resources: readonly Resource[] = [
     language: 'en',
     access: 'free',
     summary: {
-      en: 'A lecture of about 19 minutes, with slides, for people new to neuroscience. It explains the words you will meet everywhere, such as neuron, spike and lobe, and the tools used to record brain activity. The second half is about vision, from cells that respond to simple edges to cells that respond to whole objects. It moves quickly, and it says more about vision and computer models than about other topics.',
-      vi: 'Bài giảng khoảng 19 phút kèm slide, dành cho người mới làm quen với khoa học thần kinh. Bài giải thích những từ bạn sẽ gặp khắp nơi, như neuron, xung điện, thuỳ não, và các công cụ ghi hoạt động não. Nửa sau nói về thị giác, từ tế bào phản ứng với cạnh đơn giản tới tế bào phản ứng với cả vật thể. Bài đi khá nhanh và thiên về thị giác cùng mô hình máy tính.',
+      en: 'A lecture of about 19\u00a0minutes, with slides, for people new to neuroscience. It explains the words you will meet everywhere, such as neuron, spike and lobe, and the tools used to record brain activity. The second half is about vision, from cells that respond to simple edges to cells that respond to whole objects. It moves quickly, and it says more about vision and computer models than about other topics.',
+      vi: 'Bài giảng khoảng 19\u00a0phút kèm slide, dành cho người mới làm quen với khoa học thần kinh. Bài giải thích những từ bạn sẽ gặp khắp nơi, như neuron, xung điện, thuỳ não, và các công cụ ghi hoạt động não. Nửa sau nói về thị giác, từ tế bào phản ứng với cạnh đơn giản tới tế bào phản ứng với cả vật thể. Bài đi khá nhanh và thiên về thị giác cùng mô hình máy tính.',
     },
     lastChecked: '2026-12-23',
   },
@@ -92,7 +92,7 @@ export const resources: readonly Resource[] = [
     language: 'en',
     access: 'free',
     summary: {
-      en: 'A glia researcher tells how these cells went from overlooked helpers to a lively field of research. He describes astrocytes that influence synapses, microglia that defend the brain, and myelin that can change as we learn. The post dates from 2010, and its claim that glia make up 85 percent of brain cells is higher than more recent counts suggest.',
+      en: 'A glia researcher tells how these cells went from overlooked helpers to a lively field of research. He describes astrocytes that influence synapses, microglia that defend the brain, and myelin that can change as we learn. The post dates from 2010, and its claim that glia make up 85\u00a0percent of brain cells is higher than more recent counts suggest.',
       vi: 'Một nhà nghiên cứu glia kể lại hành trình của nhóm tế bào này, từ kẻ phụ việc bị bỏ quên thành một hướng nghiên cứu sôi động. Tác giả nói về tế bào hình sao ảnh hưởng tới synapse, vi bào đệm bảo vệ não, và myelin có thể thay đổi khi ta học. Bài viết từ năm 2010, nên con số glia chiếm 85% tế bào não cao hơn kết quả của những lần đếm gần đây.',
     },
     lastChecked: '2026-12-23',
@@ -130,7 +130,7 @@ export const resources: readonly Resource[] = [
     language: 'en',
     access: 'free',
     summary: {
-      en: 'Two paragraphs on when a neuron fires. Tiny gates called ion channels let charged atoms through, and this shifts the voltage across the membrane, which rests at about −70 millivolts. When incoming signals add up to a threshold, more gates open by themselves and an electrical pulse runs down the axon.',
+      en: 'Two paragraphs on when a neuron fires. Tiny gates called ion channels let charged atoms through, and this shifts the voltage across the membrane, which rests at about −70\u00a0millivolts. When incoming signals add up to a threshold, more gates open by themselves and an electrical pulse runs down the axon.',
       vi: 'Hai đoạn văn về chuyện khi nào neuron phát xung. Những cánh cổng tí hon gọi là kênh ion cho các hạt mang điện đi qua, làm thay đổi điện thế ở màng, vốn vào khoảng −70 mV lúc nghỉ. Khi các tín hiệu nhận được cộng lại chạm ngưỡng, thêm nhiều cổng tự mở ra và một xung điện chạy dọc sợi trục.',
     },
     lastChecked: '2026-12-23',
@@ -324,8 +324,8 @@ export const resources: readonly Resource[] = [
     language: 'en',
     access: 'free',
     summary: {
-      en: 'A review of spike-timing-dependent plasticity, or STDP. In the classic form, a synapse strengthens when the sending cell fires up to about 20 milliseconds before the receiving one, and weakens when the order is reversed. The author’s main message is balanced: timing matters at many synapses, but so do how often the cells fire, where on the cell the synapse sits, and other factors.',
-      vi: 'Bài tổng quan về STDP, tức việc synapse thay đổi tuỳ theo thời điểm phát xung. Ở dạng kinh điển, synapse mạnh lên khi tế bào gửi phát xung trước tế bào nhận trong khoảng 20 mili giây, và yếu đi khi thứ tự đảo lại. Tác giả nhìn vấn đề khá cân bằng: ở nhiều synapse, thời điểm rất quan trọng, nhưng phát xung nhiều hay ít, synapse nằm ở đâu trên tế bào và các yếu tố khác cũng quan trọng.',
+      en: 'A review of spike-timing-dependent plasticity, or STDP. In the classic form, a synapse strengthens when the sending cell fires up to about 20\u00a0milliseconds before the receiving one, and weakens when the order is reversed. The author’s main message is balanced: timing matters at many synapses, but so do how often the cells fire, where on the cell the synapse sits, and other factors.',
+      vi: 'Bài tổng quan về STDP, tức việc synapse thay đổi tuỳ theo thời điểm phát xung. Ở dạng kinh điển, synapse mạnh lên khi tế bào gửi phát xung trước tế bào nhận trong khoảng 20\u00a0mili giây, và yếu đi khi thứ tự đảo lại. Tác giả nhìn vấn đề khá cân bằng: ở nhiều synapse, thời điểm rất quan trọng, nhưng phát xung nhiều hay ít, synapse nằm ở đâu trên tế bào và các yếu tố khác cũng quan trọng.',
     },
     lastChecked: '2026-12-23',
   },
@@ -865,7 +865,7 @@ export const resources: readonly Resource[] = [
     language: 'en',
     access: 'abstract-only',
     summary: {
-      en: 'Why should one small study rarely convince you? The authors estimate that typical neuroscience studies had only a low chance of detecting a real effect, somewhere between about 8 and 31 percent. Such studies often miss real effects, and the effects they do report are more likely to be exaggerated or false. Only the abstract and key points are free, and our summary is based on those.',
+      en: 'Why should one small study rarely convince you? The authors estimate that typical neuroscience studies had only a low chance of detecting a real effect, somewhere between about 8 and 31\u00a0percent. Such studies often miss real effects, and the effects they do report are more likely to be exaggerated or false. Only the abstract and key points are free, and our summary is based on those.',
       vi: 'Vì sao một nghiên cứu nhỏ hiếm khi đủ thuyết phục? Các tác giả ước tính rằng một nghiên cứu khoa học thần kinh điển hình chỉ có chừng 8 tới 31% khả năng nhận ra một hiệu ứng có thật. Những nghiên cứu như vậy hay bỏ sót hiệu ứng thật, còn hiệu ứng mà chúng báo cáo thì dễ bị phóng đại hoặc sai. Chỉ phần tóm tắt và các ý chính được đọc miễn phí, và lời giới thiệu ở đây dựa trên hai phần đó.',
     },
     lastChecked: '2026-12-23',

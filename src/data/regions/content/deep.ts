@@ -346,13 +346,13 @@ export const deepContent: readonly RegionContent[] = [
     },
     basics: {
       en: [
-        'An adult has roughly 90 to 150 ml of cerebrospinal fluid, less than a small glass. Only about a sixth of it is inside the ventricles. The body makes around half a litre a day, so the fluid is replaced several times.',
+        'An adult has roughly 90 to 150\u00a0ml of cerebrospinal fluid, less than a small glass. Only about a sixth of it is inside the ventricles. The body makes around half a litre a day, so the fluid is replaced several times.',
         'In the classic picture, tissue called the choroid plexus makes most of the fluid. It flows from the two side ventricles through the third and fourth, then out around the brain, and finally back into the blood.',
         'That picture is being revised. The fluid also pulses back and forth with the heartbeat and breathing, and researchers still debate where it is all made and absorbed.',
         'If the flow is blocked or too little fluid is absorbed, the ventricles can grow larger. This is called hydrocephalus. It has several causes, and doctors identify it with examinations and brain scans.',
       ],
       vi: [
-        'Người lớn có khoảng 90 tới 150 ml dịch não tuỷ, chưa đầy một ly nhỏ. Chỉ khoảng một phần sáu nằm trong não thất. Mỗi ngày cơ thể tạo ra chừng nửa lít, nên dịch được thay mới vài lần.',
+        'Người lớn có khoảng 90 tới 150\u00a0ml dịch não tuỷ, chưa đầy một ly nhỏ. Chỉ khoảng một phần sáu nằm trong não thất. Mỗi ngày cơ thể tạo ra chừng nửa lít, nên dịch được thay mới vài lần.',
         'Theo cách hiểu lâu nay, một loại mô gọi là đám rối mạch mạc tạo ra phần lớn dịch. Dịch chảy từ hai não thất bên qua não thất ba và bốn, ra quanh não, rồi trở lại máu.',
         'Cách hiểu đó đang được xem lại. Dịch còn đẩy tới đẩy lui theo nhịp tim và hơi thở, và giới nghiên cứu vẫn tranh luận xem dịch được tạo ra và hấp thu ở những đâu.',
         'Nếu dòng chảy bị tắc hoặc dịch được hấp thu quá ít, não thất có thể giãn rộng. Tình trạng này gọi là não úng thuỷ. Có nhiều nguyên nhân khác nhau, và bác sĩ xác định bằng thăm khám và chụp não.',

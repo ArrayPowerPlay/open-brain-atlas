@@ -92,8 +92,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     ],
     answer: 'stays-below',
     explanation: {
-      en: 'An inhibitory input pushes the voltage down, away from the threshold. Added to the three excitatory inputs, it keeps the total below −55 mV.',
-      vi: 'Đầu vào ức chế kéo điện thế xuống, ra xa ngưỡng. Cộng với ba tín hiệu kích thích, tổng vẫn chưa tới −55 mV nên neuron không phát xung.',
+      en: 'An inhibitory input pushes the voltage down, away from the threshold. Added to the three excitatory inputs, it keeps the total below −55\u00a0mV.',
+      vi: 'Đầu vào ức chế kéo điện thế xuống, ra xa ngưỡng. Cộng với ba tín hiệu kích thích, tổng vẫn chưa tới −55\u00a0mV nên neuron không phát xung.',
     },
   },
   {
@@ -147,8 +147,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     sceneId: 'hebbian-stdp',
     phaseId: 'after',
     prompt: {
-      en: 'Neuron A sends signals to neuron B. Under the classic STDP rule, what happens if B fires first and A fires 10 ms later?',
-      vi: 'Neuron A gửi tín hiệu cho neuron B. Theo quy tắc STDP kinh điển, chuyện gì xảy ra nếu B phát xung trước, 10 ms sau A mới phát?',
+      en: 'Neuron A sends signals to neuron B. Under the classic STDP rule, what happens if B fires first and A fires 10\u00a0ms later?',
+      vi: 'Neuron A gửi tín hiệu cho neuron B. Theo quy tắc STDP kinh điển, chuyện gì xảy ra nếu B phát xung trước, 10\u00a0ms sau A mới phát?',
     },
     options: [
       {
@@ -161,8 +161,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
       {
         id: 'no-change',
         text: {
-          en: 'Nothing changes, because order does not matter within 20 ms',
-          vi: 'Không có gì thay đổi, vì trong vòng 20 ms thì thứ tự không quan trọng',
+          en: 'Nothing changes, because order does not matter within 20\u00a0ms',
+          vi: 'Không có gì thay đổi, vì trong vòng 20\u00a0ms thì thứ tự không quan trọng',
         },
       },
       {
@@ -175,8 +175,8 @@ export const connectionsLearningQuestions = defineChapterQuestions([
     ],
     answer: 'weaker',
     explanation: {
-      en: 'In classic STDP, the order matters. If A leads B by up to about 20 ms, the connection gets stronger; if B leads A, it gets weaker.',
-      vi: 'Theo STDP kinh điển, thứ tự rất quan trọng. A phát xung trước B trong khoảng 20 ms thì kết nối mạnh lên, còn B phát trước A thì kết nối yếu đi.',
+      en: 'In classic STDP, the order matters. If A leads B by up to about 20\u00a0ms, the connection gets stronger; if B leads A, it gets weaker.',
+      vi: 'Theo STDP kinh điển, thứ tự rất quan trọng. A phát xung trước B trong khoảng 20\u00a0ms thì kết nối mạnh lên, còn B phát trước A thì kết nối yếu đi.',
     },
   },
   {

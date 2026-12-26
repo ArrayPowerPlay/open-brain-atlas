@@ -112,7 +112,7 @@ export function VoltageGraph({ x, y, width, height, voltage, duration, time, lab
     <g transform={`translate(${x} ${y})`}>
       <Frame width={width} height={height} path={path} labels={labels} />
       <text className={styles.reading} x={width} y={reading} textAnchor="end">
-        {millivolts(Math.round(value))} mV
+        {`${millivolts(Math.round(value))}\u00a0mV`}
       </text>
       <clipPath id={clip}>
         <rect x={0} y={0} width={now.x} height={height} />

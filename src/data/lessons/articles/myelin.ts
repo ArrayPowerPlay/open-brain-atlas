@@ -24,8 +24,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'The fibres that report a touch are fairly thick and wrapped. Their signals travel at 30 to 70 metres a second. Sharp pain uses thinner fibres, at 5 to 30 metres a second. The fibres for dull, aching pain are the thinnest and have no myelin. At 0.5 to 2 metres a second, their signals move at about walking pace. From toe to spinal cord, that can take a second or so, while the touch signal needs only a few hundredths of one.',
-            vi: 'Sợi báo tin chạm thì khá to và có lớp bọc. Tín hiệu trong đó chạy 30 đến 70 mét mỗi giây. Đau nhói đi theo sợi mảnh hơn, 5 đến 30 mét mỗi giây. Còn sợi báo đau âm ỉ thì mảnh nhất và không có myelin. Với 0,5 đến 2 mét mỗi giây, tín hiệu chỉ nhanh cỡ người đi bộ. Từ ngón chân tới tuỷ sống có thể mất chừng một giây, trong khi tín hiệu chạm chỉ cần vài phần trăm giây.',
+            en: 'The fibres that report a touch are fairly thick and wrapped. Their signals travel at 30 to 70\u00a0metres a second. Sharp pain uses thinner fibres, at 5 to 30\u00a0metres a second. The fibres for dull, aching pain are the thinnest and have no myelin. At 0.5 to 2\u00a0metres a second, their signals move at about walking pace. From toe to spinal cord, that can take a second or so, while the touch signal needs only a few hundredths of one.',
+            vi: 'Sợi báo tin chạm thì khá to và có lớp bọc. Tín hiệu trong đó chạy 30 đến 70\u00a0mét mỗi giây. Đau nhói đi theo sợi mảnh hơn, 5 đến 30\u00a0mét mỗi giây. Còn sợi báo đau âm ỉ thì mảnh nhất và không có myelin. Với 0,5 đến 2\u00a0mét mỗi giây, tín hiệu chỉ nhanh cỡ người đi bộ. Từ ngón chân tới tuỷ sống có thể mất chừng một giây, trong khi tín hiệu chạm chỉ cần vài phần trăm giây.',
           },
         },
       ],
@@ -45,8 +45,8 @@ export const article: LessonArticle = {
         {
           kind: 'paragraph',
           text: {
-            en: 'In the 1870s, Louis-Antoine Ranvier noticed that the wrapping has gaps. Only decades later did it become clear what they are for. There is plenty to wrap, too. By one estimate, all the myelinated axons in the brain of a 20-year-old, laid end to end, would reach about 160,000 kilometres, or four times around the Earth. In older people the total is smaller.',
-            vi: 'Thập niên 1870, Louis-Antoine Ranvier để ý thấy lớp bọc có những khe hở. Mãi mấy chục năm sau, người ta mới hiểu các khe ấy để làm gì. Mà phải bọc thì nhiều lắm. Theo một ước tính, nếu nối mọi sợi trục có myelin trong não một người 20 tuổi lại với nhau, ta được khoảng 160.000 kilômét, tức bốn vòng Trái Đất. Ở người lớn tuổi hơn, con số này nhỏ hơn.',
+            en: 'In the 1870s, Louis-Antoine Ranvier noticed that the wrapping has gaps. Only decades later did it become clear what they are for. There is plenty to wrap, too. By one estimate, all the myelinated axons in the brain of a 20-year-old, laid end to end, would reach about 160,000\u00a0kilometres, or four times around the Earth. In older people the total is smaller.',
+            vi: 'Thập niên 1870, Louis-Antoine Ranvier để ý thấy lớp bọc có những khe hở. Mãi mấy chục năm sau, người ta mới hiểu các khe ấy để làm gì. Mà phải bọc thì nhiều lắm. Theo một ước tính, nếu nối mọi sợi trục có myelin trong não một người 20 tuổi lại với nhau, ta được khoảng 160.000\u00a0kilômét, tức bốn vòng Trái Đất. Ở người lớn tuổi hơn, con số này nhỏ hơn.',
           },
         },
       ],

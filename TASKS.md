@@ -218,11 +218,11 @@ Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt:
 
 ### A. Đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa tiếng Việt
 Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn nguồn là tiếng Anh. Tên gọi tiếng Việt chưa được đối chiếu với sách hay từ điển y khoa nào.
-- [ ] Lập bảng thuật ngữ đang dùng (vùng não, tế bào, tín hiệu, chất, bệnh) từ `src/data/glossary/terms.ts`, `src/data/regions/`, bài học, bài đọc, quiz, thí nghiệm, lịch sử, sự thật và giao diện
-- [ ] Đối chiếu từng từ với ít nhất hai tài liệu tiếng Việt đáng tin (giáo trình giải phẫu hay sinh lý của trường y, từ điển y khoa, trang bệnh viện hay Bộ Y tế). Phải mở đọc thật, ghi vào `docs/link-check.md`; không kết luận theo trí nhớ
-- [ ] Xem kỹ các từ có nhiều cách gọi: sợi nhánh / đuôi gai; hạch nền / nhân nền; hạch hạnh nhân / thể hạnh nhân; synapse / khớp thần kinh / xi-náp; tế bào đệm / tế bào thần kinh đệm; hành não / hành tuỷ; vỏ thính giác / vỏ não thính giác (trên web đang lẫn cả hai). Cột "cách gọi khác" này ghi theo trí nhớ, cũng phải kiểm
-- [ ] Từ chưa chuẩn thì sửa ở mọi nơi, một khái niệm dùng một tên. Từ đúng nhưng có tên khác phổ biến thì ghi thêm trong khung nghĩa ("còn gọi là...")
-- [ ] Vẫn ưu tiên dễ hiểu: hai từ cùng đúng thì chọn từ người mới dễ hiểu hơn. Lý do ghi vào `docs/decisions.md`
+- [x] Lập bảng thuật ngữ đang dùng (vùng não, tế bào, tín hiệu, chất, bệnh) từ `src/data/glossary/terms.ts`, `src/data/regions/`, bài học, bài đọc, quiz, thí nghiệm, lịch sử, sự thật và giao diện
+- [x] Đối chiếu từng từ với ít nhất hai tài liệu tiếng Việt đáng tin (giáo trình giải phẫu hay sinh lý của trường y, từ điển y khoa, trang bệnh viện hay Bộ Y tế). Phải mở đọc thật, ghi vào `docs/link-check.md`; không kết luận theo trí nhớ
+- [x] Xem kỹ các từ có nhiều cách gọi: sợi nhánh / đuôi gai; hạch nền / nhân nền; hạch hạnh nhân / thể hạnh nhân; synapse / khớp thần kinh / xi-náp; tế bào đệm / tế bào thần kinh đệm; hành não / hành tuỷ; vỏ thính giác / vỏ não thính giác (trên web đang lẫn cả hai). Cột "cách gọi khác" này ghi theo trí nhớ, cũng phải kiểm
+- [x] Từ chưa chuẩn thì sửa ở mọi nơi, một khái niệm dùng một tên. Từ đúng nhưng có tên khác phổ biến thì ghi thêm trong khung nghĩa ("còn gọi là...")
+- [x] Vẫn ưu tiên dễ hiểu: hai từ cùng đúng thì chọn từ người mới dễ hiểu hơn. Lý do ghi vào `docs/decisions.md`
 
 ### B. Đổi thanh tốc độ bài học từ 0.1×–1× thành 0.5×–2× (chủ dự án yêu cầu 26/12)
 - [ ] `MIN_SPEED` và `MAX_SPEED` trong `src/features/lessons/clock/clock.ts`. Mặc định vẫn là 1×: `LessonsPage.tsx`, `createClock` và `clampSpeed` đang lấy `MAX_SPEED` làm tốc độ thường, phải tách thành hằng số riêng (`NORMAL_SPEED = 1`), nếu không bài sẽ tự chạy ở 2×
@@ -245,12 +245,12 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [x] Cập nhật mục Quiz trong `CLAUDE.md` và `README.md`
 
 ### F. Nối Não 3D sang Bài học (chủ dự án đồng ý 26/12)
-- [ ] Bảng thông tin vùng não (`src/features/brain/panel/`) có mục "Vùng này có trong bài: ...", tối đa 3 bài, bấm là mở bài. Dùng `REGION_LESSON_LINKS` trong `src/data/lessons/regionLinks.ts` (đã có 18/20 vùng). Vùng chưa có bài thì không hiện mục này
-- [ ] Dữ liệu nối viết trước khi có đủ bài đọc: soát lại cho khớp, bài nói nhiều nhất về vùng đứng đầu. Xem trên điện thoại bảng có bị dài quá không
+- [x] Bảng thông tin vùng não (`src/features/brain/panel/`) có mục "Vùng này có trong bài: ...", tối đa 3 bài, bấm là mở bài. Dùng `REGION_LESSON_LINKS` trong `src/data/lessons/regionLinks.ts` (đã có 18/20 vùng). Vùng chưa có bài thì không hiện mục này
+- [x] Dữ liệu nối viết trước khi có đủ bài đọc: soát lại cho khớp, bài nói nhiều nhất về vùng đứng đầu. Xem trên điện thoại bảng có bị dài quá không
 
 ### G. Ảnh xem trước khi gửi link (chủ dự án đồng ý 26/12)
-- [ ] Thêm thẻ Open Graph và Twitter vào `index.html`: tên web, câu giới thiệu, ảnh (địa chỉ tuyệt đối, khoảng 1200×630, nhẹ). Ảnh chụp từ mô hình não phát sáng của mình, không có chữ quá nhỏ
-- [ ] Web dùng hash route nên mọi link hiện chung một ảnh và một câu; chấp nhận, không đổi cách làm link. Test thẻ có đủ và ảnh có thật; sau khi đăng thì mở ảnh trên web thật
+- [x] Thêm thẻ Open Graph và Twitter vào `index.html`: tên web, câu giới thiệu, ảnh (địa chỉ tuyệt đối, khoảng 1200×630, nhẹ). Ảnh chụp từ mô hình não phát sáng của mình, không có chữ quá nhỏ
+- [x] Web dùng hash route nên mọi link hiện chung một ảnh và một câu; chấp nhận, không đổi cách làm link. Test thẻ có đủ và ảnh có thật; sau khi đăng thì mở ảnh trên web thật
 
 ### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
 - Link góp ý ở cuối bài, dẫn sang GitHub Issues và điền sẵn tên bài. Chưa gấp: lúc đầu người dùng thử nhắn thẳng cho chủ dự án
@@ -336,3 +336,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12: Chủ dự án chọn thêm ba việc: trang từ điển, gạch chân từ khó ở các tab khác, chế độ ôn bài học trong Quiz.
 - 26/12: Chủ dự án đồng ý thêm: nối Não 3D sang Bài học, ảnh xem trước khi gửi link.
 - 26/12 15:12: Bắt đầu các việc A đến H, bốn agent song song. Xong chế độ quiz thứ 5 "Ôn bài học" (E): lint, build, 3312 unit qua, E2E của Quiz, câu hỏi cuối chương, lộ trình và các trang qua ở hai cỡ màn hình, đã xem ảnh. Đang làm: thuật ngữ (A), thanh tốc độ (B), nối não sang bài học và ảnh xem trước (F, G).
+- 26/12 17:10: Xong thuật ngữ (A): khoảng 130 khái niệm đối chiếu với tài liệu y khoa tiếng Việt, đổi 7 tên ở 43 chỗ, 10 từ khó có thêm dòng "Còn gọi là"; vài từ chưa đủ hai nguồn (LTP/LTD, gai nhánh, nhân trám dưới) giữ nguyên; chưa có người ngành y xem lại. Xong nối Não 3D sang Bài học và ảnh xem trước (F, G). Sửa hai lỗi GitHub bắt được ở "Ôn bài học": link mở lại bài đôi khi chạy từ đầu (lỗi có từ trước, cả ở "Học tiếp"), và nút "Câu tiếp" khuất khi câu dài trên điện thoại thấp. Đang làm: thanh tốc độ (B), Từ điển não và gạch chân từ khó (C, D).

@@ -176,7 +176,7 @@ describe('guess by function', () => {
     const question = await answerWritten(true);
     const status = screen.getByRole('status');
     expect(status).toHaveTextContent('That’s right');
-    expect(status).toHaveTextContent(question.explanation.en);
+    expect(status.textContent).toContain(question.explanation.en);
     expect(screen.getByRole('link', { name: /^Explore/ })).toHaveAttribute('href', `#/region/${question.regionId}`);
     expect(screen.getByRole('heading', { name: 'Sources' })).toBeInTheDocument();
     const [source] = screen.getAllByRole('link', { name: /\(opens in a new tab\)$/ });
@@ -261,7 +261,7 @@ describe('guess by function', () => {
       localStorage.setItem('oba-language', 'vi');
       window.dispatchEvent(new StorageEvent('storage'));
     });
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(question.prompt.vi);
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain(question.prompt.vi);
     const translated = options().map((option) => option.textContent?.replace(/^\d/, ''));
     expect(translated).toEqual(order.map((text) => question.options.find((option) => option.text.en === text)?.text.vi));
   });
@@ -555,7 +555,7 @@ describe('review the lessons', () => {
     expect(screen.getByText(/Question 1 of 10/)).toBeInTheDocument();
     const question = await answerLesson(false);
     expect(screen.getByRole('status')).toHaveTextContent('Not quite');
-    expect(screen.getByRole('status')).toHaveTextContent(question.explanation.en);
+    expect(screen.getByRole('status').textContent).toContain(question.explanation.en);
     const title = lessonScenes.find(({ id }) => id === question.sceneId)?.title.en ?? '';
     const link = screen.getByRole('link', { name: `Review this scene: ${title}` });
     expect(link).toHaveAttribute('href', `#/lessons/${question.sceneId}`);

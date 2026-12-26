@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 26/12/2026, phiên sau làm từ đây)
-Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau ba việc:
+Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau các việc A đến F; nên làm theo thứ tự A, B, C, D, E, F:
 
 ### A. Đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa tiếng Việt
 Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn nguồn là tiếng Anh. Tên gọi tiếng Việt chưa được đối chiếu với sách hay từ điển y khoa nào.
@@ -231,7 +231,25 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [ ] Xem chuyển động ở 2×: có giật hay quá nhanh để kịp đọc không, nhất là các cảnh có xung chạy
 - [ ] Sửa chữ mô tả: `CLAUDE.md` (mục Bài học), `README.md` (cả hai ngôn ngữ), câu giới thiệu `lessons.intro` ở `vi.ts` và `en.ts` (đang chỉ nói "quay chậm")
 
-### C. Xem còn gì nên làm thêm hay sửa thêm
+### C. Trang "Từ điển não" (chủ dự án chọn 26/12)
+- [ ] Gom mọi từ khó trong `src/data/glossary/terms.ts` (hiện 39 từ) vào một trang: tìm được, có nghĩa, tên gọi khác, nguồn, link tới vùng não và bài học liên quan. Có link riêng cho từng từ. Làm sau mục A để dùng tên đã chuẩn
+- [ ] Chọn chỗ đặt sao cho menu không chật (đang có 7 tab, điện thoại có nút "Thêm"); ghi lý do vào `docs/decisions.md`
+
+### D. Gạch chân từ khó ở các tab khác (chủ dự án chọn 26/12)
+- [ ] Hiện chỉ Bài học dùng `MarkedText`. Mở rộng sang Thí nghiệm, Lịch sử, Sự thật & hiểu nhầm, bảng thông tin vùng não và Tài liệu nếu hợp. Giữ quy tắc: chỉ gạch lần đầu, tối đa 9 từ khác nhau mỗi trang hoặc mỗi mục, từ đã giải thích tại chỗ thì không gạch
+- [ ] Không gạch chân trong câu hỏi và đáp án quiz, vì có thể lộ đáp án
+
+### E. Chế độ "Ôn bài học" trong tab Quiz (chủ dự án chọn 26/12)
+- [ ] Tab Quiz hiện chỉ hỏi về vùng não. Thêm chế độ thứ 5 dùng lại câu hỏi cuối chương ở `src/data/lessons/questions/`, chọn được theo chương hoặc tất cả. Trả lời xong hiện giải thích và link về bài học
+- [ ] Câu sai hỏi lại sớm hơn, dùng chung cách giãn câu của Quiz. Tiến độ lưu ở `localStorage`, không làm hỏng tiến độ cũ. Kiểm xem số câu có đủ để ôn không; viết thêm câu nào thì câu đó phải có nguồn
+- [ ] Cập nhật mục Quiz trong `CLAUDE.md` và `README.md`
+
+### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
+- Bảng thông tin vùng não có dòng "Vùng này có trong các bài..." (dữ liệu có sẵn một phần ở `src/data/lessons/regionLinks.ts`)
+- Ảnh và câu giới thiệu khi gửi link qua Zalo hay Facebook (`index.html` chưa có thẻ Open Graph)
+- Link góp ý dẫn sang GitHub Issues
+
+### F. Xem còn gì nên làm thêm hay sửa thêm
 - [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
 - [ ] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
 - [ ] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
@@ -309,3 +327,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12 13:19: Ba thay đổi trên đã lên web (c058387), Actions xanh. Đã mở web thật xem bố cục bài đọc, bàn tay cầm cốc và nghĩa của ba từ mới: đúng, không lỗi. Chờ chủ dự án xem chuyển động bàn tay.
 - 26/12: Chủ dự án duyệt bàn tay cầm cốc, bố cục bài đọc và từ khó. Hết việc trong danh sách.
 - 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, đổi thanh tốc độ thành 0.5×–2×, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").
+- 26/12: Chủ dự án chọn thêm ba việc: trang từ điển, gạch chân từ khó ở các tab khác, chế độ ôn bài học trong Quiz.

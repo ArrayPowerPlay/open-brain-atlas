@@ -94,18 +94,22 @@ export function requestSceneTime(sceneId: string, time: number) {
   pendingJump = { sceneId, time: Math.max(0, time) };
 }
 
-/** Returns and clears the requested start timestamp if the visitor just jumped to or resumed this scene. */
-export function consumeResumeTime(sceneId: string): number {
-  if (pendingJump?.sceneId === sceneId) {
-    const time = pendingJump.time;
-    pendingJump = null;
-    return time;
-  }
+/**
+ * Returns the requested start timestamp if the visitor just jumped to or resumed this scene, else 0. It changes nothing,
+ * because React may draw a page more than once before it appears. Call `clearRequestedStart` once it is there.
+ */
+export function requestedStart(sceneId: string): number {
+  if (pendingJump?.sceneId === sceneId) return pendingJump.time;
   if (pendingResumeId !== sceneId) return 0;
-  pendingResumeId = null;
   const current = readPathway();
   if (current.last?.sceneId !== sceneId || current.watched.includes(sceneId)) return 0;
   return current.last.time;
+}
+
+/** Forgets the request, so that it counts for one opening only. */
+export function clearRequestedStart() {
+  pendingJump = null;
+  pendingResumeId = null;
 }
 
 /** Resets onboarding back to `unset` so the visitor can change their preference. */

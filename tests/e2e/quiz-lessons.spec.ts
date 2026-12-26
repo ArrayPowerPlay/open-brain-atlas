@@ -5,6 +5,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { lessonScenes, phaseRange, type LessonScene } from '../../src/data/lessons/index.ts';
 import { allChapterQuestions, type ChapterQuestion } from '../../src/data/lessons/questions/index.ts';
+import { ROUND_LENGTH } from '../../src/features/quiz/engine/round.ts';
 import { fixQuizDraws, nextButton, option, prompt, result, verdict, waitForStillPage } from './support/quiz.ts';
 
 // Opens a lesson with its 3D scene, which takes long to draw without a graphics card.
@@ -56,17 +57,12 @@ test('a wrong answer is explained and leads to the step of its lesson, and back'
   await page.getByRole('link', { name: `Review this scene: ${scene.title.en}` }).click();
   await expect(page).toHaveURL(new RegExp(`#/lessons/${scene.id}$`));
   await expect(page.getByRole('heading', { level: 1 })).toContainText(scene.title.en);
-  // The lesson remembers where it is; it must have started at the step that has the answer, not at the beginning.
+  // It starts at the step that has the answer. Read once: a scene that starts from the beginning gets there later, too.
   const { start } = phaseRange(scene, question.phaseId ?? '');
   expect(start).toBeGreaterThan(0);
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const saved = JSON.parse(localStorage.getItem('oba-pathway-progress') ?? '{}') as { last?: { time: number } };
-        return saved.last?.time ?? 0;
-      }),
-    )
-    .toBeGreaterThanOrEqual(Math.floor(start * 10) / 10);
+  const timeline = page.getByRole('slider', { name: 'Timeline' });
+  await expect(timeline).toBeVisible();
+  expect(Number(await timeline.inputValue())).toBeGreaterThanOrEqual(start);
   await page.goBack();
   expect(await lessonQuestion(page)).toBe(question);
   await expect(verdict(page)).toContainText('Not quite');
@@ -152,26 +148,40 @@ for (const locale of ['en-US', 'vi-VN']) {
   });
 }
 
-for (const height of [844, 664]) {
-  test.describe(`a phone 390px wide and ${height}px high`, () => {
-    test.use({ viewport: { width: 390, height } });
+for (const locale of ['en-US', 'vi-VN']) {
+  for (const height of [844, 664]) {
+    test.describe(`a phone 390px wide and ${height}px high in ${locale}`, () => {
+      test.use({ locale, viewport: { width: 390, height } });
 
-    test('the header never cuts through a line after an answer', async ({ page, isMobile }) => {
-      test.skip(!isMobile, 'The size is set here, so one project is enough');
-      await page.goto('./#/quiz/lessons');
-      const edge = (await page.getByRole('banner').boundingBox())?.height ?? 0;
-      for (let turn = 0; turn < 10; turn += 1) {
-        await answerLesson(page, turn % 2 === 0);
-        await waitForStillPage(page);
-        const blocks = [chapterChoice(page), page.getByText(/^Question \d/), prompt(page), ...(await page.locator('main ol button').all()), result(page)];
-        for (const block of blocks) {
-          const box = await block.boundingBox();
-          if (!box) throw new Error('A part of the question is missing');
-          expect(box.y >= edge || box.y + box.height <= edge, `question ${turn + 1}`).toBe(true);
+      test('after an answer to any question, the verdict and the way on are in view and no line is cut', async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await page.goto('./#/quiz/lessons');
+        const edge = (await page.getByRole('banner').boundingBox())?.height ?? 0;
+        const asked = new Set<string>();
+        // Right answers bring new questions first, so a third round is rarely needed to see them all, also the longest.
+        for (let turn = 1; turn <= 3 * ROUND_LENGTH && asked.size < allChapterQuestions.length; turn += 1) {
+          const { id } = await answerLesson(page, true);
+          asked.add(id);
+          await waitForStillPage(page);
+          const blocks = [chapterChoice(page), page.getByText(/^(Question|Câu) \d/), prompt(page), ...(await page.locator('main ol button').all()), result(page)];
+          for (const block of blocks) {
+            const box = await block.boundingBox();
+            if (!box) throw new Error('A part of the question is missing');
+            expect(box.y >= edge || box.y + box.height <= edge, id).toBe(true);
+          }
+          await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
+          const [line, button] = [await result(page).boundingBox(), await nextButton(page).boundingBox()];
+          expect(line?.y ?? 0, id).toBeGreaterThanOrEqual(edge);
+          expect((line?.y ?? 0) + (line?.height ?? 0), id).toBeLessThanOrEqual(button?.y ?? 0);
+          // The answers explain the verdict, so at least the last of them stays on screen as well.
+          const last = await page.locator('main ol button').last().boundingBox();
+          expect(last?.y ?? 0, id).toBeGreaterThanOrEqual(edge);
+          await nextButton(page).click();
+          const again = page.getByRole('button', { name: /^(Play another round|Chơi lượt nữa)$/ });
+          if (turn % ROUND_LENGTH === 0) await again.click();
         }
-        await expect(nextButton(page)).toBeInViewport({ ratio: 1 });
-        await nextButton(page).click();
-      }
+        expect(asked.size).toBe(allChapterQuestions.length);
+      });
     });
-  });
+  }
 }

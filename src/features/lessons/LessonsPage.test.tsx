@@ -2,6 +2,7 @@
  * Tests for the lesson page: the overview of the chapters, choosing a scene, the controls, the texts of each phase and the language switch.
  * Exact timing is covered by the clock tests; here frames are paused by default so that nothing moves on its own.
  */
+import { Suspense, use } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,6 +11,7 @@ import { actionPotential, chapters, lessonScenes, openChapters, phaseRange, scen
 import { hasChapterCheck } from '../../data/lessons/questions/index.ts';
 import { App } from '../../app/App.tsx';
 import LessonsPage from './LessonsPage.tsx';
+import { requestSceneTime } from './pathway/pathwayState.ts';
 import { drawings } from './scenes/index.ts';
 
 const [firstScene, secondScene] = lessonScenes;
@@ -249,5 +251,43 @@ describe('scene drawings', () => {
     expect([...moments].reverse().map(draw).reverse()).toEqual(pictures);
     expect(new Set(pictures).size).toBe(pictures.length);
     expect(pictures.join('')).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('a link to a step', () => {
+  it('opens the scene at that step, also when React has to draw the page twice before it appears', async () => {
+    let finish = () => {};
+    const waiting = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    /** Holds back the first drawing of the page, as a file that is still loading does. */
+    function SlowPart() {
+      use(waiting);
+      return null;
+    }
+    const { start } = phaseRange(actionPotential, 'peak');
+    requestSceneTime(actionPotential.id, start);
+    window.location.hash = `#/lessons/${actionPotential.id}`;
+    const page = await act(() =>
+      Promise.resolve(
+        render(
+          <Suspense fallback="Loading">
+            <LessonsPage />
+            <SlowPart />
+          </Suspense>,
+        ),
+      ),
+    );
+    expect(page.container).toHaveTextContent('Loading');
+    await act(async () => {
+      finish();
+      await loadArticle(actionPotential.id);
+    });
+    expect(Number(timeline().value)).toBeCloseTo(start);
+
+    // The step belongs to that one link: opened again in another way, the scene starts from its beginning.
+    page.unmount();
+    await open(`#/lessons/${actionPotential.id}`);
+    expect(Number(timeline().value)).toBe(0);
   });
 });

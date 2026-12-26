@@ -6,6 +6,7 @@ import { ExternalLink } from '../../components/ExternalLink.tsx';
 import { CheckIcon, ChevronIcon, CloseIcon, FactsIcon } from '../../components/icons.tsx';
 import { getFactSources, type Fact } from '../../data/facts/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { useVisitState } from '../../router/visits.ts';
 import { MarkedText } from '../glossary/MarkedText.tsx';
 import { markFact } from '../glossary/pageMarks.ts';
 import styles from './FactEntry.module.css';
@@ -45,10 +46,11 @@ function Answer({ fact }: { fact: Fact }) {
 /** Renders one entry. The native `details` works with the keyboard, and browsers can search inside it. */
 export function FactEntry({ fact }: { fact: Fact }) {
   const { t, language } = useI18n();
+  const [isOpen, setOpen] = useVisitState(`fact-${fact.id}`, false);
   return (
     <article className={styles.entry}>
       <Answer fact={fact} />
-      <details className={styles.details}>
+      <details className={styles.details} open={isOpen} onToggle={({ currentTarget }) => setOpen(currentTarget.open)}>
         <summary>
           {t('facts.explanation')}
           <ChevronIcon />

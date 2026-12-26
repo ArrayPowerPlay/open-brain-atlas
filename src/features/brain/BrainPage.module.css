@@ -127,14 +127,7 @@
   right: var(--page-gutter);
   left: var(--page-gutter);
   z-index: var(--layer-raised);
-  width: fit-content;
-  max-width: 28rem;
-  margin-inline: auto;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-raised);
-  font-size: var(--text-sm);
+  pointer-events: none;
 }
 
 .slot {

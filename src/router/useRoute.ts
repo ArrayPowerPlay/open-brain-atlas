@@ -3,6 +3,8 @@
  */
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { formatRoute, parseRoute, type Route } from './routes.ts';
+import { leaveUnknownAddress } from './unknownAddress.ts';
+import { replaceAddress } from './visits.ts';
 
 /** Subscribes to address changes, including the back and forward buttons. */
 function subscribe(onChange: () => void) {
@@ -18,7 +20,7 @@ const getHash = () => window.location.hash;
  * With `replace`, the current history entry is overwritten, so "back" skips it.
  */
 export function navigate(route: Route, { replace = false } = {}) {
-  if (replace) window.location.replace(formatRoute(route));
+  if (replace) replaceAddress(formatRoute(route));
   else window.location.hash = formatRoute(route);
 }
 
@@ -27,7 +29,7 @@ export function useRoute(): Route {
   const hash = useSyncExternalStore(subscribe, getHash);
   const route = useMemo(() => parseRoute(hash), [hash]);
   useEffect(() => {
-    if (!route) navigate({ tab: 'brain' }, { replace: true });
+    if (!route) leaveUnknownAddress({ tab: 'brain' });
   }, [route]);
   return route ?? { tab: 'brain' };
 }

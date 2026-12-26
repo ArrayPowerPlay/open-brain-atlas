@@ -10,7 +10,9 @@ import { GLOSSARY_GROUPS, TERMS, type GlossaryGroupId } from '../../data/glossar
 import { useI18n } from '../../i18n/index.ts';
 import { bringIntoView } from '../../lib/bringIntoView.ts';
 import { formatRoute } from '../../router/routes.ts';
-import { navigate, useRoute } from '../../router/useRoute.ts';
+import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
+import { useRoute } from '../../router/useRoute.ts';
+import { useVisitState } from '../../router/visits.ts';
 import { RegionName } from '../brain/panel/RegionName.tsx';
 import { searchRegions } from '../brain/search/searchRegions.ts';
 import { ResourceSections } from '../resources/ResourceSections.tsx';
@@ -54,8 +56,8 @@ export default function GlossaryPage() {
   const route = useRoute();
   const requested = route.tab === 'resources' ? route.term : undefined;
   const current = TERMS.find(({ id }) => id === requested);
-  const [query, setQuery] = useState('');
-  const [group, setGroup] = useState<GlossaryGroupId | ''>('');
+  const [query, setQuery] = useVisitState('query', '');
+  const [group, setGroup] = useVisitState<GlossaryGroupId | ''>('group', '');
   const [seen, setSeen] = useState<string>();
   const box = useRef<HTMLInputElement>(null);
 
@@ -72,7 +74,7 @@ export default function GlossaryPage() {
   }
 
   useEffect(() => {
-    if (requested && !current) navigate({ tab: 'resources', page: 'glossary' }, { replace: true });
+    if (requested && !current) leaveUnknownAddress({ tab: 'resources', page: 'glossary' });
   }, [requested, current]);
 
   useEffect(() => {

@@ -3,7 +3,7 @@
  * Reuses Quiz's ChoiceList, ResultMark, and RoundMarks while matching the glowing lessons aesthetic.
  * Results are saved directly into the personal pathway store on completion.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import {
@@ -15,10 +15,13 @@ import {
 } from '../../../data/lessons/index.ts';
 import type { ChapterQuestion } from '../../../data/lessons/questions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { scrollToTop } from '../../../lib/scrollToTop.ts';
 import { formatRoute } from '../../../router/routes.ts';
+import { isReturning, useVisitState } from '../../../router/visits.ts';
 import { ChoiceList } from '../../quiz/modes/ChoiceList.tsx';
 import { ResultMark } from '../../quiz/round/ResultMark.tsx';
 import { RoundMarks } from '../../quiz/round/RoundMarks.tsx';
+import { scrollToVerdict } from '../../quiz/round/scrollToVerdict.ts';
 import { ChapterArt } from '../overview/ChapterArt.tsx';
 import { saveChapterCheckResult } from '../pathway/pathwayState.ts';
 import { sceneHref } from '../sceneHref.ts';
@@ -52,13 +55,19 @@ function summaryMessageKey(score: number, total: number) {
 /** Renders the chapter-end check flow: one question at a time, immediate feedback, then an encouraging summary. */
 export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterCheckPageProps) {
   const { t, pick } = useI18n();
-  const [session, setSession] = useState<CheckSession>(() => createCheckSession(questions));
+  const [session, setSession] = useVisitState<CheckSession>('check', () => createCheckSession(questions));
   const headingRef = useRef<HTMLHeadingElement>(null);
   const promptRef = useRef<HTMLHeadingElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const verdictRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLParagraphElement>(null);
   const summaryTitleRef = useRef<HTMLHeadingElement>(null);
-  const savedForSessionRef = useRef(false);
-  const previousIndexRef = useRef(session.index);
+  const savedForSessionRef = useRef(session.finished);
+  /** The question on screen, or the number of questions for the summary. */
+  const place = session.finished ? session.questions.length : session.index;
+  const previousPlaceRef = useRef(place);
+  const answered = session.chosen !== null;
 
   const sceneMap = useMemo(() => new Map<string, LessonScene>(lessonScenes.map((scene) => [scene.id, scene])), []);
   const nextChapter = useMemo(() => {
@@ -83,7 +92,7 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
 
   const onAnswer = useCallback((optionId: string) => {
     setSession((current) => answerCheck(current, optionId));
-  }, []);
+  }, [setSession]);
 
   const onNext = useCallback(() => {
     setSession((current) => {
@@ -94,32 +103,32 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
       }
       return updated;
     });
-  }, [chapter.id]);
+  }, [chapter.id, setSession]);
 
   const onRetry = useCallback(() => {
     savedForSessionRef.current = false;
-    previousIndexRef.current = 0;
     setSession(createCheckSession(questions));
-  }, [questions]);
+  }, [questions, setSession]);
 
-  // Focus the question heading whenever advancing to the next question.
+  // Shows the next question or the summary from its beginning. An answer ends this: it can come before the next frame, and the
+  // second reset of `scrollToTop` would then cancel the scroll to the verdict.
   useEffect(() => {
-    if (session.finished) {
-      summaryTitleRef.current?.focus({ preventScroll: true });
-      return;
-    }
-    if (previousIndexRef.current !== session.index) {
-      previousIndexRef.current = session.index;
-      window.scrollTo(0, 0);
-      promptRef.current?.focus({ preventScroll: true });
-    }
-  }, [session.index, session.finished]);
+    if (previousPlaceRef.current === place) return;
+    previousPlaceRef.current = place;
+    const cancel = scrollToTop();
+    (promptRef.current ?? summaryTitleRef.current)?.focus({ preventScroll: true });
+    return cancel;
+  }, [place, answered]);
 
-  // Focus the "Next" button after answering so keyboard users can press Enter directly.
+  // After an answer, Enter goes on without a search for the button, and the verdict comes into view.
   useEffect(() => {
-    if (session.chosen === null || session.finished) return;
+    if (!answered || session.finished) return;
     nextButtonRef.current?.focus({ preventScroll: true });
-  }, [session.chosen, session.finished]);
+    // Whoever comes back to an answered question finds the page as they left it.
+    if (isReturning()) return;
+    if (!feedbackRef.current || !promptRef.current || !resultRef.current || !verdictRef.current || !nextButtonRef.current) return;
+    return scrollToVerdict(feedbackRef.current, promptRef.current, resultRef.current, verdictRef.current, nextButtonRef.current);
+  }, [answered, session.finished]);
 
   const score = checkScore(session);
   const total = session.questions.length;
@@ -166,12 +175,12 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
             renderOption={(optionId) => optionLookup.get(optionId) ?? optionId}
           />
 
-          <div className={styles.feedback} data-open={session.chosen !== null}>
+          <div ref={feedbackRef} className={styles.feedback} data-open={answered}>
             {/* Always mounted so screen readers announce feedback as soon as an answer is picked. */}
-            <div role="status" className={styles.verdict}>
+            <div ref={verdictRef} role="status" className={styles.verdict}>
               {session.chosen !== null && (
                 <>
-                  <p className={styles.result} data-correct={isCorrect}>
+                  <p ref={resultRef} className={styles.result} data-correct={isCorrect}>
                     <ResultMark correct={isCorrect} />
                     <span>{t(isCorrect ? 'lessons.check.right' : 'lessons.check.wrong')}</span>
                   </p>
@@ -181,7 +190,7 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
             </div>
 
             {session.chosen !== null && (
-              <div className={styles.feedbackFooter}>
+              <>
                 {currentScene && (
                   <a
                     href={sceneHref(currentScene)}
@@ -201,7 +210,7 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
                     <NextIcon />
                   </Button>
                 </div>
-              </div>
+              </>
             )}
           </div>
         </main>

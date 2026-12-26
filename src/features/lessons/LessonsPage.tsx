@@ -6,7 +6,9 @@ import { usePageTitle } from '../../components/usePageTitle.ts';
 import { locateScene, openChapters } from '../../data/lessons/index.ts';
 import { hasChapterCheck, questionsForChapter } from '../../data/lessons/questions/index.ts';
 import { useI18n } from '../../i18n/index.ts';
-import { navigate, useRoute } from '../../router/useRoute.ts';
+import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
+import { useRoute } from '../../router/useRoute.ts';
+import { isReturning, startAtTop } from '../../router/visits.ts';
 import { ChapterCheckPage } from './check/ChapterCheckPage.tsx';
 import { NORMAL_SPEED } from './clock/clock.ts';
 import { Overview } from './overview/Overview.tsx';
@@ -14,8 +16,8 @@ import { ScenePage } from './scene-page/ScenePage.tsx';
 
 /**
  * Renders the page. The chosen speed stays from scene to scene. An unknown scene or chapter check is replaced by the overview.
- * Opening a scene or check scrolls up and moves the focus to its title; going back to the overview moves it to the link of the
- * scene that was open, so that the visitor continues where they left the list.
+ * Opening a scene or check scrolls up and moves the focus to its title; going to the overview moves it to the link of the scene
+ * that was open, so that the visitor continues where they left the list.
  */
 export default function LessonsPage() {
   const { t, pick } = useI18n();
@@ -39,7 +41,7 @@ export default function LessonsPage() {
 
   useEffect(() => {
     if ((requestedScene && !place) || (requestedCheck && !checkChapter)) {
-      navigate({ tab: 'lessons' }, { replace: true });
+      leaveUnknownAddress({ tab: 'lessons' });
     }
   }, [requestedScene, place, requestedCheck, checkChapter]);
 
@@ -47,11 +49,10 @@ export default function LessonsPage() {
     const left = previous.current;
     if (left === shown) return;
     previous.current = shown;
-    window.scrollTo(0, 0);
-    if (shown) page.current?.querySelector('h1')?.focus({ preventScroll: true });
-    // Without `preventScroll`, the browser brings the link into view, clear of the bars.
-    else if (left?.startsWith('check:')) page.current?.querySelector<HTMLElement>(`[data-check="${left.slice(6)}"]`)?.focus();
-    else page.current?.querySelector<HTMLElement>(`[data-scene="${left}"]`)?.focus();
+    startAtTop();
+    const target = shown ? 'h1' : left?.startsWith('check:') ? `[data-check="${left.slice(6)}"]` : `[data-scene="${left}"]`;
+    // Without `preventScroll`, the browser brings the link in the overview into view, clear of the bars.
+    page.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: shown !== undefined || isReturning() });
   }, [shown]);
 
   return (

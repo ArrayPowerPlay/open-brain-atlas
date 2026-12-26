@@ -9,6 +9,7 @@ export const en = {
   'site.loading': 'Loading…',
   'site.loadError': 'This page didn’t load. Check your connection, then reload the page.',
   'site.reload': 'Reload page',
+  'site.unknownAddress': 'That address doesn’t exist. This is the closest page.',
 
   'settings.switchLanguage': 'Switch to Vietnamese',
 
@@ -67,6 +68,7 @@ export const en = {
   'brain.panel.lessons': 'Lessons with this region',
   'brain.panel.learnMore': 'Learn more',
   'brain.panel.learnLess': 'Show less',
+  'brain.panel.loading': 'Loading the reading list…',
   'brain.panel.unwritten': 'We’re still writing about this region.',
   'brain.panel.basics': 'The basics',
   'brain.panel.note': 'About this model',

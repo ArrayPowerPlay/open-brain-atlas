@@ -2,7 +2,9 @@
  * Quiz tab: the list of modes, or the mode named in the address.
  */
 import { useEffect, useRef } from 'react';
-import { navigate, useRoute } from '../../router/useRoute.ts';
+import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
+import { useRoute } from '../../router/useRoute.ts';
+import { startAtTop } from '../../router/visits.ts';
 import { ModeMenu } from './menu/ModeMenu.tsx';
 import { QUIZ_MODES } from './modes/index.ts';
 import styles from './QuizPage.module.css';
@@ -17,13 +19,13 @@ export default function QuizPage() {
   const shownMode = useRef(mode);
 
   useEffect(() => {
-    if (requested && !mode) navigate({ tab: 'quiz' }, { replace: true });
+    if (requested && !mode) leaveUnknownAddress({ tab: 'quiz' });
   }, [requested, mode]);
 
   useEffect(() => {
     if (shownMode.current === mode) return;
     shownMode.current = mode;
-    window.scrollTo(0, 0);
+    startAtTop();
     view.current?.focus({ preventScroll: true });
   }, [mode]);
 

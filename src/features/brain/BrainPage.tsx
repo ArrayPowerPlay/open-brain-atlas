@@ -1,33 +1,32 @@
 /**
  * 3D brain tab, the home page. The address decides which region is open, so links, search, list, model and
- * the back button all work the same way. Three.js and the panel load on demand.
+ * the back button all work the same way. Three.js loads on demand; the panel of a region is there at once and gets its extras later.
  */
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from '../../components/ErrorBoundary.tsx';
 import { IconButton } from '../../components/IconButton.tsx';
 import { CloseIcon, ListIcon } from '../../components/icons.tsx';
+import { UnknownAddressNotice } from '../../components/UnknownAddressNotice.tsx';
 import { usePageTitle } from '../../components/usePageTitle.ts';
 import { displayName, getRegion, isRegionId, LAYERS, REGION_NAMES, type RegionId } from '../../data/regions/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { createPreference } from '../../lib/preference.ts';
+import { leaveUnknownAddress, useUnknownAddress } from '../../router/unknownAddress.ts';
 import { navigate, useRoute } from '../../router/useRoute.ts';
+import { useVisitState } from '../../router/visits.ts';
 import styles from './BrainPage.module.css';
 import { GlowToggle } from './controls/GlowToggle.tsx';
 import { LayerSlider } from './controls/LayerSlider.tsx';
 import { ModelInfo } from './controls/ModelInfo.tsx';
 import { ViewControls } from './controls/ViewControls.tsx';
 import { RegionList } from './list/RegionList.tsx';
+import { loadReadings } from './panel/LearnMore.tsx';
+import { RegionPanel } from './panel/RegionPanel.tsx';
+import { loadPanelWords } from './panel/usePanelTexts.tsx';
 import { BrainView, type BrainCanvasHandle } from './scene/BrainView.tsx';
 import { supportsWebGL } from './scene/webgl.ts';
 import { RegionSearch } from './search/RegionSearch.tsx';
 import { useStageInset } from './useStageInset.ts';
-
-/** Downloads the panel with its texts and reading list. */
-const loadPanel = () => import('./panel/RegionPanel.tsx');
-const RegionPanel = lazy(loadPanel);
-
-/** How long the "unknown region" notice stays, in milliseconds. */
-const NOTICE_TIME = 7000;
 
 /** Remembers that the visitor has already moved the model, so the hint does not come back. */
 const hintPreference = createPreference<'show' | 'done'>({
@@ -62,10 +61,10 @@ export function BrainPage() {
   const [has3D, setHas3D] = useState(supportsWebGL);
   const [reportFailure] = useState(() => () => setHas3D(false));
   const [listOpen, setListOpen] = useState(false);
-  const [notice, setNotice] = useState(false);
+  const notice = useUnknownAddress();
 
   // The chosen level stays as it is; a selected region only shows its layer for as long as it is open.
-  const [level, setLevel] = useState(0);
+  const [level, setLevel] = useVisitState('level', 0);
   const shownLevel = selected ? Math.min(level, LAYERS.indexOf(getRegion(selected).layer)) : level;
   const visibleLayers = useMemo(() => LAYERS.slice(shownLevel), [shownLevel]);
   const highlighted = useMemo(() => (selected ? [selected] : []), [selected]);
@@ -74,19 +73,14 @@ export function BrainPage() {
   const [takeFocus, setTakeFocus] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
 
-  if (isUnknown && !notice) setNotice(true);
   useEffect(() => {
-    if (isUnknown) navigate({ tab: 'brain' }, { replace: true });
+    if (isUnknown) leaveUnknownAddress({ tab: 'brain' }, 'brain.unknownRegion');
   }, [isUnknown]);
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(false), NOTICE_TIME);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
 
   useEffect(() => {
-    // Fetch the panel early, so that the first click opens it at once. A failure shows up when it is needed.
-    loadPanel().catch(() => undefined);
+    // Fetch what the panel shows later, so that it is there with the first click. A failure shows up when it is needed.
+    loadPanelWords();
+    loadReadings().catch(() => undefined);
   }, []);
 
   /** Prepares for a region opened with a link, the list or the search box. */
@@ -183,11 +177,7 @@ export function BrainPage() {
         />
       </div>
 
-      {notice && (
-        <p role="status" className={styles.notice}>
-          {t('brain.unknownRegion')}
-        </p>
-      )}
+      <UnknownAddressNotice className={styles.notice} />
 
       {has3D && (
         <div className={styles.controls}>
@@ -208,15 +198,7 @@ export function BrainPage() {
       <div ref={slot} className={styles.slot}>
         {selected && (
           <ErrorBoundary>
-            <Suspense fallback={null}>
-              <RegionPanel
-                key={selected}
-                id={selected}
-                takeFocus={takeFocus}
-                onClose={close}
-                onFollowRegion={followRegion}
-              />
-            </Suspense>
+            <RegionPanel key={selected} id={selected} takeFocus={takeFocus} onClose={close} onFollowRegion={followRegion} />
           </ErrorBoundary>
         )}
       </div>

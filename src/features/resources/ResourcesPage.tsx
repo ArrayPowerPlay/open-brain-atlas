@@ -2,11 +2,12 @@
  * Resources tab: links for beginners, grouped by topic and ordered from easy to deep, with three filters
  * that work together.
  */
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ContentPage } from '../../components/ContentPage.tsx';
 import { Select } from '../../components/Select.tsx';
 import { RESOURCE_LEVELS, RESOURCE_TOPICS, RESOURCE_TYPES, resources } from '../../data/resources/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { useVisitState } from '../../router/visits.ts';
 import { groupByTopic, isFiltered, matches, NO_FILTERS, type Filters } from './filterResources.ts';
 import { ResourceEntry } from './ResourceEntry.tsx';
 import { ResourceSections } from './ResourceSections.tsx';
@@ -22,7 +23,7 @@ const FIELDS = [
 /** Renders the resources page. */
 export default function ResourcesPage() {
   const { t, pick } = useI18n();
-  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const [filters, setFilters] = useVisitState<Filters>('filters', NO_FILTERS);
   const filterRow = useRef<HTMLDivElement>(null);
   const shown = resources.filter((resource) => matches(resource, filters));
   const total = resources.length;

@@ -167,7 +167,8 @@ describe('information panel', () => {
     expect(within(aside).getByText('First paragraph')).toBeInTheDocument();
     expect(within(aside).getByText('Test note')).toBeInTheDocument();
     for (const [name, url] of [['Test source', 'https://example.org/source'], ['Test reading', 'https://example.org/reading']] as const) {
-      const link = within(aside).getByRole('link', { name: `${name} (opens in a new tab)` });
+      // The lists arrive after the texts.
+      const link = await within(aside).findByRole('link', { name: `${name} (opens in a new tab)` });
       expect(link).toHaveAttribute('href', url);
       expect(link).toHaveAttribute('target', '_blank');
     }

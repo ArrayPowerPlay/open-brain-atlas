@@ -4,11 +4,13 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { ErrorBoundary } from '../components/ErrorBoundary.tsx';
 import { Loading } from '../components/Loading.tsx';
+import { UnknownAddressNotice } from '../components/UnknownAddressNotice.tsx';
 import { usePageTitle } from '../components/usePageTitle.ts';
 import { BrainPage } from '../features/brain/BrainPage.tsx';
 import { useI18n } from '../i18n/index.ts';
 import { formatRoute, type Route, type TabId } from '../router/routes.ts';
 import { useRoute } from '../router/useRoute.ts';
+import { startAtTop } from '../router/visits.ts';
 import styles from './App.module.css';
 import { Header } from './Header.tsx';
 
@@ -38,7 +40,7 @@ function PageLoading({ page }: { page: PageId }) {
   return <Loading message={t('site.loading')} />;
 }
 
-/** Renders the site. Changing page scrolls to the top and moves focus to the new page. */
+/** Renders the site. Changing page moves the focus to the new page and shows its top, or the place where the visitor left it. */
 export function App() {
   const route = useRoute();
   const page = pageOf(route);
@@ -53,7 +55,7 @@ export function App() {
   useEffect(() => {
     if (previousPage.current === page) return;
     previousPage.current = page;
-    window.scrollTo(0, 0);
+    startAtTop();
     main.current?.focus({ preventScroll: true });
   }, [page]);
 
@@ -79,6 +81,8 @@ export function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
+      {/* The home page has a place of its own for it. */}
+      {page !== 'brain' && <UnknownAddressNotice />}
     </div>
   );
 }

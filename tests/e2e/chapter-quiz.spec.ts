@@ -3,7 +3,7 @@
  * entering from the overview diamond node or last-scene invitation, answering right & wrong
  * with immediate text+icon feedback and explanation, jumping to review a missed scene,
  * completing the summary, persisting across reloads, resetting progress, Vietnamese flow,
- * invalid routes redirecting to the overview, and overflow checks on small screens.
+ * invalid routes redirecting to the overview, overflow checks on small screens, and the verdict with the way on in view.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { chapters } from '../../src/data/lessons/index.ts';
@@ -12,6 +12,7 @@ import { everydayBrainQuestions } from '../../src/data/lessons/questions/everyda
 import { sensingMovingQuestions } from '../../src/data/lessons/questions/sensing-moving.ts';
 import type { ChapterQuestion } from '../../src/data/lessons/questions/schema.ts';
 import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts';
+import { nextButton, result, waitForStillPage } from './support/quiz.ts';
 
 /** Finds the button whose text matches the given option text in English or Vietnamese. */
 async function answerCurrentQuestion(
@@ -184,3 +185,67 @@ test('has no horizontal overflow on narrow phones and landscape', async ({ page 
     }
   }
 });
+
+/** Expects the verdict and the button that leads on to be in view together, and the header to cut through neither. */
+async function expectVerdictInView(page: Page, place: string) {
+  await waitForStillPage(page);
+  await expect(wayOn(page), place).toBeInViewport({ ratio: 1 });
+  const edge = (await page.getByRole('banner').boundingBox())!;
+  const [line, button] = [(await result(page).boundingBox())!, (await wayOn(page).boundingBox())!];
+  expect(line.y, place).toBeGreaterThanOrEqual(edge.y + edge.height);
+  expect(line.y + line.height, place).toBeLessThanOrEqual(button.y);
+  // Not below the tab bar either.
+  expect(await wayOn(page).evaluate((element) => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(left + width / 2, top + height - 4));
+  }), place).toBe(true);
+}
+
+/** The button that leaves an answered question of a chapter. */
+const wayOn = (page: Page) => nextButton(page).or(page.getByRole('button', { name: /^(See how you did|Xem tổng kết)$/ }));
+
+for (const locale of ['en-US', 'vi-VN']) {
+  for (const [width, height] of [[390, 844], [390, 664], [740, 360]] as const) {
+    test.describe(`answers at ${width}×${height} in ${locale}`, () => {
+      test.use({ locale, viewport: { width, height } });
+
+      test('bring the verdict and the way on into view, and each question starts at the top', async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        test.setTimeout(90_000);
+        for (const { id } of chapters) {
+          await page.goto(`./#/lessons/check/${id}`);
+          await expect(page.locator('main ol button').first()).toBeVisible();
+          for (let number = 1; number <= 5; number += 1) {
+            // Wrong answers count as well: any of the four places is fine.
+            await page.keyboard.press(String((number % 4) + 1));
+            await expectVerdictInView(page, `${id}, question ${number}`);
+            await expect(wayOn(page)).toBeFocused();
+            await page.keyboard.press('Enter');
+            await expect(wayOn(page)).toHaveCount(0);
+            await waitForStillPage(page);
+            expect(await page.evaluate(() => window.scrollY), `after question ${number} of ${id}`).toBe(0);
+          }
+        }
+      });
+
+      test('do so as well when they come before the new question is drawn', async ({ page, isMobile }) => {
+        test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await page.goto('./#/lessons/check/everyday-brain');
+        await expect(page.locator('main ol button').first()).toBeVisible();
+        await page.keyboard.press('1');
+        await expect(wayOn(page)).toBeVisible();
+        for (let number = 2; number <= 5; number += 1) {
+          await waitForStillPage(page);
+          await wayOn(page).evaluate(async (button: HTMLElement) => {
+            const question = document.querySelector('main h2')?.textContent;
+            button.click();
+            for (let step = 0; step < 100 && document.querySelector('main h2')?.textContent === question; step += 1) await Promise.resolve();
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+          });
+          await expect(wayOn(page)).toBeVisible();
+          await expectVerdictInView(page, `question ${number}`);
+        }
+      });
+    });
+  }
+}

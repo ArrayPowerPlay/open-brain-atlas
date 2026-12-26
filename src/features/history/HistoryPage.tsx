@@ -8,7 +8,9 @@ import { Select } from '../../components/Select.tsx';
 import { getHistoryEvent, HISTORY_ERAS, HISTORY_VERDICTS, historyEvents, type HistoryEvent } from '../../data/history/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { formatRoute } from '../../router/routes.ts';
+import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
 import { navigate, useRoute } from '../../router/useRoute.ts';
+import { useVisitState } from '../../router/visits.ts';
 import { EraNav } from './EraNav.tsx';
 import { groupByEra, isFiltered, matches, NO_FILTERS, type Filters } from './filterEvents.ts';
 import styles from './HistoryPage.module.css';
@@ -35,7 +37,7 @@ export default function HistoryPage() {
   const { t, pick } = useI18n();
   const route = useRoute();
   const requested = route.tab === 'history' ? route.event : undefined;
-  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const [filters, setFilters] = useVisitState<Filters>('filters', NO_FILTERS);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [place, setPlace] = useState<Place>({ requested: undefined, openedHere: undefined, arrival: undefined });
   const [era, setEra] = useState<string>(HISTORY_ERAS[0].id);
@@ -54,7 +56,7 @@ export default function HistoryPage() {
   }
 
   useEffect(() => {
-    if (requested && !getHistoryEvent(requested)) navigate({ tab: 'history' }, { replace: true });
+    if (requested && !getHistoryEvent(requested)) leaveUnknownAddress({ tab: 'history' });
   }, [requested]);
 
   const { arrival } = place;

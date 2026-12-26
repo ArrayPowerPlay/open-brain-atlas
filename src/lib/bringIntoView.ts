@@ -1,6 +1,7 @@
 /**
  * Brings an entry of a long page, which a link leads to, into view.
  */
+import { cancelReturn } from '../router/visits.ts';
 
 /**
  * Scrolls to an element and moves the focus to its heading. It waits for the next frame, because the application
@@ -9,6 +10,8 @@
  */
 export function bringIntoView(id: string): () => void {
   let isCancelled = false;
+  // The entry in the address is where the visitor wants to be, also when coming back.
+  cancelReturn();
   const frame = requestAnimationFrame(() => {
     const element = document.getElementById(id);
     if (!element) return;

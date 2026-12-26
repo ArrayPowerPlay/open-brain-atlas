@@ -2,7 +2,7 @@
  * Information panel of one region. It stands at the right on wide screens; on phones it is a sheet at the
  * bottom that can be pulled up, or down to close it.
  */
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
 import { ChevronIcon, CloseIcon, LessonsIcon } from '../../../components/icons.tsx';
@@ -18,14 +18,16 @@ import {
 } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
-import { MarkedText } from '../../glossary/MarkedText.tsx';
-import { markRegion } from '../../glossary/pageMarks.ts';
+import { isReturning, recall, useRemember, useVisitState } from '../../../router/visits.ts';
 import { LearnMore } from './LearnMore.tsx';
 import { RegionName } from './RegionName.tsx';
 import styles from './RegionPanel.module.css';
+import { usePanelTexts } from './usePanelTexts.tsx';
 
 /** How far, in pixels, the sheet must be dragged to change its height or close. */
 const DRAG_THRESHOLD = 48;
+/** Name under which the place in the text is remembered when the visitor leaves the page. */
+const PLACE_MEMORY = 'panel-top';
 
 interface RegionPanelProps {
   id: RegionId;
@@ -71,24 +73,40 @@ function RegionLessons({ id }: { id: RegionId }) {
  * Renders the panel. Give it `key={id}`, so that a new region starts at the top with "Learn more" closed.
  * A region without written content shows its name and a short notice.
  */
-export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: RegionPanelProps) {
+export function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: RegionPanelProps) {
   const { t, language } = useI18n();
   const { layer, parent } = getRegion(id);
   const { name, color } = REGION_NAMES[id];
   const children = getChildRegions(id);
   const content = getRegionContent(id);
-  const marked = useMemo(() => content && markRegion(content, language), [content, language]);
+  const texts = usePanelTexts(content);
   const title = useRef<HTMLHeadingElement>(null);
   const sheet = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
   // The browser also reports a click at the end of a drag; it must not undo what the drag did.
   const ignoreClick = useRef(false);
-  const [expanded, setExpanded] = useState(false);
-  const [showMore, setShowMore] = useState(false);
+  const [expanded, setExpanded] = useVisitState('panel-expanded', false);
+  const [showMore, setShowMore] = useVisitState('panel-more', false);
+  useRemember(PLACE_MEMORY, () => body.current?.scrollTop ?? 0);
 
   useEffect(() => {
     if (takeFocus) title.current?.focus({ preventScroll: true });
   }, [takeFocus]);
+
+  // Back at the place where the visitor was reading, once the text is long enough. After that nothing above it changes.
+  useEffect(() => {
+    const top = recall<number>(PLACE_MEMORY);
+    if (!top) return;
+    let frame = 0;
+    const goThere = () => {
+      if (!body.current || !isReturning()) return;
+      body.current.scrollTop = top;
+      if (body.current.scrollTop < top - 1) frame = requestAnimationFrame(goThere);
+    };
+    goThere();
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   /** Puts the sheet back under the control of the style sheet. */
   const release = () => {
@@ -157,6 +175,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
       {/* Links react to the keyboard by themselves; this only listens to the ones in the cards of difficult words. */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <div
+        ref={body}
         className={styles.body}
         onClick={({ target }) => {
           if ((target as Element).closest('[popover] a[href^="#/region/"]')) onFollowRegion();
@@ -167,24 +186,18 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
             {t('brain.panel.partOf')} <RegionLink id={parent} onFollow={onFollowRegion} />
           </p>
         )}
-        {marked ? (
+        {texts ? (
           <>
-            <p className={styles.summary}>
-              <MarkedText pieces={marked.summary} />
-            </p>
+            <p className={styles.summary}>{texts.summary}</p>
             <section>
               <h3>{t('brain.panel.location')}</h3>
-              <p>
-                <MarkedText pieces={marked.location} />
-              </p>
+              <p>{texts.location}</p>
             </section>
             <section>
               <h3>{t('brain.panel.functions')}</h3>
               <ul className={styles.functions}>
-                {marked.functions.map((point, index) => (
-                  <li key={index}>
-                    <MarkedText pieces={point} />
-                  </li>
+                {texts.functions.map((point, index) => (
+                  <li key={index}>{point}</li>
                 ))}
               </ul>
             </section>
@@ -205,7 +218,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
             </ul>
           </section>
         )}
-        {content && marked && (
+        {content && texts && (
           <>
             <div className={styles.more} data-open={showMore}>
               <Button
@@ -221,7 +234,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
                 <ChevronIcon />
               </Button>
             </div>
-            {showMore && <LearnMore content={content} marked={marked} />}
+            {showMore && <LearnMore content={content} texts={texts} />}
           </>
         )}
       </div>

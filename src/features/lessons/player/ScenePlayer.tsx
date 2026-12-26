@@ -4,6 +4,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { phaseIndexAt, sceneDuration, type LessonScene } from '../../../data/lessons/index.ts';
+import { useRemember } from '../../../router/visits.ts';
 import { createClock } from '../clock/clock.ts';
 import { shouldMarkWatched } from '../pathway/model.ts';
 import { recordSceneProgress } from '../pathway/pathwayState.ts';
@@ -13,6 +14,17 @@ import { Controls } from './Controls.tsx';
 import styles from './ScenePlayer.module.css';
 import { Stage } from './Stage.tsx';
 
+/** Name under which a scene is remembered when the visitor leaves the page. */
+export const SCENE_MEMORY = 'scene';
+
+/** How a scene was left. */
+export interface SceneMoment {
+  time: number;
+  speed: number;
+  /** True if the visitor had paused it, or it was over. */
+  isPaused: boolean;
+}
+
 interface ScenePlayerProps {
   scene: LessonScene;
   drawing: SceneDrawing;
@@ -20,11 +32,13 @@ interface ScenePlayerProps {
   initialSpeed: number;
   /** Optional starting moment when resuming from the overview. */
   initialTime?: number;
+  /** Keeps the scene from starting by itself. */
+  isPaused?: boolean;
   onSpeedChange: (speed: number) => void;
 }
 
 /** Starts playing as soon as the picture is there and stops at the end. Give it `key={scene.id}`, so each scene gets a fresh clock. */
-export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onSpeedChange }: ScenePlayerProps) {
+export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, isPaused = false, onSpeedChange }: ScenePlayerProps) {
   const [clock] = useState(() => {
     const created = createClock({ duration: sceneDuration(scene), speed: initialSpeed });
     if (initialTime > 0) created.seek(initialTime);
@@ -42,15 +56,25 @@ export function ScenePlayer({ scene, drawing, initialSpeed, initialTime = 0, onS
   const start = useCallback(() => {
     if (started.current) return;
     started.current = true;
+    if (isPaused) return;
     if (away.current) goOn.current = true;
     else clock.play();
-  }, [clock]);
+  }, [clock, isPaused]);
 
   /** Holds the scene while a word is explained, or its step would be gone. Also keeps it from starting under the open card. */
   const hold = useCallback(() => {
     started.current = true;
     clock.pause();
   }, [clock]);
+
+  useRemember(
+    SCENE_MEMORY,
+    (): SceneMoment => ({
+      time: clock.getTime(),
+      speed: clock.getSpeed(),
+      isPaused: started.current ? !clock.isPlaying() && !goOn.current : isPaused,
+    }),
+  );
 
   // While the visitor reads further down, the scene waits: nothing is missed, and drawing it unseen would make the page jerky.
   useEffect(() => {

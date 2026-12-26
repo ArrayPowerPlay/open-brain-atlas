@@ -11,10 +11,12 @@ import '@fontsource-variable/bricolage-grotesque/wght.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { App } from './app/App.tsx';
+import { startVisits } from './router/visits.ts';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element in index.html');
 
+startVisits();
 createRoot(container).render(
   <StrictMode>
     <App />

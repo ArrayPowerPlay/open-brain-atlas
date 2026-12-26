@@ -9,6 +9,7 @@ export const vi: Record<MessageKey, string> = {
   'site.loading': 'Đang tải…',
   'site.loadError': 'Trang này chưa tải được. Hãy kiểm tra kết nối mạng rồi tải lại.',
   'site.reload': 'Tải lại trang',
+  'site.unknownAddress': 'Địa chỉ vừa mở không tồn tại. Đây là trang gần nhất.',
 
   'settings.switchLanguage': 'Chuyển sang tiếng Anh',
 
@@ -66,6 +67,7 @@ export const vi: Record<MessageKey, string> = {
   'brain.panel.lessons': 'Vùng này có trong bài',
   'brain.panel.learnMore': 'Tìm hiểu thêm',
   'brain.panel.learnLess': 'Thu gọn',
+  'brain.panel.loading': 'Đang tải danh sách đọc thêm…',
   'brain.panel.unwritten': 'Chúng tôi vẫn đang viết về vùng này.',
   'brain.panel.basics': 'Kiến thức cơ bản',
   'brain.panel.note': 'Lưu ý về mô hình',

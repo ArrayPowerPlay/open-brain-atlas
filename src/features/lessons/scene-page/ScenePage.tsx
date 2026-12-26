@@ -8,9 +8,10 @@ import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
 import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { recall } from '../../../router/visits.ts';
 import { ArticleSection } from '../article/ArticleSection.tsx';
 import { clearRequestedStart, requestedStart } from '../pathway/pathwayState.ts';
-import { ScenePlayer } from '../player/ScenePlayer.tsx';
+import { SCENE_MEMORY, ScenePlayer, type SceneMoment } from '../player/ScenePlayer.tsx';
 import { chapterCheckHref, sceneHref } from '../sceneHref.ts';
 import { drawings } from '../scenes/index.ts';
 import { SceneMenu } from './SceneMenu.tsx';
@@ -92,7 +93,7 @@ function NeighbourLinks({ previous, next }: Neighbours) {
 
 interface ScenePageProps {
   place: ScenePlace;
-  /** Speed to start with. */
+  /** Speed to start with, unless the visitor returns to the scene: then it has the speed and the moment at which they left it. */
   speed: number;
   onSpeedChange: (speed: number) => void;
 }
@@ -101,8 +102,13 @@ interface ScenePageProps {
 export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
   const { t, pick } = useI18n();
   const { scene, chapter, chapterNumber, position, previous, next } = place;
-  const [initialTime] = useState(() => requestedStart(scene.id));
+  const [left] = useState(() => recall<SceneMoment>(SCENE_MEMORY));
+  const [initialTime] = useState(() => left?.time ?? requestedStart(scene.id));
   useEffect(clearRequestedStart, []);
+  useEffect(() => {
+    // The scenes after this one go on at its speed.
+    if (left) onSpeedChange(left.speed);
+  }, [left, onSpeedChange]);
   return (
     <div className={styles.page}>
       <SceneMenu place={place} />
@@ -118,8 +124,9 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
           key={scene.id}
           scene={scene}
           drawing={drawings[scene.id]}
-          initialSpeed={speed}
+          initialSpeed={left?.speed ?? speed}
           initialTime={initialTime}
+          isPaused={left?.isPaused}
           onSpeedChange={onSpeedChange}
         />
         <ArticleSection scene={scene} />

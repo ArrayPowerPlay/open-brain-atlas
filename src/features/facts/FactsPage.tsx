@@ -1,11 +1,11 @@
 /**
  * Facts & myths tab: a filter by kind and one plain list of entries, in the order of the data.
  */
-import { useState } from 'react';
 import { ContentPage } from '../../components/ContentPage.tsx';
 import { FilterChips } from '../../components/FilterChips.tsx';
 import { facts, type Fact } from '../../data/facts/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { useVisitState } from '../../router/visits.ts';
 import { FactEntry } from './FactEntry.tsx';
 import styles from './FactsPage.module.css';
 
@@ -18,7 +18,7 @@ const matches = (fact: Fact, filter: Filter) => filter === 'all' || fact.kind ==
 /** Renders the facts page. */
 export default function FactsPage() {
   const { t } = useI18n();
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useVisitState<Filter>('filter', 'all');
   return (
     <ContentPage title={t('facts.title')} intro={t('facts.intro')}>
       <div className={styles.filters}>

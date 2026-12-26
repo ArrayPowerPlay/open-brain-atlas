@@ -6,7 +6,9 @@ import { usePageTitle } from '../../components/usePageTitle.ts';
 import { experiments, getExperiment } from '../../data/lab/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { formatRoute } from '../../router/routes.ts';
-import { navigate, useRoute } from '../../router/useRoute.ts';
+import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
+import { useRoute } from '../../router/useRoute.ts';
+import { startAtTop } from '../../router/visits.ts';
 import styles from './LabPage.module.css';
 import { ExperimentPage } from './page/ExperimentPage.tsx';
 
@@ -24,7 +26,7 @@ export default function LabPage() {
   usePageTitle(requested && found ? pick(experiment.title) : t('lab.title'));
 
   useEffect(() => {
-    if (requested && !found) navigate({ tab: 'lab' }, { replace: true });
+    if (requested && !found) leaveUnknownAddress({ tab: 'lab' });
   }, [requested, found]);
 
   // On phones the row may be wider than the screen. Only the row itself is moved, never the page.
@@ -36,7 +38,7 @@ export default function LabPage() {
   useEffect(() => {
     if (previous.current === id) return;
     previous.current = id;
-    window.scrollTo(0, 0);
+    startAtTop();
     page.current?.querySelector('h1')?.focus({ preventScroll: true });
   }, [id]);
 

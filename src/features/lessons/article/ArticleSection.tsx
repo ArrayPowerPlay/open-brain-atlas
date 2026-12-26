@@ -10,6 +10,7 @@ import { countWords, loadArticle, type LessonArticle } from '../../../data/lesso
 import type { LessonScene } from '../../../data/lessons/index.ts';
 import { resolveSource, type SourceRef } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { useVisitState } from '../../../router/visits.ts';
 import { MarkedText } from '../../glossary/MarkedText.tsx';
 import { markArticle, type MarkedBlock } from '../lessonMarks.ts';
 import styles from './ArticleSection.module.css';
@@ -54,10 +55,11 @@ function Block({ block }: { block: MarkedBlock }) {
 }
 
 /** The sources of one section, folded so that they do not interrupt the reading. */
-function Sources({ sources }: { sources: readonly SourceRef[] }) {
+function Sources({ section, sources }: { section: string; sources: readonly SourceRef[] }) {
   const { t } = useI18n();
+  const [isOpen, setOpen] = useVisitState(`sources-${section}`, false);
   return (
-    <details className={styles.sources}>
+    <details className={styles.sources} open={isOpen} onToggle={({ currentTarget }) => setOpen(currentTarget.open)}>
       <summary>
         {t('lessons.article.sources', { count: sources.length })}
         <ChevronIcon />
@@ -101,7 +103,7 @@ function Article({ scene, loading }: { scene: LessonScene; loading: Promise<Less
             {blocks[index]!.map((block, position) => (
               <Block key={position} block={block} />
             ))}
-            <Sources sources={sources} />
+            <Sources section={id} sources={sources} />
           </section>
         ))}
       </div>

@@ -271,12 +271,12 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - Dùng được khi mất mạng
 
 ### H. Xem còn gì nên làm thêm hay sửa thêm
-- [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
-- [ ] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
-- [ ] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
-- [ ] Xem lại các điểm nhỏ ngay dưới đây
+- [x] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
+- [x] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
+- [x] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
+- [x] Xem lại các điểm nhỏ ngay dưới đây
 
-**Điểm nhỏ đã biết, chưa sửa:** laptop yếu có màn hình thường không được giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn. Chưa kiểm được: điện thoại thật, Safari, Firefox.
+**Điểm nhỏ đã biết, chưa sửa:** laptop yếu có màn hình thường không được giảm tải thêm; máy ở chế độ tiết kiệm pin 30 hình/giây thì hình kém nét hơn; trên máy rất chậm, đốm tín hiệu ở tab Lịch sử nằm sai chỗ hơn một giây lúc mới mở. Chưa kiểm được: điện thoại thật, Safari thật (đã thử nhân WebKit và Firefox trên Linux ngày 27/12).
 
 **Lưu ý khi chạy kiểm tra:** việc nặng đi qua `.work/tools/slot.sh` và đặt `timeout` bên trong nó. Khi máy quá tải, vài unit test (`gliaStage`, `HistoryPage`,
 `dopamineStage`) có thể quá 5 giây; chạy lại riêng thì qua, đừng nới test.
@@ -354,3 +354,5 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12 17:10: Xong thuật ngữ (A): khoảng 130 khái niệm đối chiếu với tài liệu y khoa tiếng Việt, đổi 7 tên ở 43 chỗ, 10 từ khó có thêm dòng "Còn gọi là"; vài từ chưa đủ hai nguồn (LTP/LTD, gai nhánh, nhân trám dưới) giữ nguyên; chưa có người ngành y xem lại. Xong nối Não 3D sang Bài học và ảnh xem trước (F, G). Sửa hai lỗi GitHub bắt được ở "Ôn bài học": link mở lại bài đôi khi chạy từ đầu (lỗi có từ trước, cả ở "Học tiếp"), và nút "Câu tiếp" khuất khi câu dài trên điện thoại thấp. Đang làm: thanh tốc độ (B), Từ điển não và gạch chân từ khó (C, D).
 - 26/12 18:15: Xong thanh tốc độ 0.5×–2× (B): E2E bài học, lộ trình và mọi cảnh 3D qua ở hai cỡ màn hình, đã xem hàng nút. Ở 2× hình vẫn liền mạch nhưng lời giải thích trôi quá nhanh để đọc kịp (hợp để xem lại); chủ dự án cần xem chuyển động ở 2×.
 - 26/12 21:30: Năm phần A, B, E, F, G đã lên web (7d034b6), Actions xanh; đã mở web thật xem quiz ôn bài học, thanh tốc độ, thẻ từ khó và bài học trong bảng vùng não. Xong Từ điển não (C, 40 từ, thêm "Thuỳ chẩm") và gạch chân từ khó ở Não 3D, Thí nghiệm, Lịch sử, Sự thật (D). Còn lại: H.
+- 27/12 02:10: Từ điển não và từ khó ở các tab khác (C, D) đã lên web (76b7cbe), Actions xanh, sau khi sửa lỗi bấm Esc nhanh hai lần không đóng được bảng vùng não. Đã mở web thật xem từ điển, thẻ từ khó ở Lịch sử và bảng vùng não ở hai cỡ màn hình.
+- 27/12: Xong H. Dùng thử cả web ra 11 lỗi (0 nặng, 3 vừa, 8 nhẹ), sửa đủ: nút Back về đúng chỗ đang đọc, bảng vùng não hiện chữ sớm hơn khoảng 3 lần trên mạng chậm, câu hỏi cuối chương trên điện thoại, câu báo địa chỉ sai, lời giải thích trong thí nghiệm, tìm vùng não, nguồn ảnh tiếng Việt, vài câu tiếng Việt. Firefox không có lỗi riêng; WebKit có 4 lỗi hiển thị, đã sửa. Còn lại cho phiên sau: I và K.

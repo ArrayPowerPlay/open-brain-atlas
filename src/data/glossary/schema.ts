@@ -16,7 +16,10 @@ export interface GlossaryTerm {
   meaning: Localized;
   /** The region whose page says more, if there is one. */
   region?: RegionId;
-  /** Lessons that explain the word right where they use it, so that marking it there would only distract. */
+  /**
+   * Lessons where the word stays unmarked because marking it would only distract: they explain it right where they use it,
+   * mean something else by it, or already have many marked words.
+   */
   explainedIn?: readonly string[];
   /** Pages that were opened, read and support the meaning. */
   sources: readonly [SourceRef, ...SourceRef[]];

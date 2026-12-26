@@ -493,3 +493,10 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Gian nhẹ hai chỗ để hình đọc được:** ngón út dài hơn thật khoảng 1/10 so với ngón giữa, và khớp gốc của nó nằm gần ngang các ngón khác.
 - **Ngón vẽ theo đường cong mềm qua các khớp**, nên không còn chỗ thắt eo như củ lạc. Viền chỉ tính ở gần xương, để vẽ không chậm đi.
 - **Test giữ hình dáng:** đốt cuối đủ dài, đầu ngón song song, móng đủ rộng, không thắt eo, ngón út nhỏ nhất, hai ngón cạnh nhau không xuyên nhau.
+
+## Thêm nghĩa cho 15 từ khó (2026-12-26)
+
+- **Mỗi trang tối đa 9 từ khác nhau được gạch chân**, tính cả bước và bài đọc, có test giữ. Trang đã đầy thì khai trong `explainedIn`; vì vậy bài `hand-movement` bớt "neuron" và "hạch nền".
+- **"Phát xung" và "xung điện" dùng chung một nghĩa.** "Loạt xung điện" của máy (bài `ltp-ltd`) không đánh dấu.
+- **Không thêm GABA, glutamate, tế bào đệm, chất xám**, vì bài nào dùng cũng đã giải thích ngay tại chỗ.
+- **Không gạch chân "thụ thể" ở `touch-pain`**, vì ở đó từ này chỉ bộ phận cảm nhận ở da chứ không phải protein trên tế bào.

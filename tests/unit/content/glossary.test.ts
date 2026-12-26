@@ -22,6 +22,13 @@ describe('list of difficult words', () => {
     expect(names).toEqual(expect.arrayContaining(['Thuỳ đảo', 'Vỏ não hồi đai', 'Cầu não', 'Hành não', 'Não giữa', 'Vỏ não thị giác sơ cấp']));
   });
 
+  it('has the words that the articles use again and again without explaining them', () => {
+    expect(TERMS.map(({ id }) => id)).toEqual(expect.arrayContaining([
+      'frontal-lobe', 'parietal-lobe', 'temporal-lobe', 'spinal-cord', 'axon', 'dendrite', 'myelin', 'action-potential', 'receptor',
+      'dopamine', 'calcium', 'hormone', 'electrode', 'epilepsy', 'dementia',
+    ]));
+  });
+
   it('is complete: a short meaning in both languages, with sources and a region that exists', () => {
     expect(findDuplicates(TERMS.map(({ id }) => id))).toEqual([]);
     expect(TERMS.flatMap(({ id, meaning, name, sources, region }) => [
@@ -64,7 +71,15 @@ describe('finding difficult words', () => {
     expect(marked('vi', ['vùng dưới đồi thị'])).toEqual(['hypothalamus']);
   });
 
+  it('takes a firing neuron for the electrical impulse, in every form of the word', () => {
+    for (const text of ['It fires.', 'They fired.', 'Firing together', 'An action potential', 'Two impulses']) expect(marked('en', [text])).toEqual(['action-potential']);
+    for (const text of ['Tế bào phát xung.', 'Một xung điện', 'Điện thế hoạt động']) expect(marked('vi', [text])).toEqual(['action-potential']);
+  });
+
   it.each([
+    ['vi', 'Sau một loạt xung điện dồn dập từ máy'],
+    ['vi', 'Mảng xung quanh'],
+    ['en', 'A burst of electrical pulses from a machine'],
     ['vi', 'Hai bán cầu não'],
     ['vi', 'Nửa não giữa hai khe'],
     ['vi', 'Yêu cầu não làm việc'],
@@ -82,32 +97,42 @@ describe('finding difficult words', () => {
 /** Which words are marked in the steps of each lesson. Read the sentence before you add a line: is it really that word? */
 const IN_STEPS: Readonly<Record<string, readonly string[]>> = {
   'action-potential': ['neuron'],
-  myelin: ['neuron'],
-  glia: ['neuron'],
+  myelin: ['action-potential', 'neuron'],
+  glia: ['axon', 'neuron'],
   synapse: ['neuron'],
-  'excitation-inhibition': ['neuron'],
-  'ltp-ltd': ['neuron'],
-  'hebbian-stdp': ['neuron'],
-  'neuron-types': ['cerebellum', 'cortex'],
-  neurotransmitters: ['brainstem', 'cortex', 'midbrain', 'pons', 'neuron'],
-  'network-firing': ['cortex', 'neuron'],
-  'dopamine-prediction-error': ['midbrain', 'neuron'],
+  'excitation-inhibition': ['action-potential', 'axon', 'neuron'],
+  'ltp-ltd': ['calcium', 'neuron', 'receptor'],
+  'hebbian-stdp': ['action-potential', 'neuron'],
+  'neuron-types': ['axon', 'cerebellum', 'cortex', 'dendrite', 'spinal-cord'],
+  neurotransmitters: ['axon', 'brainstem', 'cortex', 'midbrain', 'pons', 'neuron', 'spinal-cord'],
+  'network-firing': ['action-potential', 'cortex', 'neuron'],
+  'dopamine-prediction-error': ['action-potential', 'dopamine', 'midbrain', 'neuron'],
   'reflex-arc': ['brainstem', 'cortex'],
-  'touch-pain': ['brainstem', 'cingulate-cortex', 'insula', 'medulla', 'midbrain', 'somatosensory-cortex'],
-  vision: ['primary-visual-cortex'],
-  'hearing-speech': ['brainstem', 'midbrain', 'motor-cortex', 'thalamus'],
-  'hand-movement': ['basal-ganglia', 'brainstem', 'cerebellum', 'medulla', 'midbrain', 'motor-cortex', 'pons', 'prefrontal-cortex', 'somatosensory-cortex', 'thalamus'],
+  'brain-map': ['axon', 'myelin', 'spinal-cord'],
+  'touch-pain': ['brainstem', 'cingulate-cortex', 'insula', 'medulla', 'midbrain', 'myelin', 'somatosensory-cortex', 'spinal-cord'],
+  vision: ['parietal-lobe', 'primary-visual-cortex', 'temporal-lobe'],
+  'hearing-speech': ['brainstem', 'frontal-lobe', 'midbrain', 'motor-cortex', 'temporal-lobe', 'thalamus'],
+  'hand-movement': ['brainstem', 'cerebellum', 'medulla', 'midbrain', 'motor-cortex', 'pons', 'prefrontal-cortex', 'somatosensory-cortex', 'thalamus'],
   'cerebellum-learning': ['basal-ganglia', 'cerebellum', 'medulla', 'motor-cortex', 'pons', 'thalamus', 'neuron'],
-  'memory-formation': ['basal-ganglia', 'cerebellum', 'cortex', 'hippocampus', 'prefrontal-cortex', 'neuron'],
+  'memory-formation': ['basal-ganglia', 'cerebellum', 'cortex', 'hippocampus', 'prefrontal-cortex', 'neuron', 'temporal-lobe'],
   'fear-response': ['amygdala', 'brainstem', 'cortex', 'hippocampus', 'hypothalamus', 'prefrontal-cortex'],
-  'attention-decision': ['motor-cortex', 'prefrontal-cortex'],
-  sleep: ['brain-waves', 'brainstem', 'cortex', 'hippocampus', 'hypothalamus', 'rem-sleep', 'neuron'],
-  'brain-lifespan': ['prefrontal-cortex', 'neuron'],
-  'brain-disorders': ['basal-ganglia', 'synapse', 'neuron'],
+  'attention-decision': ['motor-cortex', 'parietal-lobe', 'prefrontal-cortex'],
+  sleep: ['action-potential', 'brain-waves', 'brainstem', 'cortex', 'hippocampus', 'hypothalamus', 'rem-sleep', 'neuron'],
+  'brain-lifespan': ['axon', 'frontal-lobe', 'myelin', 'prefrontal-cortex', 'neuron'],
+  'brain-disorders': ['basal-ganglia', 'dopamine', 'synapse', 'neuron'],
 };
 
-/** Words that only one language uses: Vietnamese writes "dải vỏ não này" for the strip for touch, and "neuron" where English has "interneurons". */
-const ONLY_IN: Readonly<Record<Language, Readonly<Record<string, readonly string[]>>>> = { en: {}, vi: { 'touch-pain': ['cortex'], 'reflex-arc': ['neuron'] } };
+/**
+ * Words that only one language uses: Vietnamese writes "dải vỏ não này" for the strip for touch, "neuron" where English has
+ * "interneurons", and "thuỳ trán và thuỳ đỉnh" for "frontal and parietal lobes". English says "the axon's end" for the terminal.
+ */
+const ONLY_IN: Readonly<Record<Language, Readonly<Record<string, readonly string[]>>>> = {
+  en: { synapse: ['axon'] },
+  vi: { 'touch-pain': ['cortex'], 'reflex-arc': ['neuron'], 'attention-decision': ['frontal-lobe'] },
+};
+
+/** More words than this on one page, steps and article together, would make it look like a dictionary. */
+const MOST_WORDS = 9;
 
 describe('difficult words in the lessons', () => {
   /** Returns the ids marked in the steps of a lesson, sorted. */
@@ -130,5 +155,13 @@ describe('difficult words in the lessons', () => {
   it.each(ARTICLE_LESSONS)('are the same in both languages of the article of %s', async (id) => {
     const texts = (await loadArticle(id))!.sections.flatMap(sectionTexts);
     expect(marked('vi', texts.map(({ vi }) => vi), id).sort()).toEqual(marked('en', texts.map(({ en }) => en), id).sort());
+  });
+
+  it.each(lessonScenes.map((scene) => [scene.id, scene] as const))('stay few on the page of %s', async (id, scene) => {
+    const article = (await loadArticle(id))?.sections.flatMap(sectionTexts) ?? [];
+    for (const language of ['en', 'vi'] as const) {
+      const words = new Set([...inSteps(scene, language), ...marked(language, article.map((text) => text[language]), id)]);
+      expect(words.size, `${language}: ${[...words].join(', ')}`).toBeLessThanOrEqual(MOST_WORDS);
+    }
   });
 });

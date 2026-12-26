@@ -839,3 +839,27 @@ Bài trên PMC đọc qua Europe PMC. Hai bài về lịch sử chỉ đọc cá
 | The Transmitter, vi bào đệm có tỉa synapse không | <https://www.thetransmitter.org/spectrum/microglias-pruning-function-called-into-question/> | Gần trọn bài | Hai cuộc tranh luận |
 | Fiacco & McCarthy 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC5761435/> | Chỉ tóm tắt | Hai cuộc tranh luận |
 | de Ceglia và cộng sự 2023 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC10550825/> | Tóm tắt, đầu phần kết quả, đầu phần bàn luận | Hai cuộc tranh luận |
+
+## Nguồn của các từ khó thêm sau (2026-12-26)
+
+15 từ mới trong `src/data/glossary/terms.ts`. Mọi trang dưới đây được mở lại trong ngày. Hai trang của NINDS về động kinh và sa sút trí tuệ từ chối truy cập tự động (403) nên không dùng, thay bằng MedlinePlus.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho từ |
+|---|---|---|---|
+| BrainFacts, neuron và tế bào đệm | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neurons-and-glia-113022> | Đoạn về các phần của neuron và về tế bào đệm | Sợi trục, sợi nhánh, myelin |
+| UTHealth phần 1 chương 3 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter03.html> | Đoạn về myelin | Myelin |
+| BrainFacts, điện thế hoạt động | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/ion-channels-and-action-potentials-111422> | Đoạn về ion, ngưỡng và xung điện | Xung điện |
+| BrainFacts, synapse | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/synapses-and-neurotransmission-113022> | Đoạn về thụ thể | Thụ thể |
+| BrainFacts, dopamine và cử động | <https://www.brainfacts.org/thinking-sensing-and-behaving/movement/2015/dopamine-and-movement> | Phần mở đầu, chú thích hình | Dopamine |
+| BrainFacts, sai số dự đoán | <https://www.brainfacts.org/brain-anatomy-and-function/genes-and-molecules/2021/discovering-dopamines-role-in-reward-prediction-error-122121> | Các đoạn nói về dopamine | Dopamine |
+| UTHealth phần 1 chương 7 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html> | Các đoạn nói về canxi | Canxi |
+| MedlinePlus, canxi | <https://medlineplus.gov/calcium.html> | Phần "canxi là gì" | Canxi |
+| MedlinePlus, hormone | <https://medlineplus.gov/hormones.html> | Phần tóm tắt | Hormone |
+| MedlinePlus, điện não đồ | <https://medlineplus.gov/ency/article/003931.htm> | Các đoạn nói về điện cực | Điện cực |
+| MedlinePlus, kích thích não sâu | <https://medlineplus.gov/ency/article/007453.htm> | Các đoạn nói về điện cực | Điện cực |
+| Khadria 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9661650/> | Các đoạn nói về điện cực (qua Europe PMC) | Điện cực |
+| MedlinePlus, động kinh | <https://medlineplus.gov/epilepsy.html> | Phần tóm tắt | Động kinh |
+| MedlinePlus, sa sút trí tuệ | <https://medlineplus.gov/dementia.html> | Phần định nghĩa và các loại | Sa sút trí tuệ |
+| BrainFacts, các mốc chính của não | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822> | Đoạn về các thuỳ và thân não | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
+| QBI, các thuỳ não | <https://qbi.uq.edu.au/brain/brain-anatomy/lobes-brain> | Trọn trang | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
+| UTHealth phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Các đoạn nói về tuỷ sống | Tuỷ sống |

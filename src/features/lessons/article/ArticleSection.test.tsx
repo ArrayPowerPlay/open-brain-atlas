@@ -61,8 +61,8 @@ describe('article below a lesson', () => {
 
 describe('difficult words in a lesson', () => {
   it.each([
-    ['en', ['REM sleep', 'neurons', 'brainstem', 'cortex', 'hippocampus']],
-    ['vi', ['giấc ngủ REM', 'neuron', 'thân não', 'vỏ não', 'hồi hải mã']],
+    ['en', ['REM sleep', 'neurons', 'brainstem', 'cortex', 'hippocampus', 'fired']],
+    ['vi', ['giấc ngủ REM', 'neuron', 'thân não', 'vỏ não', 'hồi hải mã', 'phát xung']],
   ])('are marked where they come first in the article, whatever the steps have marked (%s)', async (language, expected) => {
     localStorage.setItem('oba-language', language);
     await open('sleep');
@@ -71,8 +71,8 @@ describe('difficult words in a lesson', () => {
     const inArticle = words.filter((word) => word.closest('section'));
     expect(inArticle.map((word) => word.textContent)).toEqual(expected);
     const inSteps = words.filter((word) => !word.closest('section')).map((word) => word.textContent.toLowerCase());
-    expect(inSteps).toHaveLength(7);
-    expect(new Set(inSteps).size).toBe(7);
+    expect(inSteps).toHaveLength(8);
+    expect(new Set(inSteps).size).toBe(8);
   });
 
   it('stop the scene when they are opened, so that the step stays', async () => {

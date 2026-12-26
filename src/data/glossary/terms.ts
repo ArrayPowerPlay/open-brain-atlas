@@ -3,12 +3,17 @@
  * tests/unit/content/glossary.test.ts: it lists where the word is now marked in each lesson.
  */
 import {
-  BF_NEUROTRANSMITTERS, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, NHLBI_SLEEP_STAGES,
+  BF_DOPAMINE, BF_DOPAMINE_MOVEMENT, BF_NEUROTRANSMITTERS, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, MEASURING_POTENTIALS, NHLBI_SLEEP_STAGES,
+  UTH_PLASTICITY, UTH_PROPAGATION,
 } from '../lessons/sources.ts';
 import {
   HIGHER_CORTICAL_FUNCTIONS, HIPPOCAMPUS_CHAPTER, HYPOTHALAMUS_STRUCTURE, LOBES_OF_THE_BRAIN, MAPPING_THE_BRAIN, SOMATOSENSORY_PROCESSES, VISUAL_PATHWAYS,
 } from '../regions/content/sources.ts';
+import type { SourceLink } from '../sources.ts';
 import type { GlossaryTerm } from './schema.ts';
+
+/** Builds a link to a page of MedlinePlus, which explains health words to the public. */
+const medlinePlus = (title: string, path: string): SourceLink => ({ title, publisher: 'MedlinePlus (NIH)', url: `https://medlineplus.gov/${path}` });
 
 export const TERMS: readonly GlossaryTerm[] = [
   // Places in the brain. Their meanings sum up the pages of the regions in src/data/regions/content.
@@ -162,7 +167,7 @@ export const TERMS: readonly GlossaryTerm[] = [
       en: 'A group of structures deep inside each half of the brain. They help choose which actions and habits go ahead and which are held back.',
       vi: 'Nhóm cấu trúc nằm sâu trong mỗi nửa não. Hạch nền giúp chọn xem hành động hay thói quen nào được thực hiện, cái nào bị giữ lại.',
     },
-    explainedIn: ['brain-map'],
+    explainedIn: ['brain-map', 'hand-movement'],
     region: 'basal-ganglia',
     sources: ['uth-basal-ganglia'],
   },
@@ -222,6 +227,51 @@ export const TERMS: readonly GlossaryTerm[] = [
     region: 'medulla',
     sources: ['brainfacts-brain-landmarks', 'uth-nervous-system-overview'],
   },
+  {
+    id: 'frontal-lobe',
+    name: { en: 'Frontal lobe', vi: 'Thuỳ trán' },
+    forms: { en: ['frontal lobe', 'frontal lobes'], vi: ['thuỳ trán'] },
+    meaning: {
+      en: 'The front part of the brain’s surface, behind your forehead and above your eyes. It takes part in planning, moving and speaking.',
+      vi: 'Phần phía trước của bề mặt não, nằm sau trán và trên hai mắt. Thuỳ này tham gia vào việc lên kế hoạch, cử động và nói.',
+    },
+    region: 'frontal-lobe',
+    sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
+  },
+  {
+    id: 'parietal-lobe',
+    name: { en: 'Parietal lobe', vi: 'Thuỳ đỉnh' },
+    forms: { en: ['parietal lobe', 'parietal lobes'], vi: ['thuỳ đỉnh'] },
+    meaning: {
+      en: 'The part of the brain’s surface near the top of the head, towards the back. It helps bring together what your senses report, such as touch and sight.',
+      vi: 'Phần bề mặt não gần đỉnh đầu, lệch về phía sau. Thuỳ này giúp ghép những gì các giác quan báo về, chẳng hạn cảm giác chạm và hình ảnh.',
+    },
+    region: 'parietal-lobe',
+    sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
+  },
+  {
+    id: 'temporal-lobe',
+    name: { en: 'Temporal lobe', vi: 'Thuỳ thái dương' },
+    forms: { en: ['temporal lobe', 'temporal lobes'], vi: ['thuỳ thái dương'] },
+    meaning: {
+      en: 'The part of the brain’s surface on each side of the head, at about the height of your eyes and below. It takes part in hearing, recognising words and forming memories.',
+      vi: 'Phần bề mặt não ở hai bên đầu, ngang tầm mắt trở xuống. Thuỳ này tham gia vào việc nghe, nhận ra từ ngữ và tạo ký ức.',
+    },
+    region: 'temporal-lobe',
+    sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
+  },
+  {
+    id: 'spinal-cord',
+    name: { en: 'Spinal cord', vi: 'Tuỷ sống' },
+    forms: { en: ['spinal cord'], vi: ['tuỷ sống'] },
+    meaning: {
+      en: 'The long cord of nerve tissue inside your backbone. It carries signals between the brain and the rest of the body.',
+      vi: 'Dải mô thần kinh dài nằm trong cột sống. Tuỷ sống đưa tín hiệu qua lại giữa não và các phần khác của cơ thể.',
+    },
+    // The page of "hand-movement" is full of other words.
+    explainedIn: ['reflex-arc', 'hand-movement'],
+    sources: ['uth-nervous-system-overview'],
+  },
 
   // Cells and signals.
   {
@@ -232,8 +282,54 @@ export const TERMS: readonly GlossaryTerm[] = [
       en: 'A nerve cell. Neurons pass signals to one another and to other cells, such as muscle cells.',
       vi: 'Tế bào thần kinh. Neuron truyền tín hiệu cho nhau và cho các tế bào khác, như tế bào cơ.',
     },
-    explainedIn: ['neuron-anatomy', 'neuron-types'],
+    // "hand-movement" only has "motor neurons", which it explains, and one more neuron; its page is full of other words.
+    explainedIn: ['neuron-anatomy', 'neuron-types', 'hand-movement'],
     sources: ['brainfacts-synapses', BF_NEUROTRANSMITTERS],
+  },
+  {
+    id: 'axon',
+    name: { en: 'Axon', vi: 'Sợi trục' },
+    forms: { en: ['axon', 'axons'], vi: ['sợi trục'] },
+    meaning: {
+      en: 'The thin fibre along which a neuron sends its signals to other cells. Some are only a fraction of a centimetre long, others more than a metre.',
+      vi: 'Sợi mảnh để neuron gửi tín hiệu tới các tế bào khác. Có sợi chưa tới một xentimét, có sợi dài hơn một mét.',
+    },
+    explainedIn: ['neuron-anatomy', 'myelin'],
+    sources: ['brainfacts-neurons-glia'],
+  },
+  {
+    id: 'dendrite',
+    name: { en: 'Dendrite', vi: 'Sợi nhánh' },
+    forms: { en: ['dendrite', 'dendrites'], vi: ['sợi nhánh'] },
+    meaning: {
+      en: 'One of the branches that grow out from the body of a neuron. They collect the signals that arrive from other neurons.',
+      vi: 'Các nhánh mọc ra từ thân của neuron. Sợi nhánh gom tín hiệu từ những neuron khác gửi tới.',
+    },
+    explainedIn: ['neuron-anatomy'],
+    sources: ['brainfacts-neurons-glia'],
+  },
+  {
+    id: 'myelin',
+    name: { en: 'Myelin', vi: 'Myelin' },
+    forms: { en: ['myelin'], vi: ['myelin'] },
+    meaning: {
+      en: 'A fatty layer wrapped around the long fibres of many neurons, a little like the plastic around a wire. It lets signals travel faster.',
+      vi: 'Lớp chất béo quấn quanh sợi dài của nhiều neuron, hơi giống lớp nhựa bọc dây điện. Nhờ lớp này, tín hiệu chạy nhanh hơn.',
+    },
+    explainedIn: ['neuron-anatomy', 'myelin', 'glia'],
+    sources: ['brainfacts-neurons-glia', UTH_PROPAGATION],
+  },
+  {
+    id: 'action-potential',
+    name: { en: 'Nerve impulse', vi: 'Xung điện' },
+    forms: { en: ['action potential', 'action potentials', 'impulse', 'impulses', 'fire', 'fires', 'fired', 'firing'], vi: ['xung điện', 'điện thế hoạt động', 'phát xung'] },
+    meaning: {
+      en: 'The short electrical signal, also called an action potential, that a neuron sends along its fibre to the next cell. A neuron that does this is said to “fire”.',
+      vi: 'Tín hiệu điện rất ngắn mà neuron gửi dọc theo sợi của mình tới tế bào kế tiếp, còn gọi là điện thế hoạt động. Khi đó, ta nói neuron “phát xung”.',
+    },
+    // The Vietnamese article of "touch-pain" says it without this word. Its page and that of "hand-movement" are full of others.
+    explainedIn: ['neuron-anatomy', 'action-potential', 'synapse', 'touch-pain', 'hand-movement'],
+    sources: ['brainfacts-action-potentials'],
   },
   {
     id: 'synapse',
@@ -268,6 +364,82 @@ export const TERMS: readonly GlossaryTerm[] = [
     explainedIn: ['neurotransmitters', 'hand-movement', 'sleep'],
     sources: [BF_NEUROTRANSMITTERS, BF_SLEEP_REGULATION],
   },
+  {
+    id: 'receptor',
+    name: { en: 'Receptor', vi: 'Thụ thể' },
+    forms: { en: ['receptor', 'receptors'], vi: ['thụ thể'] },
+    meaning: {
+      en: 'A protein on a cell that a chemical messenger fits into, like a key into a lock. When the messenger docks there, the cell responds.',
+      vi: 'Loại protein trên tế bào, vừa khít với một hoá chất truyền tin như ổ khoá với chìa. Khi chất đó gắn vào, tế bào sẽ phản ứng.',
+    },
+    // In "touch-pain" the word means the sensors in the skin.
+    explainedIn: ['synapse', 'neurotransmitters', 'touch-pain'],
+    sources: ['brainfacts-synapses'],
+  },
+  {
+    id: 'dopamine',
+    name: { en: 'Dopamine', vi: 'Dopamine' },
+    forms: { en: ['dopamine'], vi: ['dopamine'] },
+    meaning: {
+      en: 'A chemical that some neurons release to pass on messages. It takes part in movement, motivation and learning from rewards, among other things.',
+      vi: 'Hoá chất mà một số neuron thả ra để truyền tin. Dopamine tham gia vào cử động, động lực, việc học từ phần thưởng và nhiều việc khác.',
+    },
+    explainedIn: ['neurotransmitters'],
+    sources: [BF_DOPAMINE_MOVEMENT, BF_DOPAMINE],
+  },
+  {
+    id: 'calcium',
+    name: { en: 'Calcium', vi: 'Canxi' },
+    forms: { en: ['calcium'], vi: ['canxi'] },
+    meaning: {
+      en: 'The same mineral that helps keep your bones strong. When it flows into a neuron, it can set off changes that make a connection stronger or weaker.',
+      vi: 'Chính là chất khoáng giúp xương chắc khoẻ. Khi chảy vào neuron, canxi có thể khởi động những thay đổi làm một kết nối mạnh lên hoặc yếu đi.',
+    },
+    explainedIn: ['synapse'],
+    sources: [medlinePlus('Calcium', 'calcium.html'), UTH_PLASTICITY],
+  },
+  {
+    id: 'hormone',
+    name: { en: 'Hormone', vi: 'Hormone' },
+    forms: { en: ['hormone', 'hormones'], vi: ['hormone'] },
+    meaning: {
+      en: 'A chemical messenger that travels in the blood to other parts of the body. Even a tiny amount can cause big changes.',
+      vi: 'Hoá chất truyền tin đi theo máu tới các nơi khác trong cơ thể. Chỉ một lượng rất nhỏ cũng có thể gây ra thay đổi lớn.',
+    },
+    sources: [medlinePlus('Hormones', 'hormones.html')],
+  },
+
+  // Research and illness. Illnesses are only named and described, without signs to look for or advice.
+  {
+    id: 'electrode',
+    name: { en: 'Electrode', vi: 'Điện cực' },
+    forms: { en: ['electrode', 'electrodes'], vi: ['điện cực'] },
+    meaning: {
+      en: 'A small contact, such as a metal disk or a fine wire, that picks up electrical signals or passes them on. It can sit on the scalp, in the brain or even inside a single cell.',
+      vi: 'Đầu tiếp xúc nhỏ, như đĩa kim loại hay sợi dây mảnh, dùng để thu hoặc truyền tín hiệu điện. Điện cực có thể đặt trên da đầu, trong não hay cả bên trong một tế bào.',
+    },
+    sources: [medlinePlus('Electroencephalogram', 'ency/article/003931.htm'), medlinePlus('Deep brain stimulation', 'ency/article/007453.htm'), MEASURING_POTENTIALS],
+  },
+  {
+    id: 'epilepsy',
+    name: { en: 'Epilepsy', vi: 'Động kinh' },
+    forms: { en: ['epilepsy', 'epileptic'], vi: ['động kinh'] },
+    meaning: {
+      en: 'A brain disorder in which seizures keep coming back. During a seizure, groups of neurons send out the wrong signals.',
+      vi: 'Một bệnh của não, trong đó các cơn động kinh cứ tái diễn. Trong mỗi cơn, nhiều nhóm neuron phát ra tín hiệu sai lệch.',
+    },
+    sources: [medlinePlus('Epilepsy', 'epilepsy.html')],
+  },
+  {
+    id: 'dementia',
+    name: { en: 'Dementia', vi: 'Sa sút trí tuệ' },
+    forms: { en: ['dementia'], vi: ['sa sút trí tuệ'] },
+    meaning: {
+      en: 'A loss of memory, thinking and other mental abilities that is severe enough to affect daily life. Several diseases can cause it; Alzheimer’s is the most common.',
+      vi: 'Tình trạng trí nhớ, suy nghĩ và các khả năng trí tuệ khác suy giảm tới mức ảnh hưởng cuộc sống hằng ngày. Nhiều bệnh có thể gây ra, thường gặp nhất là Alzheimer.',
+    },
+    sources: [medlinePlus('Dementia', 'dementia.html')],
+  },
 
   // Sleep.
   {
@@ -294,12 +466,12 @@ export const TERMS: readonly GlossaryTerm[] = [
 
 /**
  * Longer expressions that contain a form by chance, mean something else or are explained where they stand ("motor neuron"). They are never marked, not even in part:
- * "bán cầu não" is a half of the brain, not the pons.
+ * "bán cầu não" is a half of the brain, not the pons. "Loạt xung điện" are the pulses of a machine, not of a neuron.
  */
 export const NOT_TERMS: Readonly<{ en: readonly string[]; vi: readonly string[] }> = {
   en: ['visual cortex', 'premotor cortex', 'cerebral cortex', 'motor neuron', 'motor neurons', 'sensory neuron', 'sensory neurons'],
   vi: [
     'bán cầu não', 'yêu cầu não', 'nhu cầu não', 'điều hành não', 'vận hành não', 'nửa não giữa', 'bộ não giữa',
-    'vỏ não thị giác', 'vỏ não tiền vận động', 'neuron vận động', 'neuron cảm giác',
+    'vỏ não thị giác', 'vỏ não tiền vận động', 'neuron vận động', 'neuron cảm giác', 'loạt xung điện',
   ],
 };

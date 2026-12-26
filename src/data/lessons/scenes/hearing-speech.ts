@@ -35,10 +35,10 @@ export const hearingSpeech = defineScene({
     {
       id: 'to-cortex',
       seconds: 7,
-      title: { en: 'Up to the auditory cortex', vi: 'Lên vỏ thính giác' },
+      title: { en: 'Up to the auditory cortex', vi: 'Lên vỏ não thính giác' },
       text: {
         en: 'Signals pass the midbrain and thalamus, then reach the auditory cortex, which helps process sound, atop both temporal lobes.',
-        vi: 'Tín hiệu đi qua não giữa và đồi thị, rồi lên vỏ thính giác, vùng giúp xử lý âm thanh, ở mặt trên hai thuỳ thái dương.',
+        vi: 'Tín hiệu đi qua não giữa và đồi thị, rồi lên vỏ não thính giác, vùng giúp xử lý âm thanh, ở mặt trên hai thuỳ thái dương.',
       },
     },
     {
@@ -73,8 +73,8 @@ export const hearingSpeech = defineScene({
     leftEar: { en: 'From the left ear', vi: 'Từ tai trái' },
     brainstem: { en: 'Brainstem', vi: 'Thân não' },
     thalamus: { en: 'Thalamus', vi: 'Đồi thị' },
-    leftAuditory: { en: 'Left auditory cortex', vi: 'Vỏ thính giác trái' },
-    rightAuditory: { en: 'Right auditory cortex', vi: 'Vỏ thính giác phải' },
+    leftAuditory: { en: 'Left auditory cortex', vi: 'Vỏ não thính giác trái' },
+    rightAuditory: { en: 'Right auditory cortex', vi: 'Vỏ não thính giác phải' },
     meaning: { en: 'Sound and meaning', vi: 'Âm và nghĩa' },
     speaking: { en: 'Sound and speaking', vi: 'Âm và phát âm' },
     broca: { en: 'Broca’s area', vi: 'Vùng Broca' },
@@ -85,7 +85,7 @@ export const hearingSpeech = defineScene({
     ...BRAIN_NOTES,
     {
       en: 'The model has no ear, and no borders for the auditory cortex, Broca’s area and Wernicke’s area. Their places are approximate.',
-      vi: 'Mô hình không có tai, cũng không có ranh giới của vỏ thính giác, vùng Broca và vùng Wernicke. Vị trí trên hình chỉ là gần đúng.',
+      vi: 'Mô hình không có tai, cũng không có ranh giới của vỏ não thính giác, vùng Broca và vùng Wernicke. Vị trí trên hình chỉ là gần đúng.',
     },
     {
       en: 'It is too simple to say that Broca’s area speaks and Wernicke’s area understands. Both belong to a wide network, and scientists still debate its details.',

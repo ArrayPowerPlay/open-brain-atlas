@@ -63,8 +63,8 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'auditory-cortex',
-    name: { en: 'Auditory cortex', vi: 'Vỏ thính giác' },
-    forms: { en: ['auditory cortex'], vi: ['vỏ thính giác', 'vỏ não thính giác'] },
+    name: { en: 'Auditory cortex', vi: 'Vỏ não thính giác' },
+    forms: { en: ['auditory cortex'], vi: ['vỏ não thính giác'] },
     meaning: {
       en: 'The area at the top of the temporal lobe, near your ear, where the cortex receives signals about sound.',
       vi: 'Vùng ở mặt trên thuỳ thái dương, gần tai, nơi vỏ não nhận tín hiệu về âm thanh.',
@@ -99,6 +99,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'cingulate-cortex',
     name: { en: 'Cingulate cortex', vi: 'Vỏ não hồi đai' },
     forms: { en: ['cingulate cortex'], vi: ['vỏ não hồi đai'] },
+    alsoCalled: { vi: ['vỏ não đai'] },
     meaning: {
       en: 'A strip on the inner side of each half of the brain, curved like a belt. It takes part in emotion, pain and learning from how things turn out.',
       vi: 'Dải vỏ não ở mặt trong của mỗi nửa não, uốn cong như chiếc đai. Vùng này tham gia vào cảm xúc, cảm giác đau và việc rút kinh nghiệm từ kết quả.',
@@ -129,6 +130,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'hypothalamus',
     name: { en: 'Hypothalamus', vi: 'Vùng dưới đồi' },
     forms: { en: ['hypothalamus'], vi: ['vùng dưới đồi', 'vùng dưới đồi thị'] },
+    alsoCalled: { vi: ['vùng hạ đồi'] },
     meaning: {
       en: 'A small area at the base of the brain. It helps keep your body in balance: temperature, hunger and the daily rhythm.',
       vi: 'Vùng nhỏ ở đáy não. Vùng này giúp giữ cơ thể cân bằng, từ thân nhiệt, cơn đói tới nhịp ngày đêm.',
@@ -163,6 +165,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'basal-ganglia',
     name: { en: 'Basal ganglia', vi: 'Hạch nền' },
     forms: { en: ['basal ganglia'], vi: ['hạch nền'] },
+    alsoCalled: { vi: ['nhân nền'] },
     meaning: {
       en: 'A group of structures deep inside each half of the brain. They help choose which actions and habits go ahead and which are held back.',
       vi: 'Nhóm cấu trúc nằm sâu trong mỗi nửa não. Hạch nền giúp chọn xem hành động hay thói quen nào được thực hiện, cái nào bị giữ lại.',
@@ -198,6 +201,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'midbrain',
     name: { en: 'Midbrain', vi: 'Não giữa' },
     forms: { en: ['midbrain'], vi: ['não giữa'] },
+    alsoCalled: { en: ['mesencephalon'], vi: ['trung não'] },
     meaning: {
       en: 'The top and smallest part of the brainstem. It helps you turn towards sights and sounds, and sends dopamine to other areas.',
       vi: 'Phần trên cùng và nhỏ nhất của thân não. Vùng này giúp bạn hướng về phía có hình ảnh, âm thanh, và gửi dopamine tới một số vùng khác.',
@@ -220,6 +224,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'medulla',
     name: { en: 'Medulla', vi: 'Hành não' },
     forms: { en: ['medulla'], vi: ['hành não'] },
+    alsoCalled: { en: ['medulla oblongata'], vi: ['hành tuỷ'] },
     meaning: {
       en: 'The lowest part of the brainstem, just above the spinal cord. It helps keep your breathing, heartbeat and blood pressure going without any effort from you.',
       vi: 'Phần dưới cùng của thân não, ngay trên tuỷ sống. Vùng này giúp duy trì hơi thở, nhịp tim và huyết áp mà bạn không cần để ý.',
@@ -264,6 +269,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'spinal-cord',
     name: { en: 'Spinal cord', vi: 'Tuỷ sống' },
     forms: { en: ['spinal cord'], vi: ['tuỷ sống'] },
+    alsoCalled: { vi: ['tuỷ gai'] },
     meaning: {
       en: 'The long cord of nerve tissue inside your backbone. It carries signals between the brain and the rest of the body.',
       vi: 'Dải mô thần kinh dài nằm trong cột sống. Tuỷ sống đưa tín hiệu qua lại giữa não và các phần khác của cơ thể.',
@@ -278,6 +284,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'neuron',
     name: { en: 'Neuron', vi: 'Neuron' },
     forms: { en: ['neuron', 'neurons'], vi: ['neuron'] },
+    alsoCalled: { vi: ['nơ-ron'] },
     meaning: {
       en: 'A nerve cell. Neurons pass signals to one another and to other cells, such as muscle cells.',
       vi: 'Tế bào thần kinh. Neuron truyền tín hiệu cho nhau và cho các tế bào khác, như tế bào cơ.',
@@ -301,6 +308,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'dendrite',
     name: { en: 'Dendrite', vi: 'Sợi nhánh' },
     forms: { en: ['dendrite', 'dendrites'], vi: ['sợi nhánh'] },
+    alsoCalled: { vi: ['đuôi gai'] },
     meaning: {
       en: 'One of the branches that grow out from the body of a neuron. They collect the signals that arrive from other neurons.',
       vi: 'Các nhánh mọc ra từ thân của neuron. Sợi nhánh gom tín hiệu từ những neuron khác gửi tới.',
@@ -323,6 +331,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'action-potential',
     name: { en: 'Nerve impulse', vi: 'Xung điện' },
     forms: { en: ['action potential', 'action potentials', 'impulse', 'impulses', 'fire', 'fires', 'fired', 'firing'], vi: ['xung điện', 'điện thế hoạt động', 'phát xung'] },
+    alsoCalled: { vi: ['xung thần kinh'] },
     meaning: {
       en: 'The short electrical signal, also called an action potential, that a neuron sends along its fibre to the next cell. A neuron that does this is said to “fire”.',
       vi: 'Tín hiệu điện rất ngắn mà neuron gửi dọc theo sợi của mình tới tế bào kế tiếp, còn gọi là điện thế hoạt động. Khi đó, ta nói neuron “phát xung”.',
@@ -335,6 +344,7 @@ export const TERMS: readonly GlossaryTerm[] = [
     id: 'synapse',
     name: { en: 'Synapse', vi: 'Synapse' },
     forms: { en: ['synapse', 'synapses'], vi: ['synapse'] },
+    alsoCalled: { vi: ['synap', 'khớp thần kinh'] },
     meaning: {
       en: 'The contact point where one neuron passes a signal to the next, usually by releasing chemicals across a tiny gap.',
       vi: 'Chỗ tiếp xúc để neuron này truyền tín hiệu sang neuron kia, thường bằng cách thả hoá chất qua một khe rất nhỏ.',

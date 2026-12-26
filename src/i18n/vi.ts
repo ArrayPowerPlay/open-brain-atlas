@@ -137,6 +137,7 @@ export const vi: Record<MessageKey, string> = {
   'lessons.article.sources': 'Nguồn ({count})',
   'lessons.article.loading': 'Đang tải bài đọc…',
   'glossary.seeRegion': 'Xem trên não 3D',
+  'glossary.alsoCalled': 'Còn gọi là: {names}',
   'glossary.source': 'Nguồn',
   'lessons.simplified': 'Đã đơn giản hoá',
   'lessons.sources': 'Đọc thêm',

@@ -95,7 +95,7 @@ export const article: LessonArticle = {
           title: { en: 'Can a reflex be trained?', vi: 'Phản xạ có luyện được không?' },
           text: {
             en: 'In a study published in 1983, monkeys were rewarded whenever a stretch reflex in the arm came out stronger than a set level, or, in others, weaker. Over days and weeks, the reflex moved the right way in 10 of 11 monkeys. Later, people watched a screen that showed whether a similar reflex in the calf had hit the target. In about four out of five, it slowly changed as well.',
-            vi: 'Trong một nghiên cứu công bố năm 1983, khỉ được thưởng mỗi khi phản xạ kéo giãn ở tay mạnh hơn một mức định sẵn; với một số con khác thì phải yếu hơn. Qua nhiều ngày, nhiều tuần, phản xạ thay đổi đúng hướng ở 10 trên 11 con. Về sau, người tham gia nhìn màn hình để biết một phản xạ tương tự ở bắp chân đã đạt mức hay chưa. Ở khoảng bốn phần năm số người, phản xạ này cũng dần thay đổi.',
+            vi: 'Trong một nghiên cứu công bố năm 1983, khỉ được thưởng mỗi khi phản xạ căng cơ ở tay mạnh hơn một mức định sẵn; với một số con khác thì phải yếu hơn. Qua nhiều ngày, nhiều tuần, phản xạ thay đổi đúng hướng ở 10 trên 11 con. Về sau, người tham gia nhìn màn hình để biết một phản xạ tương tự ở bắp chân đã đạt mức hay chưa. Ở khoảng bốn phần năm số người, phản xạ này cũng dần thay đổi.',
           },
         },
       ],

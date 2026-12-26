@@ -552,13 +552,13 @@ export const cortexQuestions: readonly FunctionQuestion[] = [
     id: 'temporal-hear-your-name',
     prompt: {
       en: 'A friend calls your name. Which lobe contains the primary auditory cortex, the first area of the cortex to receive this sound?',
-      vi: 'Một người bạn gọi tên bạn. Vỏ thính giác sơ cấp, vùng vỏ não đầu tiên nhận âm thanh này, nằm ở thuỳ nào?',
+      vi: 'Một người bạn gọi tên bạn. Vỏ não thính giác sơ cấp, vùng vỏ não đầu tiên nhận âm thanh này, nằm ở thuỳ nào?',
     },
     options: regionOptions('temporal-lobe', 'occipital-lobe', 'parietal-lobe', 'frontal-lobe'),
     answer: 'temporal-lobe',
     explanation: {
       en: 'The primary auditory cortex lies on the upper surface of the temporal lobe. To understand the words, the brain then uses a wider language network.',
-      vi: 'Vỏ thính giác sơ cấp nằm ở mặt trên của thuỳ thái dương. Còn để hiểu được lời nói thì cần cả một mạng lưới ngôn ngữ rộng hơn.',
+      vi: 'Vỏ não thính giác sơ cấp nằm ở mặt trên của thuỳ thái dương. Còn để hiểu được lời nói thì cần cả một mạng lưới ngôn ngữ rộng hơn.',
     },
     regionId: 'temporal-lobe',
     difficulty: 1,

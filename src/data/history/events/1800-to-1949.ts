@@ -192,7 +192,7 @@ export const nineteenthToWar: readonly HistoryEvent[] = [
       )),
       link('review', 'The Concept of Neuroglia – the State of the Art Circa 1900', 'Glia (Kettenmann et al., 2025)', pmc(11920685), t(
         'What scientists around 1900 thought about the brain’s helper cells, and what we know now, including the channels that join astrocytes.',
-        'Quanh năm 1900, giới khoa học nghĩ gì về tế bào đệm của não, và nay ta biết gì, kể cả những kênh nối các tế bào hình sao.',
+        'Quanh năm 1900, giới khoa học nghĩ gì về tế bào thần kinh đệm của não, và nay ta biết gì, kể cả những kênh nối các tế bào hình sao.',
       )),
     ],
     regions: ['cerebellum'],

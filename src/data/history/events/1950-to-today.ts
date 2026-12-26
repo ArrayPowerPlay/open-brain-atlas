@@ -8,7 +8,7 @@ export const modern: readonly HistoryEvent[] = [
   {
     id: 'hodgkin-huxley',
     year: 1952,
-    name: t('Hodgkin and Huxley explain the nerve impulse', 'Hodgkin và Huxley giải thích xung thần kinh'),
+    name: t('Hodgkin and Huxley explain the nerve impulse', 'Hodgkin và Huxley giải thích xung điện của neuron'),
     summary: t(
       'Alan Hodgkin and Andrew Huxley worked with a giant nerve fibre of the squid, thick enough to put a wire inside. They measured the sodium and potassium currents behind an impulse and wrote equations that reproduce it. They shared the 1963 Nobel Prize with John Eccles.',
       'Alan Hodgkin và Andrew Huxley nghiên cứu sợi thần kinh khổng lồ của mực, to tới mức luồn được dây đo vào trong. Họ đo dòng natri và kali tạo nên một xung, rồi viết phương trình tái hiện được xung đó. Hai ông cùng John Eccles nhận giải Nobel năm 1963.',
@@ -17,7 +17,7 @@ export const modern: readonly HistoryEvent[] = [
     review: {
       right: t(
         'An impulse is a wave of ions crossing the membrane: first sodium goes in, then potassium goes out. The equations are still taught and used.',
-        'Xung thần kinh là một đợt ion đi qua màng: natri vào trước, rồi kali ra. Các phương trình ấy vẫn được dạy và sử dụng tới nay.',
+        'Xung điện là một đợt ion đi qua màng: natri vào trước, rồi kali ra. Các phương trình ấy vẫn được dạy và sử dụng tới nay.',
       ),
       missed: t(
         'They could not say what the ions pass through. The equations also describe only one kind of squid fibre; other neurons have more kinds of current.',

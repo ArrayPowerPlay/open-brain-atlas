@@ -863,3 +863,48 @@ Bài trên PMC đọc qua Europe PMC. Hai bài về lịch sử chỉ đọc cá
 | BrainFacts, các mốc chính của não | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822> | Đoạn về các thuỳ và thân não | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
 | QBI, các thuỳ não | <https://qbi.uq.edu.au/brain/brain-anatomy/lobes-brain> | Trọn trang | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
 | UTHealth phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Các đoạn nói về tuỷ sống | Tuỷ sống |
+
+## Nguồn cho thuật ngữ tiếng Việt (2026-12-26)
+
+Mục đích: chọn một tên cho mỗi khái niệm và biết các tên khác người đọc sẽ gặp. Mỗi tài liệu được tải về, tìm từ rồi đọc đoạn quanh từ đó, **không đọc trọn**. Các tài liệu này chỉ dùng cho tên gọi, không dùng cho ý khoa học.
+**Chưa có người trong ngành y xem lại các tên này.**
+
+| Mã | Nguồn | URL | Phần đã đọc |
+|---|---|---|---|
+| MSD | Cẩm nang MSD tiếng Việt, bản cho chuyên gia | <https://www.msdmanuals.com/vi/professional/rối-loạn-thần-kinh> | Các đoạn có từ cần tra ở 29 trang, phần lớn về thần kinh |
+| GPD | Giải phẫu người, trang Điều trị | <https://www.dieutri.vn/giaiphaunguoi/dai-cuong-giai-phau-he-than-kinh> | Trang này và các trang đoan não, gian não, thân não, tiểu não, tuỷ gai, giác quan, tuyến nội tiết |
+| MPH | Bài "Mô thần kinh", bản quét một sách mô học, trang không ghi tên sách | <https://ykhoa.org/mo-phoi-so-4-mo-than-kinh/> | Các đoạn về neuron, synapse, tế bào thần kinh đệm |
+| YK | Sinh lý học Guyton 15e và Nội khoa Harrison 23e, bản tiếng Việt | <https://ykhoa.org/sinh-ly-guyton-15e-chuong-46-to-chuc-he-than-kinh-va-chuc-nang-co-ban-cua-synap/> | 18 chương Guyton, 10 chương Harrison. Cùng một trang đăng nên **chỉ tính là một nguồn**; chính tả không đều, có thể có máy hỗ trợ dịch |
+| TTT | Trung tâm thuốc, sinh lý hệ thần kinh và sinh lý tế bào | <https://trungtamthuoc.com/bai-viet/sinh-ly-he-than-kinh-cau-tao-va-chuc-nang-cua-he-thong-than-kinh> | Hai bài |
+| TAH | Bệnh viện Tâm Anh, mục Cơ thể người | <https://tamanhhospital.vn/co-the-nguoi/nao/> | 11 trang về não, các thuỳ, thính lực, trí nhớ |
+| VIN | Vinmec | <https://www.vinmec.com/vie/co-the-nguoi/te-bao-than-kinh-165> | 10 trang về não và tế bào thần kinh |
+| NLU | Bài giảng Hệ thần kinh, Đại học Nông Lâm TP.HCM | <https://www2.hcmuaf.edu.vn/data/nhtri/CHUONG%207_%20He%20than%20kinh(2).pdf> | Các đoạn có từ cần tra |
+
+Có tra thêm hướng dẫn đột quỵ của Bộ Y tế và tám bài tạp chí y học Việt Nam cho vài từ. Trang ICD-10 của Bộ Y tế và trang Long Châu từ chối truy cập tự động nên không dùng.
+
+**Khái niệm có nhiều cách gọi.** "Tên khác" chỉ ghi ở khung nghĩa khi có từ hai nguồn độc lập.
+
+| Tên trên web | Tên khác | Nguồn có tên trên web | Nguồn có tên khác |
+|---|---|---|---|
+| tế bào thần kinh đệm | tế bào đệm (không dùng nữa) | MSD, MPH, TAH, VIN, YK, NLU | VIN |
+| vỏ não thính giác | vỏ thính giác (chỉ để tìm kiếm) | MSD, TAH, VIN, YK | MSD, YK |
+| vỏ não tiền vận động | vỏ tiền vận động (chỉ để tìm kiếm) | TTT, YK | YK |
+| cơ gấp | cơ gập (không dùng nữa) | MSD, TTT, YK, NLU | không thấy |
+| phản xạ căng cơ | phản xạ kéo giãn (không dùng nữa) | YK; MSD viết "phản xạ gân xương (căng cơ)" | không thấy |
+| xung điện | xung thần kinh | MSD, VIN, YK | MSD, VIN, YK, NLU |
+| noradrenaline | norepinephrine (gặp nhiều hơn trong sách) | MSD, GPD, NLU | MSD, VIN, TTT, YK, NLU |
+| hạch nền | nhân nền | MSD, TAH, VIN, TTT, YK | GPD, YK |
+| vùng dưới đồi | vùng hạ đồi | MSD, TAH, VIN, TTT, YK | GPD, VIN |
+| não giữa | trung não | MSD, TAH, VIN, TTT, YK, NLU | MSD, GPD, TAH, VIN, TTT, YK |
+| hành não | hành tuỷ | MSD, GPD, TAH, VIN, YK | MSD, TAH, VIN, TTT, YK, NLU |
+| tuỷ sống | tuỷ gai | mọi nguồn trừ GPD | GPD, VIN |
+| vỏ não hồi đai | vỏ não đai | chỉ YK (MSD, YK có tên khác) | MSD, YK |
+| sợi nhánh | đuôi gai | MSD, MPH, TAH, VIN, TTT, YK | MSD, VIN, TTT, YK, NLU |
+| neuron | nơ-ron, nơron | mọi nguồn trừ GPD | MSD, MPH, TAH, VIN, YK |
+| synapse | synap, khớp thần kinh | VIN, TTT, YK, NLU | MSD, MPH, VIN, YK, NLU |
+| hạch hạnh nhân | thể hạnh nhân (chỉ để tìm kiếm) | MSD, TAH, VIN, YK | chỉ GPD |
+| đồi thị | đồi não (chỉ để tìm kiếm) | MSD, GPD, TAH, VIN, TTT, YK, NLU | chỉ GPD |
+
+**Chưa đủ hai nguồn, tạm giữ:** tăng cường dài hạn (LTP), suy giảm dài hạn (LTD), gai nhánh, nhân trám dưới, não tướng học (không thấy ở nguồn nào đã đọc); sóng não, neuron gương, chất xám quanh cống não, nhân trên giao thoa thị giác, mù mặt, vỏ não hồi đai (mỗi từ một nguồn).
+
+Tên tiếng Anh "mesencephalon" và "medulla oblongata" lấy từ UTHealth phần 2 chương 1, đã có ở mục trên.

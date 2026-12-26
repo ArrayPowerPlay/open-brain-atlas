@@ -233,7 +233,7 @@ export const SITUATIONS = [
         title: { en: 'From the notes to a plan', vi: 'Từ nốt nhạc tới kế hoạch' },
         text: {
           en: 'The visual cortex helps you read the notes. The premotor cortex and the basal ganglia help choose the right movement and hold back others.',
-          vi: 'Vỏ não thị giác giúp đọc nốt nhạc. Vỏ tiền vận động và hạch nền giúp chọn đúng động tác và kìm lại các động tác khác.',
+          vi: 'Vỏ não thị giác giúp đọc nốt nhạc. Vỏ não tiền vận động và hạch nền giúp chọn đúng động tác và kìm lại các động tác khác.',
         },
       },
       {

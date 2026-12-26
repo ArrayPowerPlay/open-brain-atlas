@@ -72,7 +72,7 @@ export const when = defineExperiment({
     eye: { en: 'Eye', vi: 'Mắt' },
     frontal: partName('frontal'),
     prefrontal: { en: 'Prefrontal cortex', vi: 'Vỏ não trước trán' },
-    premotor: { en: 'Premotor cortex', vi: 'Vỏ tiền vận động' },
+    premotor: { en: 'Premotor cortex', vi: 'Vỏ não tiền vận động' },
     motor: { en: 'Motor cortex', vi: 'Vỏ não vận động' },
     language: { en: 'Language area in the frontal lobe', vi: 'Vùng ngôn ngữ ở thuỳ trán' },
     parietal: partName('parietal'),

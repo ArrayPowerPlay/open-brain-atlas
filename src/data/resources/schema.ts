@@ -13,7 +13,7 @@ interface Option<Id extends string | number> {
 /** Subjects, in the order a beginner would read them. They follow the sections of docs/source-links.md. */
 export const RESOURCE_TOPICS = [
   { id: 'overview', label: { en: 'Quick overview', vi: 'Tổng quan nhanh' } },
-  { id: 'neurons-glia', label: { en: 'Neurons and glia', vi: 'Neuron và tế bào đệm' } },
+  { id: 'neurons-glia', label: { en: 'Neurons and glia', vi: 'Neuron và tế bào thần kinh đệm' } },
   { id: 'signaling', label: { en: 'How signals travel', vi: 'Tín hiệu truyền đi thế nào' } },
   { id: 'plasticity', label: { en: 'How the brain learns and changes', vi: 'Não học và thay đổi' } },
   { id: 'anatomy', label: { en: 'Brain regions and networks', vi: 'Các vùng não và mạng lưới' } },

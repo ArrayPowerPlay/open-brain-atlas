@@ -277,7 +277,7 @@ export const cortexContent: readonly RegionContent[] = [
         'Helps form new memories through the hippocampus and nearby cortex.',
       ],
       vi: [
-        'Tiếp nhận và phân tích âm thanh, nhờ vỏ thính giác ở mặt trên của thuỳ.',
+        'Tiếp nhận và phân tích âm thanh, nhờ vỏ não thính giác ở mặt trên của thuỳ.',
         'Góp phần giúp bạn hiểu ngôn ngữ, trong một mạng lưới rộng hơn.',
         'Giúp bạn nhận ra đồ vật, khuôn mặt và chữ viết.',
         'Góp phần tạo ký ức mới, nhờ hồi hải mã và phần vỏ não lân cận.',

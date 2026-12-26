@@ -20,7 +20,7 @@ export const handMovement = defineScene({
       title: { en: 'First, a plan', vi: 'Trước hết là ý định' },
       text: {
         en: 'You want to pick up a cup. The prefrontal cortex helps to choose the action; the premotor cortex prepares it.',
-        vi: 'Bạn muốn cầm chiếc cốc. Vỏ não trước trán giúp chọn việc cần làm, còn vỏ tiền vận động chuẩn bị động tác.',
+        vi: 'Bạn muốn cầm chiếc cốc. Vỏ não trước trán giúp chọn việc cần làm, còn vỏ não tiền vận động chuẩn bị động tác.',
       },
     },
     {
@@ -71,7 +71,7 @@ export const handMovement = defineScene({
   ],
   labels: {
     prefrontal: { en: 'Prefrontal cortex', vi: 'Vỏ não trước trán' },
-    premotor: { en: 'Premotor cortex', vi: 'Vỏ tiền vận động' },
+    premotor: { en: 'Premotor cortex', vi: 'Vỏ não tiền vận động' },
     basalGanglia: { en: 'Basal ganglia', vi: 'Hạch nền' },
     helps: { en: 'Helps', vi: 'Hỗ trợ' },
     holdsBack: { en: 'Holds back', vi: 'Kìm lại' },

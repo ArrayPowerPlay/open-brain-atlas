@@ -138,6 +138,7 @@ export const en = {
   'lessons.article.sources': 'Sources ({count})',
   'lessons.article.loading': 'Loading the article…',
   'glossary.seeRegion': 'See it on the 3D brain',
+  'glossary.alsoCalled': 'Also called: {names}',
   'glossary.source': 'Source',
   'lessons.simplified': 'Simplified here',
   'lessons.sources': 'Read more',

@@ -10,7 +10,7 @@ import type { RegionId } from './structure.ts';
 export const REGION_NAMES: Readonly<Record<RegionId, RegionNames>> = {
   'frontal-lobe': {
     name: { en: 'Frontal lobe', vi: 'Thuỳ trán' },
-    aliases: { en: ['premotor cortex', 'forehead'], vi: ['vỏ tiền vận động'] },
+    aliases: { en: ['premotor cortex', 'forehead'], vi: ['vỏ não tiền vận động', 'vỏ tiền vận động'] },
     color: '--region-20',
   },
   'prefrontal-cortex': {
@@ -38,12 +38,12 @@ export const REGION_NAMES: Readonly<Record<RegionId, RegionNames>> = {
   },
   'temporal-lobe': {
     name: { en: 'Temporal lobe', vi: 'Thuỳ thái dương' },
-    aliases: { en: ['auditory cortex'], vi: ['vỏ thính giác'] },
+    aliases: { en: ['auditory cortex'], vi: ['vỏ não thính giác', 'vỏ thính giác'] },
     color: '--region-9',
   },
   'occipital-lobe': {
     name: { en: 'Occipital lobe', vi: 'Thuỳ chẩm' },
-    aliases: { en: ['visual cortex', 'V1'], vi: ['vỏ thị giác'] },
+    aliases: { en: ['visual cortex', 'V1'], vi: ['vỏ não thị giác', 'vỏ thị giác'] },
     color: '--region-12',
   },
   insula: {
@@ -68,7 +68,7 @@ export const REGION_NAMES: Readonly<Record<RegionId, RegionNames>> = {
   },
   hypothalamus: {
     name: { en: 'Hypothalamus', vi: 'Vùng dưới đồi' },
-    aliases: { en: [], vi: ['hạ đồi', 'dưới đồi thị'] },
+    aliases: { en: [], vi: ['vùng hạ đồi', 'hạ đồi', 'dưới đồi thị'] },
     color: '--region-8',
   },
   hippocampus: {
@@ -85,7 +85,7 @@ export const REGION_NAMES: Readonly<Record<RegionId, RegionNames>> = {
     name: { en: 'Basal ganglia', vi: 'Hạch nền' },
     aliases: {
       en: ['basal nuclei', 'striatum', 'caudate nucleus', 'putamen', 'globus pallidus', 'nucleus accumbens'],
-      vi: ['nhân nền', 'hạch đáy', 'thể vân', 'nhân đuôi', 'nhân bèo sẫm', 'cầu nhạt', 'nhân cạp'],
+      vi: ['nhân nền', 'hạch đáy', 'thể vân', 'nhân đuôi', 'nhân bèo sẫm', 'cầu nhạt', 'nhân accumbens'],
     },
     color: '--region-11',
   },

@@ -32,7 +32,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'Researchers caught this happening in people with epilepsy who had electrodes implanted in their brains. The volunteers watched clips with two speakers and were asked to follow only one. Signals from both voices reached the auditory cortex. But in areas involved in language and in controlling attention, the researchers found only the voice people were following.',
-            vi: 'Các nhà nghiên cứu đã ghi lại được điều này ở những người mắc động kinh được đặt điện cực trong não. Họ xem các đoạn phim có hai người nói và được dặn chỉ chú ý một người. Tín hiệu của cả hai giọng đều lên tới vỏ thính giác. Nhưng ở những vùng tham gia vào ngôn ngữ và điều khiển sự chú ý, người ta chỉ thấy tín hiệu của giọng đang được theo dõi.',
+            vi: 'Các nhà nghiên cứu đã ghi lại được điều này ở những người mắc động kinh được đặt điện cực trong não. Họ xem các đoạn phim có hai người nói và được dặn chỉ chú ý một người. Tín hiệu của cả hai giọng đều lên tới vỏ não thính giác. Nhưng ở những vùng tham gia vào ngôn ngữ và điều khiển sự chú ý, người ta chỉ thấy tín hiệu của giọng đang được theo dõi.',
           },
         },
       ],

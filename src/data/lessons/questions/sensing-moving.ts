@@ -183,7 +183,7 @@ export const sensingMovingQuestions = defineChapterQuestions([
     answer: 'both-temporal',
     explanation: {
       en: 'In the brainstem, some fibres from the left ear stay on their side and many cross. The signals then pass the midbrain and thalamus and reach the auditory cortex in both temporal lobes.',
-      vi: 'Ở thân não, một số sợi từ tai trái ở lại cùng bên, nhiều sợi bắt chéo. Tín hiệu đi tiếp qua não giữa và đồi thị, rồi tới vỏ thính giác ở cả hai thuỳ thái dương.',
+      vi: 'Ở thân não, một số sợi từ tai trái ở lại cùng bên, nhiều sợi bắt chéo. Tín hiệu đi tiếp qua não giữa và đồi thị, rồi tới vỏ não thính giác ở cả hai thuỳ thái dương.',
     },
   },
   {

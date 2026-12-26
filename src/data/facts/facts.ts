@@ -166,11 +166,11 @@ export const facts: readonly Fact[] = [
     },
     reality: {
       en: 'Glia help build, feed, protect and fine-tune the brain.',
-      vi: 'Tế bào đệm góp phần xây dựng, nuôi dưỡng, bảo vệ và tinh chỉnh bộ não.',
+      vi: 'Tế bào thần kinh đệm góp phần xây dựng, nuôi dưỡng, bảo vệ và tinh chỉnh bộ não.',
     },
     explanation: {
       en: 'The name comes from the Greek word for glue, and the idea stuck for over a century. We now know that some glia wrap axons in myelin so that signals travel faster, some fight infection, and some help form and adjust synapses. Researchers are still discovering new roles.',
-      vi: 'Tên “glia” bắt nguồn từ chữ “keo” trong tiếng Hy Lạp, và người ta tin như vậy suốt hơn một thế kỷ. Giờ ta biết có loại tế bào đệm bọc myelin quanh sợi trục để tín hiệu chạy nhanh hơn, có loại chống nhiễm trùng, có loại giúp hình thành và điều chỉnh synapse. Các nhà khoa học vẫn đang tìm ra thêm vai trò mới.',
+      vi: 'Tên “glia” bắt nguồn từ chữ “keo” trong tiếng Hy Lạp, và người ta tin như vậy suốt hơn một thế kỷ. Giờ ta biết có loại tế bào thần kinh đệm bọc myelin quanh sợi trục để tín hiệu chạy nhanh hơn, có loại chống nhiễm trùng, có loại giúp hình thành và điều chỉnh synapse. Các nhà khoa học vẫn đang tìm ra thêm vai trò mới.',
     },
     sources: ['allen-lyons-glia', 'brainfacts-neurons-glia'],
   },
@@ -192,7 +192,7 @@ export const facts: readonly Fact[] = [
     kind: 'myth',
     claim: {
       en: 'The brain has ten times more glia than neurons.',
-      vi: 'Trong não, tế bào đệm nhiều gấp 10 lần neuron.',
+      vi: 'Trong não, tế bào thần kinh đệm nhiều gấp 10 lần neuron.',
     },
     reality: {
       en: 'Across the whole brain, the ratio is close to one to one.',
@@ -200,7 +200,7 @@ export const facts: readonly Fact[] = [
     },
     explanation: {
       en: 'Textbooks repeated the ten-to-one figure for about half a century. A review of 150 years of cell counting found that the original data never supported it, and newer methods agree. The mix does vary a lot from place to place: some deep areas have many glia per neuron, while the cerebellum has far more neurons than glia.',
-      vi: 'Con số 10 trên 1 được sách giáo khoa lặp lại suốt khoảng nửa thế kỷ. Một bài tổng quan về 150 năm đếm tế bào cho thấy dữ liệu gốc chưa bao giờ ủng hộ con số này, và các phương pháp mới cũng cho kết quả như vậy. Dù thế, tỉ lệ này thay đổi nhiều tuỳ nơi: có vùng sâu nhiều tế bào đệm hơn hẳn neuron, còn ở tiểu não thì neuron đông hơn rất nhiều.',
+      vi: 'Con số 10 trên 1 được sách giáo khoa lặp lại suốt khoảng nửa thế kỷ. Một bài tổng quan về 150 năm đếm tế bào cho thấy dữ liệu gốc chưa bao giờ ủng hộ con số này, và các phương pháp mới cũng cho kết quả như vậy. Dù thế, tỉ lệ này thay đổi nhiều tuỳ nơi: có vùng sâu nhiều tế bào thần kinh đệm hơn hẳn neuron, còn ở tiểu não thì neuron đông hơn rất nhiều.',
     },
     sources: [TRUE_NUMBERS_REVIEW, HUMAN_BRAIN_IN_NUMBERS],
   },

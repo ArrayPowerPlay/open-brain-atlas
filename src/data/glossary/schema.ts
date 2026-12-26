@@ -12,6 +12,8 @@ export interface GlossaryTerm {
   name: Localized;
   /** Every way the word is written in the texts, plurals included. Letter case does not matter; the longest match wins. */
   forms: Localized<readonly string[]>;
+  /** Other common names, each found in at least two independent sources in that language (one is enough in English). The texts do not use them. */
+  alsoCalled?: Partial<Localized<readonly string[]>>;
   /** One or two sentences for somebody who has never heard the word. */
   meaning: Localized;
   /** The region whose page says more, if there is one. */

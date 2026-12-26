@@ -57,7 +57,7 @@ export const resources: readonly Resource[] = [
     access: 'free',
     summary: {
       en: 'A two-minute introduction to the cells of the nervous system. It names the main parts of a neuron: the cell body, the dendrites that collect signals, and the axon that carries them onwards. It then introduces four kinds of glia in the brain and spinal cord, and what each contributes, from feeding neurons to wrapping axons in myelin.',
-      vi: 'Bài nhập môn đọc chừng hai phút về các tế bào của hệ thần kinh. Bài chỉ ra những phần chính của neuron: thân tế bào, sợi nhánh nhận tín hiệu và sợi trục đưa tín hiệu đi tiếp. Sau đó là bốn loại tế bào đệm (glia) trong não và tuỷ sống, cùng việc mỗi loại làm, từ nuôi neuron tới bọc myelin quanh sợi trục.',
+      vi: 'Bài nhập môn đọc chừng hai phút về các tế bào của hệ thần kinh. Bài chỉ ra những phần chính của neuron: thân tế bào, sợi nhánh nhận tín hiệu và sợi trục đưa tín hiệu đi tiếp. Sau đó là bốn loại tế bào thần kinh đệm (glia) trong não và tuỷ sống, cùng việc mỗi loại làm, từ nuôi neuron tới bọc myelin quanh sợi trục.',
     },
     lastChecked: '2026-12-23',
   },
@@ -686,7 +686,7 @@ export const resources: readonly Resource[] = [
     access: 'free',
     summary: {
       en: 'Short portraits of the best-known chemical messengers, including acetylcholine, GABA, glutamate, dopamine, norepinephrine and serotonin. Each one turns out to have several roles, and many are linked to disorders and medicines. The page was last reviewed in 2012, so treat its medical details as background, not advice.',
-      vi: 'Chân dung ngắn của những chất dẫn truyền nổi tiếng nhất, trong đó có acetylcholine, GABA, glutamate, dopamine, norepinephrine và serotonin. Chất nào cũng có nhiều vai trò, và nhiều chất liên quan tới bệnh cũng như thuốc điều trị. Trang được duyệt lần cuối năm 2012, nên bạn hãy xem các chi tiết y khoa trong bài là để hiểu thêm, không phải lời khuyên.',
+      vi: 'Chân dung ngắn của những chất dẫn truyền nổi tiếng nhất, trong đó có acetylcholine, GABA, glutamate, dopamine, noradrenaline và serotonin. Chất nào cũng có nhiều vai trò, và nhiều chất liên quan tới bệnh cũng như thuốc điều trị. Trang được duyệt lần cuối năm 2012, nên bạn hãy xem các chi tiết y khoa trong bài là để hiểu thêm, không phải lời khuyên.',
     },
     lastChecked: '2026-12-23',
   },
@@ -738,7 +738,7 @@ export const resources: readonly Resource[] = [
     access: 'free',
     summary: {
       en: 'A short page on Kenji Doya’s theory that four brain chemicals tune how we learn. In this view, dopamine signals reward prediction, serotonin sets how far ahead we look, norepinephrine balances trying new things against sticking with old ones, and acetylcholine sets how fast memories update. This is a theoretical model. The page is hard going and cites few sources.',
-      vi: 'Trang ngắn về lý thuyết của Kenji Doya: bốn chất hoá học trong não điều chỉnh cách ta học. Theo đó, dopamine báo dự đoán về phần thưởng, serotonin quyết định ta nhìn xa tới đâu, norepinephrine cân giữa thử cái mới và giữ cái cũ, còn acetylcholine chỉnh tốc độ cập nhật ký ức. Đây là một mô hình lý thuyết; trang viết khá khó đọc và dẫn ít nguồn.',
+      vi: 'Trang ngắn về lý thuyết của Kenji Doya: bốn chất hoá học trong não điều chỉnh cách ta học. Theo đó, dopamine báo dự đoán về phần thưởng, serotonin quyết định ta nhìn xa tới đâu, noradrenaline cân giữa thử cái mới và giữ cái cũ, còn acetylcholine chỉnh tốc độ cập nhật ký ức. Đây là một mô hình lý thuyết; trang viết khá khó đọc và dẫn ít nguồn.',
     },
     lastChecked: '2026-12-23',
   },

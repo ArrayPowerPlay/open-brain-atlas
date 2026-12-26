@@ -37,7 +37,7 @@ export const reflexArc = defineScene({
       title: { en: 'Excite and inhibit', vi: 'Kích thích và ức chế' },
       text: {
         en: 'Interneurons in the spinal cord are go-betweens. One excites the path that bends the arm (+), another inhibits the one that straightens it (−).',
-        vi: 'Ở tuỷ sống, các neuron trung gian chuyền tin. Một neuron kích thích đường tới cơ gập tay (+), neuron khác ức chế đường tới cơ duỗi tay (−).',
+        vi: 'Ở tuỷ sống, các neuron trung gian chuyền tin. Một neuron kích thích đường tới cơ gấp tay (+), neuron khác ức chế đường tới cơ duỗi tay (−).',
       },
     },
     {
@@ -46,7 +46,7 @@ export const reflexArc = defineScene({
       title: { en: 'The hand pulls back', vi: 'Tay rụt lại' },
       text: {
         en: 'The signal reaches the arm muscles. The flexor, which bends the arm, contracts, the extensor relaxes, and the hand is pulled away.',
-        vi: 'Tín hiệu tới các cơ ở tay. Cơ gập co lại, cơ duỗi thả lỏng, kéo tay rời khỏi vật nóng.',
+        vi: 'Tín hiệu tới các cơ ở tay. Cơ gấp co lại, cơ duỗi thả lỏng, kéo tay rời khỏi vật nóng.',
       },
     },
     {
@@ -73,9 +73,9 @@ export const reflexArc = defineScene({
     sensory: { en: 'Sensory neuron', vi: 'Neuron cảm giác' },
     spinalCord: { en: 'Spinal cord', vi: 'Tuỷ sống' },
     interneuron: { en: 'Interneurons', vi: 'Neuron trung gian' },
-    flexorMotor: { en: 'To flexor (+)', vi: 'Tới cơ gập (+)' },
+    flexorMotor: { en: 'To flexor (+)', vi: 'Tới cơ gấp (+)' },
     extensorMotor: { en: 'To extensor (−)', vi: 'Tới cơ duỗi (−)' },
-    flexor: { en: 'Flexor muscle', vi: 'Cơ gập' },
+    flexor: { en: 'Flexor muscle', vi: 'Cơ gấp' },
     extensor: { en: 'Extensor muscle', vi: 'Cơ duỗi' },
     brain: { en: 'Brain (symbol)', vi: 'Não (biểu tượng)' },
     ascending: { en: 'To the brain', vi: 'Đường lên não' },

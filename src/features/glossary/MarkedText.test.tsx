@@ -6,16 +6,17 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMarker } from '../../data/glossary/index.ts';
+import { LANGUAGE_STORAGE_KEY, type Language } from '../../i18n/index.ts';
 import { MarkedText } from './MarkedText.tsx';
 
 const TEXT = 'It runs (through the pons, the medulla) and on to the cortex.';
 
 /** Shows the text with a control after it. */
-function show(text = TEXT, onOpen?: () => void) {
+function show(text = TEXT, onOpen?: () => void, language: Language = 'en') {
   return render(
     <>
       <p data-testid="text">
-        <MarkedText pieces={createMarker('en', 'any')(text)} onOpen={onOpen} />
+        <MarkedText pieces={createMarker(language, 'any')(text)} onOpen={onOpen} />
       </p>
       <button type="button">Elsewhere</button>
     </>,
@@ -54,6 +55,24 @@ describe('MarkedText', () => {
     await userEvent.click(word('pons'));
     expect(openCard()).toBeNull();
     expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ['en', 'The medulla.', 'medulla', 'Also called: medulla oblongata'],
+    ['vi', 'Đây là hành não.', 'hành não', 'Còn gọi là: hành tuỷ'],
+    ['vi', 'Một synapse.', 'synapse', 'Còn gọi là: synap, khớp thần kinh'],
+  ] as const)('gives the other names of a word (%s: %s)', async (language, text, name, line) => {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    show(text, undefined, language);
+    await userEvent.click(word(name));
+    expect(openCard()).toHaveTextContent(line);
+    expect(openCard()).toHaveAccessibleDescription(new RegExp(`${line}$`));
+  });
+
+  it('has no such line for a word without other names', async () => {
+    show();
+    await userEvent.click(word('pons'));
+    expect(openCard()).not.toHaveTextContent('Also called');
   });
 
   it('has no link to a region for a word that is not one region', async () => {

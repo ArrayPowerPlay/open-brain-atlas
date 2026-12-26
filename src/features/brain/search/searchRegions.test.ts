@@ -32,6 +32,17 @@ describe('searchRegions', () => {
     ['tieu nao', 'cerebellum'],
     ['callosum corpus', 'corpus-callosum'],
     ['the hanh nhan', 'amygdala'],
+    // Names that Vietnamese books use and the site does not.
+    ['nhân nền', 'basal-ganglia'],
+    ['trung não', 'midbrain'],
+    ['hành tuỷ', 'medulla'],
+    ['vùng hạ đồi', 'hypothalamus'],
+    ['vỏ não đai', 'cingulate-cortex'],
+    ['vỏ thính giác', 'temporal-lobe'],
+    ['vỏ não thính giác', 'temporal-lobe'],
+    ['vỏ não thị giác', 'occipital-lobe'],
+    ['vỏ tiền vận động', 'frontal-lobe'],
+    ['vỏ não tiền vận động', 'frontal-lobe'],
   ])('%j finds %s first', (query, expected) => {
     expect(searchRegions(query)[0]).toBe(expected);
   });

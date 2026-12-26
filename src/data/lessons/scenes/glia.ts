@@ -10,7 +10,7 @@ export const glia = defineScene({
   title: { en: "Glia, the brain's other cells", vi: 'Tế bào thần kinh đệm' },
   description: {
     en: 'Around a dimmed neuron, three types of glia light up in turn. An oligodendrocyte wraps myelin around three axons, an astrocyte links a blood vessel to the neuron and surrounds a synapse, and a microglial cell clears away debris, until all of them work together as a signal travels along the neuron.',
-    vi: 'Quanh một neuron mờ đi, ba loại tế bào đệm lần lượt sáng lên. Tế bào ít nhánh quấn myelin quanh ba sợi trục, tế bào hình sao nối mạch máu với neuron và ôm quanh một synapse, vi bào đệm dọn mảnh vụn, rồi cả nhóm cùng làm việc khi tín hiệu chạy dọc neuron.',
+    vi: 'Quanh một neuron mờ đi, ba loại tế bào thần kinh đệm lần lượt sáng lên. Tế bào ít nhánh quấn myelin quanh ba sợi trục, tế bào hình sao nối mạch máu với neuron và ôm quanh một synapse, vi bào đệm dọn mảnh vụn, rồi cả nhóm cùng làm việc khi tín hiệu chạy dọc neuron.',
   },
   phases: [
     {
@@ -19,7 +19,7 @@ export const glia = defineScene({
       title: { en: 'Not just glue', vi: 'Không chỉ là keo dán' },
       text: {
         en: 'Glia are far more than glue. Overall, the brain has roughly as many glia as neurons.',
-        vi: 'Tế bào đệm không chỉ là lớp keo giữ các neuron lại. Tính cả bộ não, số tế bào đệm xấp xỉ số neuron.',
+        vi: 'Tế bào thần kinh đệm không chỉ là lớp keo giữ các neuron lại. Tính cả bộ não, số tế bào này xấp xỉ số neuron.',
       },
     },
     {
@@ -64,7 +64,7 @@ export const glia = defineScene({
       title: { en: 'Working together', vi: 'Cùng nhau hoạt động' },
       text: {
         en: 'While a signal travels along the axon, all three types of glia keep working around it.',
-        vi: 'Trong lúc tín hiệu chạy dọc sợi trục, cả ba loại tế bào đệm vẫn làm việc quanh đó.',
+        vi: 'Trong lúc tín hiệu chạy dọc sợi trục, cả ba loại tế bào thần kinh đệm vẫn làm việc quanh đó.',
       },
     },
   ],
@@ -83,11 +83,11 @@ export const glia = defineScene({
   simplified: [
     {
       en: 'Only the three main types are shown here. A fourth, the ependymal cells, lines the fluid-filled spaces of the brain and helps make and move the fluid in them.',
-      vi: 'Hình chỉ vẽ ba loại tế bào đệm chính. Loại thứ tư là tế bào ống nội tuỷ, lót các khoang chứa dịch trong não, giúp tạo dịch não tuỷ và đẩy dịch lưu thông.',
+      vi: 'Hình chỉ vẽ ba loại tế bào thần kinh đệm chính. Loại thứ tư là tế bào ống nội tuỷ, lót các khoang chứa dịch trong não, giúp tạo dịch não tuỷ và đẩy dịch lưu thông.',
     },
     {
       en: 'The ratio of glia to neurons differs a lot from one brain region to another.',
-      vi: 'Tỉ lệ giữa tế bào đệm và neuron khác nhau nhiều tuỳ vùng não.',
+      vi: 'Tỉ lệ giữa tế bào thần kinh đệm và neuron khác nhau nhiều tuỳ vùng não.',
     },
     {
       en: 'Real cells are packed far more tightly, and real astrocytes and microglia have many more and much finer branches. One astrocyte can touch thousands of synapses.',
@@ -99,7 +99,7 @@ export const glia = defineScene({
     },
     {
       en: 'The microglial cell moves and swallows debris much faster here than in reality, and its branches are simplified. Microglia also have a different origin from neurons and other glia.',
-      vi: 'Vi bào đệm ở đây di chuyển và nuốt mảnh vụn nhanh hơn thật rất nhiều, hình dáng cũng được vẽ đơn giản. Trong phôi thai, chúng có nguồn gốc khác với neuron và các tế bào đệm khác.',
+      vi: 'Vi bào đệm ở đây di chuyển và nuốt mảnh vụn nhanh hơn thật rất nhiều, hình dáng cũng được vẽ đơn giản. Trong phôi thai, chúng có nguồn gốc khác với neuron và các tế bào thần kinh đệm khác.',
     },
   ],
   sources: ['brainfacts-neurons-glia', GLIA_COUNTS, UTH_CELL_TYPES, 'allen-lyons-glia'],

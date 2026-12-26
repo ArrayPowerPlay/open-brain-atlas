@@ -516,3 +516,13 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Tên bài học được chép ra một file nhỏ** (`src/data/lessons/titles.ts`), có test giữ cho khớp, để trang Não 3D không phải tải chữ của 25 bài: gói của bảng chỉ thêm khoảng 1,2 kB sau khi nén.
 - **Mọi link chia sẻ dùng chung một ảnh và một câu bằng cả hai ngôn ngữ**, vì phần sau dấu # không tới được các app nhắn tin và không biết ai sẽ xem.
 - **Ảnh `public/share.jpg` chụp từ chính não phát sáng của web** bằng `scripts/share-image.mjs`; não và tên web nằm trong ô vuông ở giữa, phòng khi app cắt ảnh.
+
+## Tên gọi tiếng Việt (2026-12-26)
+
+- **Một khái niệm một tên.** Các tên được đối chiếu với tài liệu tiếng Việt, mỗi tên cố gắng có hai nguồn độc lập; bảng và nguồn ở `docs/link-check.md`. **Chưa có người trong ngành y xem lại.**
+- **Hai tên cùng đúng thì giữ tên đang dùng**, vì chủ dự án đã duyệt chữ. Đã đổi bảy tên: tế bào thần kinh đệm, vỏ não thính giác, vỏ não tiền vận động, cơ gấp, phản xạ căng cơ, xung điện, noradrenaline.
+- **Bốn tên đổi chủ yếu để thống nhất**, không phải vì tên cũ sai: vỏ não thính giác, vỏ não tiền vận động, xung điện, noradrenaline. Sách tiếng Việt hay viết "norepinephrine" hơn.
+- **Tên khác nằm ở dòng "Còn gọi là" trong khung nghĩa** (trường `alsoCalled`), tách khỏi câu giải thích. Tên tiếng Việt phải có từ hai nguồn độc lập; "thể hạnh nhân" và "đồi não" mới có một nên chỉ dùng để tìm kiếm.
+- **Ô tìm kiếm nhận cả tên cũ lẫn tên khác** của vùng não. Bỏ bí danh "nhân cạp" vì không nguồn nào có, thay bằng "nhân accumbens".
+- **Từ chưa đủ nguồn thì giữ nguyên và ghi rõ**, ví dụ "tăng cường dài hạn (LTP)" và "gai nhánh".
+- **Có unit test chặn tên đã bỏ** quay lại trong mọi chữ tiếng Việt của web (`tests/unit/content/terminology.test.ts`).

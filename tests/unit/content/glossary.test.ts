@@ -7,7 +7,8 @@ import { ARTICLE_LESSONS, loadArticle, sectionTexts } from '../../../src/data/le
 import { lessonScenes } from '../../../src/data/lessons/index.ts';
 import { isRegionId } from '../../../src/data/regions/index.ts';
 import { resolveSource } from '../../../src/data/sources.ts';
-import type { Language } from '../../../src/i18n/index.ts';
+import { searchRegions } from '../../../src/features/brain/search/searchRegions.ts';
+import { LANGUAGES, type Language } from '../../../src/i18n/index.ts';
 import { checkId, checkText, checkUrl, findDuplicates } from './checks.ts';
 
 /** Returns the ids marked in some texts, in order. */
@@ -44,6 +45,25 @@ describe('list of difficult words', () => {
     expect(findDuplicates(TERMS.flatMap(({ forms }) => forms[language].map((form) => form.toLowerCase())))).toEqual([]);
   });
 
+  it('lists other names that differ from the main one, and that find the region in the search', () => {
+    const other = TERMS.flatMap(({ id, name, forms, region, alsoCalled }) =>
+      LANGUAGES.flatMap((language) => (alsoCalled?.[language] ?? []).map((text) => ({ id, language, text, region, own: [name[language], ...forms[language]] }))));
+    expect(other.length).toBeGreaterThan(0);
+    expect(findDuplicates(other.map(({ language, text }) => `${language}: ${text}`))).toEqual([]);
+    expect(other.filter(({ text }) => text !== text.trim().normalize('NFC') || text === '')).toEqual([]);
+    expect(other.filter(({ text, own }) => own.some((word) => word.toLowerCase() === text.toLowerCase()))).toEqual([]);
+    expect(other.filter(({ text, region }) => region && searchRegions(text)[0] !== region)).toEqual([]);
+    expect(TERMS.filter(({ alsoCalled }) => alsoCalled && !alsoCalled.en?.length && !alsoCalled.vi?.length)).toEqual([]);
+  });
+
+  it('gives the common other names of the words that Vietnamese books call differently', () => {
+    const names = Object.fromEntries(TERMS.map(({ id, alsoCalled }) => [id, alsoCalled?.vi ?? []]));
+    expect(names).toMatchObject({
+      'basal-ganglia': ['nhân nền'], hypothalamus: ['vùng hạ đồi'], midbrain: ['trung não'], medulla: ['hành tuỷ'], 'spinal-cord': ['tuỷ gai'],
+      dendrite: ['đuôi gai'], synapse: ['synap', 'khớp thần kinh'], neuron: ['nơ-ron'], 'action-potential': ['xung thần kinh'],
+    });
+  });
+
   it('only names lessons that exist', () => {
     const lessons = lessonScenes.map(({ id }) => id as string);
     expect(TERMS.flatMap(({ explainedIn }) => explainedIn ?? []).filter((id) => !lessons.includes(id))).toEqual([]);
@@ -68,6 +88,7 @@ describe('finding difficult words', () => {
 
   it('prefers the longer name', () => {
     expect(marked('vi', ['Vỏ não hồi đai và vỏ não vận động'])).toEqual(['cingulate-cortex', 'motor-cortex']);
+    expect(marked('vi', ['Vỏ não thính giác'])).toEqual(['auditory-cortex']);
     expect(marked('vi', ['vùng dưới đồi thị'])).toEqual(['hypothalamus']);
   });
 

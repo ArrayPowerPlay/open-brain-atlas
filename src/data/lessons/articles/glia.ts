@@ -32,7 +32,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'Astrocytes belong to the glia, a family of cells that Rudolf Virchow described in 1856. The name comes from the Greek word for glue. For a long time, that was roughly what people expected of them: to fill the gaps and hold the neurons together. You may also read that glia outnumber neurons ten to one. Newer counts find roughly as many of one as of the other.',
-            vi: 'Tế bào hình sao thuộc nhóm tế bào thần kinh đệm (glia), được Rudolf Virchow mô tả năm 1856. Chữ “glia” có gốc Hy Lạp, nghĩa là keo dán. Suốt một thời gian dài, người ta cũng chỉ trông đợi ở chúng chừng ấy: lấp chỗ trống và giữ neuron lại với nhau. Có thể bạn còn đọc thấy tế bào đệm đông gấp mười lần neuron. Các cách đếm mới cho thấy hai bên xấp xỉ nhau.',
+            vi: 'Tế bào hình sao thuộc nhóm tế bào thần kinh đệm (glia), được Rudolf Virchow mô tả năm 1856. Chữ “glia” có gốc Hy Lạp, nghĩa là keo dán. Suốt một thời gian dài, người ta cũng chỉ trông đợi ở chúng chừng ấy: lấp chỗ trống và giữ neuron lại với nhau. Có thể bạn còn đọc thấy các tế bào này đông gấp mười lần neuron. Các cách đếm mới cho thấy hai bên xấp xỉ nhau.',
           },
         },
       ],
@@ -46,14 +46,14 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'What can neurons do without glia? In the 1990s, Frank Pfrieger and Ben Barres tried it out. They took neurons from the eyes of young rats and grew them in a dish with no glia at all. The cells survived, but hardly spoke to one another. When glia were added, the messages between them became about 70 times as frequent. The young neurons seemed to need something from the glia before they could talk properly.',
-            vi: 'Không có tế bào đệm, neuron làm được gì? Thập niên 1990, Frank Pfrieger và Ben Barres đã thử. Họ lấy neuron từ mắt chuột cống non rồi nuôi trong đĩa, không kèm một tế bào đệm nào. Neuron vẫn sống, nhưng gần như không truyền tin cho nhau. Khi nuôi chung với tế bào đệm, tin truyền giữa chúng dày lên khoảng 70 lần. Dường như neuron non phải nhận được gì đó từ tế bào đệm thì mới truyền tin cho nhau tốt được.',
+            vi: 'Không có tế bào thần kinh đệm, neuron làm được gì? Thập niên 1990, Frank Pfrieger và Ben Barres đã thử. Họ lấy neuron từ mắt chuột cống non rồi nuôi trong đĩa, không kèm một tế bào nào như thế. Neuron vẫn sống, nhưng gần như không truyền tin cho nhau. Khi nuôi chung với các tế bào này, tin truyền giữa các neuron dày lên khoảng 70 lần. Dường như neuron non phải nhận được gì đó từ các tế bào này thì mới truyền tin cho nhau tốt được.',
           },
         },
         {
           kind: 'paragraph',
           text: {
             en: 'In 2001, Barres’s group added another piece. In a dish, astrocytes gave neurons about seven times as many working synapses, the contact points where messages pass from cell to cell, and were needed to keep them. A dish is not a brain, of course. But it was a strong hint that glia help build the network and do not merely hold it in place.',
-            vi: 'Năm 2001, nhóm của Barres tìm thêm được một mảnh ghép. Trong đĩa nuôi, nhờ có tế bào hình sao, số synapse (chỗ tiếp xúc để truyền tin) hoạt động được trên neuron tăng gấp khoảng bảy lần, và phải có tế bào hình sao thì synapse mới giữ được. Tất nhiên, đĩa nuôi không phải bộ não. Nhưng đó là gợi ý mạnh rằng tế bào đệm góp phần dựng nên mạng lưới, chứ không chỉ giữ cho mạng lưới đứng yên.',
+            vi: 'Năm 2001, nhóm của Barres tìm thêm được một mảnh ghép. Trong đĩa nuôi, nhờ có tế bào hình sao, số synapse (chỗ tiếp xúc để truyền tin) hoạt động được trên neuron tăng gấp khoảng bảy lần, và phải có tế bào hình sao thì synapse mới giữ được. Tất nhiên, đĩa nuôi không phải bộ não. Nhưng đó là gợi ý mạnh rằng tế bào thần kinh đệm góp phần dựng nên mạng lưới, chứ không chỉ giữ cho mạng lưới đứng yên.',
           },
         },
       ],
@@ -67,7 +67,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'Another kind of glia, the microglia, are the brain’s immune cells. They were long believed to rest until something went wrong. The trouble was that to look at them, you had to open the skull, and that alone put them on alert. In 2005, researchers in Germany found a gentler way. In mice whose microglia glowed green, they thinned a tiny patch of the skull until they could see through it.',
-            vi: 'Một loại tế bào đệm khác là vi bào đệm, tế bào miễn dịch của não. Người ta từng tin rằng chúng nằm nghỉ cho tới khi có chuyện. Khổ nỗi muốn nhìn chúng thì phải mở hộp sọ, mà chỉ riêng việc ấy đã đánh động chúng rồi. Năm 2005, các nhà nghiên cứu ở Đức tìm ra cách nhẹ nhàng hơn. Ở những con chuột có vi bào đệm phát sáng xanh, họ mài mỏng một mảng sọ tí hon tới khi nhìn xuyên qua được.',
+            vi: 'Một loại tế bào thần kinh đệm khác là vi bào đệm, tế bào miễn dịch của não. Người ta từng tin rằng chúng nằm nghỉ cho tới khi có chuyện. Khổ nỗi muốn nhìn chúng thì phải mở hộp sọ, mà chỉ riêng việc ấy đã đánh động chúng rồi. Năm 2005, các nhà nghiên cứu ở Đức tìm ra cách nhẹ nhàng hơn. Ở những con chuột có vi bào đệm phát sáng xanh, họ mài mỏng một mảng sọ tí hon tới khi nhìn xuyên qua được.',
           },
         },
         {
@@ -95,7 +95,7 @@ export const article: LessonArticle = {
           kind: 'paragraph',
           text: {
             en: 'As adults, these mice learned several tasks faster than others. Mice given the same kind of cells from other mice did not improve. So something about the human cells themselves seemed to matter. It does not follow that glia are what makes us clever, but they are clearly more than padding.',
-            vi: 'Khi lớn lên, những con chuột này học một số bài nhanh hơn chuột khác. Còn chuột được ghép cùng loại tế bào nhưng lấy từ chuột thì không khá hơn. Vậy có vẻ chính tế bào của người đã tạo ra khác biệt. Chưa thể từ đó nói rằng ta thông minh là nhờ tế bào đệm, nhưng rõ ràng chúng không chỉ để lấp chỗ trống.',
+            vi: 'Khi lớn lên, những con chuột này học một số bài nhanh hơn chuột khác. Còn chuột được ghép cùng loại tế bào nhưng lấy từ chuột thì không khá hơn. Vậy có vẻ chính tế bào của người đã tạo ra khác biệt. Chưa thể từ đó nói rằng ta thông minh là nhờ tế bào thần kinh đệm, nhưng rõ ràng chúng không chỉ để lấp chỗ trống.',
           },
         },
       ],

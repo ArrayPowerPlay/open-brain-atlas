@@ -78,6 +78,7 @@ export function TermButton({ term, children, onOpen }: TermButtonProps) {
 
   const name = pick(term.name);
   const english = language === 'vi' && term.name.en !== term.name.vi ? term.name.en : undefined;
+  const otherNames = term.alsoCalled?.[language];
   return (
     <>
       <button
@@ -111,7 +112,10 @@ export function TermButton({ term, children, onOpen }: TermButtonProps) {
             {name}
             {english && <span lang="en"> ({english})</span>}
           </p>
-          <p id={`${id}-meaning`}>{pick(term.meaning)}</p>
+          <div id={`${id}-meaning`}>
+            <p>{pick(term.meaning)}</p>
+            {otherNames && <p className={styles.otherNames}>{t('glossary.alsoCalled', { names: otherNames.join(', ') })}</p>}
+          </div>
           {term.region && (
             <a href={formatRoute({ tab: 'brain', region: term.region })} className={styles.region}>
               {t('glossary.seeRegion')}

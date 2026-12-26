@@ -66,21 +66,27 @@ export function TermButton({ term, children, onOpen }: TermButtonProps) {
       if (isOutOfSight(word.current, target)) card.current?.hidePopover();
       else reposition();
     };
-    /** Closes the card. The key counts as used, or the page would close the panel around the word as well. */
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      card.current?.hidePopover();
-    };
     window.addEventListener('resize', reposition);
-    document.addEventListener('keydown', onKeyDown);
     document.addEventListener('scroll', onScroll, true);
     return () => {
       window.removeEventListener('resize', reposition);
-      document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('scroll', onScroll, true);
     };
   }, [open]);
+
+  useEffect(() => {
+    /**
+     * Closes the card with Escape. The key counts as used, or the page would close the panel around the word as well.
+     * It asks the card itself: `open` follows a moment later, and on a slow device the next key comes before that.
+     */
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !card.current?.matches(':popover-open')) return;
+      event.preventDefault();
+      card.current.hidePopover();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   /** Places a card that has just opened, or looks after the focus of one that has closed. */
   const onToggle = ({ newState }: ToggleEvent<HTMLElement>) => {

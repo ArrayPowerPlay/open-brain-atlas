@@ -173,6 +173,51 @@ test.describe('difficult words in the other tabs', () => {
     });
   }
 
+  // The browser reports a card that opened or closed a moment later. On a slow device the next key comes before that.
+  test('Escape right after a card has opened closes the card and not the panel', async ({ page }) => {
+    await page.goto('./#/region/pons');
+    const panel = page.getByRole('complementary');
+    await words(panel).first().evaluate((word: HTMLElement) => {
+      word.click();
+      word.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    await expect(card(page)).toHaveCount(0);
+    await expect(page).toHaveURL(/#\/region\/pons$/);
+    await expect(panel).toBeVisible();
+  });
+
+  test('a second Escape right after the first closes the panel', async ({ page }) => {
+    await page.goto('./#/region/pons');
+    const panel = page.getByRole('complementary');
+    await words(panel).first().click();
+    await expectCardInView(page);
+    await words(panel).first().evaluate((word) => {
+      for (let press = 0; press < 2; press++) {
+        word.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      }
+    });
+    await expect(panel).toHaveCount(0);
+    await expect(card(page)).toHaveCount(0);
+  });
+
+  test('on a slow device, real presses of Escape close the card first and then the panel', async ({ page }) => {
+    test.slow();
+    await page.goto('./#/region/pons');
+    const panel = page.getByRole('complementary');
+    await expect(words(panel).first()).toBeVisible();
+    const devtools = await page.context().newCDPSession(page);
+    await devtools.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    await words(panel).first().focus();
+    // Sent without waiting for one another, as from a quick hand.
+    await Promise.all([page.keyboard.press('Enter'), page.keyboard.press('Escape')]);
+    await expect(card(page)).toHaveCount(0);
+    await expect(panel).toBeVisible();
+    await words(panel).first().click();
+    await expectCardInView(page);
+    await Promise.all([page.keyboard.press('Escape'), page.keyboard.press('Escape')]);
+    await expect(panel).toHaveCount(0);
+  });
+
   test('a card in the panel follows its word while the panel scrolls, and closes when the word is out of sight', async ({ page }) => {
     await page.goto('./#/region/pons');
     const panel = page.getByRole('complementary');

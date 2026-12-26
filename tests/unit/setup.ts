@@ -29,7 +29,7 @@ window.IntersectionObserver ??= class {
 
 /**
  * jsdom has no popovers. This stand-in covers what the site uses: `popovertarget` buttons, one open popover at a time that
- * closes on Escape or a press elsewhere, and the `toggle` event. How it looks and where it stands is tested in the browser.
+ * closes on Escape or a press elsewhere, the selector `:popover-open` in `matches`, and the `toggle` event. How it looks and where it stands is tested in the browser.
  */
 if (!('showPopover' in HTMLElement.prototype)) {
   const TOGGLE = 'data-popover-open';
@@ -65,8 +65,16 @@ if (!('showPopover' in HTMLElement.prototype)) {
     if (popover) popover[popover === open ? 'hidePopover' : 'showPopover']();
     else if (open && !open.contains(pressed)) open.hidePopover();
   });
-  document.addEventListener('keydown', ({ key }) => {
-    if (key === 'Escape') current()?.hidePopover();
+  // Browsers do this after the page has seen the key, and only if the page has not used it.
+  window.addEventListener('keydown', ({ key, defaultPrevented }) => {
+    if (key === 'Escape' && !defaultPrevented) current()?.hidePopover();
+  });
+  const matches = Object.getOwnPropertyDescriptor(Element.prototype, 'matches')!.value as (selector: string) => boolean;
+  Object.assign(Element.prototype, {
+    /** jsdom does not know the selector `:popover-open` and would throw. */
+    matches(this: Element, selector: string) {
+      return selector === ':popover-open' ? this.hasAttribute(TOGGLE) : matches.call(this, selector);
+    },
   });
 }
 

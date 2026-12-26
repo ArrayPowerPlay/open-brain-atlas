@@ -2,7 +2,7 @@
  * Tests for difficult words in a text: opening and closing the meaning, focus, and the text itself.
  * jsdom has no popovers; tests/unit/setup.ts stands in for them, and tests/e2e/reading.spec.ts repeats this in a browser.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMarker } from '../../data/glossary/index.ts';
@@ -79,6 +79,16 @@ describe('MarkedText', () => {
     show();
     await userEvent.click(word('cortex'));
     expect(openCard()!.querySelector('a[href^="#/region/"]')).toBeNull();
+  });
+
+  it('uses Escape only while its card is open, even before the browser has reported a change', () => {
+    show();
+    /** Presses Escape and tells whether the page may still act on it. */
+    const escape = () => fireEvent.keyDown(word('pons'), { key: 'Escape' });
+    expect(escape()).toBe(true);
+    fireEvent.click(word('pons'));
+    expect(escape()).toBe(false);
+    expect(escape()).toBe(true);
   });
 
   it.each(['{Enter}', ' '])('opens with the key "%s" and gives the focus back on Escape', async (key) => {

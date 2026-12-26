@@ -13,7 +13,7 @@ Repo public trên GitHub, đăng bằng GitHub Pages. Danh sách việc nằm �
 | **Quiz** | Tab riêng, 4 chế độ đoán vùng não và 1 chế độ ôn bài học |
 | **Lịch sử** | Dòng thời gian khoa học về bộ não: mỗi mốc có ảnh, mô tả, link và nhận xét đúng hay sai |
 | **Sự thật & hiểu nhầm** | Sự thật thú vị và những điều hay bị hiểu nhầm về não |
-| **Tài liệu** | Link, blog, video, paper cho người mới, mỗi link có tóm tắt |
+| **Tài liệu** | Link, blog, video, paper cho người mới, mỗi link có tóm tắt; trang con **Từ điển não** gom mọi từ khó, từ nào cũng có link riêng |
 
 ### Não 3D
 - Hover: vùng sáng nhẹ, hiện tên. Bấm: camera bay tới, vùng khác mờ đi, mở bảng thông tin.

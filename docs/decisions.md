@@ -532,3 +532,12 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Chủ dự án đổi dải 0.1×–1× thành 0.5×–2×**, mặc định vẫn 1×. Tốc độ thường nay là hằng số riêng (`NORMAL_SPEED`), để đổi trần không làm bài học hay thí nghiệm tự chạy nhanh. Tab Thí nghiệm dùng chung đồng hồ nhưng không có thanh này, vẫn chạy 1×.
 - **Bước 0.25, có vạch nhỏ ở 1×.** Phím mũi tên và Home/End tới đúng 0.5, 1 và 2.
 - **2× hợp để xem lại, không hợp để xem lần đầu:** lời giải thích được viết vừa đủ đọc ở 1×, nên ở 2× hầu như bước nào cũng quá nhanh để đọc kịp. Thời lượng các cảnh giữ nguyên.
+
+## Từ điển não và từ khó ở các tab khác (2026-12-26)
+- Từ điển là một trang con của tab Tài liệu (`#/glossary`, mỗi từ có link riêng `#/glossary/<id>`), không thêm tab thứ 8: menu điện thoại đã đầy, và tra từ cùng loại việc với đọc thêm. Lối vào khác: thẻ nghĩa của từng từ và trang Bài học.
+- Từ xếp theo 5 nhóm, trong nhóm theo bảng chữ cái. Khi tìm, từ gõ đủ tên đứng đầu. Gõ tên một vùng não không có trong từ điển thì trang chỉ sang não 3D.
+- Bài học liên quan của mỗi từ được chọn tay (`src/data/glossary/lessonLinks.ts`, có test giữ). Từ là vùng não thì dùng chung danh sách với bảng của vùng đó.
+- Quy tắc "gạch lần đầu, tối đa 9 từ" tính theo từng mục (một mốc lịch sử, một sự thật, một vùng não), vì người xem thường mở thẳng một mục. Riêng trang thí nghiệm, lời kể kết quả và phần "Đã đơn giản hoá" đứng xa nhau nên gạch riêng; cả trang vẫn không quá 9 từ khác nhau.
+- Không gạch ở: quiz (có thể lộ đáp án), tiêu đề, nút, link, danh sách Tài liệu, câu "Thử xem", và phần so sánh hai tình huống (gần như toàn tên vùng).
+- Bấm từ khó trong lời kể của thí nghiệm thì thí nghiệm tạm dừng, để chữ không đổi khi đang đọc.
+- Hai ngôn ngữ phải gạch cùng một từ. Vì vậy 8 câu tiếng Việt và 2 câu tiếng Anh ở Thí nghiệm được viết rõ hơn (ví dụ "sợi" thành "sợi trục", "xung" thành "xung điện"). Bốn câu ở Lịch sử và Não 3D giữ nguyên văn, từ bị lệch ở đó không được gạch.

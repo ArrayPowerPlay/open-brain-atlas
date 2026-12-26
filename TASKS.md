@@ -232,12 +232,12 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [x] Sửa chữ mô tả: `CLAUDE.md` (mục Bài học), `README.md` (cả hai ngôn ngữ), câu giới thiệu `lessons.intro` ở `vi.ts` và `en.ts` (đang chỉ nói "quay chậm")
 
 ### C. Trang "Từ điển não" (chủ dự án chọn 26/12)
-- [ ] Gom mọi từ khó trong `src/data/glossary/terms.ts` (hiện 39 từ) vào một trang: tìm được, có nghĩa, tên gọi khác, nguồn, link tới vùng não và bài học liên quan. Có link riêng cho từng từ. Làm sau mục A để dùng tên đã chuẩn
-- [ ] Chọn chỗ đặt sao cho menu không chật (đang có 7 tab, điện thoại có nút "Thêm"); ghi lý do vào `docs/decisions.md`
+- [x] Gom mọi từ khó trong `src/data/glossary/terms.ts` (hiện 39 từ) vào một trang: tìm được, có nghĩa, tên gọi khác, nguồn, link tới vùng não và bài học liên quan. Có link riêng cho từng từ. Làm sau mục A để dùng tên đã chuẩn
+- [x] Chọn chỗ đặt sao cho menu không chật (đang có 7 tab, điện thoại có nút "Thêm"); ghi lý do vào `docs/decisions.md`
 
 ### D. Gạch chân từ khó ở các tab khác (chủ dự án chọn 26/12)
-- [ ] Hiện chỉ Bài học dùng `MarkedText`. Mở rộng sang Thí nghiệm, Lịch sử, Sự thật & hiểu nhầm, bảng thông tin vùng não và Tài liệu nếu hợp. Giữ quy tắc: chỉ gạch lần đầu, tối đa 9 từ khác nhau mỗi trang hoặc mỗi mục, từ đã giải thích tại chỗ thì không gạch
-- [ ] Không gạch chân trong câu hỏi và đáp án quiz, vì có thể lộ đáp án
+- [x] Hiện chỉ Bài học dùng `MarkedText`. Mở rộng sang Thí nghiệm, Lịch sử, Sự thật & hiểu nhầm, bảng thông tin vùng não và Tài liệu nếu hợp. Giữ quy tắc: chỉ gạch lần đầu, tối đa 9 từ khác nhau mỗi trang hoặc mỗi mục, từ đã giải thích tại chỗ thì không gạch
+- [x] Không gạch chân trong câu hỏi và đáp án quiz, vì có thể lộ đáp án
 
 ### E. Chế độ "Ôn bài học" trong tab Quiz (chủ dự án chọn 26/12)
 - [x] Tab Quiz hiện chỉ hỏi về vùng não. Thêm chế độ thứ 5 dùng lại câu hỏi cuối chương ở `src/data/lessons/questions/`, chọn được theo chương hoặc tất cả. Trả lời xong hiện giải thích và link về bài học
@@ -338,3 +338,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12 15:12: Bắt đầu các việc A đến H, bốn agent song song. Xong chế độ quiz thứ 5 "Ôn bài học" (E): lint, build, 3312 unit qua, E2E của Quiz, câu hỏi cuối chương, lộ trình và các trang qua ở hai cỡ màn hình, đã xem ảnh. Đang làm: thuật ngữ (A), thanh tốc độ (B), nối não sang bài học và ảnh xem trước (F, G).
 - 26/12 17:10: Xong thuật ngữ (A): khoảng 130 khái niệm đối chiếu với tài liệu y khoa tiếng Việt, đổi 7 tên ở 43 chỗ, 10 từ khó có thêm dòng "Còn gọi là"; vài từ chưa đủ hai nguồn (LTP/LTD, gai nhánh, nhân trám dưới) giữ nguyên; chưa có người ngành y xem lại. Xong nối Não 3D sang Bài học và ảnh xem trước (F, G). Sửa hai lỗi GitHub bắt được ở "Ôn bài học": link mở lại bài đôi khi chạy từ đầu (lỗi có từ trước, cả ở "Học tiếp"), và nút "Câu tiếp" khuất khi câu dài trên điện thoại thấp. Đang làm: thanh tốc độ (B), Từ điển não và gạch chân từ khó (C, D).
 - 26/12 18:15: Xong thanh tốc độ 0.5×–2× (B): E2E bài học, lộ trình và mọi cảnh 3D qua ở hai cỡ màn hình, đã xem hàng nút. Ở 2× hình vẫn liền mạch nhưng lời giải thích trôi quá nhanh để đọc kịp (hợp để xem lại); chủ dự án cần xem chuyển động ở 2×.
+- 26/12 21:30: Năm phần A, B, E, F, G đã lên web (7d034b6), Actions xanh; đã mở web thật xem quiz ôn bài học, thanh tốc độ, thẻ từ khó và bài học trong bảng vùng não. Xong Từ điển não (C, 40 từ, thêm "Thuỳ chẩm") và gạch chân từ khó ở Não 3D, Thí nghiệm, Lịch sử, Sự thật (D). Còn lại: H.

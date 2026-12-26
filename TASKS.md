@@ -214,7 +214,7 @@ video và các bước ngắn (giữ đơn giản như bây giờ) → **"Tìm h
       "hành não", "não giữa", "vỏ não thị giác sơ cấp"
 
 ## Việc tiếp theo (ghi 26/12/2026, phiên sau làm từ đây)
-Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau các việc A đến F; nên làm theo thứ tự A, B, C, D, E, F:
+Bản 3 (mục 16) đã xong, đã lên web và được chủ dự án duyệt: 25 bài đọc, bố cục bài đọc, bàn tay cầm cốc, 39 từ khó. Chủ dự án giao phiên sau các việc A đến H; nên làm theo thứ tự đó:
 
 ### A. Đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa tiếng Việt
 Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn nguồn là tiếng Anh. Tên gọi tiếng Việt chưa được đối chiếu với sách hay từ điển y khoa nào.
@@ -244,12 +244,18 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [ ] Câu sai hỏi lại sớm hơn, dùng chung cách giãn câu của Quiz. Tiến độ lưu ở `localStorage`, không làm hỏng tiến độ cũ. Kiểm xem số câu có đủ để ôn không; viết thêm câu nào thì câu đó phải có nguồn
 - [ ] Cập nhật mục Quiz trong `CLAUDE.md` và `README.md`
 
-### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
-- Bảng thông tin vùng não có dòng "Vùng này có trong các bài..." (dữ liệu có sẵn một phần ở `src/data/lessons/regionLinks.ts`)
-- Ảnh và câu giới thiệu khi gửi link qua Zalo hay Facebook (`index.html` chưa có thẻ Open Graph)
-- Link góp ý dẫn sang GitHub Issues
+### F. Nối Não 3D sang Bài học (chủ dự án đồng ý 26/12)
+- [ ] Bảng thông tin vùng não (`src/features/brain/panel/`) có mục "Vùng này có trong bài: ...", tối đa 3 bài, bấm là mở bài. Dùng `REGION_LESSON_LINKS` trong `src/data/lessons/regionLinks.ts` (đã có 18/20 vùng). Vùng chưa có bài thì không hiện mục này
+- [ ] Dữ liệu nối viết trước khi có đủ bài đọc: soát lại cho khớp, bài nói nhiều nhất về vùng đứng đầu. Xem trên điện thoại bảng có bị dài quá không
 
-### F. Xem còn gì nên làm thêm hay sửa thêm
+### G. Ảnh xem trước khi gửi link (chủ dự án đồng ý 26/12)
+- [ ] Thêm thẻ Open Graph và Twitter vào `index.html`: tên web, câu giới thiệu, ảnh (địa chỉ tuyệt đối, khoảng 1200×630, nhẹ). Ảnh chụp từ mô hình não phát sáng của mình, không có chữ quá nhỏ
+- [ ] Web dùng hash route nên mọi link hiện chung một ảnh và một câu; chấp nhận, không đổi cách làm link. Test thẻ có đủ và ảnh có thật; sau khi đăng thì mở ảnh trên web thật
+
+### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
+- Link góp ý ở cuối bài, dẫn sang GitHub Issues và điền sẵn tên bài. Chưa gấp: lúc đầu người dùng thử nhắn thẳng cho chủ dự án
+
+### H. Xem còn gì nên làm thêm hay sửa thêm
 - [ ] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
 - [ ] Đọc lại tiếng Việt: chỗ nào nghe như dịch, dài dòng hoặc còn từ khó chưa có nghĩa. Không đổi câu chữ các bước mà chủ dự án đã duyệt nếu chỉ vì sở thích; sai thuật ngữ thì sửa và báo lại
 - [ ] Chạy thử trên Firefox và WebKit (nhân của Safari) bằng Playwright. Không thay được iPhone thật; chủ dự án không có iPhone và chấp nhận điều đó
@@ -328,3 +334,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 26/12: Chủ dự án duyệt bàn tay cầm cốc, bố cục bài đọc và từ khó. Hết việc trong danh sách.
 - 26/12: Chủ dự án giao phiên sau: đối chiếu thuật ngữ tiếng Việt với tài liệu y khoa, đổi thanh tốc độ thành 0.5×–2×, và xem còn gì nên làm hay sửa thêm (xem "Việc tiếp theo").
 - 26/12: Chủ dự án chọn thêm ba việc: trang từ điển, gạch chân từ khó ở các tab khác, chế độ ôn bài học trong Quiz.
+- 26/12: Chủ dự án đồng ý thêm: nối Não 3D sang Bài học, ảnh xem trước khi gửi link.

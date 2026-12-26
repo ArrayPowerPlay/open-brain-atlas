@@ -78,7 +78,7 @@ describe('MarkedText', () => {
   it('has no link to a region for a word that is not one region', async () => {
     show();
     await userEvent.click(word('cortex'));
-    expect(openCard()!.querySelector('a[href^="#"]')).toBeNull();
+    expect(openCard()!.querySelector('a[href^="#/region/"]')).toBeNull();
   });
 
   it.each(['{Enter}', ' '])('opens with the key "%s" and gives the focus back on Escape', async (key) => {

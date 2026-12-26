@@ -8,6 +8,8 @@ import { lessonScenes } from '../../data/lessons/index.ts';
 import { displayName } from '../../data/regions/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { formatRoute } from '../../router/routes.ts';
+import { MarkedText } from '../glossary/MarkedText.tsx';
+import type { markEvent } from '../glossary/pageMarks.ts';
 import styles from './EventReview.module.css';
 import { PictureCredit } from './PictureCredit.tsx';
 
@@ -49,8 +51,14 @@ function SiteLinks({ event: { regions, lessons } }: { event: HistoryEvent }) {
   );
 }
 
+interface EventReviewProps {
+  event: HistoryEvent;
+  /** The texts of the event with their difficult words. */
+  marked: ReturnType<typeof markEvent>;
+}
+
 /** Renders the whole review. */
-export function EventReview({ event }: { event: HistoryEvent }) {
+export function EventReview({ event, marked }: EventReviewProps) {
   const { t, pick } = useI18n();
   return (
     <div className={styles.review}>
@@ -61,7 +69,9 @@ export function EventReview({ event }: { event: HistoryEvent }) {
               {icon}
               {t(`history.${id}`)}
             </dt>
-            <dd>{pick(event.review[id])}</dd>
+            <dd>
+              <MarkedText pieces={marked[id]} />
+            </dd>
           </div>
         ))}
       </dl>

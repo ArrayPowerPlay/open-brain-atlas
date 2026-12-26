@@ -842,7 +842,7 @@ Bài trên PMC đọc qua Europe PMC. Hai bài về lịch sử chỉ đọc cá
 
 ## Nguồn của các từ khó thêm sau (2026-12-26)
 
-15 từ mới trong `src/data/glossary/terms.ts`. Mọi trang dưới đây được mở lại trong ngày. Hai trang của NINDS về động kinh và sa sút trí tuệ từ chối truy cập tự động (403) nên không dùng, thay bằng MedlinePlus.
+16 từ mới trong `src/data/glossary/terms.ts`. Mọi trang dưới đây được mở lại trong ngày. Hai trang của NINDS về động kinh và sa sút trí tuệ từ chối truy cập tự động (403) nên không dùng, thay bằng MedlinePlus.
 
 | Nguồn | URL | Phần đã đọc | Dùng cho từ |
 |---|---|---|---|
@@ -860,8 +860,8 @@ Bài trên PMC đọc qua Europe PMC. Hai bài về lịch sử chỉ đọc cá
 | Khadria 2022 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC9661650/> | Các đoạn nói về điện cực (qua Europe PMC) | Điện cực |
 | MedlinePlus, động kinh | <https://medlineplus.gov/epilepsy.html> | Phần tóm tắt | Động kinh |
 | MedlinePlus, sa sút trí tuệ | <https://medlineplus.gov/dementia.html> | Phần định nghĩa và các loại | Sa sút trí tuệ |
-| BrainFacts, các mốc chính của não | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822> | Đoạn về các thuỳ và thân não | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
-| QBI, các thuỳ não | <https://qbi.uq.edu.au/brain/brain-anatomy/lobes-brain> | Trọn trang | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương |
+| BrainFacts, các mốc chính của não | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822> | Đoạn về các thuỳ và thân não | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương, thuỳ chẩm |
+| QBI, các thuỳ não | <https://qbi.uq.edu.au/brain/brain-anatomy/lobes-brain> | Trọn trang | Thuỳ trán, thuỳ đỉnh, thuỳ thái dương, thuỳ chẩm |
 | UTHealth phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Các đoạn nói về tuỷ sống | Tuỷ sống |
 
 ## Nguồn cho thuật ngữ tiếng Việt (2026-12-26)

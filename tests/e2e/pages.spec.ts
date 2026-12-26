@@ -18,6 +18,11 @@ test('facts can be filtered, and an explanation opens with the keyboard', async 
   await first.locator('summary').focus();
   await page.keyboard.press('Enter');
   await expect(first.getByRole('link').first()).toBeVisible();
+  // The difficult words of the explanation come first, in the order of the text, then its sources. Nothing else is between.
+  for (const word of await first.locator('button[popovertarget]').all()) {
+    await page.keyboard.press('Tab');
+    await expect(word).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(first.getByRole('link').first()).toBeFocused();
 });

@@ -13,6 +13,8 @@ export interface Telling {
   /** Position of the step, from 0, and how many there are. */
   step: number;
   steps: number;
+  /** What the visitor has read before this step, so that no difficult word is marked twice. Without it, none is marked at all. */
+  before?: readonly Localized[];
 }
 
 /** What a simulation has to tell the page. A new object each time something worth telling has happened. */

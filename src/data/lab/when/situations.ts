@@ -96,7 +96,7 @@ export const SITUATIONS = [
         seconds: 9,
         title: { en: 'Letters become a word', vi: 'Chữ cái ghép thành từ' },
         text: {
-          en: 'More areas join in. One of them, between the occipital and temporal lobes, takes shape while children learn to read.',
+          en: 'More areas join in. One of them, between the occipital lobe and the temporal lobe, takes shape while children learn to read.',
           vi: 'Thêm nhiều vùng góp sức. Trong đó có một vùng nằm giữa thuỳ chẩm và thuỳ thái dương, hình thành dần khi trẻ học đọc.',
         },
       },
@@ -112,7 +112,7 @@ export const SITUATIONS = [
         seconds: 8,
         title: { en: 'The cerebellum reads along', vi: 'Tiểu não cũng đọc theo' },
         text: {
-          en: 'It is best known for movement, but it is active in many reading tasks too. Reading aloud and reading silently use partly different places in it.',
+          en: 'The cerebellum is best known for movement, but it is active in many reading tasks too. Reading aloud and reading silently use partly different places in it.',
           vi: 'Nhắc tới tiểu não, người ta hay nghĩ tới cử động. Nhưng vùng này cũng hoạt động khi đọc: đọc to và đọc thầm có phần dùng những chỗ khác nhau.',
         },
       },

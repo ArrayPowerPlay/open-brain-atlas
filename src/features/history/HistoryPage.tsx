@@ -13,7 +13,7 @@ import { EraNav } from './EraNav.tsx';
 import { groupByEra, isFiltered, matches, NO_FILTERS, type Filters } from './filterEvents.ts';
 import styles from './HistoryPage.module.css';
 import { PictureDialog } from './PictureDialog.tsx';
-import { bringIntoView } from './bringIntoView.ts';
+import { bringIntoView } from '../../lib/bringIntoView.ts';
 import { Timeline } from './Timeline.tsx';
 import { VERDICT_ICONS } from './verdicts.tsx';
 

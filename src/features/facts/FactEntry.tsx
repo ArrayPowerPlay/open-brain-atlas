@@ -6,6 +6,8 @@ import { ExternalLink } from '../../components/ExternalLink.tsx';
 import { CheckIcon, ChevronIcon, CloseIcon, FactsIcon } from '../../components/icons.tsx';
 import { getFactSources, type Fact } from '../../data/facts/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { MarkedText } from '../glossary/MarkedText.tsx';
+import { markFact } from '../glossary/pageMarks.ts';
 import styles from './FactEntry.module.css';
 
 /** The icon and word that say what the sentence next to them is. */
@@ -42,7 +44,7 @@ function Answer({ fact }: { fact: Fact }) {
 
 /** Renders one entry. The native `details` works with the keyboard, and browsers can search inside it. */
 export function FactEntry({ fact }: { fact: Fact }) {
-  const { t, pick } = useI18n();
+  const { t, language } = useI18n();
   return (
     <article className={styles.entry}>
       <Answer fact={fact} />
@@ -51,7 +53,9 @@ export function FactEntry({ fact }: { fact: Fact }) {
           {t('facts.explanation')}
           <ChevronIcon />
         </summary>
-        <p>{pick(fact.explanation)}</p>
+        <p>
+          <MarkedText pieces={markFact(fact, language)} />
+        </p>
         <h3>{t('facts.sources')}</h3>
         <ul>
           {getFactSources(fact).map(({ url, title, publisher }) => (

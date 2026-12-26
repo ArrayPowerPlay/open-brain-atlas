@@ -10,11 +10,12 @@ export type Route =
   | { tab: 'quiz'; mode?: string }
   | { tab: 'history'; event?: string }
   | { tab: 'facts' }
-  | { tab: 'resources' };
+  /** The dictionary is a page of this tab, with an address of its own. */
+  | { tab: 'resources'; page?: 'glossary'; term?: string };
 
 export type TabId = Route['tab'];
 
-/** Allowed shape of region, scene, mode and event ids: lowercase words joined by hyphens. */
+/** Allowed shape of region, scene, mode, event and term ids: lowercase words joined by hyphens. */
 const ID = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const ROUTE_PATTERN = new RegExp(`^#/([a-z]+)(?:/(${ID}))?/?$`);
 /** The settings of an experiment, behind a question mark. Anything else there is ignored. */
@@ -24,7 +25,7 @@ const LESSON_CHECK_PATTERN = new RegExp(`^#/lessons/check/(${ID})/?$`);
 
 /**
  * Reads a URL hash. Returns null when no page has that address.
- * It does not know which ids and settings exist, so a page must handle an unknown region, scene, mode, event or setting itself.
+ * It does not know which ids and settings exist, so a page must handle an unknown region, scene, mode, event, term or setting itself.
  */
 export function parseRoute(hash: string): Route | null {
   if (hash === '' || hash === '#' || hash === '#/') return { tab: 'brain' };
@@ -47,6 +48,8 @@ export function parseRoute(hash: string): Route | null {
       return id ? { tab: 'quiz', mode: id } : { tab: 'quiz' };
     case 'history':
       return id ? { tab: 'history', event: id } : { tab: 'history' };
+    case 'glossary':
+      return { tab: 'resources', page: 'glossary', ...(id && { term: id }) };
     case 'facts':
     case 'resources':
       return id ? null : { tab: section };
@@ -69,6 +72,9 @@ export function formatRoute(route: Route): string {
       return route.mode ? `#/quiz/${route.mode}` : '#/quiz';
     case 'history':
       return route.event ? `#/history/${route.event}` : '#/history';
+    case 'resources':
+      if (route.page === 'glossary') return route.term ? `#/glossary/${route.term}` : '#/glossary';
+      return '#/resources';
     default:
       return `#/${route.tab}`;
   }

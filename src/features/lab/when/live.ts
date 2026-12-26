@@ -23,17 +23,23 @@ export interface When extends Simulation {
   play: BrainPlay;
 }
 
-/** Numbers the words of the steps. */
-const numbered = (said: readonly Said[]): Telling[] => said.map(({ title, text }, step) => ({ title, text, step, steps: said.length }));
+/** Numbers the words of the steps. Where the titles name what the texts are about, they count as read, too. */
+const numbered = (said: readonly Said[], { titlesTell = false } = {}): Telling[] =>
+  said.map(({ title, text }, step) => ({
+    title, text, step, steps: said.length,
+    before: [...(titlesTell ? said.map((item) => item.title) : []), ...said.slice(0, step).map((item) => item.text)],
+  }));
 
 /** Finds the story for the settings. */
 function choose({ what, lens: value }: LabSettings): Program {
   const lens = readLens(value!);
   const situation = SITUATIONS[what!]!;
-  if (lens.kind === 'follow') return { name: lens.part, kind: 'follow', tale: tellPart(lens.part), tellings: numbered(followSteps(lens.part)) };
+  if (lens.kind === 'follow') return { name: lens.part, kind: 'follow', tale: tellPart(lens.part), tellings: numbered(followSteps(lens.part), { titlesTell: true }) };
   if (lens.kind === 'compare' && lens.other !== what) {
     const other = SITUATIONS[lens.other]!;
-    return { name: `${situation.id}+${other.id}`, kind: 'compare', tale: tellComparison(what!, lens.other), tellings: numbered(compareSteps(situation, other)) };
+    // These texts are mostly lists of names. If every name could be pressed, there would be little else left.
+    const tellings = numbered(compareSteps(situation, other)).map((telling) => ({ ...telling, before: undefined }));
+    return { name: `${situation.id}+${other.id}`, kind: 'compare', tale: tellComparison(what!, lens.other), tellings };
   }
   const tale = tellSteps(what!);
   if (lens.kind === 'compare') return { name: `${situation.id}+${situation.id}`, kind: 'same', tale, tellings: situation.steps.map(() => ({ ...SAME, step: 0, steps: 1 })) };

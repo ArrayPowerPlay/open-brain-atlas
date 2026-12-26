@@ -7,12 +7,12 @@ import { Loading } from '../components/Loading.tsx';
 import { usePageTitle } from '../components/usePageTitle.ts';
 import { BrainPage } from '../features/brain/BrainPage.tsx';
 import { useI18n } from '../i18n/index.ts';
-import { formatRoute, type TabId } from '../router/routes.ts';
+import { formatRoute, type Route, type TabId } from '../router/routes.ts';
 import { useRoute } from '../router/useRoute.ts';
 import styles from './App.module.css';
 import { Header } from './Header.tsx';
 
-/** The page of each tab. All but the home page are downloaded when first opened. */
+/** The page of each tab, and the dictionary, which belongs to the resources tab. All but the home page are downloaded when first opened. */
 const PAGES = {
   brain: BrainPage,
   lessons: lazy(() => import('../features/lessons/LessonsPage.tsx')),
@@ -21,35 +21,43 @@ const PAGES = {
   history: lazy(() => import('../features/history/HistoryPage.tsx')),
   facts: lazy(() => import('../features/facts/FactsPage.tsx')),
   resources: lazy(() => import('../features/resources/ResourcesPage.tsx')),
+  glossary: lazy(() => import('../features/glossary/GlossaryPage.tsx')),
 };
 
-/** Shown while a tab's code is downloading. It already sets the tab's title. */
-function PageLoading({ tab }: { tab: TabId }) {
+type PageId = keyof typeof PAGES;
+
+/** Returns the page that a route shows. */
+const pageOf = (route: Route): PageId => (route.tab === 'resources' && route.page) || route.tab;
+/** Returns the text with the name of a page. */
+const pageTitle = (page: PageId) => (page === 'glossary' ? 'glossary.title' : (`nav.${page}` satisfies `nav.${TabId}`));
+
+/** Shown while a page's code is downloading. It already sets the title. */
+function PageLoading({ page }: { page: PageId }) {
   const { t } = useI18n();
-  usePageTitle(t(`nav.${tab}`));
+  usePageTitle(t(pageTitle(page)));
   return <Loading message={t('site.loading')} />;
 }
 
-/** Renders the site. Changing tab scrolls to the top and moves focus to the new page. */
+/** Renders the site. Changing page scrolls to the top and moves focus to the new page. */
 export function App() {
   const route = useRoute();
-  const { tab } = route;
+  const page = pageOf(route);
   const { language, t } = useI18n();
   const main = useRef<HTMLElement>(null);
-  const previousTab = useRef(tab);
+  const previousPage = useRef(page);
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
   useEffect(() => {
-    if (previousTab.current === tab) return;
-    previousTab.current = tab;
+    if (previousPage.current === page) return;
+    previousPage.current = page;
     window.scrollTo(0, 0);
     main.current?.focus({ preventScroll: true });
-  }, [tab]);
+  }, [page]);
 
-  const Page = PAGES[tab];
+  const Page = PAGES[page];
   return (
     <div className={styles.app}>
       <a
@@ -63,10 +71,10 @@ export function App() {
       >
         {t('site.skipToContent')}
       </a>
-      <Header currentTab={tab} />
-      <main ref={main} tabIndex={-1} aria-label={t(`nav.${tab}`)} className={styles.main}>
-        <ErrorBoundary key={tab}>
-          <Suspense fallback={<PageLoading tab={tab} />}>
+      <Header currentTab={route.tab} />
+      <main ref={main} tabIndex={-1} aria-label={t(pageTitle(page))} className={styles.main}>
+        <ErrorBoundary key={page}>
+          <Suspense fallback={<PageLoading page={page} />}>
             <Page />
           </Suspense>
         </ErrorBoundary>

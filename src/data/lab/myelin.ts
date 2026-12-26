@@ -40,14 +40,14 @@ export const removeMyelin = defineExperiment({
   ],
   outcomes: {
     waiting: { en: 'Both signals have just set off. Watch which one gets to the end first.', vi: 'Hai tín hiệu vừa xuất phát. Hãy xem bên nào tới đích trước.' },
-    same: { en: 'The two axons are the same, so both signals arrived together.', vi: 'Hai sợi giống hệt nhau nên hai tín hiệu tới đích cùng lúc.' },
+    same: { en: 'The two axons are the same, so both signals arrived together.', vi: 'Hai sợi trục giống hệt nhau nên hai tín hiệu tới đích cùng lúc.' },
     thicker: {
       en: 'Your axon has all its myelin and is thicker. Its signal arrived first, in {percent}% of the time the upper one took.',
-      vi: 'Sợi của bạn còn đủ myelin và dày hơn. Tín hiệu tới trước, chỉ mất {percent}% thời gian của sợi trên.',
+      vi: 'Sợi trục của bạn còn đủ myelin và dày hơn. Tín hiệu tới trước, chỉ mất {percent}% thời gian của sợi trên.',
     },
     thinner: {
       en: 'Your axon has all its myelin but is thinner. Its signal arrived later and took {times} times as long.',
-      vi: 'Sợi của bạn còn đủ myelin nhưng mảnh hơn. Tín hiệu tới sau, lâu gấp {times} lần sợi trên.',
+      vi: 'Sợi trục của bạn còn đủ myelin nhưng mảnh hơn. Tín hiệu tới sau, lâu gấp {times} lần sợi trên.',
     },
     slower: {
       en: 'The signal arrived, but took {times} times as long. Where the myelin is gone, it can no longer jump. It creeps along and gets weaker.',
@@ -55,7 +55,7 @@ export const removeMyelin = defineExperiment({
     },
     made: {
       en: 'Some myelin is gone, but the thicker axon made up for it. The signal took {percent}% of the time of the upper one.',
-      vi: 'Dù mất một ít myelin, sợi dày hơn đã bù lại. Tín hiệu chỉ mất {percent}% thời gian của sợi trên.',
+      vi: 'Dù mất một ít myelin, sợi trục dày hơn đã bù lại. Tín hiệu chỉ mất {percent}% thời gian của sợi trên.',
     },
     lost: {
       en: 'The signal faded out on the bare stretch. It became too weak to set off the next spot, so nothing reached the end.',

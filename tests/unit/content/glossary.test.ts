@@ -2,10 +2,13 @@
  * Tests for the list of difficult words and for how they are found in the texts of the lessons.
  */
 import { describe, expect, it } from 'vitest';
+import { facts } from '../../../src/data/facts/index.ts';
 import { createMarker, TERMS } from '../../../src/data/glossary/index.ts';
+import { historyEvents } from '../../../src/data/history/index.ts';
+import { experiments } from '../../../src/data/lab/index.ts';
 import { ARTICLE_LESSONS, loadArticle, sectionTexts } from '../../../src/data/lessons/articles/index.ts';
 import { lessonScenes } from '../../../src/data/lessons/index.ts';
-import { isRegionId } from '../../../src/data/regions/index.ts';
+import { isRegionId, regionContent } from '../../../src/data/regions/index.ts';
 import { resolveSource } from '../../../src/data/sources.ts';
 import { searchRegions } from '../../../src/features/brain/search/searchRegions.ts';
 import { LANGUAGES, type Language } from '../../../src/i18n/index.ts';
@@ -47,11 +50,13 @@ describe('list of difficult words', () => {
 
   it('lists other names that differ from the main one, and that find the region in the search', () => {
     const other = TERMS.flatMap(({ id, name, forms, region, alsoCalled }) =>
-      LANGUAGES.flatMap((language) => (alsoCalled?.[language] ?? []).map((text) => ({ id, language, text, region, own: [name[language], ...forms[language]] }))));
+      LANGUAGES.flatMap((language) => (alsoCalled?.[language] ?? []).map((text) => ({ id, language, text, region, name: name[language], inTexts: forms[language].includes(text) }))));
     expect(other.length).toBeGreaterThan(0);
     expect(findDuplicates(other.map(({ language, text }) => `${language}: ${text}`))).toEqual([]);
     expect(other.filter(({ text }) => text !== text.trim().normalize('NFC') || text === '')).toEqual([]);
-    expect(other.filter(({ text, own }) => own.some((word) => word.toLowerCase() === text.toLowerCase()))).toEqual([]);
+    expect(other.filter(({ text, name }) => name.toLowerCase() === text.toLowerCase())).toEqual([]);
+    // One name for each word in the texts. The exception is the name in textbooks, which the title of a lesson gives as well.
+    expect(new Set(other.filter(({ inTexts }) => inTexts).map(({ id }) => id))).toEqual(new Set(['action-potential']));
     expect(other.filter(({ text, region }) => region && searchRegions(text)[0] !== region)).toEqual([]);
     expect(TERMS.filter(({ alsoCalled }) => alsoCalled && !alsoCalled.en?.length && !alsoCalled.vi?.length)).toEqual([]);
   });
@@ -60,13 +65,24 @@ describe('list of difficult words', () => {
     const names = Object.fromEntries(TERMS.map(({ id, alsoCalled }) => [id, alsoCalled?.vi ?? []]));
     expect(names).toMatchObject({
       'basal-ganglia': ['nhân nền'], hypothalamus: ['vùng hạ đồi'], midbrain: ['trung não'], medulla: ['hành tuỷ'], 'spinal-cord': ['tuỷ gai'],
-      dendrite: ['đuôi gai'], synapse: ['synap', 'khớp thần kinh'], neuron: ['nơ-ron'], 'action-potential': ['xung thần kinh'],
+      dendrite: ['đuôi gai'], synapse: ['synap', 'khớp thần kinh'], neuron: ['nơ-ron'], 'action-potential': ['điện thế hoạt động', 'xung thần kinh'],
     });
   });
 
-  it('only names lessons that exist', () => {
-    const lessons = lessonScenes.map(({ id }) => id as string);
-    expect(TERMS.flatMap(({ explainedIn }) => explainedIn ?? []).filter((id) => !lessons.includes(id))).toEqual([]);
+  it('gives the other names in their own place only, not in the meaning as well', () => {
+    const twice = TERMS.flatMap(({ id, meaning, alsoCalled }) => LANGUAGES.flatMap((language) =>
+      (alsoCalled?.[language] ?? []).filter((text) => meaning[language].toLowerCase().includes(text.toLowerCase())).map((text) => `${id}: ${text}`)));
+    expect(twice).toEqual([]);
+    expect(TERMS.filter(({ meaning }) => /also called|còn gọi/i.test(meaning.en + meaning.vi)).map(({ id }) => id)).toEqual([]);
+  });
+
+  it('only names lessons and other places that exist', () => {
+    const places = [
+      ...lessonScenes.map(({ id }) => id as string),
+      ...[['lab', experiments], ['history', historyEvents], ['facts', facts], ['region', regionContent]].flatMap(([tab, all]) =>
+        (all as readonly { id: string }[]).map(({ id }) => `${tab as string}/${id}`)),
+    ];
+    expect(TERMS.flatMap(({ explainedIn }) => explainedIn ?? []).filter((id) => !places.includes(id))).toEqual([]);
   });
 });
 

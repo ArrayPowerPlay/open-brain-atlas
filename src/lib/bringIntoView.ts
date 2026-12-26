@@ -1,5 +1,5 @@
 /**
- * Brings an event that a link leads to into view.
+ * Brings an entry of a long page, which a link leads to, into view.
  */
 
 /**

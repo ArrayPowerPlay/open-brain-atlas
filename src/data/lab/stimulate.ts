@@ -47,10 +47,10 @@ export const stimulate = defineExperiment({
       en: 'Signals are on their way along the inputs. Watch what they do to the voltage inside the neuron when they arrive.',
       vi: 'Tín hiệu đang chạy tới theo các đầu vào. Hãy xem điện thế bên trong neuron thay đổi ra sao khi chúng tới nơi.',
     },
-    quiet: { en: 'Nothing pushes the neuron, so its voltage stays at rest and it does not fire.', vi: 'Không có gì đẩy neuron, nên điện thế đứng ở mức nghỉ và không có xung nào.' },
+    quiet: { en: 'Nothing pushes the neuron, so its voltage stays at rest and it does not fire.', vi: 'Không có gì đẩy neuron, nên điện thế đứng ở mức nghỉ và neuron không phát xung.' },
     below: {
       en: 'The voltage rises, but stops about {percent}% of the way to the threshold. Until it gets there, there is no impulse, not even a small one.',
-      vi: 'Điện thế có nhích lên nhưng chỉ đi được khoảng {percent}% quãng đường tới ngưỡng. Chưa tới ngưỡng thì không có xung nào, kể cả xung nhỏ.',
+      vi: 'Điện thế có nhích lên nhưng chỉ đi được khoảng {percent}% quãng đường tới ngưỡng. Chưa tới ngưỡng thì không có xung điện nào, kể cả xung nhỏ.',
     },
     held: {
       en: 'On its own, this push would make the neuron fire. Inhibition pulls the total back below the threshold, so the neuron stays silent.',
@@ -62,11 +62,11 @@ export const stimulate = defineExperiment({
     },
     fires: {
       en: 'The total passes the threshold, and the neuron fires about {rate} impulses per second. Push harder and they come closer together, but each impulse stays the same size.',
-      vi: 'Tổng đã vượt ngưỡng, neuron phát khoảng {rate} xung mỗi giây. Đẩy mạnh hơn thì các xung dày hơn, nhưng mỗi xung vẫn to như cũ.',
+      vi: 'Tổng đã vượt ngưỡng, neuron phát khoảng {rate} xung điện mỗi giây. Đẩy mạnh hơn thì các xung dày hơn, nhưng mỗi xung vẫn to như cũ.',
     },
     slowed: {
       en: 'The push still wins, with about {rate} impulses per second. Without inhibition there would be about {free}. The impulses are fewer, not smaller.',
-      vi: 'Lực đẩy vẫn thắng, khoảng {rate} xung mỗi giây. Nếu không có ức chế thì được khoảng {free}. Xung thưa đi chứ không nhỏ đi.',
+      vi: 'Lực đẩy vẫn thắng, khoảng {rate} xung điện mỗi giây. Nếu không có ức chế thì được khoảng {free}. Xung thưa đi chứ không nhỏ đi.',
     },
   },
   labels: {

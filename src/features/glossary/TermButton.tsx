@@ -11,6 +11,13 @@ import { formatRoute } from '../../router/routes.ts';
 import { placeCard } from './placeCard.ts';
 import styles from './TermButton.module.css';
 
+/** Tells whether a scrolled box, such as the panel of a region, has moved a word out of its sight. */
+function isOutOfSight(word: HTMLElement, box: Element) {
+  const { top, bottom } = word.getBoundingClientRect();
+  const frame = box.getBoundingClientRect();
+  return bottom < frame.top || top > frame.bottom;
+}
+
 /** Moves an open card to its place beside the word. It is placed on the page, not the window, so both scroll together. */
 function positionCard(word: HTMLElement, card: HTMLElement) {
   card.style.maxHeight = '';
@@ -53,8 +60,26 @@ export function TermButton({ term, children, onOpen }: TermButtonProps) {
     const reposition = () => {
       if (word.current && card.current) positionCard(word.current, card.current);
     };
+    /** The card moves along with the page, but not with a part of it that scrolls by itself. */
+    const onScroll = ({ target }: Event) => {
+      if (!(target instanceof Element) || !word.current || !target.contains(word.current)) return;
+      if (isOutOfSight(word.current, target)) card.current?.hidePopover();
+      else reposition();
+    };
+    /** Closes the card. The key counts as used, or the page would close the panel around the word as well. */
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      card.current?.hidePopover();
+    };
     window.addEventListener('resize', reposition);
-    return () => window.removeEventListener('resize', reposition);
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('scroll', onScroll, true);
+    return () => {
+      window.removeEventListener('resize', reposition);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('scroll', onScroll, true);
+    };
   }, [open]);
 
   /** Places a card that has just opened, or looks after the focus of one that has closed. */
@@ -116,11 +141,10 @@ export function TermButton({ term, children, onOpen }: TermButtonProps) {
             <p>{pick(term.meaning)}</p>
             {otherNames && <p className={styles.otherNames}>{t('glossary.alsoCalled', { names: otherNames.join(', ') })}</p>}
           </div>
-          {term.region && (
-            <a href={formatRoute({ tab: 'brain', region: term.region })} className={styles.region}>
-              {t('glossary.seeRegion')}
-            </a>
-          )}
+          <div className={styles.links}>
+            {term.region && <a href={formatRoute({ tab: 'brain', region: term.region })}>{t('glossary.seeRegion')}</a>}
+            <a href={formatRoute({ tab: 'resources', page: 'glossary', term: term.id })}>{t('glossary.open')}</a>
+          </div>
           <div className={styles.sources}>
             <p>{t('glossary.source')}</p>
             <ul>

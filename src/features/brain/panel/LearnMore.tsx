@@ -6,6 +6,8 @@ import type { RegionContent } from '../../../data/regions/index.ts';
 import { getResource, RESOURCE_LEVELS, RESOURCE_TYPES } from '../../../data/resources/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { MarkedText } from '../../glossary/MarkedText.tsx';
+import type { markRegion } from '../../glossary/pageMarks.ts';
 import styles from './RegionPanel.module.css';
 
 /** Renders one entry of the reading list with its summary. */
@@ -25,21 +27,31 @@ function Reading({ id }: { id: string }) {
   );
 }
 
+interface LearnMoreProps {
+  content: RegionContent;
+  /** The texts of the region with their difficult words. */
+  marked: ReturnType<typeof markRegion>;
+}
+
 /** Renders the extra content of one region. */
-export function LearnMore({ content }: { content: RegionContent }) {
-  const { t, pick } = useI18n();
+export function LearnMore({ content, marked }: LearnMoreProps) {
+  const { t } = useI18n();
   return (
     <>
       <section>
         <h3>{t('brain.panel.basics')}</h3>
-        {pick(content.basics).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {marked.basics.map((paragraph, index) => (
+          <p key={index}>
+            <MarkedText pieces={paragraph} />
+          </p>
         ))}
       </section>
-      {content.note && (
+      {marked.note && (
         <section className={styles.note}>
           <h3>{t('brain.panel.note')}</h3>
-          <p>{pick(content.note)}</p>
+          <p>
+            <MarkedText pieces={marked.note} />
+          </p>
         </section>
       )}
       {content.furtherReading.length > 0 && (

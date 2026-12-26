@@ -5,6 +5,8 @@ import { memo } from 'react';
 import { ChevronIcon, EnlargeIcon } from '../../components/icons.tsx';
 import { formatHistoryYear, type HistoryEvent } from '../../data/history/index.ts';
 import { useI18n } from '../../i18n/index.ts';
+import { MarkedText } from '../glossary/MarkedText.tsx';
+import { markEvent } from '../glossary/pageMarks.ts';
 import styles from './EventEntry.module.css';
 import { EventReview } from './EventReview.tsx';
 import { VerdictBadge } from './verdicts.tsx';
@@ -27,6 +29,7 @@ export const EventEntry = memo(function EventEntry({ event, isOpen, onToggle, on
   const { language, t, pick } = useI18n();
   const { id, image } = event;
   const name = pick(event.name);
+  const marked = markEvent(event, language);
   return (
     <article id={`event-${id}`} aria-labelledby={`event-${id}-name`} className={styles.event}>
       <header className={styles.head}>
@@ -58,7 +61,9 @@ export const EventEntry = memo(function EventEntry({ event, isOpen, onToggle, on
         </button>
       )}
       <div className={styles.body}>
-        <p>{pick(event.summary)}</p>
+        <p>
+          <MarkedText pieces={marked.summary} />
+        </p>
         <button
           type="button"
           className={styles.toggle}
@@ -72,7 +77,7 @@ export const EventEntry = memo(function EventEntry({ event, isOpen, onToggle, on
       </div>
       <div id={`event-${id}-review`} className={isOpen ? styles.openFold : styles.fold}>
         <div>
-          <EventReview event={event} />
+          <EventReview event={event} marked={marked} />
         </div>
       </div>
     </article>

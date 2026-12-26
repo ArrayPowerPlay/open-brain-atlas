@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { lessonScenes, openChapters, type Chapter, type ChapterId } from '../../../data/lessons/index.ts';
 import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
+import { formatRoute } from '../../../router/routes.ts';
 import { chapterProgress, consecutiveWatchedCount, continueTarget, isSceneWatched, type PathwayState } from '../pathway/model.ts';
 import { OnboardingPanel, PathwayFooter, ReviewPanel } from '../pathway/PathwayPanels.tsx';
 import { requestResume, usePathway } from '../pathway/pathwayState.ts';
@@ -173,6 +174,9 @@ export function Overview() {
           }}
         >
           {ctaLabel}
+        </a>
+        <a href={formatRoute({ tab: 'resources', page: 'glossary' })} className={styles.dictionary}>
+          {t('glossary.fromLessons')}
         </a>
         <OnboardingPanel pathway={pathway} />
       </header>

@@ -33,16 +33,22 @@ function createFinder(language: Language): Finder {
 
 const FINDERS = Object.fromEntries(LANGUAGES.map((language) => [language, createFinder(language)])) as Record<Language, Finder>;
 
-/** Returns a function that splits texts into pieces. It leaves out terms that it has marked before or that the lesson explains itself. */
-export function createMarker(language: Language, lesson: string): Marker {
+/**
+ * Returns a function that splits texts into pieces. It leaves out terms that it has marked before, or that the place where the
+ * texts stand explains itself.
+ * @param context That place: the id of a lesson, or `lab/<id>`, `history/<id>`, `facts/<id>` or `region/<id>`. The page of a region
+ * is all about that region, so its name is never marked there.
+ */
+export function createMarker(language: Language, context: string): Marker {
   const { pattern, terms } = FINDERS[language];
   const seen = new Set<string>();
+  const isExplained = ({ id, explainedIn }: GlossaryTerm) => context === `region/${id}` || explainedIn?.includes(context);
   return (text) => {
     const pieces: Piece[] = [];
     let end = 0;
     for (const match of text.matchAll(pattern)) {
       const term = terms.get(match[0].toLowerCase());
-      if (!term || seen.has(term.id) || term.explainedIn?.includes(lesson)) continue;
+      if (!term || seen.has(term.id) || isExplained(term)) continue;
       seen.add(term.id);
       if (match.index > end) pieces.push({ text: text.slice(end, match.index) });
       pieces.push({ text: match[0], term });

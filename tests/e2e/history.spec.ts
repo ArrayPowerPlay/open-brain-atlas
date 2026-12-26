@@ -42,6 +42,11 @@ test('the tab opens, and an event unfolds with the keyboard and gives the page i
   await expect(gage.getByText('What they got right')).toBeVisible();
   await expect(page).toHaveURL(/#\/history\/phineas-gage$/);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  // The difficult words of the opened part come first, in the order of the text. Nothing else is between.
+  for (const word of await toggle.locator('xpath=following::button[@popovertarget][ancestor::article[@id="event-phineas-gage"]]').all()) {
+    await page.keyboard.press('Tab');
+    await expect(word).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(gage.getByRole('link', { name: 'Prefrontal cortex' })).toBeFocused();
 
@@ -205,8 +210,11 @@ for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1024, 768], 
         await page.getByRole('button', { name: TOGGLE }).evaluateAll((all) => all.forEach((button) => (button as HTMLElement).click()));
         await expect(page.getByRole('button', { name: TOGGLE, expanded: true })).toHaveCount(EVENTS);
         expect(await sidewaysOverflow(page)).toBeLessThanOrEqual(0);
+        // A difficult word is a part of its line, so only the area around it that reacts to a finger can be large. As in the lessons.
         const small = await page.locator('main :is(button, select, fieldset label, li li a[href^="#"])').evaluateAll((all) =>
-          all.filter((element) => element.getBoundingClientRect().height < 43.9).map((element) => element.textContent),
+          all.filter((element) => element.hasAttribute('popovertarget')
+            ? parseFloat(getComputedStyle(element, '::after').height) < 40
+            : element.getBoundingClientRect().height < 43.9).map((element) => element.textContent),
         );
         expect(small).toEqual([]);
         // No text is wider than its place, and none runs out of the page.

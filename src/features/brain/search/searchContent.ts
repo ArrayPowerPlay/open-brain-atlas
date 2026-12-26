@@ -4,7 +4,7 @@
  */
 import { regionContent, type RegionId } from '../../../data/regions/index.ts';
 import type { Localized } from '../../../i18n/index.ts';
-import { normalizeText } from './searchRegions.ts';
+import { normalizeText } from '../../../lib/searchText.ts';
 
 /** A region that fits, with the sentence that tells why. */
 export interface ContentMatch {

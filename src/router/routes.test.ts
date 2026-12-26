@@ -20,6 +20,8 @@ const CASES: [string, Route][] = [
   ['#/history/phineas-gage', { tab: 'history', event: 'phineas-gage' }],
   ['#/facts', { tab: 'facts' }],
   ['#/resources', { tab: 'resources' }],
+  ['#/glossary', { tab: 'resources', page: 'glossary' }],
+  ['#/glossary/basal-ganglia', { tab: 'resources', page: 'glossary', term: 'basal-ganglia' }],
 ];
 
 describe('routes', () => {
@@ -49,7 +51,7 @@ describe('routes', () => {
     expect(parseRoute('#/lessons/')).toEqual({ tab: 'lessons' });
   });
 
-  it.each(['#/nope', '#/region', '#/facts/extra', '#/quiz/a/b', '#/history/a/b', '#/lab/a/b', '#/quiz?a=1', '#/labs', '#/lessons/check', '#/lessons/check/', '#/lessons/check/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
+  it.each(['#/nope', '#/region', '#/facts/extra', '#/resources/extra', '#/glossary/a/b', '#/quiz/a/b', '#/history/a/b', '#/lab/a/b', '#/quiz?a=1', '#/labs', '#/lessons/check', '#/lessons/check/', '#/lessons/check/a/b', '#/region/%3Cscript%3E', '#neuron', '#/region/A B'])(
     'rejects %s',
     (hash) => {
       expect(parseRoute(hash)).toBeNull();

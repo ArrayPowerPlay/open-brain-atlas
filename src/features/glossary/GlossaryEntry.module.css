@@ -1,0 +1,117 @@
+/* Styles for GlossaryEntry. */
+
+/* The free space around it is there for the background of the marked one; the text stays in line with the page. */
+.entry {
+  max-width: calc(var(--measure) + 2 * var(--space-3));
+  margin: calc(-1 * var(--space-3));
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.entry h3 {
+  line-height: 1.35;
+}
+
+.entry h3:focus {
+  outline: none;
+}
+
+.entry h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry h3 a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.entry h3 span {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+/* The word that a link leads to. */
+.entry[aria-current] {
+  background: var(--color-surface-muted);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.meaning {
+  margin-top: var(--space-2);
+}
+
+.otherNames {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-weight: var(--weight-medium);
+}
+
+.links svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.sources {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sources summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  list-style: none;
+  cursor: pointer;
+}
+
+.sources summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources summary:hover {
+  color: var(--color-text);
+}
+
+.sources summary svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: rotate var(--duration-base) var(--ease);
+}
+
+.sources[open] summary svg {
+  rotate: 180deg;
+}
+
+.sources ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.sources li > span {
+  display: block;
+}

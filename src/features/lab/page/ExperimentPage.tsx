@@ -1,7 +1,7 @@
 /**
  * One experiment: picture and settings side by side, below them what has just happened and what to try, then the notes.
  */
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
 import { PreviousIcon, NextIcon } from '../../../components/icons.tsx';
@@ -11,6 +11,8 @@ import { resolveSource } from '../../../data/sources.ts';
 import { formatMessage, useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { navigate } from '../../../router/useRoute.ts';
+import { MarkedText } from '../../glossary/MarkedText.tsx';
+import { markNotes, markOutcome, markTelling } from '../../glossary/pageMarks.ts';
 import type { Clock } from '../../lessons/clock/clock.ts';
 import { formatSettings, initialSettings, parseSettings } from '../settings.ts';
 import { createLabClock, type Simulation, type Telling } from '../simulation.ts';
@@ -72,7 +74,10 @@ function Steps({ telling: { step, steps }, onStep }: { telling: Telling; onStep:
   );
 }
 
-/** Says in words what the simulation has just shown. A story brings its own words, and buttons to go through its steps. */
+/**
+ * Says in words what the simulation has just shown. A story brings its own words, and buttons to go through its steps.
+ * Opening a difficult word pauses the experiment, or the text could change while the visitor reads the meaning.
+ */
 function Outcome({ experiment, simulation, clock }: { experiment: LabExperiment; simulation: Simulation; clock: Clock }) {
   const { t, pick, language } = useI18n();
   const { outcome, numbers, telling } = useSyncExternalStore(simulation.subscribe, simulation.getReport);
@@ -88,7 +93,9 @@ function Outcome({ experiment, simulation, clock }: { experiment: LabExperiment;
           <h2>{pick(telling.title)}</h2>
           {telling.steps > 1 && <Steps telling={telling} onStep={go} />}
         </div>
-        <p aria-live="polite">{pick(telling.text)}</p>
+        <p aria-live="polite">
+          <MarkedText pieces={markTelling(telling, language)} onOpen={clock.pause} />
+        </p>
       </section>
     );
   }
@@ -96,14 +103,17 @@ function Outcome({ experiment, simulation, clock }: { experiment: LabExperiment;
   return (
     <section className={styles.outcome} data-outcome={outcome}>
       <h2>{t('lab.now')}</h2>
-      <p aria-live="polite">{formatMessage(pick(experiment.outcomes[outcome]!), written)}</p>
+      <p aria-live="polite">
+        <MarkedText pieces={markOutcome(experiment, formatMessage(pick(experiment.outcomes[outcome]!), written), language)} onOpen={clock.pause} />
+      </p>
     </section>
   );
 }
 
 /** What the experiment leaves out, the lessons that explain more, and the sources. */
 function Notes({ experiment }: { experiment: LabExperiment }) {
-  const { t, pick } = useI18n();
+  const { t, pick, language } = useI18n();
+  const simplified = useMemo(() => markNotes(experiment, language), [experiment, language]);
   // A lesson that nobody has written yet is left out.
   const lessons = [experiment.lesson, ...(experiment.moreLessons ?? [])].flatMap((id) => locateScene(id)?.scene ?? []);
   return (
@@ -111,8 +121,10 @@ function Notes({ experiment }: { experiment: LabExperiment }) {
       <section>
         <h2>{t('lessons.simplified')}</h2>
         <ul>
-          {experiment.simplified.map((note) => (
-            <li key={note.en}>{pick(note)}</li>
+          {simplified.map((note, index) => (
+            <li key={index}>
+              <MarkedText pieces={note} />
+            </li>
           ))}
         </ul>
       </section>

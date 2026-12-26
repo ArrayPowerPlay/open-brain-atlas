@@ -91,9 +91,9 @@ export function BrainPage() {
 
   /** Prepares for a region opened with a link, the list or the search box. */
   const followRegion = useCallback(() => {
-    // A link inside the panel disappears with it, so keep the control that opened the panel first.
+    // A link inside the panel, or in the card of a word there, disappears with it, so keep the control that opened the panel first.
     const active = document.activeElement;
-    if (active instanceof HTMLElement && !slot.current?.contains(active)) opener.current = active;
+    if (active instanceof HTMLElement && !slot.current?.contains(active) && !active.closest('[popover]')) opener.current = active;
     setTakeFocus(true);
   }, []);
 

@@ -9,6 +9,7 @@ import { RESOURCE_LEVELS, RESOURCE_TOPICS, RESOURCE_TYPES, resources } from '../
 import { useI18n } from '../../i18n/index.ts';
 import { groupByTopic, isFiltered, matches, NO_FILTERS, type Filters } from './filterResources.ts';
 import { ResourceEntry } from './ResourceEntry.tsx';
+import { ResourceSections } from './ResourceSections.tsx';
 import styles from './ResourcesPage.module.css';
 
 /** Every filter with its choices, in display order. */
@@ -33,7 +34,7 @@ export default function ResourcesPage() {
   }
 
   return (
-    <ContentPage title={t('resources.title')} intro={t('resources.intro')}>
+    <ContentPage title={t('resources.title')} intro={t('resources.intro')} sections={<ResourceSections current="reading" />}>
       <div ref={filterRow} role="group" aria-label={t('resources.filters')} className={styles.filters}>
         {FIELDS.map(({ name, options }) => (
           <Select

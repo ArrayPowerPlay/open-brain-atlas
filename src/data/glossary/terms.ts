@@ -1,6 +1,7 @@
 /**
- * The list of difficult words, shared by every lesson. To add one, write its forms as they stand in the texts, then run
- * tests/unit/content/glossary.test.ts: it lists where the word is now marked in each lesson.
+ * The list of difficult words, shared by the dictionary and by every page that marks them. To add one, write its forms as they
+ * stand in the texts and its lessons in lessonLinks.ts, then run tests/unit/content/glossary.test.ts and marked-pages.test.ts:
+ * they list where the word is now marked.
  */
 import {
   BF_DOPAMINE, BF_DOPAMINE_MOVEMENT, BF_NEUROTRANSMITTERS, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, MEASURING_POTENTIALS, NHLBI_SLEEP_STAGES,
@@ -19,6 +20,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   // Places in the brain. Their meanings sum up the pages of the regions in src/data/regions/content.
   {
     id: 'cortex',
+    group: 'surface',
     name: { en: 'Cortex', vi: 'Vỏ não' },
     forms: { en: ['cortex'], vi: ['vỏ não'] },
     meaning: {
@@ -30,6 +32,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'prefrontal-cortex',
+    group: 'surface',
     name: { en: 'Prefrontal cortex', vi: 'Vỏ não trước trán' },
     forms: { en: ['prefrontal cortex'], vi: ['vỏ não trước trán'] },
     meaning: {
@@ -41,6 +44,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'motor-cortex',
+    group: 'surface',
     name: { en: 'Motor cortex', vi: 'Vỏ não vận động' },
     forms: { en: ['motor cortex'], vi: ['vỏ não vận động'] },
     meaning: {
@@ -52,6 +56,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'somatosensory-cortex',
+    group: 'surface',
     name: { en: 'Somatosensory cortex', vi: 'Vỏ não cảm giác thân thể' },
     forms: { en: ['somatosensory cortex'], vi: ['vỏ não cảm giác thân thể'] },
     meaning: {
@@ -63,6 +68,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'auditory-cortex',
+    group: 'surface',
     name: { en: 'Auditory cortex', vi: 'Vỏ não thính giác' },
     forms: { en: ['auditory cortex'], vi: ['vỏ não thính giác'] },
     meaning: {
@@ -75,6 +81,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'primary-visual-cortex',
+    group: 'surface',
     name: { en: 'Primary visual cortex', vi: 'Vỏ não thị giác sơ cấp' },
     forms: { en: ['primary visual cortex'], vi: ['vỏ não thị giác sơ cấp'] },
     meaning: {
@@ -86,6 +93,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'insula',
+    group: 'surface',
     name: { en: 'Insula', vi: 'Thuỳ đảo' },
     forms: { en: ['insula'], vi: ['thuỳ đảo'] },
     meaning: {
@@ -97,6 +105,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'cingulate-cortex',
+    group: 'surface',
     name: { en: 'Cingulate cortex', vi: 'Vỏ não hồi đai' },
     forms: { en: ['cingulate cortex'], vi: ['vỏ não hồi đai'] },
     alsoCalled: { vi: ['vỏ não đai'] },
@@ -116,8 +125,9 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'thalamus',
+    group: 'deep',
     name: { en: 'Thalamus', vi: 'Đồi thị' },
-    forms: { en: ['thalamus'], vi: ['đồi thị'] },
+    forms: { en: ['thalamus', 'thalami'], vi: ['đồi thị'] },
     meaning: {
       en: 'A relay near the centre of the brain. It passes signals on to the cortex and helps decide which of them get through.',
       vi: 'Trạm trung chuyển gần giữa não. Đồi thị chuyển tín hiệu lên vỏ não và góp phần quyết định tín hiệu nào được đi tiếp.',
@@ -128,6 +138,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'hypothalamus',
+    group: 'deep',
     name: { en: 'Hypothalamus', vi: 'Vùng dưới đồi' },
     forms: { en: ['hypothalamus'], vi: ['vùng dưới đồi', 'vùng dưới đồi thị'] },
     alsoCalled: { vi: ['vùng hạ đồi'] },
@@ -140,6 +151,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'hippocampus',
+    group: 'deep',
     name: { en: 'Hippocampus', vi: 'Hồi hải mã' },
     forms: { en: ['hippocampus'], vi: ['hồi hải mã'] },
     meaning: {
@@ -152,6 +164,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'amygdala',
+    group: 'deep',
     name: { en: 'Amygdala', vi: 'Hạch hạnh nhân' },
     forms: { en: ['amygdala'], vi: ['hạch hạnh nhân'] },
     meaning: {
@@ -163,6 +176,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'basal-ganglia',
+    group: 'deep',
     name: { en: 'Basal ganglia', vi: 'Hạch nền' },
     forms: { en: ['basal ganglia'], vi: ['hạch nền'] },
     alsoCalled: { vi: ['nhân nền'] },
@@ -176,6 +190,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'cerebellum',
+    group: 'deep',
     name: { en: 'Cerebellum', vi: 'Tiểu não' },
     forms: { en: ['cerebellum'], vi: ['tiểu não'] },
     meaning: {
@@ -188,6 +203,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'brainstem',
+    group: 'deep',
     name: { en: 'Brainstem', vi: 'Thân não' },
     forms: { en: ['brainstem'], vi: ['thân não'] },
     meaning: {
@@ -199,6 +215,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'midbrain',
+    group: 'deep',
     name: { en: 'Midbrain', vi: 'Não giữa' },
     forms: { en: ['midbrain'], vi: ['não giữa'] },
     alsoCalled: { en: ['mesencephalon'], vi: ['trung não'] },
@@ -211,6 +228,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'pons',
+    group: 'deep',
     name: { en: 'Pons', vi: 'Cầu não' },
     forms: { en: ['pons'], vi: ['cầu não'] },
     meaning: {
@@ -222,6 +240,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'medulla',
+    group: 'deep',
     name: { en: 'Medulla', vi: 'Hành não' },
     forms: { en: ['medulla'], vi: ['hành não'] },
     alsoCalled: { en: ['medulla oblongata'], vi: ['hành tuỷ'] },
@@ -234,17 +253,21 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'frontal-lobe',
+    group: 'surface',
     name: { en: 'Frontal lobe', vi: 'Thuỳ trán' },
     forms: { en: ['frontal lobe', 'frontal lobes'], vi: ['thuỳ trán'] },
     meaning: {
       en: 'The front part of the brain’s surface, behind your forehead and above your eyes. It takes part in planning, moving and speaking.',
       vi: 'Phần phía trước của bề mặt não, nằm sau trán và trên hai mắt. Thuỳ này tham gia vào việc lên kế hoạch, cử động và nói.',
     },
+    // The English texts there name two lobes at once: “the frontal and parietal lobes”.
+    explainedIn: ['region/temporal-lobe', 'region/insula'],
     region: 'frontal-lobe',
     sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
   },
   {
     id: 'parietal-lobe',
+    group: 'surface',
     name: { en: 'Parietal lobe', vi: 'Thuỳ đỉnh' },
     forms: { en: ['parietal lobe', 'parietal lobes'], vi: ['thuỳ đỉnh'] },
     meaning: {
@@ -256,6 +279,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'temporal-lobe',
+    group: 'surface',
     name: { en: 'Temporal lobe', vi: 'Thuỳ thái dương' },
     forms: { en: ['temporal lobe', 'temporal lobes'], vi: ['thuỳ thái dương'] },
     meaning: {
@@ -266,7 +290,22 @@ export const TERMS: readonly GlossaryTerm[] = [
     sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
   },
   {
+    id: 'occipital-lobe',
+    group: 'surface',
+    name: { en: 'Occipital lobe', vi: 'Thuỳ chẩm' },
+    forms: { en: ['occipital lobe', 'occipital lobes'], vi: ['thuỳ chẩm'] },
+    meaning: {
+      en: 'The part of the brain’s surface at the very back of the head. It works on signals from the eyes and helps you see colours, shapes and how far away things are.',
+      vi: 'Phần bề mặt não ở tận phía sau đầu. Thuỳ này xử lý tín hiệu từ mắt, giúp bạn nhìn ra màu sắc, hình dạng và khoảng cách.',
+    },
+    // "vision" says where it lies and what it does.
+    explainedIn: ['vision'],
+    region: 'occipital-lobe',
+    sources: ['brainfacts-brain-landmarks', LOBES_OF_THE_BRAIN],
+  },
+  {
     id: 'spinal-cord',
+    group: 'deep',
     name: { en: 'Spinal cord', vi: 'Tuỷ sống' },
     forms: { en: ['spinal cord'], vi: ['tuỷ sống'] },
     alsoCalled: { vi: ['tuỷ gai'] },
@@ -282,6 +321,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   // Cells and signals.
   {
     id: 'neuron',
+    group: 'cells',
     name: { en: 'Neuron', vi: 'Neuron' },
     forms: { en: ['neuron', 'neurons'], vi: ['neuron'] },
     alsoCalled: { vi: ['nơ-ron'] },
@@ -295,6 +335,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'axon',
+    group: 'cells',
     name: { en: 'Axon', vi: 'Sợi trục' },
     forms: { en: ['axon', 'axons'], vi: ['sợi trục'] },
     meaning: {
@@ -306,6 +347,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'dendrite',
+    group: 'cells',
     name: { en: 'Dendrite', vi: 'Sợi nhánh' },
     forms: { en: ['dendrite', 'dendrites'], vi: ['sợi nhánh'] },
     alsoCalled: { vi: ['đuôi gai'] },
@@ -318,6 +360,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'myelin',
+    group: 'cells',
     name: { en: 'Myelin', vi: 'Myelin' },
     forms: { en: ['myelin'], vi: ['myelin'] },
     meaning: {
@@ -329,19 +372,22 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'action-potential',
+    group: 'cells',
     name: { en: 'Nerve impulse', vi: 'Xung điện' },
     forms: { en: ['action potential', 'action potentials', 'impulse', 'impulses', 'fire', 'fires', 'fired', 'firing'], vi: ['xung điện', 'điện thế hoạt động', 'phát xung'] },
-    alsoCalled: { vi: ['xung thần kinh'] },
+    alsoCalled: { en: ['action potential'], vi: ['điện thế hoạt động', 'xung thần kinh'] },
     meaning: {
-      en: 'The short electrical signal, also called an action potential, that a neuron sends along its fibre to the next cell. A neuron that does this is said to “fire”.',
-      vi: 'Tín hiệu điện rất ngắn mà neuron gửi dọc theo sợi của mình tới tế bào kế tiếp, còn gọi là điện thế hoạt động. Khi đó, ta nói neuron “phát xung”.',
+      en: 'The short electrical signal that a neuron sends along its fibre to the next cell. A neuron that does this is said to “fire”.',
+      vi: 'Tín hiệu điện rất ngắn mà neuron gửi dọc theo sợi của mình tới tế bào kế tiếp. Khi đó, ta nói neuron “phát xung”.',
     },
     // The Vietnamese article of "touch-pain" says it without this word. Its page and that of "hand-movement" are full of others.
-    explainedIn: ['neuron-anatomy', 'action-potential', 'synapse', 'touch-pain', 'hand-movement'],
+    // So does the Vietnamese text of that event.
+    explainedIn: ['neuron-anatomy', 'action-potential', 'synapse', 'touch-pain', 'hand-movement', 'history/optogenetics'],
     sources: ['brainfacts-action-potentials'],
   },
   {
     id: 'synapse',
+    group: 'cells',
     name: { en: 'Synapse', vi: 'Synapse' },
     forms: { en: ['synapse', 'synapses'], vi: ['synapse'] },
     alsoCalled: { vi: ['synap', 'khớp thần kinh'] },
@@ -354,6 +400,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'neurotransmitter',
+    group: 'chemicals',
     name: { en: 'Neurotransmitter', vi: 'Chất dẫn truyền thần kinh' },
     forms: { en: ['neurotransmitter', 'neurotransmitters'], vi: ['chất dẫn truyền thần kinh', 'chất dẫn truyền'] },
     meaning: {
@@ -365,6 +412,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'acetylcholine',
+    group: 'chemicals',
     name: { en: 'Acetylcholine', vi: 'Acetylcholine' },
     forms: { en: ['acetylcholine'], vi: ['acetylcholine'] },
     meaning: {
@@ -376,6 +424,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'receptor',
+    group: 'chemicals',
     name: { en: 'Receptor', vi: 'Thụ thể' },
     forms: { en: ['receptor', 'receptors'], vi: ['thụ thể'] },
     meaning: {
@@ -388,6 +437,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'dopamine',
+    group: 'chemicals',
     name: { en: 'Dopamine', vi: 'Dopamine' },
     forms: { en: ['dopamine'], vi: ['dopamine'] },
     meaning: {
@@ -399,6 +449,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'calcium',
+    group: 'chemicals',
     name: { en: 'Calcium', vi: 'Canxi' },
     forms: { en: ['calcium'], vi: ['canxi'] },
     meaning: {
@@ -410,6 +461,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'hormone',
+    group: 'chemicals',
     name: { en: 'Hormone', vi: 'Hormone' },
     forms: { en: ['hormone', 'hormones'], vi: ['hormone'] },
     meaning: {
@@ -422,6 +474,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   // Research and illness. Illnesses are only named and described, without signs to look for or advice.
   {
     id: 'electrode',
+    group: 'research',
     name: { en: 'Electrode', vi: 'Điện cực' },
     forms: { en: ['electrode', 'electrodes'], vi: ['điện cực'] },
     meaning: {
@@ -432,16 +485,20 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'epilepsy',
+    group: 'research',
     name: { en: 'Epilepsy', vi: 'Động kinh' },
-    forms: { en: ['epilepsy', 'epileptic'], vi: ['động kinh'] },
+    forms: { en: ['epilepsy', 'epilepsies', 'epileptic'], vi: ['động kinh'] },
     meaning: {
       en: 'A brain disorder in which seizures keep coming back. During a seizure, groups of neurons send out the wrong signals.',
       vi: 'Một bệnh của não, trong đó các cơn động kinh cứ tái diễn. Trong mỗi cơn, nhiều nhóm neuron phát ra tín hiệu sai lệch.',
     },
+    // The English text there says it without this word.
+    explainedIn: ['history/patient-hm'],
     sources: [medlinePlus('Epilepsy', 'epilepsy.html')],
   },
   {
     id: 'dementia',
+    group: 'research',
     name: { en: 'Dementia', vi: 'Sa sút trí tuệ' },
     forms: { en: ['dementia'], vi: ['sa sút trí tuệ'] },
     meaning: {
@@ -454,6 +511,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   // Sleep.
   {
     id: 'brain-waves',
+    group: 'research',
     name: { en: 'Brain waves', vi: 'Sóng não' },
     forms: { en: ['brain waves'], vi: ['sóng não'] },
     meaning: {
@@ -464,6 +522,7 @@ export const TERMS: readonly GlossaryTerm[] = [
   },
   {
     id: 'rem-sleep',
+    group: 'research',
     name: { en: 'REM sleep', vi: 'Giấc ngủ REM' },
     forms: { en: ['REM sleep', 'REM'], vi: ['giấc ngủ REM', 'REM'] },
     meaning: {
@@ -479,7 +538,7 @@ export const TERMS: readonly GlossaryTerm[] = [
  * "bán cầu não" is a half of the brain, not the pons. "Loạt xung điện" are the pulses of a machine, not of a neuron.
  */
 export const NOT_TERMS: Readonly<{ en: readonly string[]; vi: readonly string[] }> = {
-  en: ['visual cortex', 'premotor cortex', 'cerebral cortex', 'motor neuron', 'motor neurons', 'sensory neuron', 'sensory neurons'],
+  en: ['your first impulse', 'visual cortex', 'premotor cortex', 'cerebral cortex', 'motor neuron', 'motor neurons', 'sensory neuron', 'sensory neurons'],
   vi: [
     'bán cầu não', 'yêu cầu não', 'nhu cầu não', 'điều hành não', 'vận hành não', 'nửa não giữa', 'bộ não giữa',
     'vỏ não thị giác', 'vỏ não tiền vận động', 'neuron vận động', 'neuron cảm giác', 'loạt xung điện',

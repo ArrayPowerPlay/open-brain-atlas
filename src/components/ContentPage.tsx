@@ -9,6 +9,8 @@ interface ContentPageProps {
   /** Shown as the page's only h1 and in the browser tab. */
   title: string;
   intro: string;
+  /** Links between the pages of one tab, above the title. */
+  sections?: ReactNode;
   children?: ReactNode;
 }
 
@@ -16,10 +18,11 @@ interface ContentPageProps {
  * Renders a centred column. Children may use its full width; long text inside them should be
  * limited with `max-width: var(--measure)`.
  */
-export function ContentPage({ title, intro, children }: ContentPageProps) {
+export function ContentPage({ title, intro, sections, children }: ContentPageProps) {
   usePageTitle(title);
   return (
-    <div className={styles.page}>
+    <div className={sections ? styles.pageWithSections : styles.page}>
+      {sections}
       <h1>{title}</h1>
       <p className={styles.intro}>{intro}</p>
       {children}

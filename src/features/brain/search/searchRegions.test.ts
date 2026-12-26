@@ -2,21 +2,7 @@
  * Tests for finding regions by name.
  */
 import { describe, expect, it } from 'vitest';
-import { isRegionName, normalizeText, searchRegions } from './searchRegions.ts';
-
-describe('normalizeText', () => {
-  it.each([
-    ['Hồi hải mã', 'hoi hai ma'],
-    ['ĐỒI thị', 'doi thi'],
-    ['thuỳ', 'thuy'],
-    ['thùy', 'thuy'],
-    ['  corpus-callosum  ', 'corpus callosum'],
-    // The same letters typed as separate combining marks.
-    ['Thuỳ đảo'.normalize('NFD'), 'thuy dao'],
-  ])('turns %j into %j', (input, expected) => {
-    expect(normalizeText(input)).toBe(expected);
-  });
-});
+import { isRegionName, searchRegions } from './searchRegions.ts';
 
 describe('searchRegions', () => {
   it.each([

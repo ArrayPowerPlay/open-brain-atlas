@@ -2,7 +2,7 @@
  * Information panel of one region. It stands at the right on wide screens; on phones it is a sheet at the
  * bottom that can be pulled up, or down to close it.
  */
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
 import { ChevronIcon, CloseIcon, LessonsIcon } from '../../../components/icons.tsx';
@@ -18,6 +18,8 @@ import {
 } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
+import { MarkedText } from '../../glossary/MarkedText.tsx';
+import { markRegion } from '../../glossary/pageMarks.ts';
 import { LearnMore } from './LearnMore.tsx';
 import { RegionName } from './RegionName.tsx';
 import styles from './RegionPanel.module.css';
@@ -70,11 +72,12 @@ function RegionLessons({ id }: { id: RegionId }) {
  * A region without written content shows its name and a short notice.
  */
 export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: RegionPanelProps) {
-  const { t, pick, language } = useI18n();
+  const { t, language } = useI18n();
   const { layer, parent } = getRegion(id);
   const { name, color } = REGION_NAMES[id];
   const children = getChildRegions(id);
   const content = getRegionContent(id);
+  const marked = useMemo(() => content && markRegion(content, language), [content, language]);
   const title = useRef<HTMLHeadingElement>(null);
   const sheet = useRef<HTMLElement>(null);
   const dragStart = useRef<number | null>(null);
@@ -151,24 +154,37 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
         </IconButton>
       </header>
 
-      <div className={styles.body}>
+      {/* Links react to the keyboard by themselves; this only listens to the ones in the cards of difficult words. */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      <div
+        className={styles.body}
+        onClick={({ target }) => {
+          if ((target as Element).closest('[popover] a[href^="#/region/"]')) onFollowRegion();
+        }}
+      >
         {parent && (
           <p className={styles.partOf}>
             {t('brain.panel.partOf')} <RegionLink id={parent} onFollow={onFollowRegion} />
           </p>
         )}
-        {content ? (
+        {marked ? (
           <>
-            <p className={styles.summary}>{pick(content.summary)}</p>
+            <p className={styles.summary}>
+              <MarkedText pieces={marked.summary} />
+            </p>
             <section>
               <h3>{t('brain.panel.location')}</h3>
-              <p>{pick(content.location)}</p>
+              <p>
+                <MarkedText pieces={marked.location} />
+              </p>
             </section>
             <section>
               <h3>{t('brain.panel.functions')}</h3>
               <ul className={styles.functions}>
-                {pick(content.functions).map((point) => (
-                  <li key={point}>{point}</li>
+                {marked.functions.map((point, index) => (
+                  <li key={index}>
+                    <MarkedText pieces={point} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -189,7 +205,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
             </ul>
           </section>
         )}
-        {content && (
+        {content && marked && (
           <>
             <div className={styles.more} data-open={showMore}>
               <Button
@@ -205,7 +221,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
                 <ChevronIcon />
               </Button>
             </div>
-            {showMore && <LearnMore content={content} />}
+            {showMore && <LearnMore content={content} marked={marked} />}
           </>
         )}
       </div>

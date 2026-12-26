@@ -66,7 +66,8 @@ describe('HistoryPage', () => {
     await waitFor(() => expect(window.location.hash).toBe('#/history/phineas-gage'));
     const item = within(entry('phineas-gage'));
     const { review, links } = getHistoryEvent('phineas-gage')!;
-    for (const text of Object.values(review)) expect(item.getByText(text.en)).toBeInTheDocument();
+    // A difficult word is a button of its own, so the text is spread over several elements.
+    for (const text of Object.values(review)) expect(entry('phineas-gage')).toHaveTextContent(text.en);
     for (const { summary } of links) expect(item.getByText(summary.en)).toBeInTheDocument();
     expect(item.getByRole('link', { name: 'Prefrontal cortex' })).toHaveAttribute('href', '#/region/prefrontal-cortex');
     await goTo(window.location.hash);

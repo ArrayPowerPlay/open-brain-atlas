@@ -45,6 +45,15 @@
   background: var(--color-accent-hover);
 }
 
+.dictionary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--tap-target);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
 .chapter {
   position: relative;
 }

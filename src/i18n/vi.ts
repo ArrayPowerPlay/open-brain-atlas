@@ -63,6 +63,7 @@ export const vi: Record<MessageKey, string> = {
   'brain.panel.contains': 'Các vùng bên trong',
   'brain.panel.location': 'Vị trí',
   'brain.panel.functions': 'Chức năng chính',
+  'brain.panel.lessons': 'Vùng này có trong bài',
   'brain.panel.learnMore': 'Tìm hiểu thêm',
   'brain.panel.learnLess': 'Thu gọn',
   'brain.panel.unwritten': 'Chúng tôi vẫn đang viết về vùng này.',

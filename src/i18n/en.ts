@@ -64,6 +64,7 @@ export const en = {
   'brain.panel.contains': 'Areas inside it',
   'brain.panel.location': 'Where it is',
   'brain.panel.functions': 'What it helps with',
+  'brain.panel.lessons': 'Lessons with this region',
   'brain.panel.learnMore': 'Learn more',
   'brain.panel.learnLess': 'Show less',
   'brain.panel.unwritten': 'We’re still writing about this region.',

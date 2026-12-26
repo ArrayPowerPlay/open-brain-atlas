@@ -5,7 +5,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Button } from '../../../components/Button.tsx';
 import { IconButton } from '../../../components/IconButton.tsx';
-import { ChevronIcon, CloseIcon } from '../../../components/icons.tsx';
+import { ChevronIcon, CloseIcon, LessonsIcon } from '../../../components/icons.tsx';
+// Straight from the two small files: the index of the lessons would bring the texts of all of them along.
+import { lessonsAbout } from '../../../data/lessons/regionLinks.ts';
+import { LESSON_TITLES } from '../../../data/lessons/titles.ts';
 import {
   getChildRegions,
   getRegion,
@@ -37,6 +40,28 @@ function RegionLink({ id, onFollow }: { id: RegionId; onFollow: () => void }) {
     <a href={formatRoute({ tab: 'brain', region: id })} className={styles.regionLink} onClick={onFollow}>
       <RegionName id={id} />
     </a>
+  );
+}
+
+/** Links to the lessons that talk about a region. Renders nothing when there are none. */
+function RegionLessons({ id }: { id: RegionId }) {
+  const { t, pick } = useI18n();
+  const lessons = lessonsAbout(id);
+  if (lessons.length === 0) return null;
+  return (
+    <section aria-labelledby="region-lessons">
+      <h3 id="region-lessons">{t('brain.panel.lessons')}</h3>
+      <ul className={styles.lessons}>
+        {lessons.map((lesson) => (
+          <li key={lesson}>
+            <a href={formatRoute({ tab: 'lessons', scene: lesson })}>
+              <LessonsIcon />
+              <span>{pick(LESSON_TITLES[lesson])}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -151,6 +176,7 @@ export default function RegionPanel({ id, takeFocus, onClose, onFollowRegion }: 
         ) : (
           <p className={styles.unwritten}>{t('brain.panel.unwritten')}</p>
         )}
+        <RegionLessons id={id} />
         {children.length > 0 && (
           <section>
             <h3>{t('brain.panel.contains')}</h3>

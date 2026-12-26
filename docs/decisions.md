@@ -508,3 +508,11 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Thẻ câu hỏi của bộ giãn câu có `group` thay cho `regionId`**: nhóm là vùng não ở bốn chế độ cũ, là cảnh ở chế độ này. Bốn chế độ cũ đã được so trước và sau: câu hỏi và dữ liệu lưu giống hệt.
 - **Đổi chương giữa lượt thì bắt đầu lượt mới ngay; ở trang kết quả thì áp dụng cho lượt sau**, để kết quả không biến mất.
 - **Kết quả ở đây không đổi gợi ý ôn trong lộ trình cá nhân.** Câu hỏi cuối chương trong tab Bài học vẫn lưu riêng.
+
+## Nối Não 3D sang Bài học, và ảnh xem trước khi gửi link (2026-12-26)
+
+- **Mục "Vùng này có trong bài" nằm sau "Chức năng chính"**, luôn hiện, tối đa 3 bài. Chỉ não thất không có bài nào nên không có mục này.
+- **Thứ tự bài đã soát lại sau khi có đủ 25 bài đọc.** Chữ ở các bước tính nặng hơn bài đọc, vì ai cũng thấy các bước; ngang nhau thì bài dễ đứng trước. Vì vậy hồi hải mã nay dẫn tới "Một ký ức hình thành" thay vì bài LTP/LTD, cả ở gợi ý ôn của lộ trình cá nhân.
+- **Tên bài học được chép ra một file nhỏ** (`src/data/lessons/titles.ts`), có test giữ cho khớp, để trang Não 3D không phải tải chữ của 25 bài: gói của bảng chỉ thêm khoảng 1,2 kB sau khi nén.
+- **Mọi link chia sẻ dùng chung một ảnh và một câu bằng cả hai ngôn ngữ**, vì phần sau dấu # không tới được các app nhắn tin và không biết ai sẽ xem.
+- **Ảnh `public/share.jpg` chụp từ chính não phát sáng của web** bằng `scripts/share-image.mjs`; não và tên web nằm trong ô vuông ở giữa, phòng khi app cắt ảnh.

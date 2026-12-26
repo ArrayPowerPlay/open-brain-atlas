@@ -506,6 +506,39 @@ test('an address opens its region directly, and back and forward follow the visi
   await expect(page).toHaveTitle('3D brain · Open Brain Atlas');
 });
 
+test('a region leads to its lessons without opening "Learn more", and back returns to that region', async ({ page }) => {
+  await open(page, '#/region/hippocampus');
+  const lessons = panel(page).getByRole('region', { name: 'Lessons with this region' });
+  await expect(lessons.getByRole('link')).toHaveCount(3);
+  for (const link of await lessons.getByRole('link').all()) {
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  await lessons.getByRole('link', { name: 'How a memory forms' }).click();
+  await expect(page).toHaveURL(/#\/lessons\/memory-formation$/);
+  await expect(page.getByRole('heading', { name: 'How a memory forms' }).first()).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/region\/hippocampus$/);
+  await expect(title(page)).toHaveText('Hippocampus');
+
+  // The same with the keyboard alone, from a region that one lesson talks about.
+  await open(page, '#/region/insula');
+  const only = lessons.getByRole('link');
+  await expect(only).toHaveText(['Touch and pain']);
+  await panel(page).getByRole('button', { name: 'Learn more' }).focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(only).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/lessons\/touch-pain$/);
+  await page.goBack();
+  await expect(title(page)).toHaveText('Insula');
+
+  // No lesson talks about the ventricles.
+  await open(page, '#/region/ventricles');
+  await expect(title(page)).toHaveText('Ventricles');
+  await expect(lessons).toHaveCount(0);
+});
+
 test('an unknown region explains itself and shows the whole brain', async ({ page }) => {
   await open(page, '#/region/left-brain');
   await expect(page.getByText('That region isn’t in this atlas.')).toBeVisible();

@@ -162,6 +162,28 @@
   background: var(--color-surface-muted);
 }
 
+/* One lesson per row, each as high as a finger needs, so that the rows need no gaps between them. */
+.lessons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessons a {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--tap-target);
+  padding: var(--space-1) 0;
+  font-weight: var(--weight-medium);
+}
+
+.lessons svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .children {
   display: flex;
   flex-wrap: wrap;

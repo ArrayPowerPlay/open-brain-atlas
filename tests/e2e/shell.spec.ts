@@ -306,3 +306,13 @@ for (const width of [896, 1024, 1152, 1440]) {
     });
   }
 }
+
+test('the built page tells other apps the full address of a picture that is really there', async ({ request, baseURL }) => {
+  const site = 'https://arraypowerplay.github.io/open-brain-atlas/';
+  const html = await (await request.get('./')).text();
+  const image = /property="og:image" content="([^"]+)"/.exec(html)?.[1] ?? '';
+  // The build adds the path of the site to addresses in the page, which must not touch this one.
+  expect(image).toBe(`${site}share.jpg`);
+  const picture = await request.get(image.replace(site, baseURL ?? ''));
+  expect(picture.headers()['content-type']).toBe('image/jpeg');
+});

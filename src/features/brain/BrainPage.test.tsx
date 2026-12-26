@@ -174,6 +174,30 @@ describe('information panel', () => {
     expect(within(aside).getByText('Reading summary')).toBeInTheDocument();
   });
 
+  it('links to at most three lessons about the region, the one that says most first', async () => {
+    written.content = CONTENT;
+    await open('#/region/hippocampus');
+    const lessons = within(await panel('Hippocampus')).getByRole('region', { name: 'Lessons with this region' });
+    const links = within(lessons).getAllByRole('link');
+    expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['How a memory forms', '#/lessons/memory-formation'],
+      ['What the brain does in sleep', '#/lessons/sleep'],
+      ['When something scares you', '#/lessons/fear-response'],
+    ]);
+  });
+
+  it('names the lessons in Vietnamese as well, also when there is only one', async () => {
+    localStorage.setItem('oba-language', 'vi');
+    await open('#/region/corpus-callosum');
+    const lessons = within(await panel('Thể chai (Corpus callosum)')).getByRole('region', { name: 'Vùng này có trong bài' });
+    expect(within(lessons).getAllByRole('link').map((link) => link.textContent)).toEqual(['Bản đồ bộ não']);
+  });
+
+  it('says nothing about lessons when none talks about the region', async () => {
+    await open('#/region/ventricles');
+    expect(within(await panel('Ventricles')).queryByText('Lessons with this region')).not.toBeInTheDocument();
+  });
+
   it('uses both names in Vietnamese', async () => {
     localStorage.setItem('oba-language', 'vi');
     await open('#/region/hippocampus');

@@ -48,7 +48,8 @@ in any of these files: this project draws them by rule, as an illustration.
 
 ### Flat outlines of the same model (`src/features/lessons/brain3d/outlines.ts`)
 Traced from `brain.glb` by `scripts/model/outlines.mjs`. The site draws them where the browser has no 3D graphics.
-The same credits and licence apply, also to the pictures of the 3D brain in `docs/images/`.
+The same credits and licence apply, also to the pictures of the 3D brain in `docs/images/` and to `public/share.jpg`, the
+picture beside shared links, which `scripts/share-image.mjs` takes from the glowing brain of the site.
 
 ### Licence of the resulting model
 `brain.glb`, its three lighter copies and the outlines contain material adapted from the CC BY 4.0 atlas. They are shared under

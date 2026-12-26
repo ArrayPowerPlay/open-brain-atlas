@@ -49,7 +49,8 @@ describe('suggestReviews', () => {
     expect(suggestions).toHaveLength(2);
     expect(suggestions[0]!.regionId).toBe('hippocampus');
     expect(suggestions[0]!.missCount).toBe(2);
-    expect(suggestions[0]!.lesson?.id).toBe('ltp-ltd');
+    // Not the lesson about LTP, which is marked as harder and speaks of synapses.
+    expect(suggestions[0]!.lesson?.id).toBe('memory-formation');
     expect(suggestions[1]!.regionId).toBe('amygdala');
     expect(suggestions[1]!.missCount).toBe(1);
     expect(suggestions[1]!.lesson?.id).toBe('fear-response');

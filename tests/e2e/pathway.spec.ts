@@ -172,7 +172,7 @@ test('suggests missed brain regions after the chapters and only links genuinely 
 
   // Hippocampus links to 3D brain AND its genuinely related lesson (LTP/LTD).
   await expect(review.getByRole('link', { name: 'Hippocampus' })).toHaveAttribute('href', '#/region/hippocampus');
-  await expect(review.getByRole('link', { name: /Related lesson: Stronger or weaker synapses/ })).toHaveAttribute('href', '#/lessons/ltp-ltd');
+  await expect(review.getByRole('link', { name: /Related lesson: How a memory forms/ })).toHaveAttribute('href', '#/lessons/memory-formation');
   // So does the amygdala. Lessons that do not discuss these regions are not offered.
   await expect(review.getByRole('link', { name: 'Amygdala' })).toHaveAttribute('href', '#/region/amygdala');
   await expect(review.getByRole('link', { name: /Related lesson: When something scares you/ })).toHaveAttribute('href', '#/lessons/fear-response');

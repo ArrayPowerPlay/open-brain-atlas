@@ -9,43 +9,21 @@ import { Select } from '../../components/Select.tsx';
 import { GLOSSARY_GROUPS, TERMS, type GlossaryGroupId } from '../../data/glossary/index.ts';
 import { useI18n } from '../../i18n/index.ts';
 import { bringIntoView } from '../../lib/bringIntoView.ts';
-import { formatRoute } from '../../router/routes.ts';
 import { leaveUnknownAddress } from '../../router/unknownAddress.ts';
 import { useRoute } from '../../router/useRoute.ts';
 import { useVisitState } from '../../router/visits.ts';
-import { RegionName } from '../brain/panel/RegionName.tsx';
-import { searchRegions } from '../brain/search/searchRegions.ts';
 import { ResourceSections } from '../resources/ResourceSections.tsx';
 import { findTerms, groupTerms } from './dictionary.ts';
 import { GlossaryEntry } from './GlossaryEntry.tsx';
 import styles from './GlossaryPage.module.css';
 
-/** Most regions offered when the dictionary has no word for a search. */
-const MAX_REGIONS = 3;
-
-/** Says that no word fits, and leads to the 3D brain if the visitor has typed the name of a region. */
+/** Says that no word fits. Every region of the 3D brain has an entry, so there is nothing to look for elsewhere. */
 function NothingFound({ query, inGroup }: { query: string; inGroup: boolean }) {
   const { t } = useI18n();
-  const regions = inGroup ? [] : searchRegions(query).slice(0, MAX_REGIONS);
   return (
     <div className={styles.none}>
       <p>{t(inGroup ? 'glossary.none.group' : 'glossary.none', { query })}</p>
-      {regions.length === 0 ? (
-        <p>{t('glossary.none.hint')}</p>
-      ) : (
-        <>
-          <p>{t('glossary.none.region')}</p>
-          <ul>
-            {regions.map((region) => (
-              <li key={region}>
-                <a href={formatRoute({ tab: 'brain', region })}>
-                  <RegionName id={region} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <p>{t('glossary.none.hint')}</p>
     </div>
   );
 }

@@ -26,6 +26,17 @@ describe('list of difficult words', () => {
     expect(names).toEqual(expect.arrayContaining(['Thuỳ đảo', 'Vỏ não hồi đai', 'Cầu não', 'Hành não', 'Não giữa', 'Vỏ não thị giác sơ cấp']));
   });
 
+  it('has the words chosen on 26 December, each with two sources', () => {
+    const ids = ['ventricles', 'corpus-callosum', 'white-matter', 'grey-matter', 'glia', 'astrocyte', 'ion', 'ltp', 'ltd', 'stdp', 'glutamate', 'gaba', 'eeg', 'fmri', 'stroke'];
+    const added = TERMS.filter(({ id }) => ids.includes(id));
+    expect(added.map(({ id }) => id).sort()).toEqual([...ids].sort());
+    expect(added.filter(({ sources }) => new Set(sources.map((source) => resolveSource(source).url)).size < 2).map(({ id }) => id)).toEqual([]);
+  });
+
+  it('has names without brackets, because the Vietnamese name is followed by the English one in brackets', () => {
+    expect(TERMS.flatMap(({ name }) => [name.en, name.vi]).filter((name) => name.includes('('))).toEqual([]);
+  });
+
   it('has the words that the articles use again and again without explaining them', () => {
     expect(TERMS.map(({ id }) => id)).toEqual(expect.arrayContaining([
       'frontal-lobe', 'parietal-lobe', 'temporal-lobe', 'spinal-cord', 'axon', 'dendrite', 'myelin', 'action-potential', 'receptor',
@@ -126,6 +137,9 @@ describe('finding difficult words', () => {
     ['en', 'Neocortex, corpontal'],
     ['en', 'A motor neuron, between two interneurons'],
     ['vi', 'Neuron vận động'],
+    ['vi', 'Có một chất trắng, óng ánh'],
+    ['vi', 'Chất xám quanh cống não'],
+    ['en', 'You stroke a cat'],
   ] as const)('does not take part of another expression for a term (%s: %s)', (language, text) => {
     expect(marked(language, [text])).toEqual([]);
   });
@@ -133,10 +147,11 @@ describe('finding difficult words', () => {
 
 /** Which words are marked in the steps of each lesson. Read the sentence before you add a line: is it really that word? */
 const IN_STEPS: Readonly<Record<string, readonly string[]>> = {
+  'neuron-anatomy': ['glia'],
   'action-potential': ['neuron'],
   myelin: ['action-potential', 'neuron'],
   glia: ['axon', 'neuron'],
-  synapse: ['neuron'],
+  synapse: ['astrocyte', 'neuron'],
   'excitation-inhibition': ['action-potential', 'axon', 'neuron'],
   'ltp-ltd': ['calcium', 'neuron', 'receptor'],
   'hebbian-stdp': ['action-potential', 'neuron'],

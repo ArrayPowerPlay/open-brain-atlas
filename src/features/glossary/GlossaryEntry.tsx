@@ -21,6 +21,7 @@ export function GlossaryEntry({ term, isCurrent }: GlossaryEntryProps) {
   const { t, pick, language } = useI18n();
   const { id, name, meaning, region, sources } = term;
   const address = formatRoute({ tab: 'resources', page: 'glossary', term: id });
+  const lessons = termLessons(term);
   const otherNames = term.alsoCalled?.[language];
   /** Notes the word in the address before the visitor leaves by a link, so that "back" leads to it again. */
   const remember = () => window.history.replaceState(window.history.state, '', address);
@@ -39,24 +40,26 @@ export function GlossaryEntry({ term, isCurrent }: GlossaryEntryProps) {
       </h3>
       <p className={styles.meaning}>{pick(meaning)}</p>
       {otherNames && <p className={styles.otherNames}>{t('glossary.alsoCalled', { names: otherNames.join(', ') })}</p>}
-      <ul className={styles.links}>
-        {region && (
-          <li>
-            <a href={formatRoute({ tab: 'brain', region })} onClick={remember}>
-              <BrainIcon />
-              {t('glossary.seeRegion')}
-            </a>
-          </li>
-        )}
-        {termLessons(term).map((lesson) => (
-          <li key={lesson}>
-            <a href={formatRoute({ tab: 'lessons', scene: lesson })} onClick={remember}>
-              <LessonsIcon />
-              {pick(LESSON_TITLES[lesson])}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {(region || lessons.length > 0) && (
+        <ul className={styles.links}>
+          {region && (
+            <li>
+              <a href={formatRoute({ tab: 'brain', region })} onClick={remember}>
+                <BrainIcon />
+                {t('glossary.seeRegion')}
+              </a>
+            </li>
+          )}
+          {lessons.map((lesson) => (
+            <li key={lesson}>
+              <a href={formatRoute({ tab: 'lessons', scene: lesson })} onClick={remember}>
+                <LessonsIcon />
+                {pick(LESSON_TITLES[lesson])}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <details className={styles.sources}>
         <summary>
           {t('glossary.sources', { count: sources.length })}

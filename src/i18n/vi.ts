@@ -156,7 +156,6 @@ export const vi: Record<MessageKey, string> = {
   'glossary.none': 'Không có từ nào khớp với “{query}”.',
   'glossary.none.group': 'Không có từ nào khớp với “{query}” trong nhóm này.',
   'glossary.none.hint': 'Thử gõ ngắn hơn, hoặc gõ tên tiếng Anh. Trang này chỉ có những từ khó dùng trên web.',
-  'glossary.none.region': 'Nhưng bạn có thể xem trên não 3D:',
   'glossary.lessons': 'Bài học:',
   'glossary.sources': 'Nguồn ({count})',
   'lessons.simplified': 'Đã đơn giản hoá',

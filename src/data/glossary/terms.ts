@@ -5,7 +5,7 @@
  */
 import {
   BF_DOPAMINE, BF_DOPAMINE_MOVEMENT, BF_NEUROTRANSMITTERS, BF_SLEEP_REGULATION, BF_WHAT_IS_SLEEP, MEASURING_POTENTIALS, NHLBI_SLEEP_STAGES,
-  UTH_PLASTICITY, UTH_PROPAGATION,
+  NHLBI_STROKE, UTH_IONIC_MECHANISMS, UTH_NERVOUS_SYSTEM, UTH_PLASTICITY, UTH_PROPAGATION,
 } from '../lessons/sources.ts';
 import {
   HIGHER_CORTICAL_FUNCTIONS, HIPPOCAMPUS_CHAPTER, HYPOTHALAMUS_STRUCTURE, LOBES_OF_THE_BRAIN, MAPPING_THE_BRAIN, SOMATOSENSORY_PROCESSES, VISUAL_PATHWAYS,
@@ -15,6 +15,12 @@ import type { GlossaryTerm } from './schema.ts';
 
 /** Builds a link to a page of MedlinePlus, which explains health words to the public. */
 const medlinePlus = (title: string, path: string): SourceLink => ({ title, publisher: 'MedlinePlus (NIH)', url: `https://medlineplus.gov/${path}` });
+
+/** Builds a link to a page of the Queensland Brain Institute. */
+const qbi = (title: string, path: string): SourceLink => ({ title, publisher: 'Queensland Brain Institute, University of Queensland', url: `https://qbi.uq.edu.au/${path}` });
+
+const QBI_PLASTICITY = qbi('Long-term synaptic plasticity', 'brain-basics/brain/brain-physiology/long-term-synaptic-plasticity');
+const QBI_NEUROTRANSMITTERS = qbi('What are neurotransmitters?', 'brain/brain-functions/what-are-neurotransmitters');
 
 export const TERMS: readonly GlossaryTerm[] = [
   // Places in the brain. Their meanings sum up the pages of the regions in src/data/regions/content.
@@ -318,6 +324,58 @@ export const TERMS: readonly GlossaryTerm[] = [
     sources: ['uth-nervous-system-overview'],
   },
 
+  {
+    id: 'grey-matter',
+    group: 'surface',
+    name: { en: 'Grey matter', vi: 'Chất xám' },
+    forms: { en: ['grey matter'], vi: ['chất xám'] },
+    alsoCalled: { en: ['gray matter'] },
+    meaning: {
+      en: 'Brain tissue that holds most of the cell bodies of neurons. It forms the cortex and also lies in clusters deep inside the brain.',
+      vi: 'Phần mô não chứa phần lớn thân neuron. Chất xám tạo nên vỏ não và còn nằm thành từng cụm sâu trong não.',
+    },
+    explainedIn: ['brain-lifespan'],
+    sources: [medlinePlus('White matter of the brain', 'ency/article/002344.htm'), UTH_NERVOUS_SYSTEM],
+  },
+  {
+    id: 'white-matter',
+    group: 'deep',
+    name: { en: 'White matter', vi: 'Chất trắng' },
+    forms: { en: ['white matter'], vi: ['chất trắng'] },
+    meaning: {
+      en: 'Brain tissue made up mostly of bundled nerve fibres that link different places. The myelin around many of them gives it its pale colour.',
+      vi: 'Phần mô não gồm chủ yếu là các bó sợi thần kinh nối nơi này với nơi khác. Màu trắng là do myelin bọc quanh nhiều sợi.',
+    },
+    explainedIn: ['brain-map'],
+    sources: [medlinePlus('White matter of the brain', 'ency/article/002344.htm'), UTH_NERVOUS_SYSTEM],
+  },
+  {
+    id: 'corpus-callosum',
+    group: 'deep',
+    name: { en: 'Corpus callosum', vi: 'Thể chai' },
+    forms: { en: ['corpus callosum'], vi: ['thể chai'] },
+    meaning: {
+      en: 'The largest bundle of nerve fibres between the two halves of the brain. It lets them send signals to each other.',
+      vi: 'Bó sợi thần kinh lớn nhất nối hai nửa não. Nhờ bó này, hai nửa gửi được tín hiệu cho nhau.',
+    },
+    explainedIn: ['brain-map', 'history/split-brain'],
+    region: 'corpus-callosum',
+    sources: ['qbi-corpus-callosum', 'brainfacts-brain-landmarks'],
+  },
+  {
+    id: 'ventricles',
+    group: 'deep',
+    name: { en: 'Ventricles', vi: 'Não thất' },
+    forms: { en: ['ventricles', 'ventricle'], vi: ['não thất'] },
+    meaning: {
+      en: 'Connected hollow spaces inside the brain, filled with a clear fluid. The same fluid also surrounds the brain and cushions it.',
+      vi: 'Các khoang rỗng thông với nhau bên trong não, chứa một chất dịch trong suốt. Chất dịch này còn bao quanh não và làm lớp đệm che chở.',
+    },
+    explainedIn: ['history/galen-nerves'],
+    region: 'ventricles',
+    sources: [UTH_NERVOUS_SYSTEM, 'khasawneh-csf-circulation'],
+  },
+
   // Cells and signals.
   {
     id: 'neuron',
@@ -399,6 +457,78 @@ export const TERMS: readonly GlossaryTerm[] = [
     sources: ['brainfacts-synapses'],
   },
   {
+    id: 'glia',
+    group: 'cells',
+    name: { en: 'Glia', vi: 'Tế bào thần kinh đệm' },
+    forms: { en: ['glia', 'glial cells'], vi: ['tế bào thần kinh đệm'] },
+    meaning: {
+      en: 'The cells of the brain that are not neurons. They feed and protect neurons, wrap axons in myelin and help shape connections.',
+      vi: 'Những tế bào của não không phải là neuron. Chúng nuôi và bảo vệ neuron, bọc myelin quanh sợi trục và góp phần định hình các kết nối.',
+    },
+    explainedIn: ['glia', 'facts/glia-just-glue'],
+    sources: ['brainfacts-neurons-glia', 'allen-lyons-glia'],
+  },
+  {
+    id: 'astrocyte',
+    group: 'cells',
+    name: { en: 'Astrocyte', vi: 'Tế bào hình sao' },
+    forms: { en: ['astrocyte', 'astrocytes'], vi: ['tế bào hình sao'] },
+    meaning: {
+      en: 'A star-shaped helper cell of the brain. It supplies neurons with nutrients and keeps their surroundings in balance, for example by clearing away leftover messenger chemicals.',
+      vi: 'Tế bào hỗ trợ có dáng như ngôi sao. Loại này đưa chất dinh dưỡng cho neuron và giữ môi trường quanh neuron ổn định, chẳng hạn dọn bớt hoá chất truyền tin còn sót.',
+    },
+    explainedIn: ['glia'],
+    sources: ['brainfacts-neurons-glia', qbi('Types of glia', 'brain-basics/brain/brain-physiology/types-glia')],
+  },
+  {
+    id: 'ion',
+    group: 'cells',
+    name: { en: 'Ion', vi: 'Ion' },
+    forms: { en: ['ion', 'ions'], vi: ['ion'] },
+    meaning: {
+      en: 'An atom or molecule with an electric charge, such as sodium (Na⁺) or potassium (K⁺). When ions flow in or out of a neuron, its voltage changes.',
+      vi: 'Nguyên tử hay phân tử mang điện, như natri (Na⁺) hay kali (K⁺). Khi ion chảy vào hoặc ra khỏi neuron, điện thế của neuron thay đổi.',
+    },
+    explainedIn: ['action-potential', 'synapse'],
+    sources: ['brainfacts-action-potentials', UTH_IONIC_MECHANISMS],
+  },
+  {
+    id: 'ltp',
+    group: 'cells',
+    name: { en: 'LTP', vi: 'Tăng cường dài hạn' },
+    forms: { en: ['LTP', 'long-term potentiation'], vi: ['LTP', 'tăng cường dài hạn'] },
+    meaning: {
+      en: 'Short for “long-term potentiation”: a synapse grows stronger after strong activity and stays so for a long time. This is thought to be one of the ways in which the brain learns and remembers.',
+      vi: 'Hiện tượng một synapse mạnh lên trong thời gian dài sau khi hoạt động mạnh. Đây được cho là một trong những cách não học và ghi nhớ.',
+    },
+    explainedIn: ['ltp-ltd'],
+    sources: ['brainfacts-storing-memories', QBI_PLASTICITY],
+  },
+  {
+    id: 'ltd',
+    group: 'cells',
+    name: { en: 'LTD', vi: 'Suy giảm dài hạn' },
+    forms: { en: ['LTD', 'long-term depression'], vi: ['LTD', 'suy giảm dài hạn'] },
+    meaning: {
+      en: 'Short for “long-term depression”: a synapse grows weaker and stays so for a long time. It leaves the brain room to learn something new.',
+      vi: 'Hiện tượng một synapse yếu đi trong thời gian dài. Nhờ vậy, não còn chỗ để học thêm điều mới.',
+    },
+    explainedIn: ['ltp-ltd'],
+    sources: ['brainfacts-storing-memories', QBI_PLASTICITY],
+  },
+  {
+    id: 'stdp',
+    group: 'cells',
+    name: { en: 'STDP', vi: 'STDP' },
+    forms: { en: ['STDP', 'spike-timing-dependent plasticity'], vi: ['STDP'] },
+    meaning: {
+      en: 'Short for “spike-timing-dependent plasticity”: a synapse grows stronger or weaker depending on which of its two neurons fires first, and how soon the other follows.',
+      vi: 'Viết tắt của “spike-timing-dependent plasticity”: synapse mạnh lên hay yếu đi tuỳ neuron nào phát xung trước và neuron kia theo sau bao lâu.',
+    },
+    explainedIn: ['hebbian-stdp'],
+    sources: ['feldman-stdp', 'neuronal-dynamics-hebb'],
+  },
+  {
     id: 'neurotransmitter',
     group: 'chemicals',
     name: { en: 'Neurotransmitter', vi: 'Chất dẫn truyền thần kinh' },
@@ -470,6 +600,30 @@ export const TERMS: readonly GlossaryTerm[] = [
     },
     sources: [medlinePlus('Hormones', 'hormones.html')],
   },
+  {
+    id: 'glutamate',
+    group: 'chemicals',
+    name: { en: 'Glutamate', vi: 'Glutamate' },
+    forms: { en: ['glutamate'], vi: ['glutamate'] },
+    meaning: {
+      en: 'The most common neurotransmitter that excites neurons, which makes them more likely to fire. It also takes part in learning and memory.',
+      vi: 'Chất dẫn truyền thần kinh phổ biến nhất trong số các chất kích thích, tức là làm neuron dễ phát xung hơn. Glutamate còn tham gia vào việc học và ghi nhớ.',
+    },
+    explainedIn: ['neurotransmitters', 'ltp-ltd', 'hebbian-stdp'],
+    sources: [QBI_NEUROTRANSMITTERS, { title: 'Glutamate', publisher: 'Cleveland Clinic', url: 'https://my.clevelandclinic.org/health/articles/22839-glutamate' }],
+  },
+  {
+    id: 'gaba',
+    group: 'chemicals',
+    name: { en: 'GABA', vi: 'GABA' },
+    forms: { en: ['GABA'], vi: ['GABA'] },
+    meaning: {
+      en: 'The main neurotransmitter that holds neurons back, which makes them less likely to fire. Its effect is the opposite of that of glutamate.',
+      vi: 'Chất dẫn truyền thần kinh chính có tác dụng kìm neuron lại, khiến neuron khó phát xung hơn. Tác dụng này ngược với glutamate.',
+    },
+    explainedIn: ['neurotransmitters'],
+    sources: [QBI_NEUROTRANSMITTERS, { title: 'Gamma-aminobutyric acid (GABA)', publisher: 'Cleveland Clinic', url: 'https://my.clevelandclinic.org/health/articles/22857-gamma-aminobutyric-acid-gaba' }],
+  },
 
   // Research and illness. Illnesses are only named and described, without signs to look for or advice.
   {
@@ -507,6 +661,42 @@ export const TERMS: readonly GlossaryTerm[] = [
     },
     sources: [medlinePlus('Dementia', 'dementia.html')],
   },
+  {
+    id: 'stroke',
+    group: 'research',
+    name: { en: 'Stroke', vi: 'Đột quỵ' },
+    forms: { en: ['stroke', 'strokes'], vi: ['đột quỵ'] },
+    meaning: {
+      en: 'Sudden harm to part of the brain because a blood vessel is blocked or bursts. Without oxygen and nutrients, brain cells begin to die within minutes.',
+      vi: 'Một phần não bị tổn thương đột ngột vì mạch máu bị tắc hoặc vỡ. Thiếu oxy và chất dinh dưỡng, tế bào não bắt đầu chết chỉ sau vài phút.',
+    },
+    explainedIn: ['brain-disorders'],
+    sources: [NHLBI_STROKE, medlinePlus('Stroke', 'stroke.html')],
+  },
+  {
+    id: 'eeg',
+    group: 'research',
+    name: { en: 'EEG', vi: 'Điện não đồ' },
+    forms: { en: ['EEG'], vi: ['điện não đồ', 'EEG'] },
+    meaning: {
+      en: 'A recording of the electrical activity of the brain, made with small metal disks on the scalp. It shows very many neurons together, as wavy lines.',
+      vi: 'Bản ghi hoạt động điện của não, thu bằng những đĩa kim loại nhỏ đặt trên da đầu. Hoạt động gộp lại của rất nhiều neuron hiện ra thành những đường lượn sóng.',
+    },
+    explainedIn: ['history/berger-eeg'],
+    sources: [medlinePlus('Electroencephalogram', 'ency/article/003931.htm'), 'brainfacts-noninvasive-tools'],
+  },
+  {
+    id: 'fmri',
+    group: 'research',
+    name: { en: 'fMRI', vi: 'Cộng hưởng từ chức năng' },
+    forms: { en: ['fMRI', 'functional MRI'], vi: ['fMRI', 'cộng hưởng từ chức năng'] },
+    meaning: {
+      en: 'A way to follow brain activity from outside the head with an MRI scanner. It does not see neurons fire, only the changes in blood flow and oxygen that come with activity.',
+      vi: 'Cách theo dõi hoạt động của não từ bên ngoài đầu bằng máy cộng hưởng từ. Máy không thấy neuron phát xung, chỉ thấy lượng máu và oxy thay đổi theo hoạt động.',
+    },
+    explainedIn: ['facts/fmri-photo-of-thoughts', 'history/fmri-bold'],
+    sources: ['brainfacts-noninvasive-tools', { title: 'Functional MRI (fMRI) of the brain', publisher: 'RadiologyInfo.org', url: 'https://www.radiologyinfo.org/en/info/fmribrain' }],
+  },
 
   // Sleep.
   {
@@ -536,11 +726,12 @@ export const TERMS: readonly GlossaryTerm[] = [
 /**
  * Longer expressions that contain a form by chance, mean something else or are explained where they stand ("motor neuron"). They are never marked, not even in part:
  * "bán cầu não" is a half of the brain, not the pons. "Loạt xung điện" are the pulses of a machine, not of a neuron.
+ * "Một chất trắng" is something white seen under a microscope, and "chất xám quanh cống não" is one small area of the midbrain.
  */
 export const NOT_TERMS: Readonly<{ en: readonly string[]; vi: readonly string[] }> = {
-  en: ['your first impulse', 'visual cortex', 'premotor cortex', 'cerebral cortex', 'motor neuron', 'motor neurons', 'sensory neuron', 'sensory neurons'],
+  en: ['your first impulse', 'visual cortex', 'premotor cortex', 'cerebral cortex', 'motor neuron', 'motor neurons', 'sensory neuron', 'sensory neurons', 'stroke a cat'],
   vi: [
     'bán cầu não', 'yêu cầu não', 'nhu cầu não', 'điều hành não', 'vận hành não', 'nửa não giữa', 'bộ não giữa',
-    'vỏ não thị giác', 'vỏ não tiền vận động', 'neuron vận động', 'neuron cảm giác', 'loạt xung điện',
+    'vỏ não thị giác', 'vỏ não tiền vận động', 'neuron vận động', 'neuron cảm giác', 'loạt xung điện', 'một chất trắng', 'chất xám quanh cống não',
   ],
 };

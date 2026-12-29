@@ -29,7 +29,7 @@ A free, bilingual (English/Vietnamese) website that helps beginners explore the 
   A fifth mode goes back over the lessons, one chapter or all of them. Questions you miss come back sooner.
 - **History**: 24 moments in the study of the brain, from ancient Egypt to today, and what people got right or wrong.
 - **Facts & myths**: surprising facts and common misunderstandings, each with its sources.
-- **Resources**: 48 links for beginners, each with a short summary, filtered by topic, type and level. Its **brain dictionary** explains the 40 difficult words of the site.
+- **Resources**: 48 links for beginners, each with a short summary, filtered by topic, type and level. Its **brain dictionary** explains the 55 difficult words of the site.
 
 It works on phones and computers. There is no account, no tracking and no server:
 your progress stays in your own browser.

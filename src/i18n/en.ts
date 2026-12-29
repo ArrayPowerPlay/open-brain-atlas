@@ -157,7 +157,6 @@ export const en = {
   'glossary.none': 'No word here matches “{query}”.',
   'glossary.none.group': 'No word in this group matches “{query}”.',
   'glossary.none.hint': 'Try fewer letters. This page only has the difficult words that the site uses.',
-  'glossary.none.region': 'But you can see it on the 3D brain:',
   'glossary.lessons': 'Lessons:',
   'glossary.sources': 'Sources ({count})',
   'lessons.simplified': 'Simplified here',

@@ -12,7 +12,14 @@ import type { GlossaryTerm } from './schema.ts';
 import { TERMS } from './terms.ts';
 
 /** The lesson about these chemicals calls them "chemical messengers" in English. */
-const OTHER_WORDING: Readonly<Record<string, readonly LessonId[]>> = { neurotransmitter: ['neurotransmitters'] };
+const OTHER_WORDING: Readonly<Record<string, readonly LessonId[]>> = {
+  neurotransmitter: ['neurotransmitters'],
+  // It explains the brain waves that an EEG records, without the name of the method.
+  eeg: ['sleep'],
+};
+
+/** No lesson talks about these; they stand in the 3D brain, Facts and History only. A new word belongs here only if that is so. */
+const WITHOUT_LESSON = ['fmri', 'ventricles'];
 
 /** Counts how often each lesson uses a word, in its steps and article and in both languages. */
 async function countUses({ forms }: GlossaryTerm) {
@@ -30,8 +37,8 @@ describe('lessons in the dictionary', () => {
     const own = TERMS.filter(({ id }) => id in TERM_LESSONS);
     expect(Object.keys(TERM_LESSONS)).toHaveLength(own.length);
     for (const term of TERMS) {
-      expect(term.region === term.id, `${term.id} needs its own list, unless it is a region`).toBe(!(term.id in TERM_LESSONS));
-      expect(termLessons(term).length, term.id).toBeGreaterThan(0);
+      expect(term.region === term.id, `${term.id} needs its own list (or an empty one), unless it is a region`).toBe(!(term.id in TERM_LESSONS));
+      expect(termLessons(term).length === 0, term.id).toBe(WITHOUT_LESSON.includes(term.id));
       expect(termLessons(term).length, term.id).toBeLessThanOrEqual(3);
       expect(new Set(termLessons(term)).size, term.id).toBe(termLessons(term).length);
       if (term.region === term.id) expect(termLessons(term)).toEqual(lessonsAbout(term.region));
@@ -45,6 +52,7 @@ describe('lessons in the dictionary', () => {
     expect(lessons.filter((lesson) => usesIn(lesson) === 0 && !OTHER_WORDING[id]?.includes(lesson))).toEqual([]);
     // The lesson that explains the word stands first. Where none does, it is the one that uses it most.
     const [first] = lessons;
-    if (!term.explainedIn?.includes(first!)) expect(usesIn(first!)).toBe(Math.max(...counts.map(({ uses }) => uses)));
+    if (!first) return expect(counts.filter(({ uses }) => uses > 0)).toEqual([]);
+    if (!term.explainedIn?.includes(first)) expect(usesIn(first)).toBe(Math.max(...counts.map(({ uses }) => uses)));
   });
 });

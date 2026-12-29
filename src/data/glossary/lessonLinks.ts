@@ -15,6 +15,8 @@ export const TERM_LESSONS: Readonly<Record<string, readonly LessonId[]>> = {
   'primary-visual-cortex': ['vision'],
   brainstem: ['brain-map', 'sleep', 'hand-movement'],
   'spinal-cord': ['reflex-arc', 'touch-pain', 'hand-movement'],
+  'white-matter': ['brain-map'],
+  'grey-matter': ['brain-lifespan'],
 
   neuron: ['neuron-anatomy', 'neuron-types', 'network-firing'],
   axon: ['neuron-anatomy', 'myelin', 'glia'],
@@ -22,6 +24,12 @@ export const TERM_LESSONS: Readonly<Record<string, readonly LessonId[]>> = {
   myelin: ['myelin', 'glia', 'neuron-anatomy'],
   'action-potential': ['action-potential', 'excitation-inhibition', 'network-firing'],
   synapse: ['synapse', 'ltp-ltd', 'hebbian-stdp'],
+  glia: ['glia', 'neuron-anatomy'],
+  astrocyte: ['glia', 'synapse'],
+  ion: ['action-potential', 'synapse'],
+  ltp: ['ltp-ltd'],
+  ltd: ['ltp-ltd'],
+  stdp: ['hebbian-stdp'],
 
   neurotransmitter: ['synapse', 'neurotransmitters', 'neuron-anatomy'],
   acetylcholine: ['neurotransmitters', 'hand-movement', 'sleep'],
@@ -30,10 +38,16 @@ export const TERM_LESSONS: Readonly<Record<string, readonly LessonId[]>> = {
   dopamine: ['dopamine-prediction-error', 'neurotransmitters', 'brain-disorders'],
   calcium: ['synapse', 'ltp-ltd', 'hebbian-stdp'],
   hormone: ['fear-response'],
+  glutamate: ['neurotransmitters', 'ltp-ltd', 'glia'],
+  gaba: ['neurotransmitters', 'excitation-inhibition'],
 
   electrode: ['ltp-ltd', 'hearing-speech', 'excitation-inhibition'],
   epilepsy: ['brain-map', 'network-firing', 'hearing-speech'],
   dementia: ['brain-disorders'],
+  stroke: ['brain-disorders'],
+  eeg: ['sleep'],
+  // No lesson talks about it.
+  fmri: [],
   'brain-waves': ['sleep'],
   'rem-sleep': ['sleep'],
 };

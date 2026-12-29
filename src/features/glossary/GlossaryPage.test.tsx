@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GLOSSARY_GROUPS, TERMS } from '../../data/glossary/index.ts';
 import { LESSON_TITLES } from '../../data/lessons/titles.ts';
 import { resolveSource } from '../../data/sources.ts';
+import { REGIONS } from '../../data/regions/index.ts';
 import { LANGUAGE_STORAGE_KEY } from '../../i18n/index.ts';
 import GlossaryPage from './GlossaryPage.tsx';
 
@@ -78,11 +79,12 @@ describe('GlossaryPage', () => {
     expect(screen.getByText('No word here matches “xyz”.')).toBeInTheDocument();
   });
 
-  it('leads to the 3D brain for a region that is not in the list', async () => {
+  it('leads to the 3D brain from every region, which all have an entry', async () => {
     render(<GlossaryPage />);
+    expect(REGIONS.filter(({ id }) => !TERMS.some((term) => term.id === id && term.region === id))).toEqual([]);
     await userEvent.type(search(), 'the chai');
-    expect(entries()).toHaveLength(0);
-    expect(screen.getByRole('link', { name: /corpus callosum/i })).toHaveAttribute('href', '#/region/corpus-callosum');
+    expect(entries()).toHaveLength(1);
+    expect(within(entry('Corpus callosum')).getByRole('link', { name: /3D brain/ })).toHaveAttribute('href', '#/region/corpus-callosum');
   });
 
   it('shows one group, together with the search', async () => {

@@ -908,3 +908,45 @@ Có tra thêm hướng dẫn đột quỵ của Bộ Y tế và tám bài tạp 
 **Chưa đủ hai nguồn, tạm giữ:** tăng cường dài hạn (LTP), suy giảm dài hạn (LTD), gai nhánh, nhân trám dưới, não tướng học (không thấy ở nguồn nào đã đọc); sóng não, neuron gương, chất xám quanh cống não, nhân trên giao thoa thị giác, mù mặt, vỏ não hồi đai (mỗi từ một nguồn).
 
 Tên tiếng Anh "mesencephalon" và "medulla oblongata" lấy từ UTHealth phần 2 chương 1, đã có ở mục trên.
+
+## Nguồn của 15 từ thêm vào Từ điển não (2026-12-29)
+
+Mở lại từng trang trong ngày và đọc các đoạn quanh từ cần giải thích, không đọc trọn, trừ khi ghi khác. Hai nguồn đã đọc lần trước (xem ở trên) và không mở lại toàn văn được hôm nay: Feldman 2012 cho STDP (chỉ mở lại được tóm tắt), Allen & Lyons 2018 cho tế bào thần kinh đệm.
+
+| Nguồn | URL | Phần đã đọc | Dùng cho từ |
+|---|---|---|---|
+| MedlinePlus, chất trắng | <https://medlineplus.gov/ency/article/002344.htm> | Trọn trang | Chất xám, chất trắng |
+| UTHealth phần 2 chương 1 | <https://nba.uth.tmc.edu/neuroscience/m/s2/chapter01.html> | Các đoạn nói về chất xám, chất trắng, não thất | Chất xám, chất trắng, não thất |
+| QBI, thể chai | <https://qbi.uq.edu.au/brain/brain-anatomy/corpus-callosum> | Các đoạn nói về thể chai | Thể chai |
+| BrainFacts, các mốc chính của não | <https://www.brainfacts.org/brain-anatomy-and-function/anatomy/2022/major-brain-landmarks-110822> | Đoạn về thể chai | Thể chai |
+| Khasawneh 2018 | <https://pmc.ncbi.nlm.nih.gov/articles/PMC6057699/> | Các đoạn nói về não thất (qua Europe PMC) | Não thất |
+| BrainFacts, neuron và tế bào thần kinh đệm | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/neurons-and-glia-113022> | Các đoạn về tế bào thần kinh đệm | Tế bào thần kinh đệm, tế bào hình sao |
+| QBI, các loại tế bào thần kinh đệm | <https://qbi.uq.edu.au/brain-basics/brain/brain-physiology/types-glia> | Các đoạn về từng loại | Tế bào hình sao |
+| BrainFacts, điện thế hoạt động | <https://www.brainfacts.org/brain-anatomy-and-function/cells-and-circuits/2022/ion-channels-and-action-potentials-111422> | Các đoạn nói về ion | Ion |
+| BrainFacts, cất giữ ký ức trong synapse | <https://www.brainfacts.org/thinking-sensing-and-behaving/learning-and-memory/2018/storing-memories-in-your-synapses-101118> | Các đoạn về LTP và LTD | LTP, LTD |
+| QBI, tính mềm dẻo dài hạn | <https://qbi.uq.edu.au/brain-basics/brain/brain-physiology/long-term-synaptic-plasticity> | Các đoạn về LTP và LTD | LTP, LTD |
+| Neuronal Dynamics chương 19.1 | <https://neuronaldynamics.epfl.ch/online/Ch19.S1.html> | Các đoạn về thứ tự phát xung | STDP |
+| UTHealth phần 1 chương 2 | <https://nba.uth.tmc.edu/neuroscience/m/s1/chapter02.html> | Các đoạn nói về natri và kali | Ion |
+| QBI, chất dẫn truyền thần kinh | <https://qbi.uq.edu.au/brain/brain-functions/what-are-neurotransmitters> | Các đoạn về glutamate và GABA | Glutamate, GABA |
+| Cleveland Clinic, glutamate | <https://my.clevelandclinic.org/health/articles/22839-glutamate> | Các đoạn nói về tác dụng | Glutamate |
+| Cleveland Clinic, GABA | <https://my.clevelandclinic.org/health/articles/22857-gamma-aminobutyric-acid-gaba> | Các đoạn nói về tác dụng | GABA |
+| NHLBI, đột quỵ | <https://www.nhlbi.nih.gov/health/stroke> | Phần đột quỵ là gì | Đột quỵ |
+| MedlinePlus, đột quỵ | <https://medlineplus.gov/stroke.html> | Phần tóm tắt | Đột quỵ |
+| MedlinePlus, điện não đồ | <https://medlineplus.gov/ency/article/003931.htm> | Các đoạn về cách đo | Điện não đồ |
+| BrainFacts, công cụ nghiên cứu trên người | <https://www.brainfacts.org/in-the-lab/tools-and-techniques/2023/tools-used-for-human-research-030923> | Các đoạn về EEG và fMRI | Điện não đồ, fMRI |
+| RadiologyInfo, fMRI não | <https://www.radiologyinfo.org/en/info/fmribrain> | Phần fMRI là gì | fMRI |
+
+**Tên tiếng Việt** (mã nguồn như bảng ngày 26/12). **Chưa có người trong ngành y xem lại.**
+
+| Tên trên web | Nguồn có tên này |
+|---|---|
+| chất trắng, não thất, thể chai | TAH, GPD |
+| chất xám | TAH, MPH |
+| tế bào hình sao | TAH |
+| glutamate | YK, TTT |
+| GABA | YK, [Vinmec](https://www.vinmec.com/vie/bai-viet/8-cach-lam-tang-gaba-trong-nao-bo-vi) |
+| ion | YK |
+| đột quỵ | MSD, TAH ("tai biến mạch máu não" mới thấy ở TAH nên không ghi "Còn gọi là") |
+| điện não đồ | [MSD](https://www.msdmanuals.com/vi/professional/rối-loạn-thần-kinh/các-xét-nghiệm-và-thủ-thuật-thần-kinh/điện-não-đồ), [Hello Bacsi](https://hellobacsi.com/suc-khoe/xet-nghiem-y-khoa/dien-nao-do/) |
+| cộng hưởng từ chức năng | [Bangkok Hospital](https://www.bangkokhospital.com/vn/bangkok-bone-brain/content/electroencephalography-functional-magnetic-resonance-imaging); [Vinmec](https://www.vinmec.com/vie/chu-de/fmri) chỉ viết "thông tin chức năng (fMRI)" |
+| tăng cường dài hạn, suy giảm dài hạn | vẫn chưa tìm thấy nguồn tiếng Việt nào, giữ tên đang dùng |

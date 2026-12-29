@@ -555,3 +555,18 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Trong SVG dùng bộ lọc SVG**, không dùng `blur()` hay `drop-shadow()` của CSS, vì nhân của Safari bỏ qua chúng.
 - **Khung 3D lấp chỗ chứa bằng `position: absolute; inset: 0`**, không dùng `height: 100%`, vì Safari tính chiều cao trước khi giới hạn và nút bị che. Phần tử chứa nó phải có `position`.
 - **GitHub Actions vẫn chỉ chạy Chromium.** Hai trong bốn lỗi của WebKit không hiện ra ở Chromium, nên trước khi đổi khung hình bài học nên chạy `other-browsers.spec.ts` bằng WebKit trên máy.
+
+## Thêm câu hỏi ôn bài (2026-12-29)
+
+- **63 câu thay vì 20, mỗi bài 2–3 câu.** 20 câu cũ giữ nguyên id nên tiến độ đã lưu còn nguyên. Câu mới chỉ hỏi điều các bước của bài đã nói, nên không cần nguồn mới.
+- **Cuối chương vẫn hỏi 5 câu**, rút từ 12–18 câu của chương, mỗi câu một bài nếu được, xếp theo thứ tự bài. Lượt sau hỏi lại câu đã sai trước, rồi tới câu chưa gặp. Kết quả đã lưu của người xem giữ nguyên.
+- **"Ôn bài học" dùng cả 63 câu, một lượt 10 câu**, kể cả khi chỉ ôn một chương (trước là 5). Thay cho quyết định "dùng lại 20 câu" ngày 26/12.
+- **Độ dài không được lộ đáp án:** test giữ cho đáp án đúng là câu dài nhất hoặc ngắn nhất ở không quá 40% số câu.
+
+## Thêm 15 từ vào Từ điển não (2026-12-29)
+
+- **Từ điển có 55 từ.** Thêm: não thất, thể chai, chất trắng, chất xám, tế bào thần kinh đệm, tế bào hình sao, ion, LTP, LTD, STDP, glutamate, GABA, đột quỵ, điện não đồ, cộng hưởng từ chức năng. Thay cho quyết định "không thêm GABA, glutamate, tế bào đệm, chất xám" ngày 26/12: từ điển nay là một trang riêng để tra, nên có ích cả khi bài đã giải thích tại chỗ.
+- **Chỗ nào bài đã giải thích ngay thì không gạch chân** (`explainedIn`). Nhờ vậy không trang nào vượt 9 từ.
+- **Cả 20 vùng não nay đều có trong từ điển**, có test giữ, nên bỏ phần "gõ tên vùng không có trong từ điển thì chỉ sang não 3D".
+- **Não thất và fMRI không có bài học liên quan**, vì không bài nào nói tới. Test có danh sách riêng cho hai từ này.
+- **Tên trong từ điển không có ngoặc**, vì bản tiếng Việt đã ghi tên tiếng Anh trong ngoặc ngay sau.

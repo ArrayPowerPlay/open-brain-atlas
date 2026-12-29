@@ -8,7 +8,7 @@ import { chapters, lessonScenes, openChapters } from '../chapters.ts';
 import { allChapterQuestions, chapterQuestionsById, hasChapterCheck, questionsForChapter } from './index.ts';
 
 describe('chapter quiz question data', () => {
-  it('provides 5 questions for every enabled open chapter', () => {
+  it('asks 2 or 3 questions about every lesson, in teaching order', () => {
     expect(hasChapterCheck('brain-cells')).toBe(true);
     expect(hasChapterCheck('connections-learning')).toBe(true);
     expect(hasChapterCheck('sensing-moving')).toBe(true);
@@ -16,8 +16,14 @@ describe('chapter quiz question data', () => {
     expect(hasChapterCheck('no-such-chapter')).toBe(false);
 
     for (const chapter of openChapters) {
-      if (!hasChapterCheck(chapter.id)) continue;
-      expect(questionsForChapter(chapter.id)).toHaveLength(5);
+      const asked = questionsForChapter(chapter.id).map(({ sceneId }) => sceneId);
+      for (const { id } of chapter.scenes) {
+        const count = asked.filter((sceneId) => sceneId === id).length;
+        expect(count, id).toBeGreaterThanOrEqual(2);
+        expect(count, id).toBeLessThanOrEqual(3);
+      }
+      const places = asked.map((sceneId) => chapter.scenes.findIndex(({ id }) => id === sceneId));
+      expect(places).toEqual([...places].sort((a, b) => a - b));
     }
   });
 
@@ -71,6 +77,19 @@ describe('chapter quiz question data', () => {
         expect(option.text.vi.trim().length, `${question.id}/${option.id} vi`).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('leads every question to the step of the lesson that answers it', () => {
+    expect(allChapterQuestions.filter(({ phaseId }) => phaseId === undefined).map(({ id }) => id)).toEqual([]);
+  });
+
+  it('keeps the ids that visitors have saved progress for', () => {
+    expect(allChapterQuestions.map(({ id }) => id)).toEqual(expect.arrayContaining([
+      'bc-signal-direction', 'bc-below-threshold', 'bc-na-k-order', 'bc-slow-k-close', 'bc-myelin-race',
+      'cl-synapse-calcium', 'cl-ei-balance', 'cl-ltp-ltd', 'cl-stdp-order', 'cl-dopamine-expected',
+      'sm-reflex-timing', 'sm-pain-two-waves', 'sm-vision-chiasm', 'sm-hearing-both-sides', 'sm-cerebellum-correction',
+      'eb-old-memories', 'eb-two-fear-paths', 'eb-weigh-choice', 'eb-deep-sleep-waves', 'eb-synapse-trimming',
+    ]));
   });
 
   it('does not always place the right answer in the same position or make it longest', () => {

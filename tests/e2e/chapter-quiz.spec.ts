@@ -11,8 +11,9 @@ import { brainCellsQuestions } from '../../src/data/lessons/questions/brain-cell
 import { everydayBrainQuestions } from '../../src/data/lessons/questions/everyday-brain.ts';
 import { sensingMovingQuestions } from '../../src/data/lessons/questions/sensing-moving.ts';
 import type { ChapterQuestion } from '../../src/data/lessons/questions/schema.ts';
+import { CHECK_LENGTH } from '../../src/features/lessons/check/engine.ts';
 import { PATHWAY_KEY } from '../../src/features/lessons/pathway/pathwayState.ts';
-import { nextButton, result, waitForStillPage } from './support/quiz.ts';
+import { fixQuizDraws, nextButton, result, waitForStillPage } from './support/quiz.ts';
 
 /** Finds the button whose text matches the given option text in English or Vietnamese. */
 async function answerCurrentQuestion(
@@ -87,15 +88,57 @@ test('enters from overview, answers right and wrong, finishes, persists on reloa
   await page.getByRole('link', { name: 'Back to lessons' }).click();
   await page.reload();
   await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check again · 3/5');
-  await expect(page.getByRole('complementary', { name: 'Worth another look' })).toContainText(
-    'You missed 2 chapter questions',
-  );
+  // The questions of one attempt are about different lessons, so each missed one brings its own.
+  const suggestions = page.getByRole('complementary', { name: 'Worth another look' });
+  await expect(suggestions.getByText('You missed 1 chapter question')).toHaveCount(2);
+  expect(missedSceneIds.size).toBe(2);
+  for (const id of missedSceneIds) await expect(suggestions.locator(`a[href="#/lessons/${id}"]`)).toBeVisible();
 
   // Resetting pathway progress clears chapter check results as well.
   await page.getByRole('button', { name: 'Delete lesson progress' }).click();
   await page.getByRole('button', { name: 'Delete progress' }).click();
   await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check what you remember');
   await expect(page.getByRole('complementary', { name: 'Worth another look' })).toHaveCount(0);
+});
+
+test('another attempt asks the missed questions again, with new ones for those answered right', async ({ page }) => {
+  await page.goto('./#/lessons/check/brain-cells');
+  /** Plays an attempt to its end, answers as many wrong as asked, and returns the questions in order. */
+  const play = async (wrong: number) => {
+    const asked: string[] = [];
+    for (let i = 0; i < CHECK_LENGTH; i += 1) {
+      asked.push((await answerCurrentQuestion(page, i >= wrong)).id);
+      await page.getByRole('button', { name: i === CHECK_LENGTH - 1 ? 'See how you did' : 'Next question' }).click();
+    }
+    return asked;
+  };
+  const first = await play(2);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  const second = await play(1);
+  expect(second).toEqual(expect.arrayContaining(first.slice(0, 2)));
+  expect(second.filter((id) => first.slice(2).includes(id))).toEqual([]);
+
+  // Days later, the question that was still missed comes back.
+  await page.goto('./#/lessons');
+  await page.reload();
+  await page.locator('a[data-check="brain-cells"]').click();
+  expect(await play(0)).toContain(second[0]);
+  await expect(page.locator('section').first()).toContainText('5/5');
+});
+
+test('results saved when a chapter had only five questions are still shown', async ({ page }) => {
+  // Exactly the text that the earlier version wrote.
+  const saved = '{"version":2,"watched":["neuron-anatomy"],"last":null,"onboarding":{"status":"skipped"},"checks":{"brain-cells":{"score":3,"total":5,"missedQuestionIds":["bc-below-threshold","bc-na-k-order"],"missedSceneIds":["action-potential","action-potential"]}}}';
+  await page.addInitScript(([key, text]) => localStorage.setItem(key!, text!), [PATHWAY_KEY, saved]);
+  await page.goto('./#/lessons');
+  await expect(page.locator('a[data-check="brain-cells"]')).toContainText('Check again · 3/5');
+  await page.locator('a[data-check="brain-cells"]').click();
+  const asked: string[] = [];
+  for (let i = 0; i < CHECK_LENGTH; i += 1) {
+    asked.push((await answerCurrentQuestion(page, true)).id);
+    await page.getByRole('button', { name: i === CHECK_LENGTH - 1 ? 'See how you did' : 'Next question' }).click();
+  }
+  expect(asked).toEqual(expect.arrayContaining(['bc-below-threshold', 'bc-na-k-order']));
 });
 
 test('review link from feedback opens the matching lesson scene', async ({ page }) => {
@@ -135,7 +178,7 @@ for (const { id, number, questions } of [
     const status = page.locator('[role="status"]');
     const asked = new Set<string>();
 
-    for (let i = 0; i < questions.length; i += 1) {
+    for (let i = 0; i < CHECK_LENGTH; i += 1) {
       const question = await answerCurrentQuestion(page, true, 'en', questions);
       asked.add(question.id);
       await expect(status).toContainText('That’s right');
@@ -150,9 +193,9 @@ for (const { id, number, questions } of [
       await expect(status).toContainText(question.explanation.vi);
       await page.getByRole('button', { name: 'Chuyển sang tiếng Anh' }).click();
 
-      await page.getByRole('button', { name: i === questions.length - 1 ? 'See how you did' : 'Next question' }).click();
+      await page.getByRole('button', { name: i === CHECK_LENGTH - 1 ? 'See how you did' : 'Next question' }).click();
     }
-    expect(asked.size).toBe(questions.length);
+    expect(asked.size).toBe(CHECK_LENGTH);
     await expect(page.locator('section').first()).toContainText('5/5');
   });
 }
@@ -211,13 +254,14 @@ for (const locale of ['en-US', 'vi-VN']) {
 
       test('bring the verdict and the way on into view, and each question starts at the top', async ({ page, isMobile }) => {
         test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await fixQuizDraws(page);
         test.setTimeout(90_000);
         for (const { id } of chapters) {
           await page.goto(`./#/lessons/check/${id}`);
           await expect(page.locator('main ol button').first()).toBeVisible();
           for (let number = 1; number <= 5; number += 1) {
-            // Wrong answers count as well: any of the four places is fine.
-            await page.keyboard.press(String((number % 4) + 1));
+            // Wrong answers count as well: any place is fine, and every question has at least three.
+            await page.keyboard.press(String((number % 3) + 1));
             await expectVerdictInView(page, `${id}, question ${number}`);
             await expect(wayOn(page)).toBeFocused();
             await page.keyboard.press('Enter');
@@ -230,6 +274,7 @@ for (const locale of ['en-US', 'vi-VN']) {
 
       test('do so as well when they come before the new question is drawn', async ({ page, isMobile }) => {
         test.skip(!isMobile, 'The size is set here, so one project is enough');
+        await fixQuizDraws(page);
         await page.goto('./#/lessons/check/everyday-brain');
         await expect(page.locator('main ol button').first()).toBeVisible();
         await page.keyboard.press('1');

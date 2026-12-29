@@ -1,11 +1,12 @@
 /**
  * Unit tests for the pure chapter-check session engine:
  * stable shuffling per attempt, answering, advancing, scoring, missed scene deduplication,
- * and building persisted pathway check results.
+ * building persisted pathway check results, and choosing the few questions of one attempt from all of a chapter.
  */
 import { describe, expect, it } from 'vitest';
-import type { ChapterQuestion } from '../../../data/lessons/questions/schema.ts';
-import { answerCheck, buildCheckResult, checkScore, createCheckSession, missedScenes, nextCheck } from './engine.ts';
+import { chapterQuestionsById, type ChapterQuestion } from '../../../data/lessons/questions/index.ts';
+import { seeded } from '../../quiz/engine/testing.ts';
+import { answerCheck, buildCheckResult, CHECK_LENGTH, checkScore, createCheckSession, drawCheckQuestions, missedScenes, nextCheck } from './engine.ts';
 
 const SAMPLE_QUESTIONS: readonly ChapterQuestion[] = [
   {
@@ -100,5 +101,48 @@ describe('chapter check session engine', () => {
   it('ignores nextCheck before answering the current question', () => {
     const session = createCheckSession(SAMPLE_QUESTIONS, () => 0);
     expect(nextCheck(session)).toBe(session);
+  });
+});
+
+describe('questions of one attempt', () => {
+  const chapters = Object.entries(chapterQuestionsById);
+  const idsOf = (questions: readonly ChapterQuestion[]) => questions.map(({ id }) => id);
+
+  it.each(chapters)('are five about five different lessons, in teaching order: %s', (_chapter, pool) => {
+    for (let seed = 1; seed <= 30; seed += 1) {
+      const drawn = drawCheckQuestions(pool, {}, seeded(seed));
+      expect(drawn).toHaveLength(CHECK_LENGTH);
+      expect(new Set(drawn.map(({ sceneId }) => sceneId)).size).toBe(CHECK_LENGTH);
+      expect(drawn).toEqual(pool.filter((question) => drawn.includes(question)));
+    }
+  });
+
+  it.each(chapters)('reach every question sooner or later: %s', (_chapter, pool) => {
+    const random = seeded(2);
+    const seen = new Set(Array.from({ length: 60 }, () => idsOf(drawCheckQuestions(pool, {}, random))).flat());
+    expect(seen.size).toBe(pool.length);
+  });
+
+  it.each(chapters)('ask the missed ones again and leave out those answered right: %s', (_chapter, pool) => {
+    for (let seed = 1; seed <= 30; seed += 1) {
+      const random = seeded(seed);
+      const before = idsOf(drawCheckQuestions(pool, {}, random));
+      const [missed, right] = [before.slice(0, 2), before.slice(2)];
+      const again = idsOf(drawCheckQuestions(pool, { missed, right }, random));
+      expect(again).toHaveLength(CHECK_LENGTH);
+      expect(again).toEqual(expect.arrayContaining(missed));
+      expect(again.filter((id) => right.includes(id))).toEqual([]);
+    }
+  });
+
+  it('ask every missed one again, also when several are about the same lesson, as in results saved earlier', () => {
+    const missed = ['bc-below-threshold', 'bc-na-k-order', 'bc-slow-k-close', 'a-question-that-is-gone'];
+    const again = idsOf(drawCheckQuestions(chapterQuestionsById['brain-cells']!, { missed }, seeded(4)));
+    expect(again).toHaveLength(CHECK_LENGTH);
+    expect(again).toEqual(expect.arrayContaining(missed.slice(0, 3)));
+  });
+
+  it('are all there are when a chapter has only a few', () => {
+    expect(idsOf(drawCheckQuestions(SAMPLE_QUESTIONS, {}, seeded(1)))).toEqual(['q1', 'q2', 'q3']);
   });
 });

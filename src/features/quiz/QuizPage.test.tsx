@@ -5,7 +5,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { lessonScenes } from '../../data/lessons/index.ts';
+import { lessonScenes, type ChapterId } from '../../data/lessons/index.ts';
 import { allChapterQuestions, questionsForChapter } from '../../data/lessons/questions/index.ts';
 import { functionQuestions } from '../../data/quiz/index.ts';
 import { displayName, getRegion, isRegionId, LAYERS, REGIONS, type RegionId } from '../../data/regions/index.ts';
@@ -139,7 +139,7 @@ describe('list of modes', () => {
     expect(links[0]).toHaveTextContent('20 regions');
     expect(links[2]).toHaveTextContent('20 regions');
     expect(links[3]).toHaveTextContent('100 questions');
-    expect(links[4]).toHaveTextContent('20 questions');
+    expect(links[4]).toHaveTextContent(`${allChapterQuestions.length} questions`);
     expect(screen.queryByRole('button', { name: 'Delete my progress' })).not.toBeInTheDocument();
   });
 
@@ -532,6 +532,9 @@ describe('name the region', () => {
 describe('review the lessons', () => {
   const chapter = () => screen.getByRole('combobox', { name: 'Chapter to review' });
 
+  /** Returns how many questions there are about a chapter. */
+  const sizeOf = (chapterId: ChapterId) => questionsForChapter(chapterId).length;
+
   /** Returns the question about a lesson on screen. */
   function currentLessonQuestion() {
     const text = screen.getByRole('heading', { level: 2 }).textContent;
@@ -566,7 +569,7 @@ describe('review the lessons', () => {
     const view = open('#/quiz/lessons');
     await userEvent.selectOptions(chapter(), 'Chapter 3: Sensing and moving');
     expect(chapter()).toHaveFocus();
-    expect(screen.getByText(/Question 1 of 5/)).toBeInTheDocument();
+    expect(screen.getByText(/Question 1 of 10/)).toBeInTheDocument();
     const missed = await answerLesson(false);
     expect(missed.chapterId).toBe('sensing-moving');
 
@@ -576,24 +579,24 @@ describe('review the lessons', () => {
     open('#/quiz/lessons');
     expect(chapter()).toHaveValue('sensing-moving');
     const asked = [];
-    for (let turn = 0; turn < 5; turn += 1) {
+    for (let turn = 0; turn < 10; turn += 1) {
       asked.push((await answerLesson(true)).id);
       await userEvent.click(nextButton());
     }
     expect(asked[0]).not.toBe(missed.id);
     expect(new Set(asked.slice(0, 4)).size).toBe(4);
     expect(asked).toContain(missed.id);
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('5 of 5 right');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('10 of 10 right');
 
     // Choosing for the next round leaves the result on screen until the visitor goes on.
     await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('5 of 5 right');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('10 of 10 right');
     await userEvent.click(screen.getByRole('button', { name: 'Play another round' }));
     const first = await answerLesson(false);
     expect(first.chapterId).toBe('brain-cells');
-    for (let turn = 1; turn < 6; turn += 1) {
+    for (let turn = 1; turn < 11; turn += 1) {
       await userEvent.click(nextButton());
-      if (turn < 5) await answerLesson(true);
+      if (turn < 10) await answerLesson(true);
     }
     const review = within(screen.getByRole('list')).getAllByRole('link');
     expect(review.map((link) => link.getAttribute('href'))).toEqual([`#/lessons/${first.sceneId}`]);
@@ -603,15 +606,15 @@ describe('review the lessons', () => {
     open('#/quiz/lessons');
     await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
     await answerLesson(true);
-    expect(screen.getByText('1/5 learned')).toBeInTheDocument();
+    expect(screen.getByText(`1/${sizeOf('brain-cells')} learned`)).toBeInTheDocument();
     await userEvent.selectOptions(chapter(), 'Chapter 4: The brain in daily life');
-    expect(screen.getByText('0/5 learned')).toBeInTheDocument();
+    expect(screen.getByText(`0/${sizeOf('everyday-brain')} learned`)).toBeInTheDocument();
     expect(currentLessonQuestion().chapterId).toBe('everyday-brain');
     await answerLesson(true);
     await userEvent.selectOptions(chapter(), 'All chapters');
-    expect(screen.getByText('2/20 learned')).toBeInTheDocument();
+    expect(screen.getByText(`2/${allChapterQuestions.length} learned`)).toBeInTheDocument();
     await userEvent.selectOptions(chapter(), 'Chapter 1: Brain cells');
-    expect(screen.getByText('1/5 learned')).toBeInTheDocument();
+    expect(screen.getByText(`1/${sizeOf('brain-cells')} learned`)).toBeInTheDocument();
     // The questions at the end of a chapter keep their own results.
     expect(localStorage.getItem(PATHWAY_KEY)).toBeNull();
   });

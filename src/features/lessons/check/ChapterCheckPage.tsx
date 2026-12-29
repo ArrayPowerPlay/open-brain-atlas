@@ -1,5 +1,6 @@
 /**
  * Dedicated page for a chapter-end quiz (`#/lessons/check/<chapterId>`).
+ * Each attempt asks a few of the chapter's questions, always with the ones missed last time.
  * Reuses Quiz's ChoiceList, ResultMark, and RoundMarks while matching the glowing lessons aesthetic.
  * Results are saved directly into the personal pathway store on completion.
  */
@@ -23,7 +24,7 @@ import { ResultMark } from '../../quiz/round/ResultMark.tsx';
 import { RoundMarks } from '../../quiz/round/RoundMarks.tsx';
 import { scrollToVerdict } from '../../quiz/round/scrollToVerdict.ts';
 import { ChapterArt } from '../overview/ChapterArt.tsx';
-import { saveChapterCheckResult } from '../pathway/pathwayState.ts';
+import { readPathway, saveChapterCheckResult } from '../pathway/pathwayState.ts';
 import { sceneHref } from '../sceneHref.ts';
 import { prepareSceneJump } from '../sceneJump.ts';
 import {
@@ -31,6 +32,7 @@ import {
   buildCheckResult,
   checkScore,
   createCheckSession,
+  drawCheckQuestions,
   missedScenes,
   nextCheck,
   type CheckSession,
@@ -40,6 +42,7 @@ import styles from './ChapterCheckPage.module.css';
 interface ChapterCheckPageProps {
   chapter: Chapter<ChapterId>;
   chapterNumber: number;
+  /** All questions of the chapter. Each attempt asks a few of them. */
   questions: readonly ChapterQuestion[];
 }
 
@@ -55,7 +58,9 @@ function summaryMessageKey(score: number, total: number) {
 /** Renders the chapter-end check flow: one question at a time, immediate feedback, then an encouraging summary. */
 export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterCheckPageProps) {
   const { t, pick } = useI18n();
-  const [session, setSession] = useVisitState<CheckSession>('check', () => createCheckSession(questions));
+  const [session, setSession] = useVisitState<CheckSession>('check', () =>
+    createCheckSession(drawCheckQuestions(questions, { missed: readPathway().checks[chapter.id]?.missedQuestionIds })),
+  );
   const headingRef = useRef<HTMLHeadingElement>(null);
   const promptRef = useRef<HTMLHeadingElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
@@ -107,8 +112,9 @@ export function ChapterCheckPage({ chapter, chapterNumber, questions }: ChapterC
 
   const onRetry = useCallback(() => {
     savedForSessionRef.current = false;
-    setSession(createCheckSession(questions));
-  }, [questions, setSession]);
+    const idsOf = (correct: boolean) => session.results.filter((entry) => entry.correct === correct).map(({ questionId }) => questionId);
+    setSession(createCheckSession(drawCheckQuestions(questions, { missed: idsOf(false), right: idsOf(true) })));
+  }, [questions, session.results, setSession]);
 
   // Shows the next question or the summary from its beginning. An answer ends this: it can come before the next frame, and the
   // second reset of `scrollToTop` would then cancel the scroll to the verdict.

@@ -4,7 +4,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { lessonScenes, phaseRange, type LessonScene } from '../../src/data/lessons/index.ts';
-import { allChapterQuestions, type ChapterQuestion } from '../../src/data/lessons/questions/index.ts';
+import { allChapterQuestions, questionsForChapter, type ChapterQuestion } from '../../src/data/lessons/questions/index.ts';
 import { ROUND_LENGTH } from '../../src/features/quiz/engine/round.ts';
 import { fixQuizDraws, nextButton, option, prompt, result, verdict, waitForStillPage } from './support/quiz.ts';
 
@@ -69,39 +69,40 @@ test('a wrong answer is explained and leads to the step of its lesson, and back'
 });
 
 test('a chapter is remembered with its progress after a reload, and other chapters keep theirs', async ({ page }) => {
+  const sensing = questionsForChapter('sensing-moving').length;
   await page.goto('./#/quiz/lessons');
   await expect(page.getByText(/Question 1 of 10/)).toBeVisible();
   await chapterChoice(page).selectOption('sensing-moving');
-  await expect(page.getByText(/Question 1 of 5/)).toBeVisible();
+  await expect(page.getByText(/Question 1 of 10/)).toBeVisible();
   const missed = await answerLesson(page, false);
   expect(missed.chapterId).toBe('sensing-moving');
   await nextButton(page).click();
   const second = await answerLesson(page, true);
-  await expect(page.getByText('1/5 learned')).toBeVisible();
+  await expect(page.getByText(`1/${sensing} learned`)).toBeVisible();
 
   await page.reload();
   await expect(chapterChoice(page)).toHaveValue('sensing-moving');
-  await expect(page.getByText('1/5 learned')).toBeVisible();
+  await expect(page.getByText(`1/${sensing} learned`)).toBeVisible();
   expect(await lessonQuestion(page)).toBe(second);
 
   await chapterChoice(page).selectOption('brain-cells');
-  await expect(page.getByText('0/5 learned')).toBeVisible();
+  await expect(page.getByText(`0/${questionsForChapter('brain-cells').length} learned`)).toBeVisible();
   const asked: string[] = [];
-  for (let turn = 0; turn < 5; turn += 1) {
+  for (let turn = 0; turn < ROUND_LENGTH; turn += 1) {
     const { id, chapterId } = await answerLesson(page, true);
     expect(chapterId).toBe('brain-cells');
     asked.push(id);
     await nextButton(page).click();
   }
-  expect(new Set(asked).size).toBe(5);
-  await expect(prompt(page)).toContainText('5 of 5 right');
+  expect(new Set(asked).size).toBe(ROUND_LENGTH);
+  await expect(prompt(page)).toContainText('10 of 10 right');
 
   await chapterChoice(page).selectOption('sensing-moving');
-  await expect(page.getByText('1/5 learned')).toBeVisible();
+  await expect(page.getByText(`1/${sensing} learned`)).toBeVisible();
   await page.getByRole('button', { name: 'Play another round' }).click();
   expect((await lessonQuestion(page)).chapterId).toBe('sensing-moving');
   await page.goto('./#/quiz');
-  await expect(page.getByRole('link', { name: /Review the lessons/ })).toContainText('6 of 20 questions learned');
+  await expect(page.getByRole('link', { name: /Review the lessons/ })).toContainText(`11 of ${allChapterQuestions.length} questions learned`);
 });
 
 test('progress saved before this mode existed is still there after playing it', async ({ page }) => {
@@ -117,7 +118,7 @@ test('progress saved before this mode existed is still there after playing it', 
   await page.goto('./#/quiz');
   await expect(page.getByRole('link', { name: /Guess by function/ })).toContainText('1 of 100 questions learned');
   await expect(page.getByRole('link', { name: /Which region is this/ })).toContainText('1 of 20 regions learned');
-  await expect(page.getByRole('link', { name: /Review the lessons/ })).toContainText('1 of 20 questions learned');
+  await expect(page.getByRole('link', { name: /Review the lessons/ })).toContainText(`1 of ${allChapterQuestions.length} questions learned`);
   const kept = await page.evaluate(() => localStorage.getItem('oba-quiz-progress') ?? '');
   expect((JSON.parse(kept) as { decks: Record<string, unknown> }).decks).toMatchObject((JSON.parse(saved) as { decks: Record<string, unknown> }).decks);
 });
@@ -187,8 +188,10 @@ for (const locale of ['en-US', 'vi-VN']) {
         await page.goto('./#/quiz/lessons');
         const edge = (await page.getByRole('banner').boundingBox())?.height ?? 0;
         const asked = new Set<string>();
-        // Right answers bring new questions first, so a third round is rarely needed to see them all, also the longest.
-        for (let turn = 1; turn <= 3 * ROUND_LENGTH && asked.size < allChapterQuestions.length; turn += 1) {
+        test.setTimeout(240_000);
+        // Right answers bring new questions first, so few rounds are needed to see them all, also the longest.
+        const turns = allChapterQuestions.length + 2 * ROUND_LENGTH;
+        for (let turn = 1; turn <= turns && asked.size < allChapterQuestions.length; turn += 1) {
           const { id } = await answerLesson(page, true);
           asked.add(id);
           await waitForStillPage(page);

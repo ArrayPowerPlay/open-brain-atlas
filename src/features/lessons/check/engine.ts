@@ -1,6 +1,6 @@
 /**
  * Pure session logic for chapter-end quizzes.
- * Shuffles options once per attempt (so choices stay steady until retry), tracks answers,
+ * Chooses the questions of an attempt, shuffles options once per attempt (so choices stay steady until retry), tracks answers,
  * deduplicates missed scenes for review, and builds a result object for the pathway store.
  */
 import type { ChapterQuestion } from '../../../data/lessons/questions/schema.ts';
@@ -28,6 +28,39 @@ export interface CheckSession {
   readonly chosen: string | null;
   readonly results: readonly CheckAnswerResult[];
   readonly finished: boolean;
+}
+
+/** How many questions one attempt has. A chapter has more, so that another attempt is not the same again. */
+export const CHECK_LENGTH = 5;
+
+/** The ids of questions that the visitor answered before. */
+export interface AnsweredBefore {
+  readonly missed?: readonly string[];
+  readonly right?: readonly string[];
+}
+
+/**
+ * Chooses the questions of one attempt from all those of a chapter, and keeps them in teaching order.
+ * Every missed one comes again, because the new result replaces the one that remembers it. The others are about as many
+ * different lessons as possible, and those answered right before come last.
+ */
+export function drawCheckQuestions(
+  pool: readonly ChapterQuestion[],
+  { missed = [], right = [] }: AnsweredBefore,
+  random: Random = browserRandom,
+): readonly ChapterQuestion[] {
+  const mixed = shuffle(pool, random);
+  const drawn = new Set(mixed.filter(({ id }) => missed.includes(id)).slice(0, CHECK_LENGTH));
+  const others = mixed.filter((question) => !drawn.has(question));
+  const inOrder = [...others.filter(({ id }) => !right.includes(id)), ...others.filter(({ id }) => right.includes(id))];
+  while (drawn.size < CHECK_LENGTH) {
+    const lessons = new Set([...drawn].map(({ sceneId }) => sceneId));
+    const left = inOrder.filter((question) => !drawn.has(question));
+    const next = left.find(({ sceneId }) => !lessons.has(sceneId)) ?? left[0];
+    if (!next) break;
+    drawn.add(next);
+  }
+  return pool.filter((question) => drawn.has(question));
 }
 
 /** Starts a fresh session with each question's options shuffled stably using `random`. */

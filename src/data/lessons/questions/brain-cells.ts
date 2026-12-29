@@ -1,7 +1,7 @@
 /**
- * Five chapter-end understanding questions for Chapter 1 ("Brain cells").
- * Every fact and explanation is grounded strictly in the text of:
- * neuron-anatomy.ts, action-potential.ts, and myelin.ts.
+ * Questions about Chapter 1 ("Brain cells"), two or three for each lesson, in teaching order.
+ * Every fact and explanation comes from the steps, the notes or the article of the lesson that the question names.
+ * The end of the chapter asks a few of them; the quiz mode "Review the lessons" uses them all.
  */
 import { defineChapterQuestions } from './schema.ts';
 
@@ -49,6 +49,141 @@ export const brainCellsQuestions = defineChapterQuestions([
     explanation: {
       en: 'Incoming signals cross the dendrites and cell body first. At the axon hillock, where the axon begins, a new signal starts and runs along the axon to the terminals.',
       vi: 'Tín hiệu nhận được đi qua sợi nhánh và thân tế bào trước. Ở gò sợi trục, nơi sợi trục bắt đầu, một tín hiệu mới bật lên và chạy dọc sợi trục tới đầu tận cùng.',
+    },
+  },
+  {
+    id: 'bc-terminals-release',
+    chapterId: 'brain-cells',
+    sceneId: 'neuron-anatomy',
+    phaseId: 'terminals',
+    prompt: {
+      en: 'An axon ends in small bulbs. What do they do?',
+      vi: 'Cuối sợi trục có các đầu phình nhỏ. Chúng làm gì?',
+    },
+    options: [
+      {
+        id: 'make-proteins',
+        text: {
+          en: 'Make proteins for the whole cell',
+          vi: 'Làm ra protein cho cả tế bào',
+        },
+      },
+      {
+        id: 'pick-up',
+        text: {
+          en: 'Pick up signals from other neurons and pass them to the cell body',
+          vi: 'Nhận tín hiệu từ các neuron khác rồi đưa về thân tế bào',
+        },
+      },
+      {
+        id: 'release',
+        text: {
+          en: 'Release chemicals that carry the message on',
+          vi: 'Thả hoá chất báo tin cho tế bào kế tiếp',
+        },
+      },
+      {
+        id: 'insulate',
+        text: {
+          en: 'Wrap the axon in a fatty layer of insulation',
+          vi: 'Quấn một lớp chất béo cách điện quanh sợi trục',
+        },
+      },
+    ],
+    answer: 'release',
+    explanation: {
+      en: 'The bulbs release neurotransmitters, the chemicals that carry the message to the next cell. Picking up signals is mostly the job of the dendrites, and proteins are made in the cell body.',
+      vi: 'Các đầu phình này thả chất dẫn truyền thần kinh, loại hoá chất báo tin cho tế bào kế tiếp. Nhận tín hiệu chủ yếu là việc của sợi nhánh, còn protein được làm ra ở thân tế bào.',
+    },
+  },
+  {
+    id: 'bc-purkinje-side',
+    chapterId: 'brain-cells',
+    sceneId: 'neuron-types',
+    phaseId: 'purkinje',
+    prompt: {
+      en: 'Seen from the front, the dendrites of a Purkinje cell in the cerebellum spread like a large fan. What do they look like from the side?',
+      vi: 'Nhìn từ phía trước, sợi nhánh của tế bào Purkinje ở tiểu não xoè ra như chiếc quạt lớn. Nhìn từ bên cạnh thì trông thế nào?',
+    },
+    options: [
+      {
+        id: 'flat',
+        text: {
+          en: 'Almost flat',
+          vi: 'Gần như phẳng',
+        },
+      },
+      {
+        id: 'ball',
+        text: {
+          en: 'Round like a ball',
+          vi: 'Tròn như quả bóng',
+        },
+      },
+      {
+        id: 'pyramid',
+        text: {
+          en: 'Pointed like a pyramid',
+          vi: 'Nhọn như hình tháp',
+        },
+      },
+      {
+        id: 'fan-again',
+        text: {
+          en: 'Just as wide as from the front',
+          vi: 'Vẫn rộng y như nhìn từ phía trước',
+        },
+      },
+    ],
+    answer: 'flat',
+    explanation: {
+      en: 'The fan is wide but very thin, so from the side it is almost flat. It is the pyramidal cells of the cortex that have a pyramid-shaped body.',
+      vi: 'Chiếc quạt này rộng nhưng rất mỏng, nên nhìn từ bên cạnh gần như phẳng. Thân hình tháp là của tế bào tháp ở vỏ não.',
+    },
+  },
+  {
+    id: 'bc-interneuron-role',
+    chapterId: 'brain-cells',
+    sceneId: 'neuron-types',
+    phaseId: 'chain',
+    prompt: {
+      en: 'A signal goes from the skin to the spinal cord and out to a muscle. What do interneurons do on this path?',
+      vi: 'Một tín hiệu đi từ da vào tuỷ sống rồi ra tới cơ. Neuron trung gian làm gì trên đường đi này?',
+    },
+    options: [
+      {
+        id: 'detect',
+        text: {
+          en: 'Detect the touch, right in the skin',
+          vi: 'Phát hiện cú chạm ngay ở da',
+        },
+      },
+      {
+        id: 'contract',
+        text: {
+          en: 'Carry the signal out of the spinal cord to the muscle',
+          vi: 'Đưa tín hiệu từ tuỷ sống ra tới cơ',
+        },
+      },
+      {
+        id: 'wrap',
+        text: {
+          en: 'Wrap the long fibres so that signals travel faster',
+          vi: 'Bọc các sợi dài để tín hiệu chạy nhanh hơn',
+        },
+      },
+      {
+        id: 'between',
+        text: {
+          en: 'Handle incoming signals and pass them on to other neurons',
+          vi: 'Xử lý tín hiệu đi vào rồi chuyển tiếp cho neuron khác',
+        },
+      },
+    ],
+    answer: 'between',
+    explanation: {
+      en: 'Interneurons sit between other neurons. Sensory neurons bring the signal in, and motor neurons carry it out to the muscle.',
+      vi: 'Neuron trung gian đứng giữa các neuron khác. Đưa tín hiệu vào là neuron cảm giác, đưa tín hiệu ra tới cơ là neuron vận động.',
     },
   },
   {
@@ -222,6 +357,179 @@ export const brainCellsQuestions = defineChapterQuestions([
     explanation: {
       en: 'A bare axon must rebuild the signal step by step along its whole length. With myelin, only the few gaps (nodes of Ranvier) need to fire and renew it.',
       vi: 'Sợi trục trần phải tạo lại tín hiệu ở từng đoạn một. Khi có myelin, chỉ vài khe hở (eo Ranvier) cần phát xung để tín hiệu mạnh trở lại.',
+    },
+  },
+  {
+    id: 'bc-axon-width',
+    chapterId: 'brain-cells',
+    sceneId: 'myelin',
+    phaseId: 'speeds',
+    prompt: {
+      en: 'An axon has no myelin. How much wider would it have to be to carry signals twice as fast?',
+      vi: 'Một sợi trục không có myelin phải to lên bao nhiêu thì tín hiệu mới chạy nhanh gấp đôi?',
+    },
+    options: [
+      {
+        id: 'twice',
+        text: {
+          en: 'Twice as wide',
+          vi: 'To gấp đôi',
+        },
+      },
+      {
+        id: 'four-times',
+        text: {
+          en: 'Four times as wide',
+          vi: 'To gấp bốn',
+        },
+      },
+      {
+        id: 'half',
+        text: {
+          en: 'Half as wide',
+          vi: 'Nhỏ đi một nửa',
+        },
+      },
+      {
+        id: 'no-effect',
+        text: {
+          en: 'Width makes no difference to the speed',
+          vi: 'To hay nhỏ thì tốc độ vẫn vậy',
+        },
+      },
+    ],
+    answer: 'four-times',
+    explanation: {
+      en: 'Thicker axons are faster, but doubling the speed takes four times the width. Myelin is another way to speed signals up, without such thick fibres.',
+      vi: 'Sợi trục to hơn thì nhanh hơn, nhưng muốn nhanh gấp đôi phải to gấp bốn. Myelin là một cách khác để tăng tốc mà sợi không cần to đến vậy.',
+    },
+  },
+  {
+    id: 'bc-glia-number',
+    chapterId: 'brain-cells',
+    sceneId: 'glia',
+    phaseId: 'overview',
+    prompt: {
+      en: 'Glia are the brain’s other cells, besides neurons. In the whole brain, how many are there?',
+      vi: 'Ngoài neuron, não còn có tế bào thần kinh đệm. Tính cả bộ não thì có bao nhiêu tế bào này?',
+    },
+    options: [
+      {
+        id: 'ten-times',
+        text: {
+          en: 'About ten times as many as neurons',
+          vi: 'Nhiều gấp khoảng mười lần neuron',
+        },
+      },
+      {
+        id: 'few',
+        text: {
+          en: 'Only a few, scattered between the neurons',
+          vi: 'Chỉ một ít, nằm rải rác giữa các neuron',
+        },
+      },
+      {
+        id: 'about-equal',
+        text: {
+          en: 'Roughly as many as neurons',
+          vi: 'Xấp xỉ số neuron',
+        },
+      },
+    ],
+    answer: 'about-equal',
+    explanation: {
+      en: 'Overall there are roughly as many glia as neurons, though the ratio differs a lot from one region to another.',
+      vi: 'Tính cả bộ não, số tế bào thần kinh đệm xấp xỉ số neuron. Tỉ lệ này ở mỗi vùng một khác.',
+    },
+  },
+  {
+    id: 'bc-astrocyte-synapse',
+    chapterId: 'brain-cells',
+    sceneId: 'glia',
+    phaseId: 'synapse-wrap',
+    prompt: {
+      en: 'A synapse has just passed on its message, and some messenger chemicals are left over. Which cells can wrap around the synapse and take them up?',
+      vi: 'Một synapse vừa truyền tin xong, còn sót lại ít hoá chất truyền tin. Tế bào nào có thể ôm quanh synapse và thu lại số hoá chất này?',
+    },
+    options: [
+      {
+        id: 'oligodendrocytes',
+        text: {
+          en: 'Oligodendrocytes',
+          vi: 'Tế bào ít nhánh',
+        },
+      },
+      {
+        id: 'astrocytes',
+        text: {
+          en: 'Astrocytes',
+          vi: 'Tế bào hình sao',
+        },
+      },
+      {
+        id: 'purkinje',
+        text: {
+          en: 'Purkinje cells',
+          vi: 'Tế bào Purkinje',
+        },
+      },
+      {
+        id: 'sensory',
+        text: {
+          en: 'Sensory neurons',
+          vi: 'Neuron cảm giác',
+        },
+      },
+    ],
+    answer: 'astrocytes',
+    explanation: {
+      en: 'Fine branches of an astrocyte can wrap around a synapse and take up leftover messenger chemicals. Oligodendrocytes are glia as well, but they wrap axons in myelin.',
+      vi: 'Các nhánh mảnh của tế bào hình sao có thể ôm quanh synapse và thu lại hoá chất còn sót. Tế bào ít nhánh cũng là tế bào thần kinh đệm, nhưng loại này quấn myelin quanh sợi trục.',
+    },
+  },
+  {
+    id: 'bc-microglia-damage',
+    chapterId: 'brain-cells',
+    sceneId: 'glia',
+    phaseId: 'microglia',
+    prompt: {
+      en: 'Some brain tissue gets damaged. What do microglia do?',
+      vi: 'Một chỗ trong não bị tổn thương. Vi bào đệm làm gì?',
+    },
+    options: [
+      {
+        id: 'swallow',
+        text: {
+          en: 'They move in and swallow the debris',
+          vi: 'Tìm tới và nuốt các mảnh vụn',
+        },
+      },
+      {
+        id: 'become-neurons',
+        text: {
+          en: 'They turn into new neurons',
+          vi: 'Biến thành neuron mới',
+        },
+      },
+      {
+        id: 'new-myelin',
+        text: {
+          en: 'They wrap the torn axons in a new layer of myelin',
+          vi: 'Quấn lớp myelin mới quanh các sợi trục bị đứt',
+        },
+      },
+      {
+        id: 'carry-signals',
+        text: {
+          en: 'They carry the signals until the neurons have recovered',
+          vi: 'Truyền tín hiệu thay cho tới khi neuron hồi phục',
+        },
+      },
+    ],
+    answer: 'swallow',
+    explanation: {
+      en: 'Microglia are immune cells that live in the brain. They move to damaged places and swallow the debris.',
+      vi: 'Vi bào đệm là tế bào miễn dịch sống ngay trong não. Khi mô bị tổn thương, chúng tìm tới và nuốt các mảnh vụn.',
     },
   },
 ]);

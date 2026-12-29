@@ -35,13 +35,13 @@ describe('lessonReview', () => {
     }
   });
 
-  it('cannot be guessed by picking the longest answer', () => {
+  it.each([['longest', Math.max], ['shortest', Math.min]] as const)('cannot be guessed by picking the %s answer', (_name, pick) => {
     for (const language of ['en', 'vi'] as const) {
-      const longest = allChapterQuestions.filter(({ options, answer }) => {
-        const length = Math.max(...options.map(({ text }) => text[language].length));
+      const guessed = allChapterQuestions.filter(({ options, answer }) => {
+        const length = pick(...options.map(({ text }) => text[language].length));
         return options.find(({ id }) => id === answer)?.text[language].length === length;
       });
-      expect(longest.length, language).toBeLessThanOrEqual(allChapterQuestions.length * 0.4);
+      expect(guessed.length, language).toBeLessThanOrEqual(allChapterQuestions.length * 0.4);
     }
   });
 

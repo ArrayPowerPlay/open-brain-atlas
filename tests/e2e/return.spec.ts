@@ -10,7 +10,7 @@ test.describe.configure({ timeout: 90_000 });
 const scrolled = (page: Page) => page.evaluate(() => window.scrollY);
 const timeline = (page: Page) => page.getByRole('slider', { name: 'Timeline' });
 const speed = (page: Page) => page.getByRole('slider', { name: 'Speed' });
-const article = (page: Page) => page.getByRole('region', { name: 'In more detail' });
+const article = (page: Page, locale = 'en-US') => page.getByRole('region', { name: locale === 'vi-VN' ? 'Tìm hiểu kỹ hơn' : 'In more detail' });
 /** The difficult words of the article. */
 const words = (page: Page) => article(page).locator('button[popovertarget]');
 
@@ -242,4 +242,54 @@ test('what the visitor changes after coming back replaces what was remembered', 
   const same = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title!, exact: true }) });
   await expect(same.locator('details')).not.toHaveAttribute('open');
   await expectPlace(page, 400);
+});
+
+for (const [locale, name, lesson] of [
+  ['en-US', 'Back to the 3D brain: Hippocampus', 'How a memory forms'],
+  ['vi-VN', 'Về não 3D: Hồi hải mã', 'Một ký ức hình thành'],
+] as const) {
+  test.describe(`a lesson opened from a region, ${locale}`, () => {
+    test.use({ locale });
+
+    test('leads back to that region from its top and its end, also after a word was looked up and after a reload', async ({ page, isMobile }) => {
+      await page.goto('./#/region/hippocampus');
+      await page.getByRole('complementary').locator('a[href="#/lessons/memory-formation"]').click();
+      await expect(page.getByRole('heading', { level: 1, name: lesson })).toBeAttached();
+      const back = page.getByRole('link', { name, exact: true });
+      await expect(back).toHaveCount(2);
+      // On a phone it stands right below the picture and its explanation.
+      if (!isMobile) await expect(back.first()).toBeInViewport({ ratio: 1 });
+      const box = (await back.first().boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.9);
+      expect(box.y).toBeLessThan((await article(page, locale).boundingBox())!.y);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+      await page.evaluate(() => (window.location.hash = '#/glossary/hippocampus'));
+      await expect(page.locator('#term-hippocampus')).toBeVisible();
+      await page.goBack();
+      await expect(back).toHaveCount(2);
+      await page.waitForTimeout(400);
+      await page.reload();
+      await expect(back).toHaveCount(2);
+
+      await back.last().click();
+      await expect(page).toHaveURL(/#\/region\/hippocampus$/);
+      await expect(page.getByRole('complementary')).toBeVisible();
+    });
+  });
+}
+
+test('only the lesson that was opened from a region leads back to it', async ({ page }) => {
+  const back = page.getByRole('link', { name: /^Back to the 3D brain/ });
+  await page.goto('./#/region/hippocampus');
+  await page.getByRole('complementary').locator('a[href="#/lessons/memory-formation"]').click();
+  await expect(back).toHaveCount(2);
+  await page.getByRole('link', { name: /^Go to the next scene/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'How a memory forms' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeAttached();
+  await expect(back).toHaveCount(0);
+  await page.goto('./#/lessons');
+  await page.locator('a[data-scene="memory-formation"]').click();
+  await expect(page.getByRole('heading', { level: 1, name: 'How a memory forms' })).toBeAttached();
+  await expect(back).toHaveCount(0);
 });

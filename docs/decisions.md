@@ -570,3 +570,9 @@ Một agent riêng đối chiếu với Core Concepts và sách Brain Facts củ
 - **Cả 20 vùng não nay đều có trong từ điển**, có test giữ, nên bỏ phần "gõ tên vùng không có trong từ điển thì chỉ sang não 3D".
 - **Não thất và fMRI không có bài học liên quan**, vì không bài nào nói tới. Test có danh sách riêng cho hai từ này.
 - **Tên trong từ điển không có ngoặc**, vì bản tiếng Việt đã ghi tên tiếng Anh trong ngoặc ngay sau.
+
+## Lối về vùng não từ bài học (2026-12-29)
+
+- **Chỉ bài được mở từ bảng vùng não mới có link "Về não 3D: ..."**, đúng vùng vừa xem. Sang bài kế tiếp thì link không còn, vì bài đó không phải do vùng ấy dẫn tới.
+- **Web biết điều này nhờ nhớ trang trước của mỗi lượt xem** (`cameFrom` trong `src/router/visits.ts`), không thêm gì vào địa chỉ, nên link chia sẻ vẫn như cũ. Tải lại trang hay bấm Back về bài thì link vẫn còn; mở bài ở thẻ mới thì không có.
+- **Trên điện thoại link nằm ngay dưới hình**, không nằm ở thanh trên: đã thử một nút chỉ có hình bộ não ở đó, tên bài bị cắt và nút trông giống tab "Não 3D".

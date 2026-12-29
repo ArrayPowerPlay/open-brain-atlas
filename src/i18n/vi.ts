@@ -120,6 +120,7 @@ export const vi: Record<MessageKey, string> = {
   'lessons.choose': 'Chọn cảnh. Đang mở: {scene}, chương {number}, cảnh {position}/{total}',
   'lessons.goPrevious': 'Sang cảnh trước: {scene}',
   'lessons.goNext': 'Sang cảnh sau: {scene}',
+  'lessons.backToRegion': 'Về não 3D: {region}',
   'lessons.sceneList': 'Các cảnh',
   'lessons.stage.play': 'Phát cảnh: {scene}',
   'lessons.stage.pause': 'Tạm dừng cảnh: {scene}',

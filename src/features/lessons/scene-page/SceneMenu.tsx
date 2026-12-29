@@ -1,10 +1,11 @@
 /**
- * Navigation of a scene: the way back to the overview, and all scenes grouped by chapter. Beside the picture where there
+ * Navigation of a scene: the ways back to the overview and to the brain region that led here, and all scenes grouped by chapter. Beside the picture where there
  * is room, otherwise in a panel behind a button that names the open scene.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ChevronIcon, ListIcon } from '../../../components/icons.tsx';
+import { BrainIcon, ChevronIcon, ListIcon } from '../../../components/icons.tsx';
 import { openChapters, type ScenePlace } from '../../../data/lessons/index.ts';
+import { REGION_NAMES, type RegionId } from '../../../data/regions/index.ts';
 import { useI18n } from '../../../i18n/index.ts';
 import { formatRoute } from '../../../router/routes.ts';
 import { sceneHref } from '../sceneHref.ts';
@@ -53,11 +54,18 @@ function ChapterGroups({ place, onChoose }: ChapterGroupsProps) {
   ));
 }
 
+interface SceneMenuProps {
+  place: ScenePlace;
+  /** The region whose panel led to this scene, if one did. */
+  origin?: RegionId;
+}
+
 /** Renders the navigation. The panel closes when a scene is chosen, with Escape, and with a press or the focus elsewhere. */
-export function SceneMenu({ place }: { place: ScenePlace }) {
+export function SceneMenu({ place, origin }: SceneMenuProps) {
   const { t, pick } = useI18n();
   const { scene, chapter, chapterNumber: number, position } = place;
   const total = chapter.scenes.length;
+  const backToRegion = origin && t('lessons.backToRegion', { region: pick(REGION_NAMES[origin].name) });
   /** The scene for which the panel was opened. It is closed again as soon as another scene is shown. */
   const [openedFor, setOpenedFor] = useState<string | null>(null);
   const isOpen = openedFor === scene.id;
@@ -102,6 +110,12 @@ export function SceneMenu({ place }: { place: ScenePlace }) {
         <ListIcon />
         <span>{t('lessons.allChapters')}</span>
       </a>
+      {origin && (
+        <a href={formatRoute({ tab: 'brain', region: origin })} className={styles.region} title={backToRegion}>
+          <BrainIcon />
+          <span>{backToRegion}</span>
+        </a>
+      )}
       <div className={styles.picker}>
         <button
           ref={button}

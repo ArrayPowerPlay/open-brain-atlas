@@ -121,6 +121,7 @@ export const en = {
   'lessons.choose': 'Choose a scene. Now open: {scene}, chapter {number}, scene {position} of {total}',
   'lessons.goPrevious': 'Go to the previous scene: {scene}',
   'lessons.goNext': 'Go to the next scene: {scene}',
+  'lessons.backToRegion': 'Back to the 3D brain: {region}',
   'lessons.sceneList': 'Scenes',
   'lessons.stage.play': 'Play the animation: {scene}',
   'lessons.stage.pause': 'Pause the animation: {scene}',

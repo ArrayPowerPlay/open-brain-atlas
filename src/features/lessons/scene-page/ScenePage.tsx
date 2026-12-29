@@ -3,12 +3,14 @@
  */
 import { useEffect, useState } from 'react';
 import { ExternalLink } from '../../../components/ExternalLink.tsx';
-import { NextIcon, PreviousIcon } from '../../../components/icons.tsx';
+import { BrainIcon, NextIcon, PreviousIcon } from '../../../components/icons.tsx';
 import type { LessonScene, ScenePlace } from '../../../data/lessons/index.ts';
 import { hasChapterCheck } from '../../../data/lessons/questions/index.ts';
+import { isRegionId, REGION_NAMES, type RegionId } from '../../../data/regions/index.ts';
 import { resolveSource } from '../../../data/sources.ts';
 import { useI18n } from '../../../i18n/index.ts';
-import { recall } from '../../../router/visits.ts';
+import { formatRoute, parseRoute } from '../../../router/routes.ts';
+import { cameFrom, recall } from '../../../router/visits.ts';
 import { ArticleSection } from '../article/ArticleSection.tsx';
 import { clearRequestedStart, requestedStart } from '../pathway/pathwayState.ts';
 import { SCENE_MEMORY, ScenePlayer, type SceneMoment } from '../player/ScenePlayer.tsx';
@@ -91,6 +93,29 @@ function NeighbourLinks({ previous, next }: Neighbours) {
   );
 }
 
+/** Returns the region whose panel led the visitor to this page, or undefined if they came another way. */
+function readOrigin(): RegionId | undefined {
+  const route = parseRoute(cameFrom() ?? '');
+  return route?.tab === 'brain' && isRegionId(route.region) ? route.region : undefined;
+}
+
+interface RegionReturnProps {
+  region: RegionId;
+  /** Where it stands: right below the picture, on phones only, or at the end for whoever has read that far. */
+  at: 'picture' | 'end';
+}
+
+/** The way back to the region on the 3D brain. On wider screens the menu has one as well, see SceneMenu. */
+function RegionReturn({ region, at }: RegionReturnProps) {
+  const { t, pick } = useI18n();
+  return (
+    <a href={formatRoute({ tab: 'brain', region })} className={at === 'picture' ? styles.belowPicture : styles.regionReturn}>
+      <BrainIcon />
+      {t('lessons.backToRegion', { region: pick(REGION_NAMES[region].name) })}
+    </a>
+  );
+}
+
 interface ScenePageProps {
   place: ScenePlace;
   /** Speed to start with, unless the visitor returns to the scene: then it has the speed and the moment at which they left it. */
@@ -102,6 +127,7 @@ interface ScenePageProps {
 export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
   const { t, pick } = useI18n();
   const { scene, chapter, chapterNumber, position, previous, next } = place;
+  const [origin] = useState(readOrigin);
   const [left] = useState(() => recall<SceneMoment>(SCENE_MEMORY));
   const [initialTime] = useState(() => left?.time ?? requestedStart(scene.id));
   useEffect(clearRequestedStart, []);
@@ -111,7 +137,7 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
   }, [left, onSpeedChange]);
   return (
     <div className={styles.page}>
-      <SceneMenu place={place} />
+      <SceneMenu place={place} origin={origin} />
       <Arrows previous={previous} next={next} />
       <article className={styles.scene}>
         <header>
@@ -129,6 +155,7 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
           isPaused={left?.isPaused}
           onSpeedChange={onSpeedChange}
         />
+        {origin && <RegionReturn region={origin} at="picture" />}
         <ArticleSection scene={scene} />
         <SceneNotes scene={scene} />
         {position === chapter.scenes.length && hasChapterCheck(chapter.id) && (
@@ -143,6 +170,7 @@ export function ScenePage({ place, speed, onSpeedChange }: ScenePageProps) {
             </a>
           </section>
         )}
+        {origin && <RegionReturn region={origin} at="end" />}
         <NeighbourLinks previous={previous} next={next} />
       </article>
     </div>

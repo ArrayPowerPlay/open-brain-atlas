@@ -41,7 +41,8 @@
   transform: rotate(180deg);
 }
 
-.overview {
+.overview,
+.region {
   display: flex;
   flex: none;
   align-items: center;
@@ -51,8 +52,13 @@
   min-height: var(--tap-target);
 }
 
+.menu .region {
+  color: var(--color-accent);
+}
+
 /* Read, but not shown where every bit of width counts. */
-.overview span {
+.overview span,
+.region span {
   position: absolute;
   overflow: hidden;
   width: 1px;
@@ -229,6 +235,27 @@
   }
 }
 
+/* Phones have no room for it beside the title of the scene. There it stands below the picture, see ScenePage. */
+@media (width < 44rem) and (height > 500px), (width < 35rem) {
+  .region {
+    display: none;
+  }
+}
+
+/* Wide enough for the name of the region, too. */
+@media (width >= 64rem) and (height > 500px) {
+  .region {
+    padding-inline: var(--space-3);
+  }
+
+  .region span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
 /* A column beside the picture. */
 @media (width >= 72rem) and (height >= 54rem) {
   .menu {
@@ -236,9 +263,20 @@
     margin-inline: calc(-1 * var(--space-3));
   }
 
-  .overview {
+  .overview,
+  .region {
     justify-content: flex-start;
     margin-bottom: var(--space-4);
+  }
+
+  .region {
+    margin-top: calc(-1 * var(--space-3));
+    padding-block: var(--space-1);
+    line-height: 1.35;
+  }
+
+  .region svg {
+    flex: none;
   }
 
   .picker {

@@ -262,13 +262,11 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - [x] Mỗi từ: nghĩa ngắn dễ hiểu ở hai ngôn ngữ, ít nhất hai nguồn mở đọc thật, nhóm, bài học liên quan (`lessonLinks.ts`), vùng não nếu có. Tên tiếng Việt đối chiếu tài liệu y khoa tiếng Việt như mục A
 - [x] Giữ quy tắc gạch chân (tối đa 9 từ mỗi mục, hai ngôn ngữ gạch cùng một từ); xem lại các trang đang gần đủ 9 từ
 
-### Ý đã đề xuất, chủ dự án chưa chọn (đừng tự làm)
-- Link góp ý ở cuối bài, dẫn sang GitHub Issues và điền sẵn tên bài. Chưa gấp: lúc đầu người dùng thử nhắn thẳng cho chủ dự án
-- Một ô tìm chung cho vùng não, từ điển, bài học và lịch sử
-- Nhớ tốc độ bài học cho lần sau
-- Từ bài học mở từ bảng vùng não, có lối về lại vùng đó
-- Hiện ảnh não tĩnh trong lúc chờ hình 3D
-- Dùng được khi mất mạng
+### L. Lối về vùng não từ bài học (chủ dự án chọn 29/12)
+- [x] Bài học mở từ bảng vùng não có link về lại vùng đó: ở menu bên cạnh hình (điện thoại: ngay dưới hình) và ở cuối bài
+
+### Ý đã đề xuất, chủ dự án đã bỏ (29/12, đừng làm)
+- Link góp ý ở cuối bài, một ô tìm chung cho cả web, nhớ tốc độ bài học cho lần sau, ảnh não tĩnh trong lúc chờ hình 3D, dùng được khi mất mạng
 
 ### H. Xem còn gì nên làm thêm hay sửa thêm
 - [x] Dùng thử cả web như một người mới (đủ 7 tab, Việt và Anh, máy tính và điện thoại), ghi lại chỗ khó hiểu, xấu, chậm hay lỗi. Lỗi rõ ràng thì sửa luôn; ý tưởng mới thì xếp theo mức đáng làm rồi hỏi chủ dự án trước
@@ -358,3 +356,4 @@ Lý do: nội dung khoa học đã đối chiếu nguồn, nhưng phần lớn n
 - 27/12: Xong H. Dùng thử cả web ra 11 lỗi (0 nặng, 3 vừa, 8 nhẹ), sửa đủ: nút Back về đúng chỗ đang đọc, bảng vùng não hiện chữ sớm hơn khoảng 3 lần trên mạng chậm, câu hỏi cuối chương trên điện thoại, câu báo địa chỉ sai, lời giải thích trong thí nghiệm, tìm vùng não, nguồn ảnh tiếng Việt, vài câu tiếng Việt. Firefox không có lỗi riêng; WebKit có 4 lỗi hiển thị, đã sửa. Còn lại cho phiên sau: I và K.
 - 27/12: Các bản sửa của H đã lên web (1ebe223), Actions xanh ở lần thứ ba (hai lần đầu trượt vì ba bài kiểm tra chưa hợp với dấu cách không ngắt và chuyển động bị thay, không phải lỗi web). Đã mở web thật thử nút Back, địa chỉ sai, tìm "tri nho" và thí nghiệm ở hai cỡ màn hình: đúng, không lỗi. Đổi chữ hay đơn vị ở nhiều nơi thì phải chạy trọn bộ E2E trước khi đẩy.
 - 29/12: Xong I và K. Câu hỏi ôn bài từ 20 lên 63 (mỗi bài 2–3 câu), cuối chương vẫn hỏi 5 câu và hỏi lại câu đã sai trước, "Ôn bài học" một lượt 10 câu. Từ điển từ 40 lên 55 từ. Trọn bộ E2E: 1644 qua, 6 test bài học trên máy tính quá 30 giây lúc máy quá tải, chạy lại riêng thì qua. Còn vướng: chưa có nguồn tiếng Việt cho tên của LTP và LTD, "tế bào hình sao" và "ion" mới có một nguồn; chưa có người ngành y xem lại.
+- 29/12: Xong L (lối về vùng não từ bài học). Lint, build, 3610 unit qua; E2E của nút Back, địa chỉ sai, lộ trình, bài học và khung web qua ở hai cỡ màn hình, đã xem ảnh ở sáu cỡ. Một test nút Back trên điện thoại trượt một lần lúc máy bận (lệch 163 px), chạy lại 45 lần đều qua, chưa rõ nguyên nhân.

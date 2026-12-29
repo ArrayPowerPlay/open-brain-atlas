@@ -9,6 +9,8 @@ import { useEffect, useState } from 'react';
 
 interface Visit {
   readonly key: string;
+  /** The hash of the page whose link or button led here. Undefined for the first page, and when nobody knows any more. */
+  readonly from?: string;
   /** How far the page was scrolled, in pixels. */
   top: number;
   /** What the components of the page remembered, by name. Must be plain data. */
@@ -30,7 +32,7 @@ const ACTIONS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
 
 let keyCount = 0;
 /** Starts an empty visit. Its key never comes again, also not after a reload. */
-const createVisit = (key = `${Date.now()}-${(keyCount += 1)}`): Visit => ({ key, top: 0, values: {} });
+const createVisit = (key = `${Date.now()}-${(keyCount += 1)}`, from?: string): Visit => ({ key, from, top: 0, values: {} });
 
 const visits = new Map<string, Visit>();
 let current = createVisit();
@@ -108,7 +110,7 @@ function returnTo(top: number) {
 }
 
 /** Follows the browser to another entry of its history. An entry without a key is a new visit. */
-function onAddressChange() {
+function onAddressChange({ oldURL }: HashChangeEvent) {
   const { visit: key } = savedState();
   if (key === current.key) return;
   if (isSameVisit) {
@@ -121,7 +123,8 @@ function onAddressChange() {
   readers.clear();
   restedAt = undefined;
   const known = key === undefined ? undefined : visits.get(key);
-  current = known ?? createVisit(key);
+  // An entry with a key that is no longer known was reached by "back" or "forward", which says nothing about its origin.
+  current = known ?? createVisit(key, key === undefined ? new URL(oldURL).hash : undefined);
   if (known) returnTo(known.top);
   else markEntry();
 }
@@ -190,6 +193,9 @@ export function replaceAddress(address: string) {
   isSameVisit = true;
   window.location.replace(address);
 }
+
+/** Returns the hash of the page from which the visitor came to this one, also after a reload or when they return to it later. */
+export const cameFrom = () => current.from;
 
 /** Returns what was remembered under a name when the visitor left this page, or undefined if this is a new visit. */
 export const recall = <T>(name: string) => current.values[name] as T | undefined;

@@ -80,7 +80,7 @@ Trang web miễn phí, song ngữ Anh/Việt, giúp người mới khám phá n�
   Chế độ thứ năm giúp bạn ôn lại bài học, từng chương hoặc cả bốn chương. Câu sai được hỏi lại sớm hơn.
 - **Lịch sử**: 24 cột mốc tìm hiểu bộ não, từ Ai Cập cổ đại tới nay, kèm nhận xét người xưa đúng hay sai ở đâu.
 - **Sự thật & hiểu nhầm**: những điều bất ngờ và những điều hay bị hiểu sai, mục nào cũng có nguồn.
-- **Tài liệu**: 48 link cho người mới, mỗi link có tóm tắt ngắn, lọc theo chủ đề, loại và độ khó.
+- **Tài liệu**: 48 link cho người mới, mỗi link có tóm tắt ngắn, lọc theo chủ đề, loại và độ khó. Mục **Từ điển não** giải thích 55 từ khó trên web.
 
 Dùng được trên điện thoại và máy tính. Không cần tài khoản, không theo dõi, không có máy chủ:
 tiến độ của bạn chỉ nằm trong trình duyệt của bạn.
